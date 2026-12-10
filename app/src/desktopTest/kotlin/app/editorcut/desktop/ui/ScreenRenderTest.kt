@@ -17,6 +17,10 @@ import app.editorcut.desktop.media.OpenH264State
 import org.jetbrains.skia.EncodedImageFormat
 import java.io.File
 import app.editorcut.desktop.core.photo.CropAspect
+import app.editorcut.desktop.core.photo.Adjustments
+import app.editorcut.desktop.core.photo.CurvePoint
+import app.editorcut.desktop.core.photo.Curves
+import app.editorcut.desktop.photo.PanelTab
 import app.editorcut.desktop.core.photo.CropRect
 import app.editorcut.desktop.core.photo.Photo
 import app.editorcut.desktop.core.photo.PhotoFormat
@@ -133,6 +137,34 @@ class ScreenRenderTest {
                     AppShell(AppSettings(themeMode = mode), onSettingsChange = {},
                         nav = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(Destination.Convert) },
                         convert = convert)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun colourPanels() {
+        val curve = listOf(CurvePoint(0f, 0f), CurvePoint(0.3f, 0.22f), CurvePoint(0.7f, 0.8f), CurvePoint(1f, 1f))
+        for ((tab, mode) in listOf(PanelTab.Adjust to ThemeMode.Dark, PanelTab.Curves to ThemeMode.Light, PanelTab.Filters to ThemeMode.Dark, PanelTab.Filters to ThemeMode.Light)) {
+            render("photo-${tab.name.lowercase()}-${mode.code}") {
+                EditorCutTheme(mode) {
+                    val scope = androidx.compose.runtime.rememberCoroutineScope()
+                    val photo = androidx.compose.runtime.remember {
+                        PhotoEditorController(scope).apply {
+                            show(File("sunset.jpg"), samplePhoto(), renderNow = true)
+                            commit(edits.copy(
+                                adjust = Adjustments(exposure = 0.1f, contrast = 0.25f, vibrance = 0.3f, vignette = 0.3f),
+                                curves = if (tab == PanelTab.Curves) Curves(rgb = curve) else Curves(),
+                                look = if (tab == PanelTab.Filters) "tealorange" else null,
+                                lookStrength = 0.8f
+                            ))
+                            panel = tab
+                            renderAllNow()
+                        }
+                    }
+                    AppShell(AppSettings(themeMode = mode), onSettingsChange = {},
+                        nav = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(Destination.Photo) },
+                        photo = photo)
                 }
             }
         }

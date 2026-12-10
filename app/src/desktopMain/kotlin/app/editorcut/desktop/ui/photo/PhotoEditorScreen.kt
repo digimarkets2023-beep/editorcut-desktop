@@ -72,6 +72,9 @@ import app.editorcut.desktop.core.photo.PhotoGeometry
 import app.editorcut.desktop.core.photo.Resize
 import app.editorcut.desktop.core.photo.SaveOptions
 import app.editorcut.desktop.photo.PhotoEditorController
+import app.editorcut.desktop.photo.PanelTab
+import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.Tab
 import app.editorcut.desktop.ui.EcIcons
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -98,7 +101,7 @@ fun PhotoEditorScreen(
         }
         if (controller.photo != null) {
             VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            ToolPanel(controller, Modifier.width(320.dp).fillMaxHeight())
+            ToolPanel(controller, Modifier.width(340.dp).fillMaxHeight())
         }
     }
     if (controller.saveDialogOpen && controller.photo != null) {
@@ -124,6 +127,10 @@ private fun TopBar(c: PhotoEditorController, onOpen: () -> Unit, onSaveClick: ()
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+        }
+        if (c.photo != null && !c.edits.isColorIdentity) {
+            CompareButton(c)
+            Spacer(Modifier.width(8.dp))
         }
         IconButton(onClick = c::undo, enabled = c.canUndo) { Icon(EcIcons.Undo, contentDescription = "Undo (Ctrl+Z)") }
         IconButton(onClick = c::redo, enabled = c.canRedo) { Icon(EcIcons.Redo, contentDescription = "Redo (Ctrl+Y)") }
@@ -288,7 +295,31 @@ private fun CropOverlay(c: PhotoEditorController, image: Rect) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ToolPanel(c: PhotoEditorController, modifier: Modifier) {
-    Column(modifier.verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(modifier) {
+        PrimaryTabRow(selectedTabIndex = c.panel.ordinal) {
+            PanelTab.entries.forEach { t ->
+                Tab(selected = c.panel == t, onClick = { c.panel = t; if (t != PanelTab.Crop && c.cropMode) c.toggleCrop() }, text = { Text(t.label) })
+            }
+        }
+        // Each tab keeps its own scroll position.
+        val scroll = remember(c.panel) { androidx.compose.foundation.ScrollState(0) }
+        Column(Modifier.weight(1f).verticalScroll(scroll).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            when (c.panel) {
+                PanelTab.Crop -> ShapePanel(c)
+                PanelTab.Adjust -> AdjustPanel(c)
+                PanelTab.Curves -> CurvesPanel(c)
+                PanelTab.Filters -> FiltersPanel(c)
+            }
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            TextButton(onClick = c::resetAll, enabled = !c.edits.isIdentity) { Text("Undo all edits") }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ShapePanel(c: PhotoEditorController) {
+    run {
         Section("Crop", EcIcons.Crop)
         if (c.cropMode) {
             Button(onClick = c::toggleCrop, modifier = Modifier.fillMaxWidth()) { Text("Done cropping") }
@@ -342,14 +373,11 @@ private fun ToolPanel(c: PhotoEditorController, modifier: Modifier) {
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Section("Resize", EcIcons.Resize)
         ResizeTool(c)
-
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        TextButton(onClick = c::resetAll, enabled = !c.edits.isIdentity) { Text("Undo all edits") }
     }
 }
 
 @Composable
-private fun Section(title: String, icon: androidx.compose.ui.graphics.vector.ImageVector) {
+internal fun Section(title: String, icon: androidx.compose.ui.graphics.vector.ImageVector) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(8.dp))

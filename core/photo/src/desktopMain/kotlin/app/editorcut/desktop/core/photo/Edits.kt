@@ -70,10 +70,28 @@ data class PhotoEdits(
     /** Fine rotation in degrees, -45..45. */
     val straighten: Float = 0f,
     val crop: CropRect = CropRect(),
-    val resize: Resize? = null
+    val resize: Resize? = null,
+    /** Light and colour sliders. */
+    val adjust: Adjustments = Adjustments.NONE,
+    val curves: Curves = Curves(),
+    /** Chosen look ([Looks] id) and how strongly it is applied (0..1). */
+    val look: String? = null,
+    val lookStrength: Float = 1f
 ) {
     val isIdentity: Boolean
+        get() = isGeometryIdentity && isColorIdentity
+
+    val isGeometryIdentity: Boolean
         get() = quarterTurns % 4 == 0 && !flipH && !flipV && straighten == 0f && crop.isFull && resize == null
+
+    val isColorIdentity: Boolean
+        get() = adjust.isIdentity && curves.isIdentity && (look == null || Looks.byId(look) == null || !(lookStrength > 0f))
+
+    /** Only the colour part (sliders, curves, look) of these edits. */
+    fun colorOnly() = PhotoEdits(adjust = adjust, curves = curves, look = look, lookStrength = lookStrength)
+
+    /** Only the shape part (crop, turns, straighten, size) of these edits. */
+    fun geometryOnly() = copy(adjust = Adjustments.NONE, curves = Curves(), look = null, lookStrength = 1f)
 
     fun rotateRight(): PhotoEdits {
         // Flips are applied after rotation, so with one flip active the turn goes the other way.

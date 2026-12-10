@@ -116,11 +116,39 @@
       ship in `legal/`; Wuffs and the copied Material Icons path data credited in NOTICE and
       LICENSES.md; Settings lists the libraries inside Skia.
 
+- **Stage 4 — Filters, adjustments, curves** (2026-12-11)
+  - Adjust tab: 11 sliders (exposure, brightness, contrast, highlights, shadows, saturation,
+    vibrance, temperature, tint, fade, vignette); click a value to reset it. Exposure and white
+    balance work on linear light.
+  - Curves tab: RGB, red, green and blue curves over a live brightness chart; click to add a point,
+    drag to move, up to 16 points; smooth curves that never overshoot (monotone cubic spline).
+  - Filters tab: 30 looks with live thumbnails of the photo and a strength slider. The looks are
+    recipes made from the app's own sliders, tints and curves, written fresh for this repo (no code or
+    values taken from the Android app or any other project).
+  - "Hold to compare" button shows the original colours. Colour work runs as one Skia shader
+    (SkSL, run by Skia on the processor); preview, batch convert and save use the same code.
+    Moving a slider only redoes the colour pass on a cached preview.
+  - Tests: 72 in the whole project (new: colour maths on solid colours, curve tables, every look at
+    full and half strength, transparency, vignette, colour on saved files, odd values; screenshots of
+    the three new tabs).
+  - End-of-stage reviews (2026-12-11):
+    - Security review (2 high, 3 medium, 4 low), all fixed: dragging a curve point between two very
+      close points could crash (points now keep a minimum gap); Skia pictures made during previews,
+      thumbnails and saving are now freed at once instead of waiting for the garbage collector;
+      "hold to compare" can no longer get stuck; the vignette is left out of the preview while
+      cropping (it follows the crop); damaged values (NaN, infinity, unknown look) are ignored.
+    - Licence audit: compliant, no new libraries. Fixed: the look "Lomo" (a trademark) is now
+      "Toy camera".
+
 ## Next
 
-- **Stage 4** — Filters, adjustments (exposure, contrast, saturation, temperature...), curves.
+- **Stage 5** — Text and image layers (PLAN.md section 5).
 
 ## Known issues / open items
+
+- Saving a very large photo (over about 60 MP) with colour edits briefly needs two full-size
+  pictures in memory (shape pass, then colour pass). Joining both into one pass is a later
+  optimisation; until then such saves may show "Not enough memory... Try a smaller size."
 
 - CI has not run yet: the repo is not on GitHub (owner decision 5 in PLAN.md section 8).
 - No app icon yet (uses the default); the icon is drawn in stage 11 or when the owner supplies one.

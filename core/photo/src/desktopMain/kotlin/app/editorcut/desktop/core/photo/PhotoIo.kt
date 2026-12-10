@@ -351,7 +351,23 @@ object PhotoRenderer {
      * @param maxSide if set, the result is scaled down to fit (used for fast previews).
      * @param ignoreCrop draw the whole rotated picture (the crop tool shows the box on top).
      */
-    fun render(source: Image, edits: PhotoEdits, maxSide: Int? = null, ignoreCrop: Boolean = false): Image {
+    fun render(
+        source: Image, edits: PhotoEdits, maxSide: Int? = null, ignoreCrop: Boolean = false,
+        ignoreColor: Boolean = false, skipVignette: Boolean = false
+    ): Image {
+        val shaped = if (edits.isGeometryIdentity && maxSide == null) source else renderGeometry(source, edits, maxSide, ignoreCrop)
+        if (ignoreColor || edits.isColorIdentity) return shaped
+        var params = ColorPipeline.params(edits)
+        if (skipVignette) params = params.copy(adjust = params.adjust.copy(vignette = 0f))
+        try {
+            return ColorShader.apply(shaped, params)
+        } finally {
+            // Free the in-between picture at once (native memory is not seen by the Java garbage collector).
+            if (shaped !== source) shaped.close()
+        }
+    }
+
+    private fun renderGeometry(source: Image, edits: PhotoEdits, maxSide: Int?, ignoreCrop: Boolean): Image {
         val sw = source.width
         val sh = source.height
         val frame = PhotoGeometry.frameSize(sw, sh, edits)
