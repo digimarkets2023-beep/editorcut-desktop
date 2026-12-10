@@ -6,6 +6,9 @@ coroutines = "1.11.0"
 materialkolor = "5.0.1"
 license-report = "3.1.6"
 material-icons = "1.7.3"
+serialization = "1.13.0"
+jna = "5.19.1"
+commons-compress = "1.28.0"
 
 [libraries]
 kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines" }
@@ -17,7 +20,12 @@ compose-resources = { module = "org.jetbrains.compose.components:components-reso
 materialkolor = { module = "com.materialkolor:material-kolor", version.ref = "materialkolor" }
 compose-material-icons-core = { module = "org.jetbrains.compose.material:material-icons-core", version.ref = "material-icons" }
 
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+jna = { module = "net.java.dev.jna:jna", version.ref = "jna" }
+commons-compress = { module = "org.apache.commons:commons-compress", version.ref = "commons-compress" }
+
 [plugins]
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }

@@ -9,31 +9,57 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.Button
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import app.editorcut.desktop.APP_VERSION
+import app.editorcut.desktop.SOURCE_URL
 import app.editorcut.desktop.core.designsystem.ThemeMode
+import app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus
+import app.editorcut.desktop.core.media.openh264.OpenH264Release
+import app.editorcut.desktop.media.OpenH264State
 import app.editorcut.desktop.settings.AppSettings
+
+/** What the Settings screen shows about the video engine, and what its buttons do. */
+data class EngineUi(
+    val ffmpeg: FfmpegStatus? = null,
+    val openH264: OpenH264State = OpenH264State.Checking,
+    val onDownloadOpenH264: () -> Unit = {},
+    val onRemoveOpenH264: () -> Unit = {},
+    val onOpenFfmpegFolder: (() -> Unit)? = null
+)
 
 /** Open-source parts in this build. The full licences screen arrives in stage 11. */
 private val openSourceParts = listOf(
     "Kotlin, kotlinx.coroutines - Apache-2.0",
     "Compose Multiplatform, Material 3, Material icons - Apache-2.0",
     "Skia / Skiko - BSD-3-Clause / Apache-2.0",
-    "material-kolor - MIT",
+    "material-kolor - MIT; material-color-utilities - Apache-2.0",
+    "kotlinx.serialization - Apache-2.0",
+    "JNA - Apache-2.0 (includes libffi - MIT)",
+    "Apache Commons Compress, IO, Lang, Codec - Apache-2.0",
+    "FFmpeg - LGPL-2.1 or later, with libvpx, Opus, dav1d (BSD), LAME (LGPL), zlib",
     "Inter font - SIL Open Font License 1.1",
+    "OpenH264 (only if you download it) - Cisco binary licence (BSD), see legal/OpenH264-BINARY_LICENSE.txt",
     "Java runtime - GPLv2 with Classpath Exception"
 )
 
 @Composable
-fun SettingsScreen(settings: AppSettings, onSettingsChange: (AppSettings) -> Unit) {
+fun SettingsScreen(settings: AppSettings, onSettingsChange: (AppSettings) -> Unit, engine: EngineUi = EngineUi()) {
     Column(
         Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(40.dp).widthIn(max = 720.dp)
     ) {
@@ -54,6 +80,9 @@ fun SettingsScreen(settings: AppSettings, onSettingsChange: (AppSettings) -> Uni
                 }
             }
         }
+
+        Spacer(Modifier.height(16.dp))
+        Section("Video engine") { VideoEngine(engine) }
 
         Spacer(Modifier.height(16.dp))
         Section("About") {
@@ -83,4 +112,53 @@ private fun Section(title: String, content: @Composable () -> Unit) {
 @Composable
 private fun Body(text: String) {
     Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun VideoEngine(engine: EngineUi) {
+    Text("FFmpeg", style = MaterialTheme.typography.titleMedium)
+    when (val f = engine.ffmpeg) {
+        null -> Body("Checking...")
+        is FfmpegStatus.Ready -> {
+            Body("FFmpeg ${f.build.version} is ready. It is an LGPL build with network access turned off.")
+            Body("Exact source code and build script (LGPL): $SOURCE_URL")
+            engine.onOpenFfmpegFolder?.let { open ->
+                TextButton(onClick = open, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+                    Text("Show FFmpeg licence files")
+                }
+            }
+        }
+        FfmpegStatus.Missing -> Body("FFmpeg is missing, so video and audio tools will not work. Please reinstall the app.")
+        is FfmpegStatus.Rejected -> Body("The FFmpeg next to the app was refused (${f.reason}). Please reinstall the app.")
+    }
+
+    Spacer(Modifier.height(20.dp))
+    Text("H.264 backup encoder (OpenH264)", style = MaterialTheme.typography.titleMedium)
+    Body("Only needed if your computer has no built-in H.264 video encoder. It is downloaded directly " +
+        "from Cisco (about 0.5 MB) and checked before use. No other data is sent.")
+    Body(OpenH264Release.NOTICE)
+    val uri = LocalUriHandler.current
+    TextButton(
+        onClick = { runCatching { uri.openUri(OpenH264Release.LICENSE_URL) } },
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
+    ) { Text("Cisco's licence for this download") }
+    Spacer(Modifier.height(4.dp))
+    when (val s = engine.openH264) {
+        OpenH264State.Checking -> Body("Checking...")
+        OpenH264State.Unsupported -> Body("Not available for this computer.")
+        OpenH264State.NotInstalled -> Button(onClick = engine.onDownloadOpenH264) { Text("Download from Cisco") }
+        is OpenH264State.Downloading -> Column {
+            Body("Downloading... ${(s.progress * 100).toInt()} %")
+            Spacer(Modifier.height(6.dp))
+            LinearProgressIndicator(progress = { s.progress }, modifier = Modifier.widthIn(max = 320.dp).fillMaxWidth())
+        }
+        is OpenH264State.Installed -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Body("Installed (version ${s.version}).")
+            OutlinedButton(onClick = engine.onRemoveOpenH264) { Text("Remove") }
+        }
+        is OpenH264State.Failed -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Body(s.message)
+            Button(onClick = engine.onDownloadOpenH264) { Text("Try again") }
+        }
+    }
 }

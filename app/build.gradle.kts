@@ -16,6 +16,13 @@ plugins {
 /** App version shown to users (About screen). Change it only here. */
 val appVersion = "0.1.0"
 
+/**
+ * Where users find the exact FFmpeg sources (LGPL). CI passes the repository's releases page
+ * (-Psource.url=...); local builds show a placeholder until the repository is published.
+ */
+val sourceUrl: String = providers.gradleProperty("source.url").orNull
+    ?: "(the EditorCut Desktop releases page; address set by the official build)"
+
 kotlin {
     jvmToolchain(21)
     jvm("desktop")
@@ -24,6 +31,7 @@ kotlin {
         getByName("desktopMain") {
             dependencies {
                 implementation(project(":core:designsystem"))
+                implementation(project(":core:media"))
                 // Contains Skia binaries for every desktop OS; packaging keeps only the target OS.
                 implementation(libs.compose.ui)
                 implementation(libs.compose.foundation)
@@ -58,7 +66,7 @@ compose.desktop {
             licenseFile.set(rootProject.file("LICENSE"))
             // Only the Java modules the app needs (smaller installer, less attack surface).
             // This is exactly what `./gradlew :app:suggestRuntimeModules` reports; re-run it when adding libraries.
-            modules("java.instrument", "jdk.unsupported")
+            modules("java.instrument", "java.net.http", "jdk.unsupported")
 
             // LICENSE, NOTICE and third-party licence texts go into every installed copy (folder "legal").
             appResourcesRootDir.set(layout.buildDirectory.dir("appResources"))
@@ -90,21 +98,53 @@ compose.desktop {
 // Copies the legal files into <app resources>/common/legal for every installer.
 val collectLegalFiles = tasks.register<Sync>("collectLegalFiles") {
     into(layout.buildDirectory.dir("appResources/common/legal"))
-    from(rootProject.file("LICENSE"), rootProject.file("NOTICE"))
+    val url = sourceUrl
+    inputs.property("sourceUrl", url)
+    from(rootProject.file("LICENSE"))
+    from(rootProject.file("NOTICE")) { filter { line: String -> line.replace("@SOURCE_URL@", url) } }
     from(rootProject.file("third_party/licenses"))
 }
-tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(collectLegalFiles) }
+
+// Copies FFmpeg built by tools/ffmpeg/build.sh (ffmpeg-bin/<platform>/bin) into
+// <app resources>/<platform>/ffmpeg. Compose keeps only the folder of the OS being packaged.
+// With -Pffmpeg.required=true (CI and releases) packaging fails if this computer's FFmpeg is missing.
+val ffmpegPlatforms = listOf("windows-x64", "linux-x64", "macos-arm64")
+val collectFfmpeg = tasks.register<Sync>("collectFfmpeg") {
+    into(layout.buildDirectory.dir("appResources"))
+    preserve { include("common/**") }
+    ffmpegPlatforms.forEach { p ->
+        from(rootProject.file("ffmpeg-bin/$p/bin")) { into("$p/ffmpeg") }
+    }
+    val required = providers.gradleProperty("ffmpeg.required").map { it.toBoolean() }.orElse(false)
+    val os = System.getProperty("os.name").lowercase()
+    val current = when {
+        os.startsWith("windows") -> "windows-x64"
+        os.startsWith("mac") -> "macos-arm64"
+        else -> "linux-x64"
+    }
+    val currentDir = rootProject.file("ffmpeg-bin/$current/bin")
+    doFirst {
+        if (required.get() && !currentDir.resolve("BUILDINFO.txt").isFile) {
+            throw GradleException("FFmpeg for $current is missing: run tools/ffmpeg/build.sh ffmpeg-bin/$current first.")
+        }
+    }
+}
+collectLegalFiles.configure { mustRunAfter(collectFfmpeg) }
+tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(collectFfmpeg, collectLegalFiles) }
 
 // Generates APP_VERSION so the version lives in one place.
 val generateVersion = tasks.register("generateVersion") {
     val out = layout.buildDirectory.dir("generated/version")
     val version = appVersion
+    val url = sourceUrl
     inputs.property("version", version)
+    inputs.property("sourceUrl", url)
     outputs.dir(out)
     doLast {
         val f = out.get().file("app/editorcut/desktop/AppVersion.kt").asFile
         f.parentFile.mkdirs()
-        f.writeText("package app.editorcut.desktop\n\ninternal const val APP_VERSION = \"$version\"\n")
+        f.writeText("package app.editorcut.desktop\n\ninternal const val APP_VERSION = \"$version\"\n\n" +
+            "/** Releases page with the exact FFmpeg sources (LGPL). */\ninternal const val SOURCE_URL = \"${url.replace("\"", "")}\"\n")
     }
 }
 kotlin.sourceSets.named("desktopMain") { kotlin.srcDir(generateVersion) }

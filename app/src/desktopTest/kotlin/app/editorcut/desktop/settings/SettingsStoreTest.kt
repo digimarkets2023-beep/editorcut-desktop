@@ -80,4 +80,16 @@ class SettingsStoreTest {
         assertNull(AppDirs.configDir("Windows 11", { if (it == "APPDATA") "rel" else null }, ""))
         assertNull(AppDirs.configDir("Mac OS X", { null }, "relative"))
     }
+
+    @Test
+    fun dataDirFollowsEachOs() {
+        val local = File(base, "Local").path
+        assertEquals(File(local, "EditorCut Desktop"),
+            AppDirs.dataDir("Windows 11", { if (it == "LOCALAPPDATA") local else null }, base))
+        assertEquals(File(File(base, "AppData/Local").path, "EditorCut Desktop"),
+            AppDirs.dataDir("Windows 11", { if (it == "LOCALAPPDATA") "rel" else null }, base))
+        assertEquals(File(base, "Library/Application Support/EditorCut Desktop"), AppDirs.dataDir("Mac OS X", { null }, base))
+        assertEquals(File(File(base, ".local/share").path, "editorcut-desktop"), AppDirs.dataDir("Linux", { null }, base))
+        assertNull(AppDirs.dataDir("Linux", { null }, ""))
+    }
 }

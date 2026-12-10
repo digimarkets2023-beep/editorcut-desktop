@@ -21,6 +21,9 @@ The licence gate (`./gradlew checkLicense`) checks all Maven libraries automatic
 | colormath 3.6.1 | Pulled in by material-kolor | MIT | Stage 1 |
 | poko-annotations | Pulled in by material-kolor (annotations only) | Apache-2.0 | Stage 1 |
 | JetBrains annotations, JSpecify, jbr-api | Annotations / runtime API | Apache-2.0 | Stage 1 |
+| kotlinx.serialization-json 1.13.0 | Reading FFprobe output | Apache-2.0 | Stage 2 |
+| JNA 5.19.1 | Loading Cisco's OpenH264 library | Dual Apache-2.0 / LGPL-2.1+; **used under Apache-2.0**. Its native `jnidispatch` includes libffi (MIT, text in `third_party/licenses/libffi-MIT.txt`) | Stage 2 |
+| Apache Commons Compress 1.28.0 (+ commons-io 2.20.0, commons-lang3 3.18.0, commons-codec 1.19.0) | Unpacking Cisco's `.bz2` download | Apache-2.0 | Stage 2 |
 
 ## Bundled runtime
 
@@ -42,6 +45,7 @@ The licence gate (`./gradlew checkLicense`) checks all Maven libraries automatic
 | Kotlin Gradle plugin, Compose Gradle plugin | Apache-2.0 |
 | jk1 dependency-license-report 3.1.6 | Apache-2.0 |
 | Foojay toolchain resolver | Apache-2.0 |
+| MSYS2 / GCC / nasm / meson / ninja (FFmpeg build only) | Build tools, not shipped. But on Windows the static libgcc (GCC Runtime Library Exception), winpthreads (MIT/BSD) and mingw-w64 runtime (ZPL/public domain/BSD-style) **are** inside ffmpeg.exe; their licence texts ship in `ffmpeg/licenses` |
 | kotlin.test / JUnit | Apache-2.0 / EPL-2.0 (tests only) |
 | WiX Toolset (downloaded by Compose to build .msi) | MS-RL (build tool only, not shipped) |
 
@@ -50,7 +54,28 @@ The licence gate (`./gradlew checkLicense`) checks all Maven libraries automatic
 LICENSE, NOTICE and `third_party/licenses/*` are copied into the installed app's `legal` folder
 (`app/build.gradle.kts`, task `collectLegalFiles`); the bundled Java runtime brings its own `legal/` folder.
 
-## Native programs and AI models
+## Native programs (bundled, separate programs)
 
-None yet. FFmpeg (LGPL build) arrives in stage 2, ONNX Runtime and models in stage 6.
+Built by `tools/ffmpeg/build.sh`, details and rules in [FFMPEG.md](FFMPEG.md). Licence texts ship in
+the installed app's `ffmpeg/licenses` folder; exact sources are published with each release.
+
+| Component | Version | Licence |
+|---|---|---|
+| FFmpeg (`ffmpeg`, `ffprobe`), LGPL build | 9.1 | LGPL-2.1-or-later |
+| libvpx (inside FFmpeg) | 1.17.0 | BSD-3-Clause + Google patent grant |
+| Opus (inside FFmpeg) | 1.6.1 | BSD-3-Clause |
+| LAME (inside FFmpeg) | 3.100 | LGPL-2.0-or-later |
+| dav1d (inside FFmpeg) | 1.5.5 | BSD-2-Clause |
+| zlib (inside FFmpeg) | 1.4 | Zlib |
+| nv-codec-headers (inside FFmpeg) | 13.0.19.1 | MIT |
+
+## Downloaded on request (never bundled)
+
+| Component | Source | Licence | Check |
+|---|---|---|---|
+| Cisco OpenH264 2.7.0 binary | `https://ciscobinary.openh264.org/` | Cisco binary licence (BSD-2-Clause code; Cisco pays the H.264 patent fees for its own binaries) | SHA-256 of the download and of the library, pinned in `OpenH264Release`. Cisco's full licence text ships in `legal/OpenH264-BINARY_LICENSE.txt` |
+
+## AI models
+
+None yet. ONNX Runtime and models arrive in stage 6.
 Planned list and rejected items: [PLAN.md, section 1.3](PLAN.md#13-libraries-and-licences).

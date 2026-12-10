@@ -1,0 +1,78 @@
+# Bundled FFmpeg
+
+EditorCut Desktop uses FFmpeg for video and audio work: reading files, building previews and
+exporting. It ships as two separate programs (`ffmpeg`, `ffprobe`) next to the app, built by us
+from source with [`tools/ffmpeg/build.sh`](../tools/ffmpeg/build.sh).
+
+## Licence rules
+
+- FFmpeg is built as **LGPL-2.1-or-later**: never `--enable-gpl`, `--enable-nonfree` or
+  `--enable-version3`, and never with GPL-only libraries (x264, x265, Xvid, fdk-aac, libpostproc).
+- The checks run in four places:
+  1. `build.sh` refuses those options before configuring and stops unless FFmpeg's own
+     configure reports `License: LGPL version 2.1 or later`.
+  2. [`check-lgpl.sh`](../tools/ffmpeg/check-lgpl.sh) checks the finished programs (licence
+     text, configure line, no forbidden encoders, protocols, needed features, runtime libraries).
+     CI runs it on every build, including cached ones.
+  3. The app checks FFmpeg again every time it starts (`FfmpegChecker`) and refuses a build that
+     is not LGPL or has network access. It then acts as if FFmpeg were missing.
+  4. CI runs `EditorCut Desktop --self-check` on every packaged app, which runs check 3 on the
+     installed layout.
+  5. The app's licence gate (`./gradlew checkLicense`) covers the Java libraries.
+- **Corresponding source (LGPL section 6):** `build.sh` copies the exact source archives into
+  `ffmpeg-bin/<platform>/sources`. CI uploads them with every main build
+  (`ffmpeg-sources-<platform>`), and the release job (tag `v*`) attaches them to the GitHub release,
+  next to the installers built from them. NOTICE and Settings show that release address.
+  `BUILDINFO.txt` (shipped next to the programs) lists every source, its SHA-256 and the exact
+  configure line. Licence texts are shipped in the `ffmpeg/licenses` folder.
+
+## What is inside
+
+| Part | Version | Licence | Why |
+|---|---|---|---|
+| FFmpeg | 9.1 | LGPL-2.1-or-later | Decode/encode, filters, mux/demux |
+| libvpx | 1.17.0 | BSD-3-Clause (+ patent grant) | VP8/VP9 (WebM) encoding |
+| Opus | 1.6.1 | BSD-3-Clause | Opus audio encoding |
+| LAME | 3.100 | LGPL-2.0-or-later | MP3 encoding |
+| dav1d | 1.5.5 | BSD-2-Clause | AV1 decoding |
+| zlib | 1.4 | Zlib | PNG and other compressed formats |
+| nv-codec-headers | 13.0.19.1 | MIT | NVIDIA hardware encode/decode (driver loaded only if present) |
+
+All archives are pinned by SHA-256 in [`tools/ffmpeg/sources.lock`](../tools/ffmpeg/sources.lock).
+The FFmpeg 9.1 archive was also checked against FFmpeg's release signing key
+(`FCF9 86EA 15E6 E293 A564 4F10 B432 2F04 D676 58D8`) when it was pinned on 2026-12-10.
+
+**H.264 / H.265 (MP4) encoding** uses the computer's own encoder: Media Foundation on Windows
+(`h264_mf`), VideoToolbox on macOS, and NVIDIA NVENC where available (Windows, Linux). There is no
+x264 because it is GPL.
+
+**Fallback for computers without an H.264 encoder:** Cisco's OpenH264. Cisco pays the patent
+fees only for binaries users download from Cisco, so the app never bundles it. The user
+downloads it in *Settings > Video engine*. The app checks the SHA-256 of both the download and
+the library against hashes pinned in `OpenH264Release` (taken from Cisco's signed hash files),
+and the user can remove it at any time. The export step (stage 8) will call it through JNA:
+FFmpeg renders raw frames, OpenH264 encodes them, and FFmpeg muxes the result. FFmpeg itself is
+not linked to OpenH264, so it still starts when OpenH264 is missing.
+
+## Security choices
+
+- Only the `file` and `pipe` protocols are built in. FFmpeg cannot open network addresses, so a
+  crafted project or playlist cannot make it fetch anything.
+- No capture devices and no `ffplay`.
+- Programs are static apart from operating-system libraries, so they cannot pick up another
+  library of the same name from the user's PATH.
+- The app starts FFmpeg with an argument list, never through a shell, and passes files as
+  `file:<absolute path>`, so a file name cannot be read as an option.
+- Output is size-limited, there are timeouts, and cancelling kills FFmpeg and anything it started.
+
+## Building it yourself
+
+```
+# Windows: from the MSYS2 UCRT64 shell, with these packages:
+#   make diffutils perl nasm mingw-w64-ucrt-x86_64-{gcc,meson,ninja,pkgconf}
+# Linux (Ubuntu 22.04+): sudo apt install build-essential nasm meson ninja-build pkg-config
+# macOS (Apple Silicon): brew install nasm meson ninja pkg-config
+tools/ffmpeg/build.sh ffmpeg-bin/<windows-x64|linux-x64|macos-arm64>
+```
+
+After that, `gradlew :app:run` and the installers pick it up automatically.

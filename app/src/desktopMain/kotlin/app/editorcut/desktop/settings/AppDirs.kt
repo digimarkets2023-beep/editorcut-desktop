@@ -30,4 +30,28 @@ object AppDirs {
                     ?.let { File(it, "editorcut-desktop") }
         }
     }
+
+    /**
+     * Folder for downloaded data (codecs, later AI models): not roamed between computers on Windows.
+     * Null if no safe absolute location is known.
+     */
+    fun dataDir(
+        os: String = System.getProperty("os.name").orEmpty(),
+        env: (String) -> String? = System::getenv,
+        home: String = System.getProperty("user.home").orEmpty()
+    ): File? {
+        fun absolute(path: String?) = path?.takeIf { it.isNotBlank() && File(it).isAbsolute }
+        val homeDir = absolute(home)
+        val lower = os.lowercase()
+        return when {
+            lower.startsWith("windows") ->
+                (absolute(env("LOCALAPPDATA")) ?: homeDir?.let { File(it, "AppData/Local").path })
+                    ?.let { File(it, APP_FOLDER) }
+            lower.startsWith("mac") ->
+                homeDir?.let { File(it, "Library/Application Support/$APP_FOLDER") }
+            else ->
+                (absolute(env("XDG_DATA_HOME")) ?: homeDir?.let { File(it, ".local/share").path })
+                    ?.let { File(it, "editorcut-desktop") }
+        }
+    }
 }

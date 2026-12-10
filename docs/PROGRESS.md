@@ -35,10 +35,43 @@
       zlib, Expat, libwebp) with FreeType and Unicode licence texts, and LICENSE + NOTICE +
       licence texts now ship inside every installed copy (`legal` folder).
 
+- **Stage 2 (2026-12-10)** — Video engine (FFmpeg) foundation:
+  - `tools/ffmpeg/build.sh`: builds FFmpeg 9.1 (LGPL-2.1+) plus libvpx, Opus, LAME, dav1d, zlib and
+    NVIDIA headers from pinned, SHA-256-checked source archives (FFmpeg's release signature checked
+    too). Only the `file` and `pipe` protocols, no network, no capture devices. Static programs that
+    need only operating-system libraries. Writes BUILDINFO.txt, licence texts and the exact sources.
+  - `tools/ffmpeg/check-lgpl.sh`: checks the finished programs (LGPL, forbidden parts, protocols,
+    needed encoders/decoders/filters, runtime libraries).
+  - New module `core:media`: finds the bundled FFmpeg, checks it again on every app start (refuses
+    GPL or network-enabled builds), runs programs safely (no shell, time limits, killed on cancel),
+    reads media details with FFprobe (size, fps, rotation, audio), OpenH264 download from Cisco with
+    both hashes checked, size limits and strict trailing-data check.
+  - Settings > Video engine: FFmpeg status and licence files, OpenH264 download / remove with
+    Cisco's notice and licence link.
+  - Installers bundle FFmpeg per OS (`collectFfmpeg`); CI builds FFmpeg on all three OSes (cached
+    until tools/ffmpeg changes), checks it, requires it for installers, uploads the exact sources.
+  - Gradle checksum verification (`gradle/verification-metadata.xml`) for every library and plugin.
+  - Tests: FFprobe parsing, licence-check logic, locator, OpenH264 installer (good file, wrong
+    hashes, oversized download, https-only), real FFmpeg (start-up check, make a VP9/Opus clip and
+    read it back, network address refused), real Cisco library loaded through JNA (version 2.7.0).
+  - `EditorCut Desktop --self-check`: the installed app runs its FFmpeg check without a window and
+    exits 0/1. Verified on the Windows build (ready; refuses when ffprobe is missing); CI runs it on
+    all three OSes after packaging.
+  - End-of-stage reviews (2026-12-10):
+    - Security review (1 medium, 5 low), all fixed: cancelling now stops FFmpeg at once; the
+      FFmpeg override folder only works in development (never in an installed app); OpenH264 is
+      copied, re-checked and only then loaded; removing it waits for a running download; a
+      stalled download is closed by a watchdog (5 min or on cancel); the Windows DLL check now
+      fails instead of being skipped when objdump is missing, and CI runs it in MSYS2.
+    - Licence audit (6 items), all fixed: Cisco's full OpenH264 licence text ships in `legal/`
+      and is listed in Settings; a tag-triggered release job attaches the exact FFmpeg sources to
+      every GitHub release; NOTICE and Settings show the real releases address (set by CI);
+      MinGW-w64 runtime / winpthreads / libgcc notices ship with the Windows FFmpeg; libffi (inside
+      JNA) credited; Apache Commons NOTICE texts copied word for word.
+
 ## Next
 
-- **Stage 2** — Build our own LGPL FFmpeg for Windows, macOS and Linux in CI, check it has no
-  GPL/non-free parts, OpenH264 download on first use.
+- **Stage 3** — Photo: open/save/convert, crop/rotate/resize, undo/redo, batch convert.
 
 ## Known issues / open items
 
@@ -49,9 +82,18 @@
 - Defaults used until the owner decides (PLAN.md section 8): name "EditorCut Desktop",
   copyright "The EditorCut Desktop authors", DCO, security reports via GitHub private reporting only,
   no Android code copied (only the public brand values: colours, type sizes, corner sizes, timings).
-- Not done yet (security review, low): Gradle dependency checksum verification
-  (`gradle/verification-metadata.xml`). It must be generated on all three OSes because Skia's
-  native files differ per OS; planned together with stage 2's CI work.
+- FFmpeg was built and tested locally on Windows only. The Linux and macOS builds are written
+  but have not run yet (they need CI or those computers).
+- `verification-metadata.xml` was generated on Windows. Compose 1.13 uses one Skia package for all
+  OSes, so it should also hold on macOS/Linux; if CI reports a missing checksum there, regenerate
+  it on that OS and merge.
+- FFmpeg corresponding source: CI keeps it for 90 days; every public release must attach the
+  `ffmpeg-sources-*` archives (LGPL). Add this to the release checklist in stage 11.
+- OpenH264 is downloaded and checked but not used for encoding yet (stage 8 export).
+- The Windows installer is now ~100 MB because ffmpeg.exe and ffprobe.exe each contain all the
+  libraries. Option for later (0.8): shared FFmpeg libraries (LGPL-friendly, about half the size).
+- Local (non-CI) builds show a placeholder instead of the releases address; only CI builds
+  (`-Psource.url=...`) may be published.
 - When the repo is on GitHub: turn on Security > Private vulnerability reporting (SECURITY.md relies on it).
 - The first start after installing can take ~8 s on Windows (antivirus scan of new files).
 - `debMaintainer` is a placeholder address (`maintainers@editorcut.invalid`) until there is a

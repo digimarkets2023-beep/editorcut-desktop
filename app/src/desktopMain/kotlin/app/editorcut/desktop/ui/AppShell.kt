@@ -43,7 +43,7 @@ enum class Destination(val label: String, val icon: ImageVector) {
 
 /** Window layout: navigation rail on the left, the selected screen on the right. */
 @Composable
-fun AppShell(settings: AppSettings, onSettingsChange: (AppSettings) -> Unit) {
+fun AppShell(settings: AppSettings, onSettingsChange: (AppSettings) -> Unit, engine: EngineUi = EngineUi()) {
     var destination by rememberSaveable { mutableStateOf(Destination.Home) }
 
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
@@ -77,7 +77,7 @@ fun AppShell(settings: AppSettings, onSettingsChange: (AppSettings) -> Unit) {
                     when (d) {
                         Destination.Home -> HomeScreen()
                         Destination.Projects -> ProjectsScreen()
-                        Destination.Settings -> SettingsScreen(settings, onSettingsChange)
+                        Destination.Settings -> SettingsScreen(settings, onSettingsChange, engine)
                     }
                 }
             }

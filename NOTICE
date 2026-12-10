@@ -20,6 +20,42 @@ Fonts bundled in the app, SIL Open Font License 1.1
 - Inter: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
 ----------------------------------------------------------------------
+FFmpeg (bundled as separate programs)
+----------------------------------------------------------------------
+
+This software uses code of FFmpeg (https://ffmpeg.org) licensed under the
+LGPL version 2.1 or later. FFmpeg is built without GPL or non-free parts.
+Its exact source code and build script are published with every release at
+@SOURCE_URL@
+(files "ffmpeg-sources-<platform>"); licence texts are in the app's
+"ffmpeg/licenses" folder.
+FFmpeg includes libvpx and Opus (BSD-3-Clause), dav1d (BSD-2-Clause),
+LAME (LGPL-2.0 or later), zlib (Zlib licence) and nv-codec-headers (MIT).
+
+OpenH264 Video Codec provided by Cisco Systems, Inc. (downloaded by the user
+from Cisco on request; not included in this product). Cisco's licence for
+that binary: third_party/licenses/OpenH264-BINARY_LICENSE.txt.
+
+Java Native Access (JNA): Copyright (c) 2007-2026 Timothy Wall and contributors,
+used under the Apache License 2.0. Its native part includes libffi:
+libffi - Copyright (c) 1996-2026 Anthony Green, Red Hat, Inc and others,
+MIT licence (third_party/licenses/libffi-MIT.txt).
+Apache Commons Compress
+Copyright 2002-2025 The Apache Software Foundation
+
+Apache Commons IO
+Copyright 2002-2025 The Apache Software Foundation
+
+Apache Commons Codec
+Copyright 2002-2025 The Apache Software Foundation
+
+Apache Commons Lang
+Copyright 2001-2025 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (https://www.apache.org/).
+
+----------------------------------------------------------------------
 Skia graphics library (bundled inside Skiko's native library)
 ----------------------------------------------------------------------
 

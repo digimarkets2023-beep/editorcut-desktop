@@ -39,9 +39,13 @@ ID, anything from `D:\VedioEditor\release`, and the Android `core:ads` module. T
   so exported text looks exactly like the preview, and FFmpeg does not need fontconfig.
 - **H.264 (MP4) encoding without x264** (x264 is GPL):
   1. The operating system's encoder: Media Foundation (`h264_mf`) on Windows, VideoToolbox on macOS,
-     VA-API / NVENC / Quick Sync on Linux and Windows where the hardware has it. These handle 4K.
-  2. Fallback: Cisco **OpenH264** (BSD-2). The app downloads Cisco's own binary on first use, like
-     Firefox does, because Cisco pays the H.264 patent fees only for its own binaries.
+     NVENC on Windows and Linux where the hardware has it. These handle 4K. (Stage 2 decision:
+     VA-API / Quick Sync on Linux are left out for now, because VA-API would make FFmpeg need
+     libva on every Linux computer. Revisit in 0.8.)
+  2. Fallback: Cisco **OpenH264** (BSD-2). The user downloads Cisco's own binary in Settings,
+     because Cisco pays the H.264 patent fees only for its own binaries. (Stage 2 decision: FFmpeg
+     is not linked to it, so FFmpeg still starts without it. The export step calls it through
+     JNA, see docs/FFMPEG.md.)
   - Audio: FFmpeg's built-in AAC encoder (LGPL). Not `fdk-aac` (non-free).
   - Also offered: WebM (VP9 via libvpx, BSD) and AV1 (SVT-AV1 or libaom, BSD).
   - Honest note: H.264/H.265/AAC are patent-encumbered formats. Using the OS encoders and Cisco's
@@ -85,7 +89,7 @@ on every build (Gradle dependency-license-report plugin; the build fails on GPL/
 | FFmpeg / FFprobe (our LGPL build) | LGPL-2.1+ | Source link, build script and configure line published |
 | libvpx, libaom or SVT-AV1, dav1d, libwebp, libopus, libvorbis, zlib | BSD / BSD-like | Built into our FFmpeg |
 | LAME (MP3) | LGPL-2.0 | Built into our FFmpeg as a shared part |
-| OpenH264 | BSD-2 | Cisco's binary, downloaded on first use |
+| OpenH264 | BSD-2 | Cisco's binary, downloaded by the user from Settings (never bundled) |
 
 **AI models (same list and SHA-256 pins as the Android app):**
 
