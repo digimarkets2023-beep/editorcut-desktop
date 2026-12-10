@@ -1,0 +1,37 @@
+EditorCut Desktop
+Copyright 2026 The EditorCut Desktop authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+"EditorCut" and the EditorCut logo are not licensed under the Apache License.
+See TRADEMARKS.md.
+
+----------------------------------------------------------------------
+Third-party components
+----------------------------------------------------------------------
+
+The full list of libraries, native programs, fonts and AI models, each with
+its licence, is in docs/LICENSES.md and in the app under
+Settings > About > Open-source licences.
+
+Fonts bundled in the app, SIL Open Font License 1.1
+(full text: third_party/licenses/OFL-1.1.txt):
+
+- Inter: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+----------------------------------------------------------------------
+Skia graphics library (bundled inside Skiko's native library)
+----------------------------------------------------------------------
+
+Skia: Copyright Google LLC, BSD-3-Clause. Skiko: Copyright JetBrains s.r.o., Apache-2.0.
+Skia's native build includes third-party components, credited here:
+
+- Portions of this software are copyright (c) The FreeType Project
+  (www.freetype.org). All rights reserved. (FreeType License,
+  third_party/licenses/FreeType-FTL.txt)
+- This software is based in part on the work of the Independent JPEG Group
+  (libjpeg-turbo; IJG License and BSD-3-Clause).
+- ICU: Copyright (c) 2016 and later Unicode, Inc. and others
+  (Unicode License V3, third_party/licenses/Unicode-3.0-ICU.txt).
+- HarfBuzz (MIT/"Old MIT"), libpng (PNG Reference Library License v2),
+  zlib (Zlib License), Expat (MIT), libwebp (BSD-3-Clause).

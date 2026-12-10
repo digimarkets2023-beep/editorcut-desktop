@@ -1,0 +1,44 @@
+# Build output
+build/
+out/
+.gradle/
+.kotlin/
+*.class
+*.log
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.fleet/
+
+# Local config and secrets - never commit
+local.properties
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.crt
+*.mobileprovision
+*.provisionprofile
+signing/
+secrets/
+keystore.properties
+admob.properties
+
+# Downloaded at build time / first run, never committed
+ffmpeg-bin/
+third_party/ffmpeg/build/
+*.onnx
+*.ort
+models/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
