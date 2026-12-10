@@ -18,7 +18,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
@@ -34,21 +33,21 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.unit.dp
 
-private data class Tool(val title: String, val summary: String, val icon: ImageVector, val comingIn: String)
+private data class Tool(val title: String, val summary: String, val icon: ImageVector, val comingIn: String?, val opens: Destination? = null)
 
 private val tools by lazy {
     listOf(
-        Tool("Edit photo", "Crop, resize, filters, curves, text and layers", Icons.Outlined.Edit, "Stages 3-5"),
+        Tool("Edit photo", "Crop, rotate, straighten and resize. Filters and text are coming.", Icons.Outlined.Edit, null, Destination.Photo),
         Tool("Create video", "Trim, split, join, text, music, transitions", Icons.Outlined.PlayArrow, "Stages 7-8"),
         Tool("Edit audio", "Trim, fade and convert audio files", MusicNoteIcon, "Stage 9"),
         Tool("AI tools", "Remove background, upscale - on your computer", Icons.Outlined.Star, "Stage 6"),
-        Tool("Convert", "Change photo, video and audio formats", Icons.Outlined.Refresh, "Stage 3")
+        Tool("Convert photos", "Change the format and size of many photos at once", EcIcons.Convert, null, Destination.Convert)
     )
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun HomeScreen() {
+fun HomeScreen(onOpen: (Destination) -> Unit = {}) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(40.dp)
     ) {
@@ -64,17 +63,24 @@ fun HomeScreen() {
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            tools.forEach { ToolCard(it) }
+            tools.forEach { t -> ToolCard(t, onClick = t.opens?.let { d -> { onOpen(d) } }) }
         }
     }
 }
 
 @Composable
-private fun ToolCard(tool: Tool) {
-    ElevatedCard(
-        modifier = Modifier.width(280.dp),
-        shape = MaterialTheme.shapes.large
-    ) {
+private fun ToolCard(tool: Tool, onClick: (() -> Unit)?) {
+    val content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = { ToolCardContent(tool) }
+    if (onClick != null) {
+        ElevatedCard(onClick = onClick, modifier = Modifier.width(280.dp), shape = MaterialTheme.shapes.large, content = content)
+    } else {
+        ElevatedCard(modifier = Modifier.width(280.dp), shape = MaterialTheme.shapes.large, content = content)
+    }
+}
+
+@Composable
+private fun ToolCardContent(tool: Tool) {
+    run {
         Column(Modifier.padding(20.dp)) {
             Surface(
                 color = MaterialTheme.colorScheme.primaryContainer,
@@ -95,12 +101,12 @@ private fun ToolCard(tool: Tool) {
             Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Surface(
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    color = if (tool.comingIn == null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondaryContainer,
+                    contentColor = if (tool.comingIn == null) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSecondaryContainer,
                     shape = MaterialTheme.shapes.small
                 ) {
                     Text(
-                        "Coming - ${tool.comingIn}",
+                        tool.comingIn?.let { "Coming - $it" } ?: "Open",
                         style = MaterialTheme.typography.labelMedium,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )

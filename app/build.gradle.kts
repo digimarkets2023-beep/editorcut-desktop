@@ -32,6 +32,7 @@ kotlin {
             dependencies {
                 implementation(project(":core:designsystem"))
                 implementation(project(":core:media"))
+                implementation(project(":core:photo"))
                 // Contains Skia binaries for every desktop OS; packaging keeps only the target OS.
                 implementation(libs.compose.ui)
                 implementation(libs.compose.foundation)
@@ -49,7 +50,8 @@ kotlin {
 compose.desktop {
     application {
         mainClass = "app.editorcut.desktop.MainKt"
-        jvmArgs += listOf("-Dfile.encoding=UTF-8")
+        // Up to half the computer's memory for photos (Java's default is a quarter).
+        jvmArgs += listOf("-Dfile.encoding=UTF-8", "-XX:MaxRAMPercentage=50")
 
         buildTypes.release.proguard {
             // Shrinking is turned on in stage 11 together with release testing.

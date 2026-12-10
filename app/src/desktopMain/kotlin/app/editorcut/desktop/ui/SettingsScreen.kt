@@ -48,6 +48,7 @@ private val openSourceParts = listOf(
     "Kotlin, kotlinx.coroutines - Apache-2.0",
     "Compose Multiplatform, Material 3, Material icons - Apache-2.0",
     "Skia / Skiko - BSD-3-Clause / Apache-2.0",
+    "Inside Skia: libjpeg-turbo (IJG/BSD-3), libpng, libwebp (BSD-3), Wuffs (Apache-2.0), zlib, FreeType, HarfBuzz, ICU, Expat - see legal folder",
     "material-kolor - MIT; material-color-utilities - Apache-2.0",
     "kotlinx.serialization - Apache-2.0",
     "JNA - Apache-2.0 (includes libffi - MIT)",

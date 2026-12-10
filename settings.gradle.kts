@@ -28,3 +28,4 @@ plugins {
 include(":app")
 include(":core:designsystem")
 include(":core:media")
+include(":core:photo")

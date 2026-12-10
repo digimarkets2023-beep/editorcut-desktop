@@ -69,9 +69,56 @@
       MinGW-w64 runtime / winpthreads / libgcc notices ship with the Windows FFmpeg; libffi (inside
       JNA) credited; Apache Commons NOTICE texts copied word for word.
 
+- **Stage 3 (2026-12-11)** — Photo editor and batch convert:
+  - New module `core:photo` (no new libraries: Skia from Compose, plus the JDK's ImageIO for TIFF,
+    BMP and GIF writing).
+  - Opens JPEG, PNG, WebP, GIF (first frame), BMP, TIFF, ICO. The format is read from the
+    file's first bytes, never trusted from the name. Size is checked from the header before any
+    pixels are decoded (limit 120 MP, 512 MB files, and enough free memory), so a "bomb" file is
+    refused with a message instead of crashing. Camera rotation (EXIF) is applied when opening.
+  - Edits: crop (free, original, 1:1, 4:3, 3:2, 16:9, 9:16, 4:5; drag corners, edges or the box),
+    rotate left/right, flip, straighten (-45 to 45 degrees, zoomed so no empty corners), resize
+    (width/height with keep-shape lock, 25/50/75 %, 4K/1920/1280). Edits are stored as values and the
+    picture is drawn once from the original, so undo/redo (200 steps) is instant and quality is lost
+    only once, at save.
+  - Save as JPEG, PNG, WebP (quality setting), BMP, GIF, TIFF. Saving is atomic (temporary file,
+    then rename). Camera details are removed by default; "Keep camera details" writes a fresh block
+    with only camera, date, exposure and copyright tags (no owner/artist names). The old thumbnail (which would still show the
+    uncropped photo), maker notes and the rotation tag are never copied; location only if the user
+    turns it on.
+  - Convert photos: add photos, a folder (optionally subfolders; links not followed) or drop them;
+    pick format, quality, longest side, camera details; results go to a "converted" folder (or one
+    you choose). Originals are never changed and existing files are never overwritten ("name (1)").
+    Progress, Stop, and a list of the photos that failed with the reason.
+  - Window: new Photo and Convert tabs (Home cards open them), drag-and-drop, menu bar with
+    shortcuts (Ctrl+O open, Ctrl+S save as, Ctrl+Z / Ctrl+Y undo/redo, Ctrl+R / Ctrl+Shift+R rotate,
+    Ctrl+K crop), "Discard changes?" before closing or opening another photo over unsaved edits.
+  - Tests (photo core 26, app 14 including screenshots; 62 in the whole project): random rotate/flip sequences checked pixel by
+    pixel against a reference, crop box maths (1,200 random drags keep shape and stay inside), every
+    format saved and opened again, transparency, camera rotation, camera-details privacy (thumbnail,
+    maker note and GPS never leak), 3,000 damaged EXIF blocks, oversized and broken files, atomic
+    save, batch convert (no overwrite, skips broken files, cancel), and the editor/converter
+    controllers driven like the screens do.
+  - End-of-stage reviews (2026-12-11):
+    - Security review (0 high, 3 medium, 7 low), all fixed: any decoder error on a crafted file
+      becomes a message (never a crash); "Save as" asks before replacing a file when the extension
+      we add makes it an existing one (e.g. the original), and "a.png" saved as JPEG becomes "a.jpg";
+      TIFF memory is estimated from the file's real sample layout (exotic layouts refused) and
+      converted row by row; the app may use up to half the computer's memory; adding folders runs in
+      the background; folder scans never leave the chosen folder (links/junctions, loops, hidden
+      and unreadable folders skipped, capped, stoppable); an automatic "converted" folder that is a
+      link is refused; EXIF parsing has a memory budget, keeps one entry per tag, and oversized
+      details are dropped instead of failing the save; Artist name no longer kept; "never
+      overwrite" uses an atomic hard link; saved files get normal permissions on macOS/Linux;
+      leftover temporary files from a crash are cleaned up; closing during a batch asks first.
+    - Licence audit: nothing forbidden, no new libraries. Fixed: full licence texts of Skia and
+      the image libraries inside it (libjpeg-turbo, libpng, libwebp, HarfBuzz, Expat, Wuffs) now
+      ship in `legal/`; Wuffs and the copied Material Icons path data credited in NOTICE and
+      LICENSES.md; Settings lists the libraries inside Skia.
+
 ## Next
 
-- **Stage 3** — Photo: open/save/convert, crop/rotate/resize, undo/redo, batch convert.
+- **Stage 4** — Filters, adjustments (exposure, contrast, saturation, temperature...), curves.
 
 ## Known issues / open items
 
@@ -94,6 +141,12 @@
   libraries. Option for later (0.8): shared FFmpeg libraries (LGPL-friendly, about half the size).
 - Local (non-CI) builds show a placeholder instead of the releases address; only CI builds
   (`-Psource.url=...`) may be published.
+- Skia's pixels live outside the Java memory limit, so the memory check before opening is an
+  estimate; very large photos on small computers may still fail (with a message).
+- TIFF camera rotation is not applied yet (JPEG/PNG/WebP are).
+- Photo editor: no zoom-in yet (the picture always fits the window); HEIC/AVIF/JPEG XL opening
+  comes later (via FFmpeg or a new decoder, licence check first). Multi-page TIFF and animated GIF
+  open their first page/frame only.
 - When the repo is on GitHub: turn on Security > Private vulnerability reporting (SECURITY.md relies on it).
 - The first start after installing can take ~8 s on Windows (antivirus scan of new files).
 - `debMaintainer` is a placeholder address (`maintainers@editorcut.invalid`) until there is a

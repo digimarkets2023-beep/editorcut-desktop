@@ -1,0 +1,73 @@
+package app.editorcut.desktop.ui
+
+import app.editorcut.desktop.core.photo.PhotoFormat
+import java.awt.FileDialog
+import java.awt.Frame
+import java.io.File
+import java.net.URI
+import javax.swing.JFileChooser
+import javax.swing.JOptionPane
+
+/** Native open/save dialogs. Call from the UI thread. */
+object FileDialogs {
+    private val isWindows = System.getProperty("os.name").lowercase().startsWith("windows")
+
+    private fun photoFilter(d: FileDialog) {
+        val exts = PhotoFormat.readableExtensions
+        d.setFilenameFilter { _, name -> name.substringAfterLast('.', "").lowercase() in exts }
+        // Windows ignores the filter above; a wildcard file name works there instead.
+        if (isWindows) d.file = exts.joinToString(";") { "*.$it" }
+    }
+
+    fun openPhotos(parent: Frame?, multiple: Boolean, startDir: File? = null): List<File> {
+        val d = FileDialog(parent, if (multiple) "Choose photos" else "Open photo", FileDialog.LOAD)
+        d.isMultipleMode = multiple
+        startDir?.takeIf { it.isDirectory }?.let { d.directory = it.absolutePath }
+        photoFilter(d)
+        d.isVisible = true
+        return d.files.orEmpty().toList()
+    }
+
+    /** Returns the chosen file with the right extension for [format], or null if cancelled. */
+    fun savePhoto(parent: Frame?, suggested: File, format: PhotoFormat): File? {
+        val d = FileDialog(parent, "Save photo as ${format.label}", FileDialog.SAVE)
+        d.directory = suggested.parentFile?.absolutePath
+        d.file = suggested.name
+        d.isVisible = true
+        val name = d.file ?: return null
+        val dir = d.directory ?: return null
+        val chosen = File(dir, name)
+        val final = withExtension(chosen, format)
+        // The dialog only asked about replacing the name as typed; ask again if the extension we
+        // added makes it an existing file (for example the original photo).
+        if (final != chosen && final.exists()) {
+            val answer = JOptionPane.showConfirmDialog(
+                parent, "\"${final.name}\" already exists. Replace it?", "Replace file?",
+                JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE
+            )
+            if (answer != JOptionPane.YES_OPTION) return null
+        }
+        return final
+    }
+
+    /** Gives [file] the extension of [format], replacing another photo extension ("a.png" as JPEG -> "a.jpg"). */
+    fun withExtension(file: File, format: PhotoFormat): File {
+        val ext = file.name.substringAfterLast('.', "").lowercase()
+        if (ext in format.extensions) return file
+        val base = if (ext in PhotoFormat.readableExtensions) file.name.substringBeforeLast('.') else file.name.removeSuffix(".")
+        return File(file.parentFile, base + "." + format.extension)
+    }
+
+    fun chooseFolder(parent: Frame?, title: String, start: File?): File? {
+        val c = JFileChooser(start)
+        c.dialogTitle = title
+        c.fileSelectionMode = JFileChooser.DIRECTORIES_ONLY
+        c.isAcceptAllFileFilterUsed = false
+        return if (c.showDialog(parent, "Choose") == JFileChooser.APPROVE_OPTION) c.selectedFile else null
+    }
+
+    /** Files from a drag-and-drop ("file:" URIs only). */
+    fun droppedFiles(uris: List<String>): List<File> = uris.mapNotNull { u ->
+        runCatching { URI(u).takeIf { it.scheme == "file" }?.let { File(it) } }.getOrNull()
+    }
+}

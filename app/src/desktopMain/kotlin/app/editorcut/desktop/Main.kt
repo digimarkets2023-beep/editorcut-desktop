@@ -16,6 +16,15 @@ import app.editorcut.desktop.settings.AppDirs
 import app.editorcut.desktop.settings.SettingsStore
 import app.editorcut.desktop.media.MediaEngine
 import app.editorcut.desktop.ui.AppShell
+import app.editorcut.desktop.ui.AppActions
+import app.editorcut.desktop.ui.Destination
+import app.editorcut.desktop.ui.FileDialogs
+import app.editorcut.desktop.ui.photo.DiscardDialog
+import app.editorcut.desktop.photo.ConvertController
+import app.editorcut.desktop.photo.PhotoEditorController
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyShortcut
+import androidx.compose.ui.window.MenuBar
 import app.editorcut.desktop.ui.EngineUi
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
@@ -57,19 +66,75 @@ fun main(args: Array<String>) {
         LaunchedEffect(Unit) { engine.start() }
         val ffmpegStatus by engine.ffmpeg.collectAsState()
         val openH264 by engine.openH264.collectAsState()
+        val nav = remember { mutableStateOf(Destination.Home) }
+        val photo = remember { PhotoEditorController(scope) }
+        val convert = remember { ConvertController(scope) }
+        var confirmExit by remember { mutableStateOf(false) }
         val windowState = rememberWindowState(
             size = DpSize(1280.dp, 820.dp),
             position = WindowPosition.PlatformDefault
         )
 
         Window(
-            onCloseRequest = ::exitApplication,
+            onCloseRequest = { if (photo.hasUnsavedChanges || convert.running) confirmExit = true else exitApplication() },
             state = windowState,
             title = "EditorCut Desktop"
         ) {
             window.minimumSize = Dimension(960, 640)
+            val frame = window
+            fun openPhoto() {
+                val f = FileDialogs.openPhotos(frame, multiple = false, startDir = photo.file?.parentFile).firstOrNull() ?: return
+                nav.value = Destination.Photo
+                photo.requestOpen(f)
+            }
+            fun showPhoto(action: () -> Unit) { nav.value = Destination.Photo; action() }
+            fun key(k: Key, shift: Boolean = false) =
+                if (isMac) KeyShortcut(k, meta = true, shift = shift) else KeyShortcut(k, ctrl = true, shift = shift)
+            val has = photo.photo != null
+            MenuBar {
+                Menu("File", mnemonic = 'F') {
+                    Item("Open photo...", shortcut = key(Key.O), onClick = ::openPhoto)
+                    Item("Save photo as...", shortcut = key(Key.S), enabled = has, onClick = { showPhoto { photo.saveDialogOpen = true } })
+                    Item("Convert photos...", onClick = { nav.value = Destination.Convert })
+                    Separator()
+                    Item("Exit", onClick = { if (photo.hasUnsavedChanges || convert.running) confirmExit = true else exitApplication() })
+                }
+                Menu("Edit", mnemonic = 'E') {
+                    Item("Undo", shortcut = key(Key.Z), enabled = photo.canUndo, onClick = { showPhoto(photo::undo) })
+                    Item("Redo", shortcut = key(Key.Y), enabled = photo.canRedo, onClick = { showPhoto(photo::redo) })
+                    Item("Redo", shortcut = key(Key.Z, shift = true), enabled = photo.canRedo, onClick = { showPhoto(photo::redo) })
+                }
+                Menu("Photo", mnemonic = 'P') {
+                    Item(if (photo.cropMode) "Done cropping" else "Crop", shortcut = key(Key.K), enabled = has, onClick = { showPhoto(photo::toggleCrop) })
+                    Item("Rotate right", shortcut = key(Key.R), enabled = has, onClick = { showPhoto { photo.commit(photo.edits.rotateRight()) } })
+                    Item("Rotate left", shortcut = key(Key.R, shift = true), enabled = has, onClick = { showPhoto { photo.commit(photo.edits.rotateLeft()) } })
+                    Item("Flip left to right", enabled = has, onClick = { showPhoto { photo.commit(photo.edits.flipHorizontally()) } })
+                    Item("Flip top to bottom", enabled = has, onClick = { showPhoto { photo.commit(photo.edits.flipVertically()) } })
+                    Separator()
+                    Item("Undo all edits", enabled = has && !photo.edits.isIdentity, onClick = { showPhoto(photo::resetAll) })
+                }
+            }
             EditorCutTheme(mode = settings.themeMode) {
+                if (confirmExit) {
+                    DiscardDialog(
+                        onDiscard = { convert.cancel(); exitApplication() }, onKeep = { confirmExit = false },
+                        text = if (convert.running) "Photos are still being converted. Closing stops it (photos already done are kept)." else null
+                    )
+                }
                 AppShell(
+                    nav = nav,
+                    photo = photo,
+                    convert = convert,
+                    actions = AppActions(
+                        openPhoto = ::openPhoto,
+                        savePhoto = { options ->
+                            FileDialogs.savePhoto(frame, photo.suggestedSaveFile(options.format), options.format)?.let { photo.save(it, options) }
+                        },
+                        addConvertFiles = { convert.addFiles(FileDialogs.openPhotos(frame, multiple = true, startDir = convert.inputs.lastOrNull()?.parentFile)) },
+                        addConvertFolder = { FileDialogs.chooseFolder(frame, "Choose a folder of photos", convert.inputs.lastOrNull()?.parentFile)?.let(convert::addFolder) },
+                        chooseConvertOutput = { FileDialogs.chooseFolder(frame, "Save converted photos to", convert.outputDir?.parentFile)?.let(convert::chooseOutput) },
+                        openFolder = { dir -> scope.launch(Dispatchers.IO) { runCatching { if (Desktop.isDesktopSupported()) Desktop.getDesktop().open(dir) } } }
+                    ),
                     engine = EngineUi(
                         ffmpeg = ffmpegStatus,
                         openH264 = openH264,
@@ -94,3 +159,5 @@ fun main(args: Array<String>) {
         }
     }
 }
+
+private val isMac = System.getProperty("os.name").lowercase().startsWith("mac")

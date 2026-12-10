@@ -25,6 +25,23 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.composed
+import androidx.compose.ui.draganddrop.DragAndDropEvent
+import androidx.compose.ui.draganddrop.DragAndDropTarget
+import androidx.compose.ui.draganddrop.DragData
+import androidx.compose.ui.draganddrop.dragData
+import androidx.compose.foundation.draganddrop.dragAndDropTarget
+import app.editorcut.desktop.core.photo.SaveOptions
+import app.editorcut.desktop.photo.ConvertController
+import app.editorcut.desktop.photo.PhotoEditorController
+import app.editorcut.desktop.ui.photo.ConvertScreen
+import app.editorcut.desktop.ui.photo.PhotoEditorScreen
+import java.io.File
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -37,14 +54,38 @@ import app.editorcut.desktop.settings.AppSettings
 
 enum class Destination(val label: String, val icon: ImageVector) {
     Home("Home", Icons.Outlined.Home),
+    Photo("Photo", EcIcons.Photo),
+    Convert("Convert", EcIcons.Convert),
     Projects("Projects", Icons.AutoMirrored.Outlined.List),
     Settings("Settings", Icons.Outlined.Settings)
 }
 
+/** What the window does for the screens (native dialogs need the window). Tests use the no-op defaults. */
+class AppActions(
+    val openPhoto: () -> Unit = {},
+    val savePhoto: (SaveOptions) -> Unit = {},
+    val addConvertFiles: () -> Unit = {},
+    val addConvertFolder: () -> Unit = {},
+    val chooseConvertOutput: () -> Unit = {},
+    val openFolder: (File) -> Unit = {}
+)
+
 /** Window layout: navigation rail on the left, the selected screen on the right. */
 @Composable
-fun AppShell(settings: AppSettings, onSettingsChange: (AppSettings) -> Unit, engine: EngineUi = EngineUi()) {
-    var destination by rememberSaveable { mutableStateOf(Destination.Home) }
+fun AppShell(
+    settings: AppSettings,
+    onSettingsChange: (AppSettings) -> Unit,
+    engine: EngineUi = EngineUi(),
+    nav: MutableState<Destination> = rememberSaveable { mutableStateOf(Destination.Home) },
+    photo: PhotoEditorController = rememberCoroutineScope().let { s -> remember { PhotoEditorController(s) } },
+    convert: ConvertController = rememberCoroutineScope().let { s -> remember { ConvertController(s) } },
+    actions: AppActions = AppActions()
+) {
+    var destination by nav
+    val photoDrop = Modifier.fileDrop { files ->
+        files.firstOrNull()?.let { photo.requestOpen(it) } // a folder or bad file just shows a message
+    }
+    val convertDrop = Modifier.fileDrop { files -> convert.addFiles(files) }
 
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
         Row(Modifier.fillMaxSize()) {
@@ -75,7 +116,12 @@ fun AppShell(settings: AppSettings, onSettingsChange: (AppSettings) -> Unit, eng
                     }
                 ) { d ->
                     when (d) {
-                        Destination.Home -> HomeScreen()
+                        Destination.Home -> HomeScreen(onOpen = { destination = it })
+                        Destination.Photo -> PhotoEditorScreen(photo, onOpen = actions.openPhoto, onSave = actions.savePhoto, dropTarget = photoDrop)
+                        Destination.Convert -> ConvertScreen(
+                            convert, onAddFiles = actions.addConvertFiles, onAddFolder = actions.addConvertFolder,
+                            onChooseOutput = actions.chooseConvertOutput, onOpenFolder = actions.openFolder, dropTarget = convertDrop
+                        )
                         Destination.Projects -> ProjectsScreen()
                         Destination.Settings -> SettingsScreen(settings, onSettingsChange, engine)
                     }
@@ -95,4 +141,21 @@ private fun BrandMark(modifier: Modifier = Modifier) {
             modifier = Modifier.padding(start = 12.dp)
         )
     }
+}
+
+/** Accepts files dragged in from the file manager. */
+@OptIn(ExperimentalComposeUiApi::class)
+fun Modifier.fileDrop(onFiles: (List<File>) -> Unit): Modifier = composed {
+    val latest by rememberUpdatedState(onFiles)
+    val target = remember {
+        object : DragAndDropTarget {
+            override fun onDrop(event: DragAndDropEvent): Boolean {
+                val data = event.dragData()
+                if (data !is DragData.FilesList) return false
+                latest(FileDialogs.droppedFiles(data.readFiles()))
+                return true
+            }
+        }
+    }
+    dragAndDropTarget(shouldStartDragAndDrop = { it.dragData() is DragData.FilesList }, target = target)
 }

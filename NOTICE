@@ -70,4 +70,10 @@ Skia's native build includes third-party components, credited here:
 - ICU: Copyright (c) 2016 and later Unicode, Inc. and others
   (Unicode License V3, third_party/licenses/Unicode-3.0-ICU.txt).
 - HarfBuzz (MIT/"Old MIT"), libpng (PNG Reference Library License v2),
-  zlib (Zlib License), Expat (MIT), libwebp (BSD-3-Clause).
+  zlib (Zlib License), Expat (MIT), libwebp (BSD-3-Clause), Wuffs (Apache-2.0 / MIT, GIF decoding).
+Full licence texts: legal/Skia-BSD-3-Clause.txt, libjpeg-turbo-LICENSE.md, libpng-LICENSE.txt,
+libwebp-BSD-3-Clause.txt, HarfBuzz-MIT.txt, Expat-MIT.txt, Wuffs-LICENSE.txt, FreeType-FTL.txt,
+Unicode-3.0-ICU.txt.
+
+Material Icons path data (in app/.../ui/EcIcons.kt)
+Copyright Google LLC. Apache License 2.0 (https://github.com/google/material-design-icons).
