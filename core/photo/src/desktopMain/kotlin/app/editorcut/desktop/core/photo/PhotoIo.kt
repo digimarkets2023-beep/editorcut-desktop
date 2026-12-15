@@ -353,7 +353,23 @@ object PhotoRenderer {
      */
     fun render(
         source: Image, edits: PhotoEdits, maxSide: Int? = null, ignoreCrop: Boolean = false,
-        ignoreColor: Boolean = false, skipVignette: Boolean = false
+        ignoreColor: Boolean = false, skipVignette: Boolean = false, ignoreLayers: Boolean = false
+    ): Image {
+        val coloured = renderShapeAndColour(source, edits, maxSide, ignoreCrop, ignoreColor, skipVignette)
+        if (ignoreLayers || edits.layers.isEmpty()) return coloured
+        val out = try {
+            Layers.drawOn(coloured, edits.layers)
+        } catch (e: Throwable) {
+            if (coloured !== source) coloured.close()
+            throw e
+        }
+        // drawOn returns its input when no layer is visible: then that picture is the result.
+        if (out !== coloured && coloured !== source) coloured.close()
+        return out
+    }
+
+    private fun renderShapeAndColour(
+        source: Image, edits: PhotoEdits, maxSide: Int?, ignoreCrop: Boolean, ignoreColor: Boolean, skipVignette: Boolean
     ): Image {
         val shaped = if (edits.isGeometryIdentity && maxSide == null) source else renderGeometry(source, edits, maxSide, ignoreCrop)
         if (ignoreColor || edits.isColorIdentity) return shaped

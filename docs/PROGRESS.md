@@ -140,11 +140,42 @@
     - Licence audit: compliant, no new libraries. Fixed: the look "Lomo" (a trademark) is now
       "Toy camera".
 
+- **Stage 5 — Text and picture layers** (2026-12-15)
+  - New Layers tab (also Photo menu: Add text Ctrl+T, Add picture layer, Delete selected layer).
+  - Text layers: any text (several lines, emoji), the bundled Inter font or any font on the computer
+    (with search), bold, italic, left/centre/right, colour (palette or hex), outline (colour,
+    thickness) and shadow (softness).
+  - Picture layers: add any photo the app can open (shrunk to 3072 px if bigger).
+  - Every layer: drag on the photo to move, corner handles to resize, round handle to turn (snaps
+    straight), size/turn/opacity sliders, centre, straighten, duplicate, hide/show, move up/down,
+    delete; up to 50 layers. Positions are fractions of the finished picture, so layers follow crops
+    and resizes; colour edits and filters do not change layers. Typing makes one undo step per pause.
+  - Preview keeps the coloured picture, so moving a layer only redraws the layers; save uses the
+    same drawing code. Layers are hidden while cropping.
+  - Tests: 83 in the whole project (new: placement, size, opacity, rotation, text with outline,
+    hidden layers, colour independence, crop following, handle maths, odd values, fonts, the editor
+    flow with undo/order/save, the layer limit, a broken picture, a hidden layer after a colour edit;
+    screenshots of the Layers tab).
+  - End-of-stage reviews (2026-12-15):
+    - Security review (2 high, 5 medium, 6 low), all fixed: saving with only hidden layers after
+      another edit could use a freed picture; text building is now done under one lock (Skia's font
+      lookup is not thread-safe); see-through text uses a small off-screen area instead of a
+      full-picture one; letter size, outline and shadow are bounded; the full-size copy of a big
+      added picture is freed at once; picture layers share a 120-megapixel budget; errors while
+      dragging become a message instead of closing the window; leftover paints freed; text is never
+      cut inside an emoji; text sizes are cached; the font list is searchable and capped; handles
+      follow screen-density changes; Undo during a drag ends the drag.
+    - Licence audit: compliant, no new libraries. LICENSES.md now notes the new icons and that
+      system fonts are only drawn into the user's picture, never shipped.
+
 ## Next
 
-- **Stage 5** — Text and image layers (PLAN.md section 5).
+- **Stage 6** — AI: ONNX Runtime, model download + SHA-256, remove background, upscale.
 
 ## Known issues / open items
+
+- Undo history keeps the pixels of deleted picture layers until the photo is closed (up to 200
+  steps); the 120-megapixel budget only counts layers currently on the photo.
 
 - Saving a very large photo (over about 60 MP) with colour edits briefly needs two full-size
   pictures in memory (shape pass, then colour pass). Joining both into one pass is a later

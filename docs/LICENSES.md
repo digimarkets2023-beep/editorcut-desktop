@@ -16,7 +16,7 @@ The licence gate (`./gradlew checkLicense`) checks all Maven libraries automatic
 | AndroidX (JetBrains multiplatform builds): lifecycle, savedstate, navigationevent, collection, annotation, graphics-shapes | Pulled in by Compose | Apache-2.0 | Stage 1 |
 | Skiko / Skia | Drawing | Apache-2.0 (Skiko), BSD-3-Clause (Skia) | Stage 1 |
 | Inside Skia's native library: FreeType, libjpeg-turbo, ICU (+ icudtl.dat), HarfBuzz, libpng, zlib, Expat, libwebp, Wuffs | Fonts, image codecs (photo open/save from stage 3), text shaping | FTL, IJG/BSD-3, Unicode-3.0, MIT, libpng-2.0, Zlib, MIT, BSD-3, Apache-2.0/MIT — credited in NOTICE; full texts in `third_party/licenses/` (Skia, libjpeg-turbo, libpng, libwebp, HarfBuzz, Expat, Wuffs, FreeType, Unicode; stage 3) | Stage 1, 3 |
-| Material Icons path data (Google material-design-icons), copied into `EcIcons.kt` | Toolbar icons not in the core set | Apache-2.0 | Stage 3 |
+| Material Icons path data (Google material-design-icons), copied into `EcIcons.kt` | Toolbar and layer-list icons not in the core set | Apache-2.0 | Stage 3, 5 |
 | material-kolor 5.0.1 | Builds the colour scheme from the brand colour | MIT | Stage 1 |
 | material-color-utilities 5.0.1 (MaterialKolor's port of Google's code) | Colour maths for material-kolor | Apache-2.0 (its POM wrongly says MIT; the code is Google's Apache-2.0 material-color-utilities) | Stage 1 |
 | colormath 3.6.1 | Pulled in by material-kolor | MIT | Stage 1 |
@@ -37,6 +37,7 @@ The licence gate (`./gradlew checkLicense`) checks all Maven libraries automatic
 | Font | Licence | Note |
 |---|---|---|
 | Inter (variable) | SIL OFL 1.1, Copyright 2016 The Inter Project Authors | Text in `third_party/licenses/OFL-1.1.txt`, credited in NOTICE |
+| Fonts installed on the user's computer | Their own licences | Text layers can use them (and system fallback fonts for emoji and other scripts). They are only drawn into the user's picture, never bundled or redistributed, so no credit is needed |
 
 ## Build and test tools (not shipped)
 

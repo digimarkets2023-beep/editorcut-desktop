@@ -67,7 +67,8 @@ class AppActions(
     val addConvertFiles: () -> Unit = {},
     val addConvertFolder: () -> Unit = {},
     val chooseConvertOutput: () -> Unit = {},
-    val openFolder: (File) -> Unit = {}
+    val openFolder: (File) -> Unit = {},
+    val addPhotoLayer: () -> Unit = {}
 )
 
 /** Window layout: navigation rail on the left, the selected screen on the right. */
@@ -117,7 +118,7 @@ fun AppShell(
                 ) { d ->
                     when (d) {
                         Destination.Home -> HomeScreen(onOpen = { destination = it })
-                        Destination.Photo -> PhotoEditorScreen(photo, onOpen = actions.openPhoto, onSave = actions.savePhoto, dropTarget = photoDrop)
+                        Destination.Photo -> PhotoEditorScreen(photo, onOpen = actions.openPhoto, onSave = actions.savePhoto, dropTarget = photoDrop, onAddImageLayer = actions.addPhotoLayer)
                         Destination.Convert -> ConvertScreen(
                             convert, onAddFiles = actions.addConvertFiles, onAddFolder = actions.addConvertFolder,
                             onChooseOutput = actions.chooseConvertOutput, onOpenFolder = actions.openFolder, dropTarget = convertDrop

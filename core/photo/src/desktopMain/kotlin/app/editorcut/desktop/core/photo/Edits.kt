@@ -76,10 +76,12 @@ data class PhotoEdits(
     val curves: Curves = Curves(),
     /** Chosen look ([Looks] id) and how strongly it is applied (0..1). */
     val look: String? = null,
-    val lookStrength: Float = 1f
+    val lookStrength: Float = 1f,
+    /** Text and picture layers on top, bottom first. Drawn last, so colour edits do not change them. */
+    val layers: List<Layer> = emptyList()
 ) {
     val isIdentity: Boolean
-        get() = isGeometryIdentity && isColorIdentity
+        get() = isGeometryIdentity && isColorIdentity && layers.isEmpty()
 
     val isGeometryIdentity: Boolean
         get() = quarterTurns % 4 == 0 && !flipH && !flipV && straighten == 0f && crop.isFull && resize == null
@@ -91,7 +93,7 @@ data class PhotoEdits(
     fun colorOnly() = PhotoEdits(adjust = adjust, curves = curves, look = look, lookStrength = lookStrength)
 
     /** Only the shape part (crop, turns, straighten, size) of these edits. */
-    fun geometryOnly() = copy(adjust = Adjustments.NONE, curves = Curves(), look = null, lookStrength = 1f)
+    fun geometryOnly() = copy(adjust = Adjustments.NONE, curves = Curves(), look = null, lookStrength = 1f, layers = emptyList())
 
     fun rotateRight(): PhotoEdits {
         // Flips are applied after rotation, so with one flip active the turn goes the other way.

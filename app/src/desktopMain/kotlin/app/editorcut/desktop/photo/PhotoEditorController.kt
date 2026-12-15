@@ -17,6 +17,11 @@ import app.editorcut.desktop.core.photo.PhotoRenderer
 import app.editorcut.desktop.core.photo.ColorPipeline
 import app.editorcut.desktop.core.photo.Looks
 import app.editorcut.desktop.core.photo.Resize
+import app.editorcut.desktop.core.photo.ImageLayer
+import app.editorcut.desktop.core.photo.Layer
+import app.editorcut.desktop.core.photo.LayerFonts
+import app.editorcut.desktop.core.photo.Layers
+import app.editorcut.desktop.core.photo.TextLayer
 import app.editorcut.desktop.core.photo.SaveOptions
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -88,9 +93,17 @@ class PhotoEditorController(private val scope: CoroutineScope) {
     private val requests = MutableStateFlow<PreviewRequest?>(null)
     private val thumbRequests = MutableStateFlow<Pair<Photo, PhotoEdits>?>(null)
 
-    // The shaped (cropped, turned, sized) preview is kept, so moving a colour slider only redoes the colour pass.
+    // The shaped (cropped, turned, sized) preview is kept, so moving a colour slider only redoes the colour pass,
+    // and the coloured one too, so moving a layer only redraws the layers. Only used by the preview coroutine.
     private var shapedKey: Triple<Photo, PhotoEdits, Boolean>? = null
     private var shaped: org.jetbrains.skia.Image? = null
+    private var colouredKey: Triple<Triple<Photo, PhotoEdits, Boolean>, PhotoEdits, Boolean>? = null
+    private var coloured: org.jetbrains.skia.Image? = null
+
+    /** Selected layer (its id), shown with handles on the picture. */
+    var selectedLayer by mutableStateOf<Long?>(null)
+
+    private var nextLayerId = 1L
 
     init {
         scope.launch(Dispatchers.Default) {
@@ -100,20 +113,34 @@ class PhotoEditorController(private val scope: CoroutineScope) {
                     val key = Triple(r.photo, r.edits.geometryOnly(), r.wholeFrame)
                     val cached = shaped
                     val base = if (key == shapedKey && cached != null) cached else {
-                        dropShaped()
+                        dropCaches()
                         PhotoRenderer.render(r.photo.image, key.second, maxSide = PREVIEW_SIDE, ignoreCrop = r.wholeFrame)
                             .also { shaped = it; shapedKey = key }
                     }
-                    // While cropping the whole frame is shown, so the vignette is left out (it follows the crop).
-                    val coloured = if (r.compare) base else PhotoRenderer.render(base, r.edits.colorOnly(), skipVignette = r.wholeFrame)
+                    val cKey = Triple(key, r.edits.colorOnly(), r.compare)
+                    val cachedColour = coloured
+                    var newHistogram: IntArray? = null
+                    val colourImage = if (cKey == colouredKey && cachedColour != null) cachedColour else {
+                        dropColoured()
+                        // While cropping the whole frame is shown, so the vignette is left out (it follows the crop).
+                        val img = if (r.compare) base else PhotoRenderer.render(base, cKey.second, skipVignette = r.wholeFrame)
+                        coloured = img; colouredKey = cKey
+                        newHistogram = histogramOf(img)
+                        img
+                    }
+                    // Layers are hidden while cropping (they belong to the cropped picture).
+                    val final = if (r.wholeFrame) colourImage else Layers.drawOn(colourImage, r.edits.layers)
                     try {
-                        coloured.toComposeImageBitmap() to histogramOf(coloured)
+                        final.toComposeImageBitmap() to newHistogram
                     } finally {
-                        if (coloured !== base) coloured.close()
+                        if (final !== colourImage) final.close()
                     }
                 }.getOrNull()
                 withContext(Dispatchers.Main) {
-                    if (photo === r.photo && result != null) { preview = result.first; histogram = result.second }
+                    if (photo === r.photo && result != null) {
+                        preview = result.first
+                        result.second?.let { histogram = it }
+                    }
                 }
             }
         }
@@ -162,8 +189,17 @@ class PhotoEditorController(private val scope: CoroutineScope) {
         return ColorPipeline.histogram(px)
     }
 
-    /** Frees the cached shaped preview. Only called from the preview coroutine. */
-    private fun dropShaped() {
+    /** Frees the cached coloured preview. Only called from the preview coroutine. */
+    private fun dropColoured() {
+        val old = coloured
+        coloured = null
+        colouredKey = null
+        if (old != null && old !== shaped) old.close()
+    }
+
+    /** Frees both cached previews. Only called from the preview coroutine. */
+    private fun dropCaches() {
+        dropColoured()
         val old = shaped
         val source = shapedKey?.first?.image
         shaped = null
@@ -181,9 +217,9 @@ class PhotoEditorController(private val scope: CoroutineScope) {
     /** Draws preview, histogram and filter thumbnails at once (screenshot tests). */
     internal fun renderAllNow() {
         val p = photo ?: return
-        val img = PhotoRenderer.render(p.image, edits, maxSide = PREVIEW_SIDE, ignoreCrop = cropMode)
+        val img = PhotoRenderer.render(p.image, edits, maxSide = PREVIEW_SIDE, ignoreCrop = cropMode, ignoreLayers = cropMode)
         preview = img.toComposeImageBitmap()
-        histogram = histogramOf(img)
+        histogram = histogramOf(PhotoRenderer.render(p.image, edits, maxSide = PREVIEW_SIDE, ignoreCrop = cropMode, ignoreLayers = true))
         val small = PhotoRenderer.render(p.image, edits.geometryOnly(), maxSide = THUMB_SIDE)
         lookThumbs = mapOf("" to small.toComposeImageBitmap()) +
             Looks.all.associate { it.id to PhotoRenderer.render(small, PhotoEdits(look = it.id)).toComposeImageBitmap() }
@@ -234,6 +270,7 @@ class PhotoEditorController(private val scope: CoroutineScope) {
         file = target
         photo = p
         compare = false
+        selectedLayer = null
         preview = if (renderNow) PhotoRenderer.render(p.image, PhotoEdits(), maxSide = PREVIEW_SIDE).toComposeImageBitmap() else null
         lookThumbs = emptyMap()
         histogram = null
@@ -267,8 +304,10 @@ class PhotoEditorController(private val scope: CoroutineScope) {
         requestPreview()
     }
 
-    fun undo() { history.undo()?.let { compare = false; edits = it; syncHistory(); requestPreview() } }
-    fun redo() { history.redo()?.let { compare = false; edits = it; syncHistory(); requestPreview() } }
+    fun undo() { history.undo()?.let { compare = false; edits = it; dropMissingSelection(); syncHistory(); requestPreview() } }
+    fun redo() { history.redo()?.let { compare = false; edits = it; dropMissingSelection(); syncHistory(); requestPreview() } }
+
+    private fun dropMissingSelection() { if (layer(selectedLayer) == null) selectedLayer = null }
 
     fun toggleCrop() {
         if (photo == null) return
@@ -277,7 +316,115 @@ class PhotoEditorController(private val scope: CoroutineScope) {
         requestPreview()
     }
 
-    fun resetAll() = commit(PhotoEdits())
+    fun resetAll() {
+        commit(PhotoEdits())
+        selectedLayer = null
+    }
+
+    // ---- Layers ----
+
+    val layers: List<Layer> get() = edits.layers
+
+    fun layer(id: Long?): Layer? = id?.let { i -> edits.layers.firstOrNull { it.id == i } }
+
+    private fun canAddLayer(): Boolean {
+        if (edits.layers.size < Layers.MAX_LAYERS) return true
+        message = "A photo can have up to ${Layers.MAX_LAYERS} layers."
+        return false
+    }
+
+    /** Adds a text layer in the middle and selects it. */
+    fun addText() {
+        if (photo == null || !canAddLayer()) return
+        if (cropMode) toggleCrop()
+        val layer = TextLayer(nextLayerId++, font = LayerFonts.DEFAULT)
+        commit(edits.copy(layers = edits.layers + layer))
+        selectedLayer = layer.id
+        panel = PanelTab.Layers
+    }
+
+    /** Adds [file] as a picture layer (shrunk if very large) and selects it. */
+    fun addImageLayer(file: File) {
+        if (photo == null || !canAddLayer()) return
+        scope.launch {
+            busy = "Adding ${file.name}..."
+            try {
+                val prepared = withContext(Dispatchers.IO) {
+                    val p = PhotoIo.read(file)
+                    val li = try {
+                        withContext(Dispatchers.Default) { Layers.prepareImage(file.name, p.image) }
+                    } catch (e: Throwable) {
+                        p.image.close(); throw e
+                    }
+                    // A big picture is shrunk to a copy; free the full-size one now.
+                    if (li.image !== p.image) p.image.close()
+                    li
+                }
+                val used = edits.layers.filterIsInstance<ImageLayer>().map { it.image }.distinct()
+                    .sumOf { it.image.width.toLong() * it.image.height }
+                if (used + prepared.image.width.toLong() * prepared.image.height > Layers.MAX_IMAGE_PIXELS) {
+                    prepared.image.close()
+                    message = "Too many large pictures on this photo. Remove one or use a smaller picture."
+                    return@launch
+                }
+                if (photo == null || !canAddLayer()) { prepared.image.close(); return@launch }
+                if (cropMode) toggleCrop()
+                val layer = ImageLayer(nextLayerId++, prepared)
+                commit(edits.copy(layers = edits.layers + layer))
+                selectedLayer = layer.id
+                panel = PanelTab.Layers
+            } catch (ex: PhotoException) {
+                message = ex.message
+            } catch (ex: OutOfMemoryError) {
+                message = "Not enough memory to add this picture."
+            } catch (ex: Exception) {
+                if (ex is kotlinx.coroutines.CancellationException) throw ex
+                message = "Could not add ${file.name}: ${ex.message ?: ex.javaClass.simpleName}"
+            } finally {
+                busy = null
+            }
+        }
+    }
+
+    /** Changes layer [id]; [live] = while dragging (no undo step yet, call [commit] at the end). */
+    fun updateLayer(id: Long, live: Boolean = false, change: (Layer) -> Layer) {
+        val list = edits.layers
+        val i = list.indexOfFirst { it.id == id }
+        if (i < 0) return
+        val updated = change(list[i]).sanitized()
+        if (updated == list[i]) return
+        val next = edits.copy(layers = list.toMutableList().also { it[i] = updated })
+        if (live) preview(next) else commit(next)
+    }
+
+    fun removeLayer(id: Long) {
+        commit(edits.copy(layers = edits.layers.filterNot { it.id == id }))
+        if (selectedLayer == id) selectedLayer = null
+    }
+
+    /** Moves layer [id] one step towards the top ([up]) or bottom. */
+    fun moveLayer(id: Long, up: Boolean) {
+        val list = edits.layers.toMutableList()
+        val i = list.indexOfFirst { it.id == id }
+        val j = if (up) i + 1 else i - 1
+        if (i < 0 || j !in list.indices) return
+        list[i] = list[j].also { list[j] = list[i] }
+        commit(edits.copy(layers = list))
+    }
+
+    /** Makes a copy of layer [id] just above it, a little offset. */
+    fun duplicateLayer(id: Long) {
+        val l = layer(id) ?: return
+        if (!canAddLayer()) return
+        val copy = when (l) {
+            is TextLayer -> l.copy(id = nextLayerId++)
+            is ImageLayer -> l.copy(id = nextLayerId++)
+        }.with(x = l.x + 0.03f, y = l.y + 0.03f)
+        val list = edits.layers.toMutableList()
+        list.add(list.indexOf(l) + 1, copy)
+        commit(edits.copy(layers = list))
+        selectedLayer = copy.id
+    }
 
     private fun syncHistory() {
         canUndo = history.canUndo
@@ -332,4 +479,4 @@ class PhotoEditorController(private val scope: CoroutineScope) {
     }
 }
 
-enum class PanelTab(val label: String) { Crop("Crop"), Adjust("Adjust"), Curves("Curves"), Filters("Filters") }
+enum class PanelTab(val label: String) { Crop("Crop"), Adjust("Adjust"), Curves("Curves"), Filters("Filters"), Layers("Layers") }

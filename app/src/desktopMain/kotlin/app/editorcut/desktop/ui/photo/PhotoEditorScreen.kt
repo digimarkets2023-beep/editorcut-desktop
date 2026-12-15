@@ -85,7 +85,8 @@ fun PhotoEditorScreen(
     controller: PhotoEditorController,
     onOpen: () -> Unit,
     onSave: (SaveOptions) -> Unit,
-    dropTarget: Modifier = Modifier
+    dropTarget: Modifier = Modifier,
+    onAddImageLayer: () -> Unit = {}
 ) {
     Row(Modifier.fillMaxSize().then(dropTarget)) {
         Column(Modifier.weight(1f).fillMaxHeight()) {
@@ -101,7 +102,7 @@ fun PhotoEditorScreen(
         }
         if (controller.photo != null) {
             VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            ToolPanel(controller, Modifier.width(340.dp).fillMaxHeight())
+            ToolPanel(controller, Modifier.width(360.dp).fillMaxHeight(), onAddImageLayer)
         }
     }
     if (controller.saveDialogOpen && controller.photo != null) {
@@ -219,7 +220,7 @@ private fun Picture(c: PhotoEditorController) {
                 filterQuality = FilterQuality.High
             )
         }
-        if (c.cropMode) CropOverlay(c, imageRect)
+        if (c.cropMode) CropOverlay(c, imageRect) else LayerOverlay(c, imageRect)
     }
 }
 
@@ -294,11 +295,13 @@ private fun CropOverlay(c: PhotoEditorController, image: Rect) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ToolPanel(c: PhotoEditorController, modifier: Modifier) {
+private fun ToolPanel(c: PhotoEditorController, modifier: Modifier, onAddImage: () -> Unit) {
     Column(modifier) {
         PrimaryTabRow(selectedTabIndex = c.panel.ordinal) {
             PanelTab.entries.forEach { t ->
-                Tab(selected = c.panel == t, onClick = { c.panel = t; if (t != PanelTab.Crop && c.cropMode) c.toggleCrop() }, text = { Text(t.label) })
+                Tab(selected = c.panel == t, onClick = { c.panel = t; if (t != PanelTab.Crop && c.cropMode) c.toggleCrop() }) {
+                    Text(t.label, Modifier.padding(vertical = 14.dp), maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge)
+                }
             }
         }
         // Each tab keeps its own scroll position.
@@ -309,6 +312,7 @@ private fun ToolPanel(c: PhotoEditorController, modifier: Modifier) {
                 PanelTab.Adjust -> AdjustPanel(c)
                 PanelTab.Curves -> CurvesPanel(c)
                 PanelTab.Filters -> FiltersPanel(c)
+                PanelTab.Layers -> LayersPanel(c, onAddImage)
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             TextButton(onClick = c::resetAll, enabled = !c.edits.isIdentity) { Text("Undo all edits") }

@@ -2,6 +2,8 @@ package app.editorcut.desktop.photo
 
 import app.editorcut.desktop.core.photo.BatchResult
 import app.editorcut.desktop.core.photo.CropRect
+import app.editorcut.desktop.core.photo.ImageLayer
+import app.editorcut.desktop.core.photo.TextLayer
 import app.editorcut.desktop.core.photo.PhotoFormat
 import app.editorcut.desktop.core.photo.PhotoIo
 import app.editorcut.desktop.core.photo.SaveOptions
@@ -111,5 +113,75 @@ class PhotoControllersTest {
         waitFor("second conversion") { !c.running && c.results.size == 2 }
         assertEquals(2, onUi { c.succeeded })
         assertTrue(File(dir, "converted/a (1).webp").isFile)
+    }
+
+    @Test
+    fun layersAddEditOrderUndoAndSave() {
+        val src = photoFile("base.png", 400, 200, PhotoFormat.Png)
+        val sticker = File(dir, "sticker.png").apply {
+            val s = Surface.makeRasterN32Premul(50, 50); s.canvas.clear(0xFFFF0000.toInt())
+            writeBytes(PhotoIo.encode(s.makeImageSnapshot(), SaveOptions(PhotoFormat.Png)))
+        }
+        val c = onUi { PhotoEditorController(scope) }
+        onUi { c.open(src) }
+        waitFor("photo") { c.photo != null && c.busy == null }
+
+        onUi { c.addText() }
+        val textId = onUi { c.selectedLayer }
+        assertNotNull(textId)
+        assertEquals(PanelTab.Layers, onUi { c.panel })
+        onUi { c.addImageLayer(sticker) }
+        waitFor("picture layer") { c.layers.size == 2 && c.busy == null }
+        val imageId = onUi { c.selectedLayer!! }
+        assertTrue(onUi { c.layers.last() } is ImageLayer)
+
+        // Live drag makes no undo step until commit.
+        onUi { c.updateLayer(imageId, live = true) { it.with(x = 0.1f) } }
+        onUi { c.updateLayer(imageId, live = true) { it.with(x = 0.125f) } }
+        onUi { c.commit() }
+        onUi { c.undo() }
+        assertEquals(0.5f, onUi { c.layer(imageId)!!.x })
+        onUi { c.redo() }
+        assertEquals(0.125f, onUi { c.layer(imageId)!!.x })
+
+        // Order, hide, duplicate, delete.
+        onUi { c.moveLayer(imageId, up = false) }
+        assertEquals(imageId, onUi { c.layers.first().id })
+        onUi { c.updateLayer(textId!!) { (it as TextLayer).copy(text = "Hi") } }
+        onUi { c.duplicateLayer(textId!!) }
+        assertEquals(3, onUi { c.layers.size })
+        onUi { c.removeLayer(c.selectedLayer!!) }
+        assertEquals(2, onUi { c.layers.size })
+        assertNull(onUi { c.selectedLayer })
+
+        // Saved file has the red picture at 1/8 of the width, the middle row.
+        val out = File(dir, "with-layers.png")
+        onUi { c.save(out, SaveOptions(PhotoFormat.Png)) }
+        waitFor("save") { c.busy == null && out.isFile }
+        val px = PhotoIo.read(out).image
+        val bmp = org.jetbrains.skia.Bitmap().apply { allocN32Pixels(px.width, px.height) }
+        px.readPixels(bmp)
+        assertEquals(0xFFFF0000.toInt(), bmp.getColor(50, 100))
+        assertEquals(0xFF3366CC.toInt(), bmp.getColor(350, 20))
+
+        // Undo all removes every layer; opening a photo clears the selection.
+        onUi { c.resetAll() }
+        assertTrue(onUi { c.layers.isEmpty() })
+    }
+
+    @Test
+    fun layerLimitAndBadPicture() {
+        val src = photoFile("base.png", 100, 100, PhotoFormat.Png)
+        val c = onUi { PhotoEditorController(scope) }
+        onUi { c.open(src) }
+        waitFor("photo") { c.photo != null && c.busy == null }
+        onUi { repeat(60) { c.addText() } }
+        assertEquals(app.editorcut.desktop.core.photo.Layers.MAX_LAYERS, onUi { c.layers.size })
+        assertNotNull(onUi { c.message })
+        onUi { c.resetAll(); c.message = null }
+        val junk = File(dir, "junk.png").apply { writeBytes(ByteArray(64) { 7 }) }
+        onUi { c.addImageLayer(junk) }
+        waitFor("error") { c.message != null && c.busy == null }
+        assertTrue(onUi { c.layers.isEmpty() })
     }
 }

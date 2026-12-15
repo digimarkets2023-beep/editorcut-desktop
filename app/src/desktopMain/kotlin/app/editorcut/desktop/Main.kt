@@ -57,6 +57,7 @@ fun main(args: Array<String>) {
     val store = SettingsStore(AppDirs.configDir())
     val initial = store.load()
 
+    app.editorcut.desktop.ui.photo.AppFonts.register()
     application {
         var settings by remember { mutableStateOf(initial) }
         val scope = rememberCoroutineScope()
@@ -111,6 +112,12 @@ fun main(args: Array<String>) {
                     Item("Flip left to right", enabled = has, onClick = { showPhoto { photo.commit(photo.edits.flipHorizontally()) } })
                     Item("Flip top to bottom", enabled = has, onClick = { showPhoto { photo.commit(photo.edits.flipVertically()) } })
                     Separator()
+                    Item("Add text", shortcut = key(Key.T), enabled = has, onClick = { showPhoto(photo::addText) })
+                    Item("Add picture layer...", enabled = has, onClick = {
+                        showPhoto { FileDialogs.openPhotos(frame, multiple = false, startDir = photo.file?.parentFile).firstOrNull()?.let(photo::addImageLayer) }
+                    })
+                    Item("Delete selected layer", enabled = has && photo.selectedLayer != null, onClick = { photo.selectedLayer?.let(photo::removeLayer) })
+                    Separator()
                     Item("Undo all edits", enabled = has && !photo.edits.isIdentity, onClick = { showPhoto(photo::resetAll) })
                 }
             }
@@ -133,6 +140,9 @@ fun main(args: Array<String>) {
                         addConvertFiles = { convert.addFiles(FileDialogs.openPhotos(frame, multiple = true, startDir = convert.inputs.lastOrNull()?.parentFile)) },
                         addConvertFolder = { FileDialogs.chooseFolder(frame, "Choose a folder of photos", convert.inputs.lastOrNull()?.parentFile)?.let(convert::addFolder) },
                         chooseConvertOutput = { FileDialogs.chooseFolder(frame, "Save converted photos to", convert.outputDir?.parentFile)?.let(convert::chooseOutput) },
+                        addPhotoLayer = {
+                            FileDialogs.openPhotos(frame, multiple = false, startDir = photo.file?.parentFile).firstOrNull()?.let(photo::addImageLayer)
+                        },
                         openFolder = { dir -> scope.launch(Dispatchers.IO) { runCatching { if (Desktop.isDesktopSupported()) Desktop.getDesktop().open(dir) } } }
                     ),
                     engine = EngineUi(

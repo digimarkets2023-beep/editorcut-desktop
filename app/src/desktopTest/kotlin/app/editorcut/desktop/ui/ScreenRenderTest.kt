@@ -169,4 +169,36 @@ class ScreenRenderTest {
             }
         }
     }
+
+    @Test
+    fun layersPanel() {
+        app.editorcut.desktop.ui.photo.AppFonts.register()
+        for (mode in listOf(ThemeMode.Dark, ThemeMode.Light)) {
+            render("photo-layers-${mode.code}") {
+                EditorCutTheme(mode) {
+                    val scope = androidx.compose.runtime.rememberCoroutineScope()
+                    val photo = androidx.compose.runtime.remember {
+                        PhotoEditorController(scope).apply {
+                            show(File("sunset.jpg"), samplePhoto(), renderNow = true)
+                            val sticker = org.jetbrains.skia.Surface.makeRasterN32Premul(300, 200).run {
+                                canvas.clear(0xFFFDD835.toInt())
+                                canvas.drawCircle(150f, 100f, 70f, org.jetbrains.skia.Paint().apply { color = 0xFF00897B.toInt() })
+                                canvas.drawCircle(150f, 100f, 35f, org.jetbrains.skia.Paint().apply { color = 0xFFFFFFFF.toInt() })
+                                makeImageSnapshot()
+                            }
+                            val pic = app.editorcut.desktop.core.photo.ImageLayer(2, app.editorcut.desktop.core.photo.LayerImage("badge.png", sticker), x = 0.2f, y = 0.25f, scale = 0.8f, rotation = -12f, opacity = 0.9f)
+                            val text = app.editorcut.desktop.core.photo.TextLayer(1, text = "Golden hour", outline = true, outlineColor = 0xFF5E35B1.toInt(), x = 0.5f, y = 0.72f, scale = 1.4f, rotation = 4f)
+                            commit(edits.copy(layers = listOf(pic, text)))
+                            selectedLayer = 1
+                            panel = PanelTab.Layers
+                            renderAllNow()
+                        }
+                    }
+                    AppShell(AppSettings(themeMode = mode), onSettingsChange = {},
+                        nav = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(Destination.Photo) },
+                        photo = photo)
+                }
+            }
+        }
+    }
 }
