@@ -208,11 +208,50 @@
       is retried on Windows; upscaling keeps the photo's colour space; the build fetch has a
       timeout, a size check, a second address and cleans up.
 
+- **Stage 7 — Video: timeline, trim/split/join, preview with sound** (2026-12-18)
+  - New module `core:video`: the timeline model (clips in order, each a video or a photo; times in
+    microseconds; editing rules for add, trim, split, delete, duplicate, move, photo length, sound
+    level, mute and video shape), the FFmpeg picture/sound reader and the preview player.
+  - New Video screen (side bar, home "Create video", Video menu):
+    - Add videos and photos by button, Ctrl+I or drag and drop; files the app cannot read are named.
+    - Timeline with a time ruler, a picture strip per clip, a playhead; drag edges to trim, drag a
+      clip to reorder; zoom slider. Every change can be undone.
+    - Clip panel: part used, photo length, sound 0–200 % and mute, earlier/later, split, duplicate,
+      delete. Project panel: video shape (like first clip, 16:9, 9:16, 1:1, 4:5).
+    - Preview with sound: the sound card's clock drives the pictures, so they stay together; late
+      pictures are skipped; the next clip starts early so cuts have no gap. Keys: Space, S,
+      Delete, arrows (one frame), Home/End, jump to previous/next cut.
+  - FFmpeg is always started with a list of arguments (no shell) and `file:` inputs, so no file
+    name can act as an option; it is stopped when playback stops, seeks or the app closes.
+  - Tests: 114 in the whole project (new: timeline rules and repair of bad project files, real
+    playback of made-up videos with sound and in order, quick stop, the editor flow with import of a
+    video/photo/bad file + split + delete + undo/redo + trim + play to the end, pause keeping its
+    place, a slider dragged while playing, a 5000-hour timeline). Screenshots of the video screen.
+  - Export is not in this stage (stage 8); video projects are not saved yet (stage 10), so quitting
+    with clips on the timeline asks first.
+  - End-of-stage reviews (2026-12-18):
+    - Licence audit: compliant, no new libraries (preview sound uses Java's own sound system);
+      icons credited; nothing copied from GPL projects or from the Android app. Two doc lines
+      updated.
+    - Security review (1 high, 6 medium, 7 low), fixed: very long videos or high zoom could crash the
+      timeline (zoom now limited to what fits); sound could turn into noise after a part-read (only
+      whole sound frames are used); opening the sound card no longer happens on the screen thread;
+      dragging a slider while playing no longer restarts the player on every move; timeline pictures
+      are found by quick jumps instead of decoding the whole clip, and old picture jobs are stopped;
+      quitting no longer waits for the player; FFmpeg is always closed after an error; start/stop
+      race closed; the end of playback is not delayed; fewer memory copies per frame; project files
+      from others will drop network-share, device and relative paths (Windows would send the login
+      to a share); clip ids and photo times repaired; photo names with "%" open correctly.
+
 ## Next
 
-- **Stage 7** — Video: timeline model, trim/split/join, preview player with sound.
+- **Stage 8** — Video: text, music, transitions, export MP4 up to 4K with hardware encoders.
 
 ## Known issues / open items
+
+- Video timeline: on very long projects the zoom is limited so the timeline stays drawable;
+  showing only the visible part (so any zoom works) is a later improvement.
+- Video preview is at most 960 x 540 and 30 pictures a second; export (stage 8) uses full quality.
 
 - ONNX Runtime unpacks its native library into the temp folder at each start, and the jar carries
   the libraries for every OS (about 55 MB). Shipping only this OS's library next to the app (with

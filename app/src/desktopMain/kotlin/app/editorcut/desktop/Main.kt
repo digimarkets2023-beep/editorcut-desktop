@@ -74,6 +74,10 @@ fun main(args: Array<String>) {
         val ai = remember { AiEngine(ModelStore(File(AppDirs.dataDir(), "models")).also { runCatching { it.cleanUp() } }) }
         val photo = remember { PhotoEditorController(scope, ai) }
         val convert = remember { ConvertController(scope) }
+        val video = remember { app.editorcut.desktop.video.VideoEditorController(scope) }
+        LaunchedEffect(ffmpegStatus) { video.setEngine((ffmpegStatus as? FfmpegStatus.Ready)?.install) }
+        fun unsavedWork() = photo.hasUnsavedChanges || convert.running || video.hasClips
+        fun quit() { video.dispose(); exitApplication() }
         var confirmExit by remember { mutableStateOf(false) }
         val windowState = rememberWindowState(
             size = DpSize(1280.dp, 820.dp),
@@ -81,7 +85,7 @@ fun main(args: Array<String>) {
         )
 
         Window(
-            onCloseRequest = { if (photo.hasUnsavedChanges || convert.running) confirmExit = true else exitApplication() },
+            onCloseRequest = { if (unsavedWork()) confirmExit = true else quit() },
             state = windowState,
             title = "EditorCut Desktop"
         ) {
@@ -93,6 +97,10 @@ fun main(args: Array<String>) {
                 photo.requestOpen(f)
             }
             fun showPhoto(action: () -> Unit) { nav.value = Destination.Photo; action() }
+            fun importVideo() {
+                val files = FileDialogs.openMedia(frame, startDir = video.project.clips.lastOrNull()?.path?.let { File(it).parentFile })
+                if (files.isNotEmpty()) { nav.value = Destination.Video; video.import(files) }
+            }
             fun key(k: Key, shift: Boolean = false) =
                 if (isMac) KeyShortcut(k, meta = true, shift = shift) else KeyShortcut(k, ctrl = true, shift = shift)
             val has = photo.photo != null
@@ -102,12 +110,26 @@ fun main(args: Array<String>) {
                     Item("Save photo as...", shortcut = key(Key.S), enabled = has, onClick = { showPhoto { photo.saveDialogOpen = true } })
                     Item("Convert photos...", onClick = { nav.value = Destination.Convert })
                     Separator()
-                    Item("Exit", onClick = { if (photo.hasUnsavedChanges || convert.running) confirmExit = true else exitApplication() })
+                    Item("Exit", onClick = { if (unsavedWork()) confirmExit = true else quit() })
                 }
                 Menu("Edit", mnemonic = 'E') {
-                    Item("Undo", shortcut = key(Key.Z), enabled = photo.canUndo, onClick = { showPhoto(photo::undo) })
-                    Item("Redo", shortcut = key(Key.Y), enabled = photo.canRedo, onClick = { showPhoto(photo::redo) })
-                    Item("Redo", shortcut = key(Key.Z, shift = true), enabled = photo.canRedo, onClick = { showPhoto(photo::redo) })
+                    // Undo and redo act on the editor that is showing.
+                    val onVideo = nav.value == Destination.Video
+                    Item("Undo", shortcut = key(Key.Z), enabled = if (onVideo) video.canUndo else photo.canUndo, onClick = { if (onVideo) video.undo() else showPhoto(photo::undo) })
+                    Item("Redo", shortcut = key(Key.Y), enabled = if (onVideo) video.canRedo else photo.canRedo, onClick = { if (onVideo) video.redo() else showPhoto(photo::redo) })
+                    Item("Redo", shortcut = key(Key.Z, shift = true), enabled = if (onVideo) video.canRedo else photo.canRedo, onClick = { if (onVideo) video.redo() else showPhoto(photo::redo) })
+                }
+                Menu("Video", mnemonic = 'V') {
+                    fun showVideo(action: () -> Unit) { nav.value = Destination.Video; action() }
+                    val hasClips = video.hasClips
+                    Item("Add videos and photos...", shortcut = key(Key.I), enabled = video.ffmpeg != null, onClick = { showVideo(::importVideo) })
+                    Item(if (video.playing) "Pause" else "Play", enabled = hasClips, onClick = { showVideo(video::togglePlay) })
+                    Item("Split at playhead", shortcut = key(Key.B), enabled = hasClips, onClick = { showVideo(video::split) })
+                    Item("Duplicate clip", enabled = video.selected != null, onClick = { showVideo(video::duplicateSelected) })
+                    Item("Delete clip", enabled = video.selected != null, onClick = { showVideo(video::deleteSelected) })
+                    Separator()
+                    Item("Go to start", enabled = hasClips, onClick = { showVideo(video::jumpToStart) })
+                    Item("Go to end", enabled = hasClips, onClick = { showVideo(video::jumpToEnd) })
                 }
                 Menu("Photo", mnemonic = 'P') {
                     Item(if (photo.cropMode) "Done cropping" else "Crop", shortcut = key(Key.K), enabled = has, onClick = { showPhoto(photo::toggleCrop) })
@@ -128,15 +150,21 @@ fun main(args: Array<String>) {
             EditorCutTheme(mode = settings.themeMode) {
                 if (confirmExit) {
                     DiscardDialog(
-                        onDiscard = { convert.cancel(); exitApplication() }, onKeep = { confirmExit = false },
-                        text = if (convert.running) "Photos are still being converted. Closing stops it (photos already done are kept)." else null
+                        onDiscard = { convert.cancel(); quit() }, onKeep = { confirmExit = false },
+                        text = when {
+                            convert.running -> "Photos are still being converted. Closing stops it (photos already done are kept)."
+                            video.hasClips && !photo.hasUnsavedChanges -> "Your video timeline will be lost: saving video projects arrives in a later update."
+                            else -> null
+                        }
                     )
                 }
                 AppShell(
                     nav = nav,
                     photo = photo,
                     convert = convert,
+                    video = video,
                     actions = AppActions(
+                        importVideo = ::importVideo,
                         openPhoto = ::openPhoto,
                         savePhoto = { options ->
                             FileDialogs.savePhoto(frame, photo.suggestedSaveFile(options.format), options.format)?.let { photo.save(it, options) }

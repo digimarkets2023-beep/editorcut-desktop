@@ -19,6 +19,20 @@ object FileDialogs {
         if (isWindows) d.file = exts.joinToString(";") { "*.$it" }
     }
 
+    /** Videos that FFmpeg reads (plus every photo type) for the video timeline. */
+    val videoExtensions = setOf("mp4", "m4v", "mov", "mkv", "webm", "avi", "wmv", "flv", "3gp", "3g2", "mts", "m2ts", "ts", "mpg", "mpeg", "ogv", "gif", "mxf", "vob")
+
+    fun openMedia(parent: Frame?, startDir: File? = null): List<File> {
+        val d = FileDialog(parent, "Add videos and photos", FileDialog.LOAD)
+        d.isMultipleMode = true
+        startDir?.takeIf { it.isDirectory }?.let { d.directory = it.absolutePath }
+        val exts = videoExtensions + PhotoFormat.readableExtensions
+        d.setFilenameFilter { _, name -> name.substringAfterLast('.', "").lowercase() in exts }
+        if (isWindows) d.file = exts.joinToString(";") { "*.$it" }
+        d.isVisible = true
+        return d.files.orEmpty().toList()
+    }
+
     fun openPhotos(parent: Frame?, multiple: Boolean, startDir: File? = null): List<File> {
         val d = FileDialog(parent, if (multiple) "Choose photos" else "Open photo", FileDialog.LOAD)
         d.isMultipleMode = multiple

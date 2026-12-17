@@ -55,6 +55,7 @@ import app.editorcut.desktop.settings.AppSettings
 enum class Destination(val label: String, val icon: ImageVector) {
     Home("Home", Icons.Outlined.Home),
     Photo("Photo", EcIcons.Photo),
+    Video("Video", EcIcons.Movie),
     Convert("Convert", EcIcons.Convert),
     Projects("Projects", Icons.AutoMirrored.Outlined.List),
     Settings("Settings", Icons.Outlined.Settings)
@@ -68,7 +69,8 @@ class AppActions(
     val addConvertFolder: () -> Unit = {},
     val chooseConvertOutput: () -> Unit = {},
     val openFolder: (File) -> Unit = {},
-    val addPhotoLayer: () -> Unit = {}
+    val addPhotoLayer: () -> Unit = {},
+    val importVideo: () -> Unit = {}
 )
 
 /** Window layout: navigation rail on the left, the selected screen on the right. */
@@ -80,6 +82,7 @@ fun AppShell(
     nav: MutableState<Destination> = rememberSaveable { mutableStateOf(Destination.Home) },
     photo: PhotoEditorController = rememberCoroutineScope().let { s -> remember { PhotoEditorController(s) } },
     convert: ConvertController = rememberCoroutineScope().let { s -> remember { ConvertController(s) } },
+    video: app.editorcut.desktop.video.VideoEditorController = rememberCoroutineScope().let { s -> remember { app.editorcut.desktop.video.VideoEditorController(s) } },
     actions: AppActions = AppActions()
 ) {
     var destination by nav
@@ -87,6 +90,7 @@ fun AppShell(
         files.firstOrNull()?.let { photo.requestOpen(it) } // a folder or bad file just shows a message
     }
     val convertDrop = Modifier.fileDrop { files -> convert.addFiles(files) }
+    val videoDrop = Modifier.fileDrop { files -> video.import(files.filter { it.isFile }) }
 
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
         Row(Modifier.fillMaxSize()) {
@@ -119,6 +123,15 @@ fun AppShell(
                     when (d) {
                         Destination.Home -> HomeScreen(onOpen = { destination = it })
                         Destination.Photo -> PhotoEditorScreen(photo, onOpen = actions.openPhoto, onSave = actions.savePhoto, dropTarget = photoDrop, onAddImageLayer = actions.addPhotoLayer)
+                        Destination.Video -> app.editorcut.desktop.ui.video.VideoEditorScreen(
+                            video, onImport = actions.importVideo, dropTarget = videoDrop,
+                            engineProblem = when (val f = engine.ffmpeg) {
+                                null -> if (video.ffmpeg == null) "Checking the video engine..." else null
+                                is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Ready -> null
+                                is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Missing -> "FFmpeg is missing from this copy of the app. Please reinstall it."
+                                is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Rejected -> "FFmpeg did not pass its check: ${f.reason}"
+                            }?.takeIf { video.ffmpeg == null }
+                        )
                         Destination.Convert -> ConvertScreen(
                             convert, onAddFiles = actions.addConvertFiles, onAddFolder = actions.addConvertFolder,
                             onChooseOutput = actions.chooseConvertOutput, onOpenFolder = actions.openFolder, dropTarget = convertDrop

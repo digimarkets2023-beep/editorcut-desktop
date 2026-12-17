@@ -1,0 +1,398 @@
+package app.editorcut.desktop.video
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.toComposeImageBitmap
+import app.editorcut.desktop.core.media.ffmpeg.FfmpegInstall
+import app.editorcut.desktop.core.media.probe.MediaInfo
+import app.editorcut.desktop.core.media.probe.MediaProbe
+import app.editorcut.desktop.core.photo.History
+import app.editorcut.desktop.core.video.Aspect
+import app.editorcut.desktop.core.video.Clip
+import app.editorcut.desktop.core.video.ClipDecoder
+import app.editorcut.desktop.core.video.ClipKind
+import app.editorcut.desktop.core.video.RgbaFrame
+import app.editorcut.desktop.core.video.Timeline
+import app.editorcut.desktop.core.video.TimelinePlayer
+import app.editorcut.desktop.core.video.US_PER_SECOND
+import app.editorcut.desktop.core.video.VideoProject
+import app.editorcut.desktop.core.video.secondsToUs
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
+import org.jetbrains.skia.ColorAlphaType
+import org.jetbrains.skia.ColorType
+import org.jetbrains.skia.ImageInfo
+import java.io.File
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
+
+/**
+ * The video editor's state: the timeline (with undo), the selected clip, the playhead and the
+ * preview picture. Decoding and playback run off the screen thread; state is changed on it.
+ */
+class VideoEditorController(private val scope: CoroutineScope) {
+    /** The bundled FFmpeg once it passed its start-up check; nothing works without it. */
+    var ffmpeg by mutableStateOf<FfmpegInstall?>(null)
+        private set
+
+    private val history = History(VideoProject())
+    var project by mutableStateOf(VideoProject())
+        private set
+    var canUndo by mutableStateOf(false)
+        private set
+    var canRedo by mutableStateOf(false)
+        private set
+
+    var selected by mutableStateOf<Long?>(null)
+    /** Playhead, in microseconds from the start of the video. */
+    var positionUs by mutableStateOf(0L)
+        private set
+    var playing by mutableStateOf(false)
+        private set
+    /** The picture under the playhead (or the one playing now). */
+    var frame by mutableStateOf<ImageBitmap?>(null)
+        private set
+    /** Small pictures for the timeline, by clip id. */
+    var strips by mutableStateOf<Map<Long, List<ImageBitmap>>>(emptyMap())
+        private set
+    var busy by mutableStateOf<String?>(null)
+        private set
+    var message by mutableStateOf<String?>(null)
+    /** Pixels per second on the timeline. */
+    var zoom by mutableStateOf(60f)
+
+    val hasClips: Boolean get() = project.clips.isNotEmpty()
+    val selectedClip: Clip? get() = project.clip(selected)
+
+    private var player: TimelinePlayer? = null
+    private var tickJob: Job? = null
+    private val wanted = MutableStateFlow<Pair<VideoProject, Long>?>(null)
+    private val stripKeys = HashMap<Long, Triple<String, Long, Long>>()
+    private val stripLimit = Semaphore(2)
+    private val stripJobs = HashMap<Long, Job>()
+
+    init {
+        // The first use of the sound system can take a second on some computers: do it now, quietly.
+        scope.launch(Dispatchers.IO) { runCatching { app.editorcut.desktop.core.video.JavaSoundOutput.open()?.close() } }
+        // Paused: show the picture under the playhead. Newest request wins; older ones are cancelled.
+        scope.launch {
+            wanted.collectLatest { req ->
+                val (p, t) = req ?: return@collectLatest
+                val install = ffmpeg ?: return@collectLatest
+                val (i, offset) = p.at(t) ?: run { frame = null; return@collectLatest }
+                val (bw, bh) = previewBox(p)
+                val f = try {
+                    ClipDecoder(install).frame(p.clips[i], offset, bw, bh)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    null
+                }
+                if (f != null && !playing) frame = toBitmap(f)
+            }
+        }
+    }
+
+    fun setEngine(install: FfmpegInstall?) {
+        if (install == ffmpeg) return
+        ffmpeg = install
+        refreshStrips()
+        showFrame()
+    }
+
+    // ---------------------------------------------------------------- import
+
+    /** Adds videos and photos after the selected clip (or at the end). */
+    fun import(files: List<File>) {
+        val install = ffmpeg ?: run { message = "The video engine is not ready yet."; return }
+        if (files.isEmpty()) return
+        pause()
+        scope.launch {
+            busy = if (files.size == 1) "Adding ${files[0].name}..." else "Adding ${files.size} files..."
+            val skipped = mutableListOf<String>()
+            val clips = mutableListOf<Clip>()
+            try {
+                val probe = MediaProbe(install)
+                for (f in files.take(Timeline.MAX_CLIPS)) {
+                    val clip = try {
+                        if (!f.isFile) null else clipFrom(f, probe.probe(f))
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        null
+                    }
+                    if (clip == null) skipped += f.name else clips += clip
+                }
+            } finally {
+                busy = null
+            }
+            if (clips.isNotEmpty()) {
+                val at = selected?.let { project.indexOf(it) + 1 }?.takeIf { it > 0 } ?: project.clips.size
+                val before = project
+                commit(Timeline.add(project, clips, at))
+                val added = project.clips.filter { c -> before.clip(c.id) == null }
+                added.firstOrNull()?.let { selected = it.id; seek(project.startOf(project.indexOf(it.id))) }
+            }
+            message = when {
+                skipped.isEmpty() -> null
+                clips.isEmpty() -> "Could not add ${skipped.joinToString()}: not a video or photo this app can read."
+                else -> "Skipped ${skipped.joinToString()} (not a video or photo this app can read)."
+            }
+        }
+    }
+
+    private fun clipFrom(f: File, info: MediaInfo): Clip? {
+        val v = info.video.firstOrNull() ?: return null // sound-only files arrive with music in stage 8
+        if (v.displayWidth <= 0 || v.displayHeight <= 0) return null
+        val still = info.container.endsWith("_pipe") || info.container == "image2" ||
+            (!info.hasAudio && (info.durationSeconds ?: 0.0) <= 0.05)
+        return if (still) {
+            Clip(0, f.absolutePath, ClipKind.Photo, Timeline.MAX_PHOTO_US, 0, Timeline.PHOTO_US, v.displayWidth, v.displayHeight, false)
+        } else {
+            val d = secondsToUs(info.durationSeconds ?: v.durationSeconds ?: 0.0)
+            if (d < Timeline.MIN_CLIP_US) return null
+            Clip(0, f.absolutePath, ClipKind.Video, d, 0, d, v.displayWidth, v.displayHeight, info.hasAudio, v.fps)
+        }
+    }
+
+    // ---------------------------------------------------------------- editing
+
+    /** Shows [value] without an undo step (while dragging). */
+    fun preview(value: VideoProject) {
+        project = value
+        afterChange(live = true)
+    }
+
+    /** Shows [value] and records it as one undo step. */
+    fun commit(value: VideoProject = project) {
+        project = value
+        history.push(value)
+        sync()
+        afterChange()
+    }
+
+    fun undo() { history.undo()?.let { project = it; sync(); afterChange() } }
+    fun redo() { history.redo()?.let { project = it; sync(); afterChange() } }
+
+    private fun sync() {
+        canUndo = history.canUndo
+        canRedo = history.canRedo
+        if (project.clip(selected) == null) selected = null
+    }
+
+    private var restartJob: Job? = null
+
+    /**
+     * [live]: a drag or slider still moving. Then timeline pictures wait for the final value and a
+     * playing preview restarts only once the value rests for a moment (not on every mouse move).
+     */
+    private fun afterChange(live: Boolean = false) {
+        positionUs = positionUs.coerceIn(0, project.durationUs)
+        if (!live) refreshStrips()
+        restartJob?.cancel()
+        if (!playing) { showFrame(); return }
+        if (!live) { restartPlayback(); return }
+        playerPositionNow()
+        stopPlayer()
+        restartJob = scope.launch { delay(200); if (playing) restartPlayback() }
+    }
+
+    /** Keeps the playhead where the running preview is, before it is replaced. */
+    private fun playerPositionNow() { player?.let { positionUs = it.clockUs().coerceIn(0, project.durationUs) } }
+
+    fun split() {
+        val p = Timeline.split(project, positionUs)
+        if (p == project) { message = "Move the playhead inside a clip, a little away from its ends, to split it."; return }
+        commit(p)
+        // The part after the cut is selected, so pressing Delete removes the end.
+        p.at(positionUs)?.let { (i, _) -> selected = p.clips[i].id }
+    }
+
+    fun deleteSelected() {
+        val id = selected ?: return
+        commit(Timeline.remove(project, id))
+    }
+
+    fun duplicateSelected() { selected?.let { commit(Timeline.duplicate(project, it)) } }
+
+    fun move(id: Long, to: Int, live: Boolean = false) {
+        val p = Timeline.move(project, id, to)
+        if (live) preview(p) else commit(p)
+    }
+
+    fun trim(id: Long, inUs: Long, outUs: Long, live: Boolean = false) {
+        val p = Timeline.trim(project, id, inUs, outUs)
+        if (live) preview(p) else commit(p)
+    }
+
+    fun setPhotoDuration(id: Long, us: Long, live: Boolean = false) {
+        val p = Timeline.setPhotoDuration(project, id, us)
+        if (live) preview(p) else commit(p)
+    }
+
+    fun setVolume(id: Long, v: Float, live: Boolean = false) {
+        val p = Timeline.setVolume(project, id, v)
+        if (live) preview(p) else commit(p)
+    }
+
+    fun setMuted(id: Long, muted: Boolean) = commit(Timeline.setMuted(project, id, muted))
+
+    fun setAspect(a: Aspect) = commit(Timeline.setAspect(project, a))
+
+    fun clearAll() {
+        pause()
+        commit(VideoProject(aspect = project.aspect, nextId = project.nextId))
+        selected = null
+        positionUs = 0
+    }
+
+    // ---------------------------------------------------------------- playhead and playback
+
+    fun seek(t: Long) {
+        positionUs = t.coerceIn(0, project.durationUs)
+        if (playing) restartPlayback() else showFrame()
+    }
+
+    /** One picture forward or back (1/30 s). */
+    fun step(frames: Int) { pause(); seek(positionUs + frames * US_PER_SECOND / 30) }
+
+    fun jumpToStart() = seek(0)
+    fun jumpToEnd() = seek(project.durationUs)
+
+    /** Moves the playhead to the previous / next cut between clips. */
+    fun jumpCut(forward: Boolean) {
+        val edges = (0..project.clips.size).map(project::startOf)
+        val t = if (forward) edges.firstOrNull { it > positionUs + 1000 } ?: project.durationUs
+        else edges.lastOrNull { it < positionUs - 1000 } ?: 0L
+        seek(t)
+    }
+
+    fun togglePlay() = if (playing) pause() else play()
+
+    fun play() {
+        if (playing || !hasClips || ffmpeg == null) return
+        if (positionUs >= project.durationUs - 50_000) positionUs = 0
+        playing = true
+        restartPlayback()
+        tickJob?.cancel()
+        tickJob = scope.launch {
+            while (playing) {
+                player?.let { positionUs = it.clockUs() }
+                delay(33)
+            }
+        }
+    }
+
+    fun pause() {
+        if (!playing) return
+        player?.let { positionUs = it.clockUs() }
+        playing = false
+        tickJob?.cancel()
+        stopPlayer()
+        showFrame()
+    }
+
+    private val pendingFrame = AtomicReference<RgbaFrame?>(null)
+    private val framePosted = AtomicBoolean(false)
+
+    private fun restartPlayback() {
+        stopPlayer()
+        val install = ffmpeg ?: return
+        val p = project
+        val (bw, bh) = previewBox(p)
+        lateinit var me: TimelinePlayer
+        me = TimelinePlayer(
+            ClipDecoder(install), p, positionUs, bw, bh,
+            onFrame = { f ->
+                // Only the newest picture is handed to the screen; it is converted off the screen thread.
+                pendingFrame.set(f)
+                if (framePosted.compareAndSet(false, true)) scope.launch {
+                    framePosted.set(false)
+                    val next = pendingFrame.getAndSet(null) ?: return@launch
+                    val bmp = withContext(Dispatchers.Default) { toBitmap(next) }
+                    if (player === me && playing) frame = bmp
+                }
+            },
+            onEnd = { scope.launch { if (player === me) { pause(); positionUs = project.durationUs; showFrame() } } },
+            onError = { msg -> scope.launch { if (player === me) { message = msg; pause() } } }
+        )
+        player = me
+        // Starting FFmpeg and the sound card can take a moment: not on the screen thread.
+        scope.launch(Dispatchers.IO) { if (player === me) me.start() }
+    }
+
+    private fun stopPlayer() {
+        val old = player ?: return
+        player = null
+        scope.launch(Dispatchers.IO) { old.stop() }
+    }
+
+    private fun showFrame() { wanted.value = project to positionUs }
+
+    /** Stops everything at once (on quit): FFmpeg programs are killed, nothing is waited for. */
+    fun dispose() {
+        playing = false
+        tickJob?.cancel()
+        restartJob?.cancel()
+        player?.signalStop()
+        player = null
+        stripJobs.values.forEach { it.cancel() }
+        stripJobs.clear()
+    }
+
+    // ---------------------------------------------------------------- timeline pictures
+
+    private fun refreshStrips() {
+        val install = ffmpeg ?: return
+        val live = project.clips.associateBy { it.id }
+        strips = strips.filterKeys { it in live }
+        stripKeys.keys.retainAll(live.keys)
+        // Clips that are gone: stop making their pictures.
+        stripJobs.keys.filter { it !in live }.forEach { stripJobs.remove(it)?.cancel() }
+        for (c in project.clips) {
+            val key = Triple(c.path, c.inUs, c.outUs)
+            if (stripKeys[c.id] == key) continue
+            stripKeys[c.id] = key
+            stripJobs.remove(c.id)?.cancel() // the clip changed: the old pictures are not wanted
+            stripJobs[c.id] = scope.launch {
+                val frames = try {
+                    stripLimit.withPermit { ClipDecoder(install).strip(c, STRIP_COUNT, STRIP_HEIGHT) }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    emptyList()
+                }
+                if (stripKeys[c.id] != key) return@launch
+                val bitmaps = withContext(Dispatchers.Default) { frames.map(::toBitmap) }
+                strips = strips + (c.id to bitmaps)
+            }
+        }
+    }
+
+    companion object {
+        const val STRIP_COUNT = 8
+        const val STRIP_HEIGHT = 54
+
+        /** The preview picture size: the video's shape, at most 960 x 540. */
+        fun previewBox(p: VideoProject): Pair<Int, Int> {
+            val (w, h) = p.frameSize()
+            return ClipDecoder.fit(w, h, 960, 540)
+        }
+
+        /** One copy into Skia's memory; the frame's own bytes can be dropped straight after. */
+        fun toBitmap(f: RgbaFrame): ImageBitmap =
+            org.jetbrains.skia.Image.makeRaster(ImageInfo(f.width, f.height, ColorType.RGBA_8888, ColorAlphaType.UNPREMUL), f.bytes, f.width * 4)
+                .toComposeImageBitmap()
+    }
+}

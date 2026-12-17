@@ -34,6 +34,7 @@ kotlin {
                 implementation(project(":core:media"))
                 implementation(project(":core:photo"))
                 implementation(project(":core:ai"))
+                implementation(project(":core:video"))
                 // Contains Skia binaries for every desktop OS; packaging keeps only the target OS.
                 implementation(libs.compose.ui)
                 implementation(libs.compose.foundation)
@@ -163,4 +164,16 @@ licenseReport {
         JsonReportRenderer(),
         InventoryMarkdownReportRenderer("dependency-licenses.md", "EditorCut Desktop")
     )
+}
+
+// Video tests decode real files with the locally built FFmpeg when it exists (skipped otherwise).
+tasks.withType<Test>().configureEach {
+    val os = System.getProperty("os.name").lowercase()
+    val platform = when {
+        os.startsWith("windows") -> "windows-x64"
+        os.startsWith("mac") -> "macos-arm64"
+        else -> "linux-x64"
+    }
+    val dir = rootProject.layout.projectDirectory.dir("ffmpeg-bin/$platform/bin").asFile
+    if (dir.isDirectory) systemProperty("editorcut.ffmpeg.dir", dir.absolutePath)
 }
