@@ -338,7 +338,7 @@ class VideoExporter(
                 throw ExportException("Choose a different name: ${out.name} is used in the video.")
         }
         val dir = withContext(Dispatchers.IO) { Files.createTempDirectory("editorcut-export").toFile() }
-        val part = File(out.absoluteFile.parentFile, ".${out.nameWithoutExtension}.part-${System.nanoTime()}.${s.format.extension}")
+        val part = partFileFor(out, s.format.extension)
         try {
             // What each file needs: where it starts and which way up it is.
             val probe = MediaProbe(ffmpeg, runner)
@@ -375,21 +375,13 @@ class VideoExporter(
                 listOf("-r", "${s.fps}", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv") +
                 audio + listOf("-ar", "48000") + container +
                 listOf("-metadata", "encoder=EditorCut Desktop", "-y", "file:" + part.absolutePath)
-            run(command, p.durationUs, onProgress)
+            runWithProgress(command, p.durationUs, "video", onProgress)
             }
-            withContext(Dispatchers.IO) {
-                if (!part.isFile || part.length() == 0L) throw ExportException("The video could not be made.")
-                try {
-                    Files.move(part.toPath(), out.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
-                } catch (e: AtomicMoveNotSupportedException) {
-                    Files.move(part.toPath(), out.toPath(), StandardCopyOption.REPLACE_EXISTING)
-                }
-            }
+            moveIntoPlace(part, out, "The video could not be made.")
             onProgress(1f)
         } finally {
             withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) {
-                // A stopped FFmpeg may hold the file for a moment on Windows.
-                repeat(20) { if (part.exists() && !part.delete()) Thread.sleep(100) }
+                deletePart(part)
                 dir.deleteRecursively()
             }
         }
@@ -435,24 +427,6 @@ class VideoExporter(
         if (!mux.ok) throw ExportException(explain(mux.stderr))
     }
 
-    private suspend fun run(command: List<String>, totalUs: Long, onProgress: (Float) -> Unit) = FfmpegPipe.running(command) { pipe ->
-            val reader = java.io.BufferedReader(java.io.InputStreamReader(object : java.io.InputStream() {
-                override fun read(): Int { val b = ByteArray(1); return if (pipe.read(b, 0, 1) <= 0) -1 else b[0].toInt() and 0xFF }
-                override fun read(b: ByteArray, off: Int, len: Int): Int = pipe.read(b, off, len)
-            }, Charsets.UTF_8))
-            while (true) {
-                val l = reader.readLine() ?: break
-                ensureActive()
-                if (l.length > 200) continue
-                if (l.startsWith("out_time_us=")) {
-                    val us = l.substringAfter('=').toLongOrNull() ?: continue
-                    if (totalUs > 0) onProgress((us.toFloat() / totalUs).coerceIn(0f, 0.999f))
-                }
-            }
-            val code = pipe.waitFor()
-            ensureActive()
-            if (code != 0) throw ExportException(explain(pipe.errorText))
-    }
 
     companion object {
         private val tested = HashMap<Triple<String, Int, Int>, Boolean>()
@@ -472,7 +446,7 @@ class VideoExporter(
                 ?.forEach { runCatching { if (it.isDirectory) it.deleteRecursively() else it.delete() } }
         }
 
-        fun explain(errors: String): String {
+        fun explain(errors: String, what: String = "video"): String {
             val last = errors.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.lastOrNull().orEmpty()
             val clean = last
                 .replace(Regex("""'[^']*'|"[^"]*"|file:\S*"""), "…")                 // quoted names, file: inputs
@@ -480,10 +454,49 @@ class VideoExporter(
                 .take(200)
             return when {
                 errors.contains("No space left", ignoreCase = true) -> "The disk is full."
-                errors.contains("Permission denied", ignoreCase = true) -> "The video could not be saved there (no permission)."
-                clean.isEmpty() -> "The video could not be made."
-                else -> "The video could not be made ($clean)."
+                errors.contains("Permission denied", ignoreCase = true) -> "The $what could not be saved there (no permission)."
+                clean.isEmpty() -> "The $what could not be made."
+                else -> "The $what could not be made ($clean)."
             }
         }
     }
+}
+
+/** Runs an FFmpeg command that has `-progress pipe:1`, reporting 0..1 of [totalUs]; stops FFmpeg when cancelled. */
+internal suspend fun runWithProgress(command: List<String>, totalUs: Long, what: String = "video", onProgress: (Float) -> Unit) = FfmpegPipe.running(command) { pipe ->
+        val reader = java.io.BufferedReader(java.io.InputStreamReader(object : java.io.InputStream() {
+            override fun read(): Int { val b = ByteArray(1); return if (pipe.read(b, 0, 1) <= 0) -1 else b[0].toInt() and 0xFF }
+            override fun read(b: ByteArray, off: Int, len: Int): Int = pipe.read(b, off, len)
+        }, Charsets.UTF_8))
+        while (true) {
+            val l = reader.readLine() ?: break
+            ensureActive()
+            if (l.length > 200) continue
+            if (l.startsWith("out_time_us=")) {
+                val us = l.substringAfter('=').toLongOrNull() ?: continue
+                if (totalUs > 0) onProgress((us.toFloat() / totalUs).coerceIn(0f, 0.999f))
+            }
+        }
+        val code = pipe.waitFor()
+        ensureActive()
+        if (code != 0) throw ExportException(VideoExporter.explain(pipe.errorText, what))
+}
+
+/** A hidden file next to [out] that the result is written to first (so a stop never leaves half a file). */
+internal fun partFileFor(out: File, extension: String): File =
+    File(out.absoluteFile.parentFile, ".${out.nameWithoutExtension}.part-${System.nanoTime()}.$extension")
+
+/** Moves the finished [part] over [out] (atomically where the disk allows). */
+internal suspend fun moveIntoPlace(part: File, out: File, failMessage: String) = withContext(Dispatchers.IO) {
+    if (!part.isFile || part.length() == 0L) throw ExportException(failMessage)
+    try {
+        Files.move(part.toPath(), out.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
+    } catch (e: AtomicMoveNotSupportedException) {
+        Files.move(part.toPath(), out.toPath(), StandardCopyOption.REPLACE_EXISTING)
+    }
+}
+
+/** Deletes a left-over part file; a stopped FFmpeg may hold it for a moment on Windows. */
+internal fun deletePart(part: File) {
+    repeat(20) { if (part.exists() && !part.delete()) Thread.sleep(100) }
 }
