@@ -184,4 +184,73 @@ class PhotoControllersTest {
         waitFor("error") { c.message != null && c.busy == null }
         assertTrue(onUi { c.layers.isEmpty() })
     }
+
+    @Test
+    fun removeBackgroundUndoAndSave() {
+        val src = File(dir, "ball.jpg").apply {
+            val surf = Surface.makeRasterN32Premul(400, 300)
+            surf.canvas.clear(0xFFE8E8E0.toInt())
+            surf.canvas.drawCircle(200f, 150f, 90f, org.jetbrains.skia.Paint().apply { color = 0xFFD03020.toInt(); isAntiAlias = true })
+            writeBytes(PhotoIo.encode(surf.makeImageSnapshot(), SaveOptions(PhotoFormat.Jpeg)))
+        }
+        val engine = app.editorcut.desktop.core.ai.AiEngine(app.editorcut.desktop.core.ai.ModelStore(File(dir, "models")))
+        val c = onUi { PhotoEditorController(scope, engine) }
+        onUi { c.open(src) }
+        waitFor("photo") { c.photo != null && c.busy == null }
+        waitFor("models checked") { app.editorcut.desktop.core.ai.AiModels.U2NETP.id in c.readyModels }
+        // Crop first: the AI works on the cropped picture and the crop is built in afterwards.
+        onUi { c.commit(c.edits.copy(crop = CropRect(0.1f, 0f, 0.9f, 1f))) }
+        onUi { c.removeBackground(app.editorcut.desktop.core.ai.AiModels.U2NETP) }
+        waitFor("AI done") { c.aiTask == null && c.edits.base != null }
+        assertEquals(320, onUi { c.outputSize!!.width })
+        assertTrue(onUi { c.edits.crop.isFull })
+        assertEquals(PhotoFormat.Png, onUi { c.saveOptions.format })
+        val out = File(dir, "cut.png")
+        onUi { c.save(out, c.saveOptions) }
+        waitFor("save") { c.busy == null && out.isFile }
+        val img = PhotoIo.read(out).image
+        val bmp = org.jetbrains.skia.Bitmap().apply { allocN32Pixels(img.width, img.height) }
+        img.readPixels(bmp)
+        assertEquals(320, img.width)
+        assertTrue((bmp.getColor(160, 150) ushr 24) > 200, "ball kept")
+        assertTrue((bmp.getColor(3, 3) ushr 24) < 60, "background gone")
+        // Undo brings back the crop and the original picture.
+        onUi { c.undo() }
+        assertNull(onUi { c.edits.base })
+        assertFalse(onUi { c.edits.crop.isFull })
+        engine.close()
+    }
+
+    @Test
+    fun aiCanBeStoppedAndRefusesHugeResults() {
+        val src = photoFile("big.png", 17000, 100, PhotoFormat.Png)
+        val engine = app.editorcut.desktop.core.ai.AiEngine(app.editorcut.desktop.core.ai.ModelStore(File(dir, "models")))
+        val c = onUi { PhotoEditorController(scope, engine) }
+        onUi { c.open(src) }
+        waitFor("photo") { c.photo != null && c.busy == null }
+        assertNull(onUi { c.upscaledSize(4) }, "68000 px wide is refused")
+        assertNotNull(onUi { c.upscaledSize(2) })
+        // Not downloaded: a clear message, nothing changes.
+        onUi { c.upscale(app.editorcut.desktop.core.ai.AiModels.byId("esrgan-fast")!!, 2) }
+        waitFor("message") { c.aiTask == null && c.message != null }
+        assertNull(onUi { c.edits.base })
+        engine.close()
+    }
+
+    @Test
+    fun onlyAFewAiPicturesAreKeptForUndo() {
+        val src = photoFile("small.png", 64, 48, PhotoFormat.Png)
+        val c = onUi { PhotoEditorController(scope) }
+        onUi { c.open(src) }
+        waitFor("photo") { c.photo != null && c.busy == null }
+        repeat(6) { i ->
+            val img = Surface.makeRasterN32Premul(64, 48).run { canvas.clear(0xFF000000.toInt() or i); makeImageSnapshot() }
+            onUi { c.commit(c.edits.withBase(app.editorcut.desktop.core.photo.LayerImage("AI $i", img))) }
+        }
+        var undos = 0
+        while (onUi { c.canUndo }) { onUi { c.undo() }; undos++ }
+        // 3 AI pictures stay reachable: the newest and two undo steps back; older steps are gone.
+        assertEquals(PhotoEditorController.MAX_AI_PICTURES - 1, undos)
+        assertNotNull(onUi { c.edits.base })
+    }
 }

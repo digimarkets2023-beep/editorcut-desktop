@@ -78,10 +78,20 @@ data class PhotoEdits(
     val look: String? = null,
     val lookStrength: Float = 1f,
     /** Text and picture layers on top, bottom first. Drawn last, so colour edits do not change them. */
-    val layers: List<Layer> = emptyList()
+    val layers: List<Layer> = emptyList(),
+    /**
+     * A picture made by an AI tool (background removed, upscaled) that replaces the original. The
+     * shape edits before it were built into it, so it is drawn with the edits that follow.
+     */
+    val base: LayerImage? = null
 ) {
     val isIdentity: Boolean
-        get() = isGeometryIdentity && isColorIdentity && layers.isEmpty()
+        get() = isGeometryIdentity && isColorIdentity && layers.isEmpty() && base == null
+
+    /** These edits with [newBase] as the picture: shape edits reset (they are inside [newBase]). */
+    fun withBase(newBase: LayerImage) = copy(
+        quarterTurns = 0, flipH = false, flipV = false, straighten = 0f, crop = CropRect(), resize = null, base = newBase
+    )
 
     val isGeometryIdentity: Boolean
         get() = quarterTurns % 4 == 0 && !flipH && !flipV && straighten == 0f && crop.isFull && resize == null
@@ -238,4 +248,10 @@ class History<T>(initial: T, private val limit: Int = 200) {
     fun reset(value: T) {
         past.clear(); future.clear(); current = value
     }
+
+    /** Every kept step: oldest undo step first, then the current one, then the redo steps. */
+    fun values(): List<T> = past + current + future.reversed()
+
+    /** Forgets the oldest undo step; false if there is none. */
+    fun dropOldest(): Boolean = past.removeFirstOrNull() != null
 }

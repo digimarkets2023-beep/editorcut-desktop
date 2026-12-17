@@ -17,6 +17,13 @@ import app.editorcut.desktop.core.photo.PhotoRenderer
 import app.editorcut.desktop.core.photo.ColorPipeline
 import app.editorcut.desktop.core.photo.Looks
 import app.editorcut.desktop.core.photo.Resize
+import app.editorcut.desktop.core.photo.LayerImage
+import app.editorcut.desktop.core.ai.AiCancelledException
+import app.editorcut.desktop.core.ai.AiEngine
+import app.editorcut.desktop.core.ai.AiException
+import app.editorcut.desktop.core.ai.AiModel
+import app.editorcut.desktop.core.ai.AiModels
+import app.editorcut.desktop.core.ai.AiTask
 import app.editorcut.desktop.core.photo.ImageLayer
 import app.editorcut.desktop.core.photo.Layer
 import app.editorcut.desktop.core.photo.LayerFonts
@@ -36,7 +43,11 @@ import java.io.File
  * State of the photo editor. All heavy work (open, preview, save) runs off the UI thread;
  * the newest preview request always wins.
  */
-class PhotoEditorController(private val scope: CoroutineScope) {
+class PhotoEditorController(
+    private val scope: CoroutineScope,
+    /** On-device AI (null in tests that do not need it). */
+    val ai: AiEngine? = null
+) {
     var file by mutableStateOf<File?>(null)
         private set
     var photo by mutableStateOf<Photo?>(null)
@@ -106,6 +117,7 @@ class PhotoEditorController(private val scope: CoroutineScope) {
     private var nextLayerId = 1L
 
     init {
+        refreshModels()
         scope.launch(Dispatchers.Default) {
             requests.collectLatest { r ->
                 if (r == null) return@collectLatest
@@ -202,9 +214,10 @@ class PhotoEditorController(private val scope: CoroutineScope) {
         dropColoured()
         val old = shaped
         val source = shapedKey?.first?.image
+        val base = shapedKey?.second?.base?.image
         shaped = null
         shapedKey = null
-        if (old != null && old !== source) old.close()
+        if (old != null && old !== source && old !== base) old.close()
     }
 
     private fun requestPreview() {
@@ -246,6 +259,7 @@ class PhotoEditorController(private val scope: CoroutineScope) {
 
     fun open(target: File) {
         openJob?.cancel()
+        aiCancel.set(true)
         openJob = scope.launch {
             busy = "Opening ${target.name}..."
             message = null
@@ -274,7 +288,9 @@ class PhotoEditorController(private val scope: CoroutineScope) {
         preview = if (renderNow) PhotoRenderer.render(p.image, PhotoEdits(), maxSide = PREVIEW_SIDE).toComposeImageBitmap() else null
         lookThumbs = emptyMap()
         histogram = null
+        aiCancel.set(true) // an AI job for the previous photo is no longer needed
         history.reset(PhotoEdits())
+        limitAiPictures()
         edits = PhotoEdits()
         savedEdits = edits
         savedFile = null
@@ -300,8 +316,26 @@ class PhotoEditorController(private val scope: CoroutineScope) {
         if (photo == null) return
         edits = value
         history.push(value)
+        limitAiPictures()
         syncHistory()
         requestPreview()
+    }
+
+    private var aiPictures = 0
+
+    /**
+     * AI results are full-size pictures kept for undo. At most [MAX_AI_PICTURES] are kept (the oldest
+     * undo steps go first); dropped ones are freed by the garbage collector, which is nudged because
+     * it cannot see how big these pictures are.
+     */
+    private fun limitAiPictures() {
+        fun count() = history.values().mapNotNull { it.base?.image }.let { list ->
+            java.util.Collections.newSetFromMap(java.util.IdentityHashMap<Any, Boolean>()).apply { addAll(list) }.size
+        }
+        var n = count()
+        while (n > MAX_AI_PICTURES && history.dropOldest()) n = count()
+        if (n < aiPictures) scope.launch(Dispatchers.Default) { System.gc() }
+        aiPictures = n
     }
 
     fun undo() { history.undo()?.let { compare = false; edits = it; dropMissingSelection(); syncHistory(); requestPreview() } }
@@ -314,6 +348,158 @@ class PhotoEditorController(private val scope: CoroutineScope) {
         if (cropMode) commit()
         cropMode = !cropMode
         requestPreview()
+    }
+
+    // ---- AI ----
+
+    /** A running AI task: what it is and how far (0..1, null = unknown). */
+    data class AiProgress(val label: String, val progress: Float?)
+
+    var aiTask by mutableStateOf<AiProgress?>(null)
+        private set
+
+    /** Models that can be used now (built in, or downloaded and checked), by id. */
+    var readyModels by mutableStateOf<Set<String>>(emptySet())
+        private set
+
+    /** Downloads in progress: model id to 0..1. */
+    var downloads by mutableStateOf<Map<String, Float>>(emptyMap())
+        private set
+
+    private val aiCancel = java.util.concurrent.atomic.AtomicBoolean(false)
+    private val downloadCancel = java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.atomic.AtomicBoolean>()
+
+    /** Checks which models are on disk (hashing happens off the screen thread). */
+    fun refreshModels() {
+        val engine = ai ?: return
+        scope.launch {
+            val ready = withContext(Dispatchers.IO) { AiModels.all.filter { runCatching { engine.store.isReady(it) }.getOrDefault(false) }.map { it.id }.toSet() }
+            readyModels = ready
+        }
+    }
+
+    fun downloadModel(m: AiModel) {
+        val engine = ai ?: return
+        if (m.id in downloads) return
+        val flag = java.util.concurrent.atomic.AtomicBoolean(false)
+        downloadCancel[m.id] = flag
+        downloads = downloads + (m.id to 0f)
+        scope.launch {
+            try {
+                var shown = 0f
+                withContext(Dispatchers.IO) {
+                    engine.store.download(m, progress = { p ->
+                        if (p - shown >= 0.01f || p >= 1f) {
+                            shown = p
+                            scope.launch { if (m.id in downloads) downloads = downloads + (m.id to p) }
+                        }
+                    }, isCancelled = { flag.get() })
+                }
+                message = "${m.title} is ready."
+            } catch (e: AiCancelledException) {
+                message = "Download stopped."
+            } catch (e: AiException) {
+                message = e.message
+            } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                message = "Could not download ${m.title}."
+            } finally {
+                downloads = downloads - m.id
+                downloadCancel.remove(m.id)
+                refreshModels()
+            }
+        }
+    }
+
+    fun cancelDownload(m: AiModel) { downloadCancel[m.id]?.set(true) }
+
+    fun deleteModel(m: AiModel) {
+        val engine = ai ?: return
+        scope.launch {
+            if (aiTask != null) { message = "Wait for the AI tool to finish first."; return@launch }
+            val ok = withContext(Dispatchers.IO) { engine.unload(m); engine.store.delete(m) }
+            if (!ok) message = "Could not delete ${m.title}. Close other programs using it and try again."
+            refreshModels()
+        }
+    }
+
+    fun cancelAi() = aiCancel.set(true)
+
+    private var aiJob = 0
+
+    /** Removes the background of the picture as it looks now (shape edits are built in). */
+    fun removeBackground(m: AiModel) = runAi("Removing the background", m) { engine, img, progress, cancelled ->
+        progress(null)
+        engine.removeBackground(img, m, cancelled)
+    }
+
+    /** Makes the picture [times] times bigger. */
+    fun upscale(m: AiModel, times: Int) = runAi("Making the photo $times× bigger", m) { engine, img, progress, cancelled ->
+        engine.upscale(img, m, times, progress = { p -> progress(p) }, isCancelled = cancelled)
+    }
+
+    /** Size after upscaling the current picture, or null if it would be too big. */
+    fun upscaledSize(times: Int): PhotoGeometry.Size? {
+        val out = outputSize ?: return null
+        return ai?.upscaledSize(out.width, out.height, times)?.let { (w, h) -> PhotoGeometry.Size(w, h) }
+    }
+
+    private fun runAi(
+        label: String, m: AiModel,
+        work: (AiEngine, org.jetbrains.skia.Image, (Float?) -> Unit, () -> Boolean) -> org.jetbrains.skia.Image
+    ) {
+        val engine = ai ?: return
+        val p = photo ?: return
+        if (aiTask != null) return
+        if (cropMode) toggleCrop()
+        val start = edits
+        aiCancel.set(false)
+        val job = ++aiJob
+        aiTask = AiProgress(label, null)
+        var shown = -1f
+        scope.launch {
+            try {
+                val result = withContext(Dispatchers.Default) {
+                    // The picture as shaped now (crop, turns, size); colour and layers stay as edits on top.
+                    val shaped = PhotoRenderer.render(p.image, start.geometryOnly())
+                    try {
+                        work(engine, shaped, { f ->
+                            // Only real changes, and only for this job (a late update must not reach the next one).
+                            if (f == null || f - shown >= 0.01f || f >= 1f) {
+                                if (f != null) shown = f
+                                scope.launch { if (aiJob == job) aiTask = aiTask?.copy(progress = f) }
+                            }
+                        }, { aiCancel.get() })
+                    } finally {
+                        if (shaped !== p.image) shaped.close()
+                    }
+                }
+                if (photo !== p) { result.close(); return@launch }
+                if (edits != start) {
+                    result.close()
+                    message = "The photo was changed while the AI tool was working, so nothing was applied. Try again."
+                    return@launch
+                }
+                commit(start.withBase(LayerImage(m.title, result)))
+                if (m.task == AiTask.RemoveBackground && !saveOptions.format.alpha) {
+                    saveOptions = saveOptions.copy(format = PhotoFormat.Png)
+                    message = "Background removed. Save as PNG or WebP to keep it transparent."
+                } else {
+                    message = "Done."
+                }
+            } catch (e: AiCancelledException) {
+                message = "Stopped."
+            } catch (e: AiException) {
+                message = e.message
+            } catch (e: OutOfMemoryError) {
+                message = "Not enough memory for this. Try a smaller photo."
+            } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                message = "The AI tool failed: ${e.message ?: e.javaClass.simpleName}"
+            } finally {
+                aiTask = null
+            }
+        }
     }
 
     fun resetAll() {
@@ -432,11 +618,15 @@ class PhotoEditorController(private val scope: CoroutineScope) {
     }
 
     val outputSize: PhotoGeometry.Size?
-        get() = photo?.let { PhotoGeometry.outputSize(it.width, it.height, edits) }
+        get() = photo?.let { PhotoGeometry.outputSize(sourceWidth(it), sourceHeight(it), edits) }
 
     /** Frame (rotated picture) size, used by the crop box maths. */
     val frameSize: PhotoGeometry.Size?
-        get() = photo?.let { PhotoGeometry.frameSize(it.width, it.height, edits) }
+        get() = photo?.let { PhotoGeometry.frameSize(sourceWidth(it), sourceHeight(it), edits) }
+
+    // An AI result replaces the original picture (and may be bigger).
+    private fun sourceWidth(p: Photo) = edits.base?.image?.width ?: p.width
+    private fun sourceHeight(p: Photo) = edits.base?.image?.height ?: p.height
 
     fun suggestedSaveFile(format: PhotoFormat): File {
         val src = savedFile ?: file ?: File(System.getProperty("user.home"), "photo")
@@ -472,6 +662,8 @@ class PhotoEditorController(private val scope: CoroutineScope) {
     }
 
     companion object {
+        /** AI result pictures kept for undo (each can be hundreds of MB). */
+        const val MAX_AI_PICTURES = 3
         /** Longest side of the on-screen preview. */
         const val PREVIEW_SIDE = 2048
         /** Longest side of the filter thumbnails. */
@@ -479,4 +671,4 @@ class PhotoEditorController(private val scope: CoroutineScope) {
     }
 }
 
-enum class PanelTab(val label: String) { Crop("Crop"), Adjust("Adjust"), Curves("Curves"), Filters("Filters"), Layers("Layers") }
+enum class PanelTab(val label: String) { Crop("Crop"), Adjust("Adjust"), Curves("Curves"), Filters("Filters"), Layers("Layers"), Ai("AI") }

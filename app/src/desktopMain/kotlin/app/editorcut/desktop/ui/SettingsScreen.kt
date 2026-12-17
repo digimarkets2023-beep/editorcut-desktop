@@ -56,11 +56,16 @@ private val openSourceParts = listOf(
     "FFmpeg - LGPL-2.1 or later, with libvpx, Opus, dav1d (BSD), LAME (LGPL), zlib",
     "Inter font - SIL Open Font License 1.1",
     "OpenH264 (only if you download it) - Cisco binary licence (BSD), see legal/OpenH264-BINARY_LICENSE.txt",
+    "ONNX Runtime - MIT (with its third-party notices, see legal folder)",
+    "AI models: U²-Net / U²-Netp (Apache-2.0), MODNet (Apache-2.0), Real-ESRGAN (BSD-3-Clause)",
     "Java runtime - GPLv2 with Classpath Exception"
 )
 
 @Composable
-fun SettingsScreen(settings: AppSettings, onSettingsChange: (AppSettings) -> Unit, engine: EngineUi = EngineUi()) {
+fun SettingsScreen(
+    settings: AppSettings, onSettingsChange: (AppSettings) -> Unit, engine: EngineUi = EngineUi(),
+    photo: app.editorcut.desktop.photo.PhotoEditorController? = null
+) {
     Column(
         Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(40.dp).widthIn(max = 720.dp)
     ) {
@@ -84,6 +89,11 @@ fun SettingsScreen(settings: AppSettings, onSettingsChange: (AppSettings) -> Uni
 
         Spacer(Modifier.height(16.dp))
         Section("Video engine") { VideoEngine(engine) }
+
+        if (photo?.ai != null) {
+            Spacer(Modifier.height(16.dp))
+            Section("AI models") { AiModelsSettings(photo) }
+        }
 
         Spacer(Modifier.height(16.dp))
         Section("About") {
@@ -160,6 +170,26 @@ private fun VideoEngine(engine: EngineUi) {
         is OpenH264State.Failed -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Body(s.message)
             Button(onClick = engine.onDownloadOpenH264) { Text("Try again") }
+        }
+    }
+}
+
+@Composable
+private fun AiModelsSettings(c: app.editorcut.desktop.photo.PhotoEditorController) {
+    Body("AI tools run on this computer; photos are never uploaded. Extra models are downloaded only when you ask, from Hugging Face, and checked (SHA-256) before use.")
+    Spacer(Modifier.height(8.dp))
+    app.editorcut.desktop.core.ai.AiModels.all.forEach { m ->
+        androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("${m.title} - ${if (m.task == app.editorcut.desktop.core.ai.AiTask.Upscale) "upscale" else "remove background"}", style = MaterialTheme.typography.bodyMedium)
+                Text("${app.editorcut.desktop.core.ai.ModelStore.mb(m.size)} - ${m.licence} - ${m.credit}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            when {
+                m.bundled -> Text("Built in", style = MaterialTheme.typography.labelLarge)
+                m.id in c.downloads -> Text("${((c.downloads[m.id] ?: 0f) * 100).toInt()}%", style = MaterialTheme.typography.labelLarge)
+                m.id in c.readyModels -> androidx.compose.material3.TextButton(onClick = { c.deleteModel(m) }, enabled = c.aiTask == null) { Text("Delete") }
+                else -> androidx.compose.material3.TextButton(onClick = { c.downloadModel(m) }) { Text("Download") }
+            }
         }
     }
 }

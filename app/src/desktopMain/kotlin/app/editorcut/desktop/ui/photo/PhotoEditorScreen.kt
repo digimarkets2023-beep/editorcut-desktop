@@ -97,6 +97,7 @@ fun PhotoEditorScreen(
             ) {
                 if (controller.photo == null) EmptyState(onOpen) else Picture(controller)
                 controller.busy?.let { Busy(it) }
+                AiBusyOverlay(controller)
             }
             StatusBar(controller)
         }
@@ -212,6 +213,8 @@ private fun Picture(c: PhotoEditorController) {
         val imageRect = Rect(origin, Size(w, h))
         val description = "Photo preview" + if (c.cropMode) ", crop box shown" else ""
         Canvas(Modifier.fillMaxSize().semantics { contentDescription = description }) {
+            // Squares behind the picture show where it is see-through (e.g. after removing the background).
+            checkerboard(imageRect, Color(0xFFF2F2F2), Color(0xFFD6D6D6), 10f)
             drawImage(
                 bmp,
                 srcOffset = IntOffset.Zero, srcSize = IntSize(bmp.width, bmp.height),
@@ -313,6 +316,7 @@ private fun ToolPanel(c: PhotoEditorController, modifier: Modifier, onAddImage: 
                 PanelTab.Curves -> CurvesPanel(c)
                 PanelTab.Filters -> FiltersPanel(c)
                 PanelTab.Layers -> LayersPanel(c, onAddImage)
+                PanelTab.Ai -> AiPanel(c)
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             TextButton(onClick = c::resetAll, enabled = !c.edits.isIdentity) { Text("Undo all edits") }

@@ -124,7 +124,7 @@ fun AppShell(
                             onChooseOutput = actions.chooseConvertOutput, onOpenFolder = actions.openFolder, dropTarget = convertDrop
                         )
                         Destination.Projects -> ProjectsScreen()
-                        Destination.Settings -> SettingsScreen(settings, onSettingsChange, engine)
+                        Destination.Settings -> SettingsScreen(settings, onSettingsChange, engine, photo)
                     }
                 }
             }

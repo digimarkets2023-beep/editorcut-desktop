@@ -355,17 +355,28 @@ object PhotoRenderer {
         source: Image, edits: PhotoEdits, maxSide: Int? = null, ignoreCrop: Boolean = false,
         ignoreColor: Boolean = false, skipVignette: Boolean = false, ignoreLayers: Boolean = false
     ): Image {
-        val coloured = renderShapeAndColour(source, edits, maxSide, ignoreCrop, ignoreColor, skipVignette)
-        if (ignoreLayers || edits.layers.isEmpty()) return coloured
-        val out = try {
-            Layers.drawOn(coloured, edits.layers)
-        } catch (e: Throwable) {
-            if (coloured !== source) coloured.close()
-            throw e
+        // An AI result replaces the original picture. It belongs to the undo history, so it is never
+        // handed out (callers may close what they get) and never closed here.
+        val base = edits.base?.image
+        val src = base ?: source
+        val coloured = renderShapeAndColour(src, edits, maxSide, ignoreCrop, ignoreColor, skipVignette)
+        val out = if (ignoreLayers || edits.layers.isEmpty()) coloured else {
+            val drawn = try {
+                Layers.drawOn(coloured, edits.layers)
+            } catch (e: Throwable) {
+                if (coloured !== src) coloured.close()
+                throw e
+            }
+            // drawOn returns its input when no layer is visible: then that picture is the result.
+            if (drawn !== coloured && coloured !== src) coloured.close()
+            drawn
         }
-        // drawOn returns its input when no layer is visible: then that picture is the result.
-        if (out !== coloured && coloured !== source) coloured.close()
-        return out
+        return if (base != null && out === base) copyOf(base) else out
+    }
+
+    private fun copyOf(image: Image): Image {
+        val surface = Surface.makeRaster(ImageInfo(image.width, image.height, ColorType.N32, ColorAlphaType.PREMUL, image.colorSpace ?: ColorSpace.sRGB))
+        return surface.use { s -> s.canvas.clear(0); s.canvas.drawImage(image, 0f, 0f); s.makeImageSnapshot() }
     }
 
     private fun renderShapeAndColour(

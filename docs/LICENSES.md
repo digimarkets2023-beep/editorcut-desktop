@@ -77,7 +77,23 @@ the installed app's `ffmpeg/licenses` folder; exact sources are published with e
 |---|---|---|---|
 | Cisco OpenH264 2.7.0 binary | `https://ciscobinary.openh264.org/` | Cisco binary licence (BSD-2-Clause code; Cisco pays the H.264 patent fees for its own binaries) | SHA-256 of the download and of the library, pinned in `OpenH264Release`. Cisco's full licence text ships in `legal/OpenH264-BINARY_LICENSE.txt` |
 
-## AI models
+## AI (stage 6)
 
-None yet. ONNX Runtime and models arrive in stage 6.
+| Component | Version / file | Licence | Notes |
+|---|---|---|---|
+| ONNX Runtime (Java, CPU) `com.microsoft.onnxruntime:onnxruntime` | 1.32.0 | MIT | Jar has natives for Windows, Linux, macOS. `legal/OnnxRuntime-LICENSE.txt` and `legal/OnnxRuntime-ThirdPartyNotices.txt` (from the v1.32.0 tag) |
+| U²-Netp `u2netp.onnx` (4.6 MB) | **bundled**; fetched at build time, SHA-256 pinned in `core/ai/build.gradle.kts` | Apache-2.0 (xuebinqin/U-2-Net) | `legal/U-2-Net-Apache-2.0.txt` |
+| U²-Net `u2net.onnx` (176 MB) | downloaded on request | Apache-2.0 | same |
+| MODNet `modnet_portrait_matting.onnx` (26 MB) | downloaded on request | Apache-2.0 (ZHKKKe/MODNet) | `legal/MODNet-Apache-2.0.txt` |
+| Real-ESRGAN: `RealESRGAN-x4v3.ort`, `RealESRGAN_x4plus.ort`, `RealESRGAN_x2plus.ort`, `RealESRGAN_x4plus_anime_6B.ort` | downloaded on request | BSD-3-Clause (xinntao/Real-ESRGAN) | `legal/Real-ESRGAN-BSD-3-Clause.txt` |
+
+The model files are ONNX / ORT conversions (a modified form) of the original weights, published in
+`https://huggingface.co/T8RIN/imagetoolbox-models` (pinned to commit `5dbccff1`). That collection
+declares no licence of its own; a format conversion adds no rights, so the original authors'
+licences above apply. EditorCut downloads its own identical copies first (GitHub release
+`digimarkets2023-beep/editorcut` `models-v1`, same SHA-256), then that collection. The licences were
+checked in the Android app's `docs/AI_MODEL_LICENCES.md`. The Real-ESRGAN `.ort` files were matched
+to the official models by name, type and size; every official Real-ESRGAN weight is BSD-3-Clause. Every file is checked
+by SHA-256 and exact size before it is used; a file that does not match is deleted. Pins live in
+`core/ai/.../AiModels.kt`.
 Planned list and rejected items: [PLAN.md, section 1.3](PLAN.md#13-libraries-and-licences).

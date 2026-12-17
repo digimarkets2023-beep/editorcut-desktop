@@ -168,11 +168,58 @@
     - Licence audit: compliant, no new libraries. LICENSES.md now notes the new icons and that
       system fonts are only drawn into the user's picture, never shipped.
 
+- **Stage 6 — On-device AI: remove background and upscale** (2026-12-17)
+  - New module `core:ai` with ONNX Runtime 1.32.0 (MIT, runs on the processor; Windows, Linux, macOS).
+  - New AI tab in the photo editor:
+    - Remove background: "Standard" (U²-Netp, built into the app), "People" (MODNet, 26 MB) and
+      "Best quality" (U²-Net, 176 MB). The two extra models are downloaded only when asked.
+    - Upscale 2× or 4×: "Fast", "Best ×4", "Best ×2", "Drawings" (Real-ESRGAN, 3–35 MB each, downloaded
+      on request). Works in 128-pixel tiles with an overlap, so big photos need little memory and show
+      no seams. A result over 16384 px or 120 MP is refused with a clear message.
+    - A progress window with Stop; the photo cannot be changed while a tool works.
+  - The AI works on the photo as cropped/turned/resized now; afterwards that picture replaces the
+    original, colour edits and layers stay on top, and Undo goes back. After removing a background
+    the save format switches to PNG if needed; see-through parts are shown as grey squares.
+  - Settings has an "AI models" list: what is built in or downloaded, sizes, licences, download and
+    delete.
+  - Downloads: HTTPS only (every redirect checked), first from EditorCut's own GitHub release and
+    then from the Hugging Face collection fixed to one version; exact size and SHA-256 must match the
+    pins (the same as the Android app), checked while downloading and again every time a model is
+    loaded. Stopped, broken or stuck downloads leave nothing behind. The built-in model is fetched and
+    checked at build time and never committed.
+  - ONNX Runtime's usage reporting to Microsoft (on by default in its official builds) is switched
+    off before it starts (`ORT_DISABLE_TELEMETRY=1` plus the API switch); a test checks it.
+  - Tests: 98 in the whole project (new: pins and addresses, safe downloads, HTTPS only, a hanging
+    connection, background removal with the built-in model, size limits, telemetry off, the editor
+    flow with crop + undo + PNG save, the undo picture limit; with `-Dmodels.dir` also every real
+    model: sizes, colours, no tile seams, cancel, transparency, MODNet). Screenshots of the AI tab and
+    the AI models settings.
+  - End-of-stage reviews (2026-12-17):
+    - Licence audit: all model weights are commercial-friendly (U²-Net and MODNet Apache-2.0,
+      Real-ESRGAN BSD-3-Clause), ONNX Runtime MIT with no GPL parts. One must-fix, fixed: ONNX
+      Runtime telemetry (above). Docs now say the converted files come from a collection with no
+      licence of its own, so the original authors' licences apply.
+    - Security review (0 high, 4 medium, 9 low), fixed: a model file is read once and checked on
+      exactly those bytes before loading; Stop and a 45-second watchdog end stuck downloads; at most
+      3 AI pictures are kept for undo; a second address for every model and a fixed Hugging Face
+      version; model output shapes fully checked; a model is not deleted while a tool runs (and only
+      that model is unloaded); late progress cannot reach the next task; opening another photo
+      stops a running tool; clean-up keeps downloads of another app window; moving the finished file
+      is retried on Windows; upscaling keeps the photo's colour space; the build fetch has a
+      timeout, a size check, a second address and cleans up.
+
 ## Next
 
-- **Stage 6** — AI: ONNX Runtime, model download + SHA-256, remove background, upscale.
+- **Stage 7** — Video: timeline model, trim/split/join, preview player with sound.
 
 ## Known issues / open items
+
+- ONNX Runtime unpacks its native library into the temp folder at each start, and the jar carries
+  the libraries for every OS (about 55 MB). Shipping only this OS's library next to the app (with
+  `onnxruntime.native.path`) is done with the installer work in stage 11.
+- Only the 3 newest AI results stay reachable by Undo (each can be hundreds of MB).
+- The Real-ESRGAN `.ort` files were matched to the official models by name, type and size, not by
+  content (all official Real-ESRGAN weights are BSD-3-Clause).
 
 - Undo history keeps the pixels of deleted picture layers until the photo is closed (up to 200
   steps); the 120-megapixel budget only counts layers currently on the photo.

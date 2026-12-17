@@ -13,6 +13,9 @@ import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import app.editorcut.desktop.core.designsystem.EditorCutTheme
 import app.editorcut.desktop.settings.AppDirs
+import app.editorcut.desktop.core.ai.AiEngine
+import app.editorcut.desktop.core.ai.ModelStore
+import java.io.File
 import app.editorcut.desktop.settings.SettingsStore
 import app.editorcut.desktop.media.MediaEngine
 import app.editorcut.desktop.ui.AppShell
@@ -68,7 +71,8 @@ fun main(args: Array<String>) {
         val ffmpegStatus by engine.ffmpeg.collectAsState()
         val openH264 by engine.openH264.collectAsState()
         val nav = remember { mutableStateOf(Destination.Home) }
-        val photo = remember { PhotoEditorController(scope) }
+        val ai = remember { AiEngine(ModelStore(File(AppDirs.dataDir(), "models")).also { runCatching { it.cleanUp() } }) }
+        val photo = remember { PhotoEditorController(scope, ai) }
         val convert = remember { ConvertController(scope) }
         var confirmExit by remember { mutableStateOf(false) }
         val windowState = rememberWindowState(

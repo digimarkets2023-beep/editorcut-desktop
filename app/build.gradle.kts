@@ -33,6 +33,7 @@ kotlin {
                 implementation(project(":core:designsystem"))
                 implementation(project(":core:media"))
                 implementation(project(":core:photo"))
+                implementation(project(":core:ai"))
                 // Contains Skia binaries for every desktop OS; packaging keeps only the target OS.
                 implementation(libs.compose.ui)
                 implementation(libs.compose.foundation)

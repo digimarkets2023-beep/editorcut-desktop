@@ -201,4 +201,42 @@ class ScreenRenderTest {
             }
         }
     }
+
+    @Test
+    fun aiPanel() {
+        val engine = app.editorcut.desktop.core.ai.AiEngine(app.editorcut.desktop.core.ai.ModelStore(java.nio.file.Files.createTempDirectory("ec-m").toFile()))
+        for (mode in listOf(ThemeMode.Dark, ThemeMode.Light)) {
+            render("photo-ai-${mode.code}") {
+                EditorCutTheme(mode) {
+                    val scope = androidx.compose.runtime.rememberCoroutineScope()
+                    val photo = androidx.compose.runtime.remember {
+                        PhotoEditorController(scope, engine).apply {
+                            val p = samplePhoto()
+                            show(File("sunset.jpg"), p, renderNow = true)
+                            // Show a cut-out: the sky made see-through, as after removing the background.
+                            val cut = org.jetbrains.skia.Surface.makeRasterN32Premul(p.image.width, p.image.height).run {
+                                canvas.clear(0)
+                                canvas.save(); canvas.clipRect(org.jetbrains.skia.Rect(0f, 560f, p.image.width.toFloat(), p.image.height.toFloat()))
+                                canvas.drawImage(p.image, 0f, 0f); canvas.restore()
+                                makeImageSnapshot()
+                            }
+                            commit(edits.withBase(app.editorcut.desktop.core.photo.LayerImage("Standard", cut)))
+                            panel = PanelTab.Ai
+                            renderAllNow()
+                        }
+                    }
+                    AppShell(AppSettings(themeMode = mode), onSettingsChange = {},
+                        nav = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(Destination.Photo) },
+                        photo = photo)
+                }
+            }
+        }
+        render("settings-ai-dark") {
+            EditorCutTheme(ThemeMode.Dark) {
+                val scope = androidx.compose.runtime.rememberCoroutineScope()
+                val photo = androidx.compose.runtime.remember { PhotoEditorController(scope, engine) }
+                SettingsScreen(AppSettings(themeMode = ThemeMode.Dark), onSettingsChange = {}, photo = photo)
+            }
+        }
+    }
 }

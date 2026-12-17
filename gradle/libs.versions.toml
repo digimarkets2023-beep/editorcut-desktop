@@ -9,6 +9,7 @@ material-icons = "1.7.3"
 serialization = "1.13.0"
 jna = "5.19.1"
 commons-compress = "1.28.0"
+onnxruntime = "1.32.0"
 
 [libraries]
 kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines" }
@@ -22,6 +23,7 @@ compose-material-icons-core = { module = "org.jetbrains.compose.material:materia
 
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
 jna = { module = "net.java.dev.jna:jna", version.ref = "jna" }
+onnxruntime = { module = "com.microsoft.onnxruntime:onnxruntime", version.ref = "onnxruntime" }
 commons-compress = { module = "org.apache.commons:commons-compress", version.ref = "commons-compress" }
 
 [plugins]

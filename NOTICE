@@ -77,3 +77,23 @@ Unicode-3.0-ICU.txt.
 
 Material Icons path data (in app/.../ui/EcIcons.kt)
 Copyright Google LLC. Apache License 2.0 (https://github.com/google/material-design-icons).
+
+----------------------------------------------------------------------
+On-device AI
+----------------------------------------------------------------------
+
+ONNX Runtime: Copyright (c) Microsoft Corporation. MIT License
+(legal/OnnxRuntime-LICENSE.txt). Its third-party notices:
+legal/OnnxRuntime-ThirdPartyNotices.txt.
+
+AI model weights (run on this computer only):
+- U²-Netp (built in) and U²-Net (downloaded on request): Xuebin Qin, Zichen Zhang,
+  Chenyang Huang, Masood Dehghan, Osmar R. Zaiane, Martin Jagersand,
+  https://github.com/xuebinqin/U-2-Net - Apache License 2.0 (legal/U-2-Net-Apache-2.0.txt).
+- MODNet (downloaded on request): Zhanghan Ke et al., https://github.com/ZHKKKe/MODNet -
+  Apache License 2.0 (legal/MODNet-Apache-2.0.txt).
+- Real-ESRGAN models (downloaded on request): Copyright (c) 2021, Xintao Wang,
+  https://github.com/xinntao/Real-ESRGAN - BSD 3-Clause License (legal/Real-ESRGAN-BSD-3-Clause.txt).
+The model files are ONNX / ORT conversions (modified form) of those weights, as published at
+https://huggingface.co/T8RIN/imagetoolbox-models (the same files, pinned by SHA-256, as the
+EditorCut Android app). The original authors' licences above apply to them.
