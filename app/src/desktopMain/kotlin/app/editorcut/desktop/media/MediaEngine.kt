@@ -51,6 +51,7 @@ class MediaEngine(
                 .getOrElse { FfmpegStatus.Rejected(it.message ?: "FFmpeg check failed") }
         }
         scope.launch(Dispatchers.IO) { refreshOpenH264() }
+        scope.launch(Dispatchers.IO) { runCatching { app.editorcut.desktop.core.video.VideoExporter.cleanLeftovers() } }
     }
 
     private fun refreshOpenH264() {
@@ -61,6 +62,13 @@ class MediaEngine(
             runCatching { inst.installed() }.getOrNull() != null -> OpenH264State.Installed(rel.version)
             else -> OpenH264State.NotInstalled
         }
+    }
+
+    /** The installed, verified OpenH264 library (checked again each time), or null. */
+    fun openH264Library(): app.editorcut.desktop.core.video.OpenH264Library? {
+        val rel = release ?: return null
+        val file = runCatching { installer?.installed() }.getOrNull() ?: return null
+        return app.editorcut.desktop.core.video.OpenH264Library(file, rel)
     }
 
     fun downloadOpenH264() {

@@ -33,6 +33,45 @@ object FileDialogs {
         return d.files.orEmpty().toList()
     }
 
+    /** Sound files, plus videos (their sound is used). */
+    val audioExtensions = setOf("mp3", "m4a", "aac", "wav", "flac", "ogg", "oga", "opus", "wma", "aif", "aiff", "mka", "ac3", "amr") + videoExtensions
+
+    fun openAudio(parent: Frame?, startDir: File? = null): List<File> {
+        val d = FileDialog(parent, "Add music or sound", FileDialog.LOAD)
+        d.isMultipleMode = true
+        startDir?.takeIf { it.isDirectory }?.let { d.directory = it.absolutePath }
+        d.setFilenameFilter { _, name -> name.substringAfterLast('.', "").lowercase() in audioExtensions }
+        if (isWindows) d.file = audioExtensions.joinToString(";") { "*.$it" }
+        d.isVisible = true
+        return d.files.orEmpty().toList()
+    }
+
+    /** Where to save a video; the extension is set to [extension]. Null if cancelled. */
+    private val isWindowsOrMac = System.getProperty("os.name").lowercase().let { it.startsWith("windows") || it.startsWith("mac") }
+
+    fun saveVideo(parent: Frame?, suggested: File, extension: String): File? {
+        val d = FileDialog(parent, "Export video", FileDialog.SAVE)
+        d.directory = suggested.parentFile?.absolutePath
+        d.file = suggested.name
+        d.isVisible = true
+        val name = d.file ?: return null
+        val dir = d.directory ?: return null
+        val chosen = File(dir, name)
+        val ext = chosen.name.substringAfterLast('.', "").lowercase()
+        val final = if (ext == extension) chosen
+        else File(chosen.parentFile, (if (ext in videoExtensions) chosen.name.substringBeforeLast('.') else chosen.name.removeSuffix(".")) + ".$extension")
+        // Windows and macOS dialogs ask about replacing the name they show; Linux ones may not.
+        val dialogAsked = final == chosen && isWindowsOrMac
+        if (final.exists() && !dialogAsked) {
+            val answer = JOptionPane.showConfirmDialog(
+                parent, "\"${final.name}\" already exists. Replace it?", "Replace file?",
+                JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE
+            )
+            if (answer != JOptionPane.YES_OPTION) return null
+        }
+        return final
+    }
+
     fun openPhotos(parent: Frame?, multiple: Boolean, startDir: File? = null): List<File> {
         val d = FileDialog(parent, if (multiple) "Choose photos" else "Open photo", FileDialog.LOAD)
         d.isMultipleMode = multiple

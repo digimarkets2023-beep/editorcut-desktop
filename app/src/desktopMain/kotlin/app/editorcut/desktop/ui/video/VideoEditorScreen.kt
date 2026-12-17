@@ -59,6 +59,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.isCtrlPressed
@@ -89,8 +90,14 @@ import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
 @Composable
-fun VideoEditorScreen(c: VideoEditorController, onImport: () -> Unit, dropTarget: Modifier = Modifier, engineProblem: String? = null) {
+fun VideoEditorScreen(
+    c: VideoEditorController, onImport: () -> Unit, dropTarget: Modifier = Modifier, engineProblem: String? = null,
+    onImportMusic: () -> Unit = {}, onExport: () -> Unit = {}, onShowFile: (java.io.File) -> Unit = {}
+) {
     val focus = remember { FocusRequester() }
+    var showExport by remember { mutableStateOf(false) }
+    if (showExport) ExportDialog(c, onDismiss = { showExport = false }, onExport = { showExport = false; onExport() })
+    c.exportProgress?.let { ExportProgress(c, it) }
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
     Row(
         Modifier.fillMaxSize().then(dropTarget).focusRequester(focus).focusable()
@@ -99,6 +106,7 @@ fun VideoEditorScreen(c: VideoEditorController, onImport: () -> Unit, dropTarget
                 when (e.key) {
                     Key.Spacebar -> { c.togglePlay(); true }
                     Key.S -> { c.split(); true }
+                    Key.T -> { c.addText(); true }
                     Key.Delete, Key.Backspace -> { c.deleteSelected(); true }
                     Key.DirectionLeft -> { c.step(-1); true }
                     Key.DirectionRight -> { c.step(1); true }
@@ -109,7 +117,7 @@ fun VideoEditorScreen(c: VideoEditorController, onImport: () -> Unit, dropTarget
             }
     ) {
         Column(Modifier.weight(1f).fillMaxHeight()) {
-            TopBar(c, onImport)
+            TopBar(c, onImport, onImportMusic, onExport = { showExport = true })
             Box(
                 Modifier.weight(1f).fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerLowest)
                     .pointerInput(Unit) { detectTapGestures { runCatching { focus.requestFocus() } } },
@@ -124,27 +132,35 @@ fun VideoEditorScreen(c: VideoEditorController, onImport: () -> Unit, dropTarget
             }
             if (c.hasClips) Transport(c)
             TimelineView(c, onFocus = { runCatching { focus.requestFocus() } })
-            StatusBar(c)
+            StatusBar(c, onShowFile)
         }
         if (c.hasClips) {
             VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Column(Modifier.width(320.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(16.dp)) {
+                val transitionClip = c.transitionFor?.let { c.project.clip(it) }
                 val clip = c.selectedClip
-                if (clip == null) ProjectPanel(c) else ClipPanel(c, clip)
+                val text = c.selectedText
+                val music = c.selectedMusic
+                when {
+                    transitionClip != null -> TransitionPanel(c, transitionClip)
+                    text != null -> TextPanel(c, text)
+                    music != null -> MusicPanel(c, music)
+                    clip != null -> ClipPanel(c, clip)
+                    else -> ProjectPanel(c)
+                }
             }
         }
     }
 }
 
 @Composable
-private fun TopBar(c: VideoEditorController, onImport: () -> Unit) {
+private fun TopBar(c: VideoEditorController, onImport: () -> Unit, onImportMusic: () -> Unit, onExport: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text("Video", style = MaterialTheme.typography.titleMedium)
             Text(
                 if (c.hasClips) {
-                    val (w, h) = c.project.frameSize()
-                    "${c.project.clips.size} clip${if (c.project.clips.size == 1) "" else "s"} - ${formatTime(c.project.durationUs)} - $w x $h"
+                    "${c.project.clips.size} clip${if (c.project.clips.size == 1) "" else "s"} - ${formatTime(c.project.durationUs)}"
                 } else "Trim, split and join clips",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -153,12 +169,19 @@ private fun TopBar(c: VideoEditorController, onImport: () -> Unit) {
         IconButton(onClick = c::redo, enabled = c.canRedo) { Icon(EcIcons.Redo, contentDescription = "Redo (Ctrl+Y)") }
         Spacer(Modifier.width(8.dp))
         OutlinedButton(onClick = onImport, enabled = c.ffmpeg != null) {
-            Icon(EcIcons.Movie, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Add clips")
+            Icon(EcIcons.Movie, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Clips")
+        }
+        Spacer(Modifier.width(6.dp))
+        OutlinedButton(onClick = c::addText, enabled = c.hasClips) {
+            Icon(EcIcons.Text, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Text")
+        }
+        Spacer(Modifier.width(6.dp))
+        OutlinedButton(onClick = onImportMusic, enabled = c.hasClips && c.ffmpeg != null) {
+            Icon(EcIcons.MusicNote, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Music")
         }
         Spacer(Modifier.width(8.dp))
-        // Export (MP4 up to 4K) is built in stage 8.
-        Button(onClick = {}, enabled = false) {
-            Icon(EcIcons.Save, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Export (soon)")
+        Button(onClick = onExport, enabled = c.hasClips && c.ffmpeg != null && !c.exporting) {
+            Icon(EcIcons.Save, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Export")
         }
     }
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -202,24 +225,52 @@ private fun Busy(text: String) {
     }
 }
 
-/** The finished video's frame (black bars where a clip has another shape) with the current picture. */
+/** The finished video's frame (black bars where a clip has another shape) with the current picture and texts. */
 @Composable
 private fun Preview(c: VideoEditorController) {
     val (fw, fh) = c.project.frameSize()
+    val texts = c.textsAt(c.positionUs)
+    val selectedText = c.selectedText
     Box(Modifier.padding(20.dp).fillMaxSize(), contentAlignment = Alignment.Center) {
         Box(
             Modifier.aspectRatio(fw.toFloat() / fh).background(Color.Black)
                 .semantics { contentDescription = "Video preview at ${formatTime(c.positionUs)}" }
+                .then(if (selectedText != null) Modifier.pointerInput(selectedText.id) {
+                    // Drag the selected text to move it.
+                    var start = selectedText
+                    var total = Offset.Zero
+                    detectDragGestures(
+                        onDragStart = { start = c.selectedText ?: selectedText; total = Offset.Zero; c.pause() },
+                        onDragEnd = { c.commit() }, onDragCancel = { c.commit() }
+                    ) { change, amount ->
+                        change.consume()
+                        total += amount
+                        c.updateText(start.id, live = true) { it.copy(x = start.x + total.x / size.width, y = start.y + total.y / size.height) }
+                    }
+                } else Modifier)
         ) {
             val img = c.frame
-            if (img != null) {
-                Canvas(Modifier.fillMaxSize()) {
+            Canvas(Modifier.fillMaxSize()) {
+                if (img != null) {
                     val s = minOf(size.width / img.width, size.height / img.height)
                     val w = img.width * s
                     val h = img.height * s
                     drawImage(
                         img, dstOffset = IntOffset(((size.width - w) / 2).roundToInt(), ((size.height - h) / 2).roundToInt()),
                         dstSize = IntSize(w.roundToInt(), h.roundToInt()), filterQuality = FilterQuality.Medium
+                    )
+                }
+                // Texts are drawn by the same code that makes them for the export.
+                if (texts.isNotEmpty()) drawIntoCanvas { canvas ->
+                    app.editorcut.desktop.core.photo.Layers.draw(
+                        canvas.nativeCanvas, texts.map { (t, alpha) -> t.layer().copy(opacity = alpha) }, size.width, size.height
+                    )
+                }
+                if (selectedText != null && texts.any { it.first.id == selectedText.id }) {
+                    val (tw, th) = app.editorcut.desktop.core.photo.Layers.size(selectedText.layer(), size.width, size.height)
+                    drawRect(
+                        Color.White.copy(alpha = 0.8f), topLeft = Offset(selectedText.x * size.width - tw / 2 - 6, selectedText.y * size.height - th / 2 - 4),
+                        size = androidx.compose.ui.geometry.Size(tw + 12, th + 8), style = androidx.compose.ui.graphics.drawscope.Stroke(1.5f)
                     )
                 }
             }
@@ -254,6 +305,7 @@ private fun Transport(c: VideoEditorController) {
 // ---------------------------------------------------------------- timeline
 
 private val RULER = 24.dp
+private val SMALL_TRACK = 30.dp
 private const val MAX_TIMELINE_PX = 120_000f
 private val TRACK = 76.dp
 
@@ -281,7 +333,7 @@ private fun TimelineView(c: VideoEditorController, onFocus: () -> Unit) {
     }
 
     Box(
-        Modifier.fillMaxWidth().height(RULER + TRACK + 20.dp).background(MaterialTheme.colorScheme.surfaceContainerLow)
+        Modifier.fillMaxWidth().height(RULER + TRACK + SMALL_TRACK * 2 + 20.dp).background(MaterialTheme.colorScheme.surfaceContainerLow)
             .horizontalScroll(scroll)
     ) {
         val widthDp = with(density) { (totalPx + endPad).toDp() }
@@ -295,12 +347,11 @@ private fun TimelineView(c: VideoEditorController, onFocus: () -> Unit) {
                 }
             })
             Box(Modifier.fillMaxWidth().height(TRACK).padding(vertical = 4.dp)) {
-                var x = 0f
-                for (clip in c.project.clips) {
+                for ((i, clip) in c.project.clips.withIndex()) {
+                    val left = c.project.startOf(i) * pxPerUs
                     val w = clip.durationUs * pxPerUs
                     val d = drag?.takeIf { it.first == clip.id }
                     val shift = if (d != null && d.second == 'm') d.third else 0f
-                    val left = x // its own start (the loop variable keeps changing)
                     ClipBox(
                         c, clip, selected = c.selected == clip.id, dragging = d != null,
                         modifier = Modifier.offset { IntOffset((left + shift).roundToInt(), 0) }
@@ -309,13 +360,117 @@ private fun TimelineView(c: VideoEditorController, onFocus: () -> Unit) {
                         startX = left, pxPerUs = pxPerUs, onFocus = onFocus,
                         onDrag = { kind, dx -> drag = if (kind == null) null else Triple(clip.id, kind, dx) }
                     )
-                    x += w
                 }
+                // A button at every cut to add or change the transition there.
+                for (i in 1 until c.project.clips.size) {
+                    val clip = c.project.clips[i]
+                    val t = c.project.transitionUs(i)
+                    val x = (c.project.startOf(i) + t / 2) * pxPerUs
+                    val on = t > 0
+                    val editing = c.transitionFor == clip.id
+                    Surface(
+                        onClick = { onFocus(); c.editTransition(clip.id) },
+                        shape = RoundedCornerShape(50),
+                        color = when {
+                            editing -> MaterialTheme.colorScheme.primary
+                            on -> MaterialTheme.colorScheme.secondaryContainer
+                            else -> MaterialTheme.colorScheme.surface
+                        },
+                        contentColor = if (editing) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                        modifier = Modifier.offset { IntOffset((x - 11.dp.toPx()).roundToInt(), 4.dp.roundToPx()) }.size(22.dp).zIndex(2f)
+                            .semantics { contentDescription = if (on) "Transition: ${clip.transition?.kind?.label}" else "Add a transition" }
+                    ) { Icon(EcIcons.SwapHoriz, contentDescription = null, Modifier.padding(3.dp)) }
+                }
+            }
+            Box(Modifier.fillMaxWidth().height(SMALL_TRACK).padding(vertical = 2.dp)) {
+                for (t in c.project.texts) {
+                    ItemBox(
+                        c, t.id, label = t.text.lineSequence().firstOrNull().orEmpty().ifBlank { "Text" }, icon = EcIcons.Text,
+                        startUs = t.startUs, durationUs = t.durationUs, pxPerUs = pxPerUs,
+                        color = MaterialTheme.colorScheme.tertiaryContainer, onColor = MaterialTheme.colorScheme.onTertiaryContainer, onFocus = onFocus,
+                        onMove = { dUs -> c.updateText(t.id, live = true) { it.copy(startUs = (t.startUs + dUs).coerceAtLeast(0)) } },
+                        onLeft = { dUs ->
+                            val d = dUs.coerceIn(-t.startUs, t.durationUs - Timeline.MIN_ITEM_US)
+                            c.updateText(t.id, live = true) { it.copy(startUs = t.startUs + d, durationUs = t.durationUs - d) }
+                        },
+                        onRight = { dUs -> c.updateText(t.id, live = true) { it.copy(durationUs = t.durationUs + dUs) } }
+                    )
+                }
+                if (c.project.texts.isEmpty()) TrackHint("Texts: press T or use the Text button")
+            }
+            Box(Modifier.fillMaxWidth().height(SMALL_TRACK).padding(vertical = 2.dp)) {
+                for (m in c.project.music) {
+                    ItemBox(
+                        c, m.id, label = m.name, icon = EcIcons.MusicNote, startUs = m.startUs, durationUs = m.durationUs, pxPerUs = pxPerUs,
+                        color = MaterialTheme.colorScheme.secondaryContainer, onColor = MaterialTheme.colorScheme.onSecondaryContainer, onFocus = onFocus,
+                        onMove = { dUs -> c.updateMusic(m.id, live = true) { it.copy(startUs = (m.startUs + dUs).coerceAtLeast(0)) } },
+                        onLeft = { dUs ->
+                            // Cuts the start of the sound; its end stays in place.
+                            val d = dUs.coerceIn(maxOf(-m.inUs, -m.startUs), m.durationUs - Timeline.MIN_ITEM_US)
+                            c.updateMusic(m.id, live = true) { it.copy(startUs = m.startUs + d, inUs = m.inUs + d) }
+                        },
+                        onRight = { dUs ->
+                            c.updateMusic(m.id, live = true) { it.copy(outUs = (m.outUs + dUs).coerceIn(m.inUs + Timeline.MIN_ITEM_US, m.sourceDurationUs)) }
+                        }
+                    )
+                }
+                if (c.project.music.isEmpty()) TrackHint("Music: use the Music button")
             }
         }
         // Playhead.
         val headX = with(density) { (c.positionUs * pxPerUs).toDp() }
         Box(Modifier.offset(x = headX - 1.dp).width(2.dp).fillMaxHeight().background(MaterialTheme.colorScheme.primary))
+    }
+}
+
+@Composable
+private fun TrackHint(text: String) {
+    Text(text, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(start = 8.dp, top = 6.dp))
+}
+
+/**
+ * A text or music piece on its track: click to select, drag to move, drag its ends to change where it
+ * starts or ends. Each drag works from the item as it was when the drag began; letting go records one
+ * undo step.
+ */
+@Composable
+private fun ItemBox(
+    c: VideoEditorController, id: Long, label: String, icon: androidx.compose.ui.graphics.vector.ImageVector,
+    startUs: Long, durationUs: Long, pxPerUs: Float, color: Color, onColor: Color, onFocus: () -> Unit,
+    onMove: (Long) -> Unit, onLeft: (Long) -> Unit, onRight: (Long) -> Unit
+) {
+    val density = LocalDensity.current
+    val selected = c.selected == id
+    val shape = RoundedCornerShape(6.dp)
+    val move by rememberUpdatedState(onMove)
+    val left by rememberUpdatedState(onLeft)
+    val right by rememberUpdatedState(onRight)
+    Box(
+        Modifier.offset { IntOffset((startUs * pxPerUs).roundToInt(), 0) }
+            .width(with(density) { (durationUs * pxPerUs).coerceAtLeast(6f).toDp() }).fillMaxHeight()
+            .clip(shape).background(color)
+            .border(if (selected) 2.dp else 1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant, shape)
+            .semantics { contentDescription = "$label, ${formatTime(durationUs)}" }
+            .pointerInput(id) { detectTapGestures { onFocus(); c.select(id) } }
+            .pointerInput(id, pxPerUs) {
+                var total = 0f
+                detectDragGestures(
+                    onDragStart = { onFocus(); c.pause(); c.select(id); total = 0f },
+                    onDragEnd = { c.commit() }, onDragCancel = { c.commit() }
+                ) { change, amount -> change.consume(); total += amount.x; move((total / pxPerUs).roundToLong()) }
+            }
+    ) {
+        Row(Modifier.fillMaxSize().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, contentDescription = null, tint = onColor, modifier = Modifier.size(14.dp))
+            Spacer(Modifier.width(4.dp))
+            Text(label, style = MaterialTheme.typography.labelSmall, color = onColor, maxLines = 1, overflow = TextOverflow.Clip)
+        }
+        if (selected) {
+            TrimHandle(Modifier.align(Alignment.CenterStart), "Change start", {}, c::commit) { dx -> left((dx / pxPerUs).roundToLong()) }
+            TrimHandle(Modifier.align(Alignment.CenterEnd), "Change end", {}, c::commit) { dx -> right((dx / pxPerUs).roundToLong()) }
+        }
     }
 }
 
@@ -356,7 +511,7 @@ private fun ClipBox(
             .pointerInput(clip.id, pxPerUs, startX) {
                 detectTapGestures { o ->
                     onFocus()
-                    c.selected = clip.id
+                    c.select(clip.id)
                     c.seek((startX + o.x / 1f).let { (it / pxPerUs).roundToLong() })
                 }
             }
@@ -364,7 +519,7 @@ private fun ClipBox(
                 // Dragging the clip moves it between the others; it lands where it is let go.
                 var dx = 0f
                 detectDragGestures(
-                    onDragStart = { onFocus(); c.pause(); c.selected = clip.id; dx = 0f; onDrag('m', 0f) },
+                    onDragStart = { onFocus(); c.pause(); c.select(clip.id); dx = 0f; onDrag('m', 0f) },
                     onDragEnd = {
                         val p = c.project
                         val centre = startX + latestClip.durationUs * pxPerUs / 2 + dx
@@ -441,16 +596,17 @@ private fun TrimHandle(modifier: Modifier, label: String, onStart: () -> Unit, o
 }
 
 @Composable
-private fun StatusBar(c: VideoEditorController) {
+private fun StatusBar(c: VideoEditorController, onShowFile: (java.io.File) -> Unit) {
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(
-            if (c.hasClips) "Space play/pause - S split - Delete remove - arrows step - drag clips to reorder, edges to trim"
+            if (c.hasClips) "Space play/pause - S split - T text - Delete remove - arrows step - drag to move, edges to trim"
             else "Projects are not saved yet: saving arrives in stage 10.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f)
         )
         c.message?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            c.lastExport?.takeIf { _ -> it.startsWith("Saved") }?.let { f -> TextButton(onClick = { onShowFile(f) }) { Text("Show in folder") } }
             TextButton(onClick = { c.message = null }) { Text("OK") }
         }
     }

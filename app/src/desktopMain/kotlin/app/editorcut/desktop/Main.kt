@@ -74,7 +74,7 @@ fun main(args: Array<String>) {
         val ai = remember { AiEngine(ModelStore(File(AppDirs.dataDir(), "models")).also { runCatching { it.cleanUp() } }) }
         val photo = remember { PhotoEditorController(scope, ai) }
         val convert = remember { ConvertController(scope) }
-        val video = remember { app.editorcut.desktop.video.VideoEditorController(scope) }
+        val video = remember { app.editorcut.desktop.video.VideoEditorController(scope) { engine.openH264Library() } }
         LaunchedEffect(ffmpegStatus) { video.setEngine((ffmpegStatus as? FfmpegStatus.Ready)?.install) }
         fun unsavedWork() = photo.hasUnsavedChanges || convert.running || video.hasClips
         fun quit() { video.dispose(); exitApplication() }
@@ -101,6 +101,13 @@ fun main(args: Array<String>) {
                 val files = FileDialogs.openMedia(frame, startDir = video.project.clips.lastOrNull()?.path?.let { File(it).parentFile })
                 if (files.isNotEmpty()) { nav.value = Destination.Video; video.import(files) }
             }
+            fun importMusic() {
+                val files = FileDialogs.openAudio(frame, startDir = video.project.music.lastOrNull()?.path?.let { File(it).parentFile })
+                if (files.isNotEmpty()) { nav.value = Destination.Video; video.importMusic(files) }
+            }
+            fun exportVideo() {
+                FileDialogs.saveVideo(frame, video.suggestedExportFile(), video.exportSettings.format.extension)?.let(video::export)
+            }
             fun key(k: Key, shift: Boolean = false) =
                 if (isMac) KeyShortcut(k, meta = true, shift = shift) else KeyShortcut(k, ctrl = true, shift = shift)
             val has = photo.photo != null
@@ -126,10 +133,14 @@ fun main(args: Array<String>) {
                     Item(if (video.playing) "Pause" else "Play", enabled = hasClips, onClick = { showVideo(video::togglePlay) })
                     Item("Split at playhead", shortcut = key(Key.B), enabled = hasClips, onClick = { showVideo(video::split) })
                     Item("Duplicate clip", enabled = video.selected != null, onClick = { showVideo(video::duplicateSelected) })
-                    Item("Delete clip", enabled = video.selected != null, onClick = { showVideo(video::deleteSelected) })
+                    Item("Delete selected", enabled = video.selected != null || video.transitionFor != null, onClick = { showVideo(video::deleteSelected) })
                     Separator()
                     Item("Go to start", enabled = hasClips, onClick = { showVideo(video::jumpToStart) })
                     Item("Go to end", enabled = hasClips, onClick = { showVideo(video::jumpToEnd) })
+                    Separator()
+                    Item("Add text", enabled = hasClips, onClick = { showVideo(video::addText) })
+                    Item("Add music or sound...", shortcut = key(Key.M), enabled = hasClips && video.ffmpeg != null, onClick = { showVideo(::importMusic) })
+                    Item("Export video...", shortcut = key(Key.E), enabled = hasClips && video.ffmpeg != null && !video.exporting, onClick = { showVideo(::exportVideo) })
                 }
                 Menu("Photo", mnemonic = 'P') {
                     Item(if (photo.cropMode) "Done cropping" else "Crop", shortcut = key(Key.K), enabled = has, onClick = { showPhoto(photo::toggleCrop) })
@@ -152,6 +163,7 @@ fun main(args: Array<String>) {
                     DiscardDialog(
                         onDiscard = { convert.cancel(); quit() }, onKeep = { confirmExit = false },
                         text = when {
+                            video.exporting -> "A video is being exported. Closing stops it and nothing is saved."
                             convert.running -> "Photos are still being converted. Closing stops it (photos already done are kept)."
                             video.hasClips && !photo.hasUnsavedChanges -> "Your video timeline will be lost: saving video projects arrives in a later update."
                             else -> null
@@ -165,6 +177,8 @@ fun main(args: Array<String>) {
                     video = video,
                     actions = AppActions(
                         importVideo = ::importVideo,
+                        importMusic = ::importMusic,
+                        exportVideo = ::exportVideo,
                         openPhoto = ::openPhoto,
                         savePhoto = { options ->
                             FileDialogs.savePhoto(frame, photo.suggestedSaveFile(options.format), options.format)?.let { photo.save(it, options) }

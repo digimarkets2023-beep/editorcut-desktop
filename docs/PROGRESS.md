@@ -243,15 +243,59 @@
       from others will drop network-share, device and relative paths (Windows would send the login
       to a share); clip ids and photo times repaired; photo names with "%" open correctly.
 
+- **Stage 8 — Video: text, music, transitions, export up to 4K** (2026-12-18)
+  - Transitions between clips: fade, through black, through white, wipe, slide, circle; 0.1–3 s;
+    one cut or all cuts at once. The clips overlap during a transition, as in other editors.
+  - Text on the video: font, bold/italic, colour, outline, shadow, size, alignment, fade in/out;
+    drag it on the picture; its own track on the timeline (move, trim by its edges). Key T.
+  - Music and sound files: own track; move, trim, volume, fade in/out; several pieces one after
+    another. Files with no readable sound are named and skipped.
+  - The preview plays all of it with sound (transitions are blended by FFmpeg as they come).
+  - Export (Ctrl+E): MP4 (H.264) or WebM (VP9); 480p, 720p, 1080p, 1440p or 4K; 24–60 pictures a
+    second; Standard or High quality; size estimate; progress with Stop; "Show in folder".
+    - The computer's own encoder is used (Media Foundation on Windows, VideoToolbox on macOS,
+      NVIDIA where present). If none works, Cisco's OpenH264 is used when the user downloaded it
+      in Settings (called by the app through JNA; FFmpeg makes the pictures and puts the result
+      into the MP4).
+    - Phone videos come out upright; see-through photo parts become black; every clip edge is
+      rounded to whole pictures, so sound never drifts.
+    - The file is written to a hidden part file and moved into place when done; stopping or a
+      failure leaves nothing behind.
+  - Tests: 125 in the whole project, plus 2 that run only with Cisco's real library given
+    (`-Popenh264.test.lib=<file>`); both passed on 2026-12-18 with OpenH264 2.7.0 (203 of 203
+    pictures, text and music checked). New: a full export checked picture by picture (length,
+    frame count, upright phone video, text timing, see-through edge, sound levels); stopping a
+    4K export ends within 3 s and leaves no file; missing files are named; graph escaping of an
+    awkward file name; playlists and saving over a source are refused; error texts hide folders;
+    the editor flow with text, music, transition, undo and export. Screenshots of the text,
+    transition, music and export views.
+  - End-of-stage reviews (2026-12-18):
+    - Licence audit: compliant. No new libraries; the 2 new icons are Material (Apache-2.0);
+      OpenH264 is never shipped and its notice is in Settings and in exported files; FFmpeg is
+      still LGPL with only LGPL filters. Fixed: LICENSES.md rows, the FFmpeg build check now
+      requires every filter export needs, export dialog mentions OpenH264, one doc typo.
+    - Security review (0 high, 1 medium, 9 low), fixed: stopping an export (or quitting) now
+      kills FFmpeg at once, and FFmpeg is also stopped when the app exits; playlist-type files
+      are refused at export; very wide or tall pictures get a shape encoders accept (at most
+      4:1); other error texts no longer show folders; FFmpeg errors hide more kinds of paths;
+      exporting over a file the video uses is refused; Linux always asks before replacing a
+      file; leftovers from a crash are cleaned at start; the checked OpenH264 copy is checked
+      again before each use; network-share files are refused when added, not only at export.
+
 ## Next
 
-- **Stage 8** — Video: text, music, transitions, export MP4 up to 4K with hardware encoders.
+- **Stage 9** — Audio editor and conversion (see PLAN.md).
 
 ## Known issues / open items
 
 - Video timeline: on very long projects the zoom is limited so the timeline stays drawable;
   showing only the visible part (so any zoom works) is a later improvement.
-- Video preview is at most 960 x 540 and 30 pictures a second; export (stage 8) uses full quality.
+- Video preview is at most 960 x 540 and 30 pictures a second; export uses full quality.
+- Export opens every file at the start, so a project with hundreds of 4K clips needs a lot of
+  memory; exporting in parts is a later improvement.
+- On this test PC, Windows' H.264 encoder only makes "Constrained Baseline" files (plays
+  everywhere, files somewhat larger). NVIDIA and Mac encoders use the High profile.
+- Video projects are not saved yet (stage 10).
 
 - ONNX Runtime unpacks its native library into the temp folder at each start, and the jar carries
   the libraries for every OS (about 55 MB). Shipping only this OS's library next to the app (with

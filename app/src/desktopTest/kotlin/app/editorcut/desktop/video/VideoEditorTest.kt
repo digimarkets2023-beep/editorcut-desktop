@@ -124,23 +124,87 @@ class VideoEditorTest {
         onUi { c.dispose() }
     }
 
+    private fun music(): File {
+        val m = File(dir, "song.m4a")
+        ffmpeg("-filter_complex", "sine=f=330:d=8", "-c:a", "aac", m.path)
+        return m
+    }
+
+    @Test
+    fun textMusicTransitionsAndExport() {
+        if (install == null) return
+        val c = loaded()
+        // A fade between the first two clips makes the video 0.5 s shorter.
+        val second = onUi { c.project.clips[1].id }
+        onUi { c.editTransition(second); c.setTransition(second, app.editorcut.desktop.core.video.Transition(app.editorcut.desktop.core.video.TransitionKind.Fade, 500_000)) }
+        assertEquals(5_500_000L, onUi { c.project.durationUs })
+        // A text at 1 s; typing, then undo removes the edit.
+        onUi { c.seek(US_PER_SECOND); c.addText() }
+        val text = assertNotNull(onUi { c.selectedText })
+        onUi { c.updateText(text.id) { it.copy(text = "Hello") } }
+        assertEquals("Hello", onUi { c.selectedText?.text })
+        assertEquals(1, onUi { c.textsAt(1_500_000).size })
+        assertEquals(0, onUi { c.textsAt(4_500_000).size })
+        // Music at the playhead; a file without sound is refused.
+        onUi { c.seek(0); c.importMusic(listOf(music(), File(dir, "sunset.png"))) }
+        waitFor("music") { c.busy == null && c.project.music.size == 1 }
+        assertTrue(onUi { c.message }!!.contains("sunset.png"))
+        onUi { c.updateMusic(c.project.music[0].id) { it.copy(volume = 0.5f, fadeOutUs = 1_000_000) } }
+        // Delete removes the selected music piece; undo brings it back.
+        onUi { c.select(c.project.music[0].id); c.deleteSelected() }
+        assertEquals(0, onUi { c.project.music.size })
+        onUi { c.undo() }
+        assertEquals(1, onUi { c.project.music.size })
+        // Play across the transition.
+        onUi { c.seek(1_700_000); c.play() }
+        waitFor("playing past the transition", 15) { c.positionUs > 2_800_000 }
+        onUi { c.pause() }
+
+        // Export at 480p through the controller.
+        val out = File(dir, "made.mp4")
+        onUi { c.exportSettings = c.exportSettings.copy(resolution = app.editorcut.desktop.core.video.ExportResolution.P480); c.export(out) }
+        assertTrue(onUi { c.exporting })
+        waitFor("export", 120) { !c.exporting }
+        val msg = onUi { c.message }.orEmpty()
+        if (msg.contains("no H.264")) { println("No H.264 encoder: export part skipped"); return }
+        assertEquals("Saved made.mp4", msg)
+        assertEquals(out, onUi { c.lastExport })
+        val info = runBlocking { app.editorcut.desktop.core.media.probe.MediaProbe(install).probe(out) }
+        assertEquals(854 to 480, info.video[0].width to info.video[0].height)
+        assertTrue(kotlin.math.abs(info.durationSeconds!! - 5.5) < 0.1, "length ${info.durationSeconds}")
+        onUi { c.dispose() }
+    }
+
     @Test
     fun screenshots() {
         if (install == null) return
         val c = loaded()
-        onUi { c.seek(2_700_000); c.selected = c.project.clips[0].id }
-        waitFor("preview at 2.7 s") { c.frame != null }
+        onUi {
+            c.setTransition(c.project.clips[1].id, app.editorcut.desktop.core.video.Transition(app.editorcut.desktop.core.video.TransitionKind.Wipe, 600_000))
+            c.seek(500_000); c.addText()
+            c.updateText(c.selectedText!!.id) { it.copy(text = "Summer 2026", scale = 1.6f, fadeUs = 300_000) }
+            c.seek(0); c.importMusic(listOf(music()))
+        }
+        waitFor("music") { c.busy == null && c.project.music.size == 1 }
+        onUi { c.select(c.project.texts[0].id); c.seek(1_200_000) }
+        waitFor("preview at 1.2 s") { c.frame != null }
         Thread.sleep(500)
         val out = File("build/screenshots").apply { mkdirs() }
-        for (mode in listOf(ThemeMode.Dark, ThemeMode.Light)) {
-            render(File(out, "video-${mode.code}.png")) {
-                EditorCutTheme(mode) {
-                    AppShell(AppSettings(themeMode = mode), onSettingsChange = {}, nav = androidx.compose.runtime.remember { mutableStateOf(Destination.Video) }, video = c)
-                }
+        fun shot(name: String, mode: ThemeMode) = render(File(out, "$name-${mode.code}.png")) {
+            EditorCutTheme(mode) {
+                AppShell(AppSettings(themeMode = mode), onSettingsChange = {}, nav = androidx.compose.runtime.remember { mutableStateOf(Destination.Video) }, video = c)
             }
-            if (mode == ThemeMode.Dark) onUi { c.selected = null; c.seek(4_200_000) }
-            waitFor("preview at 4.2 s") { c.frame != null }
-            Thread.sleep(500)
+        }
+        shot("video-text", ThemeMode.Dark)
+        // In the middle of the wipe, editing it.
+        onUi { c.editTransition(c.project.clips[1].id); c.seek(c.project.startOf(1) + 300_000) }
+        waitFor("transition picture") { c.frame != null }
+        Thread.sleep(1500)
+        shot("video-transition", ThemeMode.Light)
+        onUi { c.select(c.project.music[0].id) }
+        shot("video-music", ThemeMode.Dark)
+        render(File(out, "video-export-dark.png")) {
+            EditorCutTheme(ThemeMode.Dark) { app.editorcut.desktop.ui.video.ExportDialog(c, {}, {}) }
         }
         onUi { c.dispose() }
     }

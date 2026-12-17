@@ -18,6 +18,13 @@ import app.editorcut.desktop.core.video.Timeline
 import app.editorcut.desktop.core.video.TimelinePlayer
 import app.editorcut.desktop.core.video.US_PER_SECOND
 import app.editorcut.desktop.core.video.VideoProject
+import app.editorcut.desktop.core.video.ExportException
+import app.editorcut.desktop.core.video.ExportFormat
+import app.editorcut.desktop.core.video.ExportSettings
+import app.editorcut.desktop.core.video.MusicItem
+import app.editorcut.desktop.core.video.Transition
+import app.editorcut.desktop.core.video.VideoExporter
+import app.editorcut.desktop.core.video.VideoText
 import app.editorcut.desktop.core.video.secondsToUs
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -41,7 +48,11 @@ import java.util.concurrent.atomic.AtomicReference
  * The video editor's state: the timeline (with undo), the selected clip, the playhead and the
  * preview picture. Decoding and playback run off the screen thread; state is changed on it.
  */
-class VideoEditorController(private val scope: CoroutineScope) {
+class VideoEditorController(
+    private val scope: CoroutineScope,
+    /** The user's OpenH264 download (Settings), used when the computer has no H.264 encoder. */
+    private val openH264: () -> app.editorcut.desktop.core.video.OpenH264Library? = { null }
+) {
     /** The bundled FFmpeg once it passed its start-up check; nothing works without it. */
     var ffmpeg by mutableStateOf<FfmpegInstall?>(null)
         private set
@@ -73,7 +84,21 @@ class VideoEditorController(private val scope: CoroutineScope) {
     var zoom by mutableStateOf(60f)
 
     val hasClips: Boolean get() = project.clips.isNotEmpty()
+    /** Ids are unique across clips, texts and music, so [selected] says which kind too. */
     val selectedClip: Clip? get() = project.clip(selected)
+    val selectedText: VideoText? get() = selected?.let { id -> project.texts.firstOrNull { it.id == id } }
+    val selectedMusic: MusicItem? get() = selected?.let { id -> project.music.firstOrNull { it.id == id } }
+    /** The clip whose transition (from the clip before it) is being edited, if any. */
+    var transitionFor by mutableStateOf<Long?>(null)
+
+    var exportSettings by mutableStateOf(ExportSettings())
+    /** 0..1 while a video is being made, else null. */
+    var exportProgress by mutableStateOf<Float?>(null)
+        private set
+    /** The last video made (for "Show in folder"). */
+    var lastExport by mutableStateOf<File?>(null)
+        private set
+    private var exportJob: Job? = null
 
     private var player: TimelinePlayer? = null
     private var tickJob: Job? = null
@@ -93,7 +118,11 @@ class VideoEditorController(private val scope: CoroutineScope) {
                 val (i, offset) = p.at(t) ?: run { frame = null; return@collectLatest }
                 val (bw, bh) = previewBox(p)
                 val f = try {
-                    ClipDecoder(install).frame(p.clips[i], offset, bw, bh)
+                    val d = p.transitionUs(i)
+                    if (d > 0 && offset < d) {
+                        // In a transition: the blend of both clips, as it plays.
+                        ClipDecoder(install).blendFrame(p.clips[i - 1], p.clips[i], d, p.clips[i].transition!!.kind, bw, bh, offset)
+                    } else ClipDecoder(install).frame(p.clips[i], offset, bw, bh)
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
@@ -126,7 +155,7 @@ class VideoEditorController(private val scope: CoroutineScope) {
                 val probe = MediaProbe(install)
                 for (f in files.take(Timeline.MAX_CLIPS)) {
                     val clip = try {
-                        if (!f.isFile) null else clipFrom(f, probe.probe(f))
+                        if (!f.isFile || !Timeline.isSafeLocalPath(f.absolutePath)) null else clipFrom(f, probe.probe(f))
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
@@ -188,7 +217,8 @@ class VideoEditorController(private val scope: CoroutineScope) {
     private fun sync() {
         canUndo = history.canUndo
         canRedo = history.canRedo
-        if (project.clip(selected) == null) selected = null
+        if (project.clip(selected) == null && selectedText == null && selectedMusic == null) selected = null
+        transitionFor?.let { id -> if (project.indexOf(id) <= 0) transitionFor = null }
     }
 
     private var restartJob: Job? = null
@@ -220,9 +250,135 @@ class VideoEditorController(private val scope: CoroutineScope) {
     }
 
     fun deleteSelected() {
+        transitionFor?.let { setTransition(it, null); transitionFor = null; return }
         val id = selected ?: return
-        commit(Timeline.remove(project, id))
+        when {
+            selectedText != null -> commit(Timeline.removeText(project, id))
+            selectedMusic != null -> commit(Timeline.removeMusic(project, id))
+            else -> commit(Timeline.remove(project, id))
+        }
+        selected = null
     }
+
+    /** Selects a clip, text or music piece (and stops editing a transition). */
+    fun select(id: Long?) { selected = id; transitionFor = null }
+
+    // ---------------------------------------------------------------- transitions
+
+    fun setTransition(clipId: Long, t: Transition?, live: Boolean = false) {
+        val p = Timeline.setTransition(project, clipId, t)
+        if (live) preview(p) else commit(p)
+    }
+
+    fun setAllTransitions(t: Transition?) = commit(Timeline.setAllTransitions(project, t))
+
+    fun editTransition(clipId: Long) { pause(); selected = null; transitionFor = clipId }
+
+    // ---------------------------------------------------------------- texts
+
+    fun addText() {
+        if (!hasClips) return
+        pause()
+        val (p, id) = Timeline.addText(project, positionUs)
+        if (id < 0) { message = "A video can have up to ${Timeline.MAX_TEXTS} texts."; return }
+        commit(p)
+        select(id)
+    }
+
+    fun updateText(id: Long, live: Boolean = false, change: (VideoText) -> VideoText) {
+        val p = Timeline.updateText(project, id, change)
+        if (live) preview(p) else commit(p)
+    }
+
+    /** Texts showing at [t], with how visible each is (fades). */
+    fun textsAt(t: Long): List<Pair<VideoText, Float>> =
+        project.texts.mapNotNull { x -> x.alphaAt(t).takeIf { it > 0f && t < project.durationUs }?.let { x to it } }
+
+    // ---------------------------------------------------------------- music
+
+    /** Adds sound files (music, voice, or the sound of a video) to the music track at the playhead. */
+    fun importMusic(files: List<File>) {
+        val install = ffmpeg ?: run { message = "The video engine is not ready yet."; return }
+        if (files.isEmpty() || !hasClips) return
+        pause()
+        scope.launch {
+            busy = if (files.size == 1) "Adding ${files[0].name}..." else "Adding ${files.size} files..."
+            val skipped = mutableListOf<String>()
+            val items = mutableListOf<MusicItem>()
+            try {
+                val probe = MediaProbe(install)
+                for (f in files.take(Timeline.MAX_MUSIC)) {
+                    val info = try { if (f.isFile && Timeline.isSafeLocalPath(f.absolutePath)) probe.probe(f) else null } catch (e: CancellationException) { throw e } catch (e: Exception) { null }
+                    val d = secondsToUs(info?.audio?.firstOrNull()?.durationSeconds ?: info?.durationSeconds ?: 0.0)
+                    if (info == null || !info.hasAudio || d < Timeline.MIN_ITEM_US) skipped += f.name
+                    else items += MusicItem(0, f.absolutePath, d)
+                }
+            } finally {
+                busy = null
+            }
+            if (items.isNotEmpty()) {
+                val before = project
+                val p = Timeline.addMusic(project, items, positionUs)
+                if (p.music.size == before.music.size) message = "A video can have up to ${Timeline.MAX_MUSIC} music pieces."
+                else { commit(p); select(p.music.last().id) }
+            }
+            if (skipped.isNotEmpty()) message = "Skipped ${skipped.joinToString()} (no sound this app can read)."
+        }
+    }
+
+    fun updateMusic(id: Long, live: Boolean = false, change: (MusicItem) -> MusicItem) {
+        val p = Timeline.updateMusic(project, id, change)
+        if (live) preview(p) else commit(p)
+    }
+
+    // ---------------------------------------------------------------- export
+
+    val exporting: Boolean get() = exportProgress != null
+
+    /** A file name to suggest: the first clip's name, in its folder. */
+    fun suggestedExportFile(): File {
+        val first = project.clips.firstOrNull()?.let { File(it.path) }
+        val dir = first?.parentFile ?: File(System.getProperty("user.home"))
+        val base = first?.nameWithoutExtension?.let { "$it edited" } ?: "EditorCut video"
+        return File(dir, "$base.${exportSettings.format.extension}")
+    }
+
+    /** Makes the video file [out] with [exportSettings]. Editing waits until it is done. */
+    fun export(out: File) {
+        val install = ffmpeg ?: run { message = "The video engine is not ready yet."; return }
+        if (!hasClips || exporting) return
+        pause()
+        val settings = exportSettings.sanitized()
+        val p = project
+        exportProgress = 0f
+        lastExport = null
+        exportJob = scope.launch {
+            try {
+                val exporter = VideoExporter(install, openH264 = openH264)
+                val (w, h) = settings.frameSize(p)
+                val encoder = exporter.findEncoder(settings, w, h) ?: throw ExportException(
+                    if (settings.format == ExportFormat.Mp4) "This computer has no H.264 (MP4) encoder that the app can use at ${w} x $h. Download OpenH264 in Settings, or choose WebM."
+                    else "The WebM encoder did not start."
+                )
+                exporter.export(p, settings, encoder, out) { f -> scope.launch { if (exportProgress != null) exportProgress = f } }
+                lastExport = out
+                message = "Saved ${out.name}"
+            } catch (e: CancellationException) {
+                message = "Export stopped. Nothing was saved."
+                throw e
+            } catch (e: ExportException) {
+                message = e.message ?: "The video could not be made."
+            } catch (e: Exception) {
+                // Other errors can name folders (with the user's name): show a fixed text.
+                message = "The video could not be saved there. Try another folder."
+            } finally {
+                exportProgress = null
+                exportJob = null
+            }
+        }
+    }
+
+    fun cancelExport() { exportJob?.cancel() }
 
     fun duplicateSelected() { selected?.let { commit(Timeline.duplicate(project, it)) } }
 
@@ -254,6 +410,7 @@ class VideoEditorController(private val scope: CoroutineScope) {
         pause()
         commit(VideoProject(aspect = project.aspect, nextId = project.nextId))
         selected = null
+        transitionFor = null
         positionUs = 0
     }
 
@@ -342,6 +499,7 @@ class VideoEditorController(private val scope: CoroutineScope) {
 
     /** Stops everything at once (on quit): FFmpeg programs are killed, nothing is waited for. */
     fun dispose() {
+        exportJob?.cancel()
         playing = false
         tickJob?.cancel()
         restartJob?.cancel()

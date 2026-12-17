@@ -28,6 +28,8 @@ kotlin {
 
 // Tests that decode real video use the locally built FFmpeg when it exists (skipped otherwise).
 tasks.withType<Test>().configureEach {
+    // Manual check with Cisco's real library: -Popenh264.test.lib=<path to the .dll/.so/.dylib>.
+    providers.gradleProperty("openh264.test.lib").orNull?.let { systemProperty("editorcut.test.openh264", it) }
     val os = System.getProperty("os.name").lowercase()
     val platform = when {
         os.startsWith("windows") -> "windows-x64"

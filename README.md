@@ -7,9 +7,10 @@ A free, open-source photo, video and audio editor for **Windows, macOS and Linux
 - **Same look as the EditorCut Android app**, and (from version 0.2) send files and projects
   between your phone and computer over your home Wi-Fi.
 
-> Status: **early development.** Stage 1 (project setup) is done; the editors arrive in the next
-> stages. See [docs/PLAN.md](docs/PLAN.md) for the plan and [docs/PROGRESS.md](docs/PROGRESS.md)
-> for what is finished.
+> Status: **early development.** Stages 1–8 are done: photo editor, AI tools, and the video
+> editor (timeline, text, music, transitions, export up to 4K). Audio editing, conversion and
+> saved video projects come next. See [docs/PLAN.md](docs/PLAN.md) for the plan and
+> [docs/PROGRESS.md](docs/PROGRESS.md) for what is done.
 
 ## Planned for version 0.1
 

@@ -47,7 +47,7 @@ case "$PLATFORM" in
   linux-x64)   for e in h264_nvenc hevc_nvenc; do need "$encoders" "$e" encoder; done ;;
   macos-arm64) for e in h264_videotoolbox hevc_videotoolbox; do need "$encoders" "$e" encoder; done ;;
 esac
-for f in xfade overlay amix afade scale trim atrim setpts concat; do
+for f in xfade overlay amix afade scale trim atrim setpts concat acrossfade movie amovie tpad premultiply transpose hflip vflip adelay apad loop fade anullsrc aformat; do
   if grep -qE "^ [A-Z.]{2,3} +$f " <<<"$filters"; then ok "filter $f"; else bad "filter $f missing"; fi
 done
 

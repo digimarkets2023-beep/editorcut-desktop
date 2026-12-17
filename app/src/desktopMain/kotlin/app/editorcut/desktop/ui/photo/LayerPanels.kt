@@ -240,7 +240,7 @@ private fun TextSettings(c: PhotoEditorController, t: TextLayer) {
 }
 
 @Composable
-private fun SwitchLine(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+internal fun SwitchLine(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
         Switch(checked = checked, onCheckedChange = onChange, modifier = Modifier.semantics { contentDescription = label })
@@ -248,7 +248,7 @@ private fun SwitchLine(label: String, checked: Boolean, onChange: (Boolean) -> U
 }
 
 @Composable
-private fun FontPicker(current: String, onPick: (String) -> Unit) {
+internal fun FontPicker(current: String, onPick: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }
     var filter by remember { mutableStateOf("") }
     // Listing the computer's fonts can take a moment, so it is done off the screen thread.
@@ -283,7 +283,7 @@ private val PALETTE = listOf(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ColourRow(label: String, selected: Int, onPick: (Int) -> Unit) {
+internal fun ColourRow(label: String, selected: Int, onPick: (Int) -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
         PALETTE.forEach { col ->
             val on = (col or 0xFF000000.toInt()) == (selected or 0xFF000000.toInt())

@@ -125,4 +125,52 @@ class PlaybackTest {
         assertTrue(reached >= 500_000, "clock moved")
         assertTrue(frames >= 10, "$frames pictures")
     }
+
+    /** Keeps the sound instead of playing it; the clock is how much was written. */
+    private class Capture : AudioOutput {
+        val bytes = java.io.ByteArrayOutputStream()
+        override fun write(buf: ByteArray, len: Int) { synchronized(bytes) { bytes.write(buf, 0, len) }; Thread.sleep(1) }
+        override fun framesPlayed(): Long = synchronized(bytes) { bytes.size() / 4L }
+        override fun drain() {}
+        override fun close() {}
+    }
+
+    @Test
+    fun transitionsAndMusicInThePreview() {
+        if (install == null) return
+        val a = clipOf(make("tone.mp4", 2))
+        val b = clipOf(make("quiet.mp4", 2, size = "160x240", sound = false))
+        val music = File(dir, "m.m4a")
+        ProcessBuilder(install.ffmpeg.path, "-v", "error", "-y", "-filter_complex", "sine=f=220:d=5", "-c:a", "aac", music.path).start().waitFor()
+        var p = Timeline.add(VideoProject(aspect = Aspect.Wide), listOf(a, b))
+        p = Timeline.setTransition(p, p.clips[1].id, Transition(TransitionKind.Circle, 600_000))
+        assertEquals(3_400_000L, p.durationUs)
+        p = Timeline.addMusic(p, listOf(MusicItem(0, music.path, 5 * US_PER_SECOND, volume = 0.5f)), 2_400_000)
+        val capture = Capture()
+        val frames = java.util.concurrent.CopyOnWriteArrayList<RgbaFrame>()
+        val done = CountDownLatch(1)
+        val player = TimelinePlayer(ClipDecoder(install), p, 0, 320, 180, onFrame = { frames += it }, onEnd = { done.countDown() },
+            onError = { throw AssertionError(it) }, openAudio = { capture })
+        player.start()
+        assertTrue(done.await(30, TimeUnit.SECONDS), "played to the end")
+        player.stop()
+        // Exactly 3.4 s of sound.
+        val pcm = capture.bytes.toByteArray()
+        assertEquals(3_400_000L * 48_000 / US_PER_SECOND * 4, pcm.size.toLong())
+        fun rms(fromS: Double, toS: Double): Double {
+            var sum = 0.0; var n = 0
+            for (i in (fromS * 48_000).toInt() until (toS * 48_000).toInt()) {
+                val s = ((pcm[i * 4].toInt() and 0xFF) or (pcm[i * 4 + 1].toInt() shl 8)).toShort() / 32768.0
+                sum += s * s; n++
+            }
+            return kotlin.math.sqrt(sum / n)
+        }
+        assertTrue(rms(0.2, 1.2) > 0.05, "the first clip's tone")
+        assertTrue(rms(1.45, 1.55) in 0.005..rms(0.2, 1.2), "fading out in the transition")
+        assertTrue(rms(2.0, 2.3) < 0.01, "the silent clip before the music")
+        assertTrue(rms(2.6, 3.3) in 0.03..0.06, "the music at half volume: ${rms(2.6, 3.3)}")
+        // The transition gives full-box pictures; the second clip alone is fitted (tall, so narrower).
+        assertTrue(frames.any { it.width == 320 && it.height == 180 && it.timeUs in 1_400_000 until 2_000_000 }, "transition pictures")
+        assertTrue(frames.any { it.width < 320 && it.timeUs >= 2_000_000 }, "second clip pictures")
+    }
 }

@@ -16,14 +16,14 @@ The licence gate (`./gradlew checkLicense`) checks all Maven libraries automatic
 | AndroidX (JetBrains multiplatform builds): lifecycle, savedstate, navigationevent, collection, annotation, graphics-shapes | Pulled in by Compose | Apache-2.0 | Stage 1 |
 | Skiko / Skia | Drawing | Apache-2.0 (Skiko), BSD-3-Clause (Skia) | Stage 1 |
 | Inside Skia's native library: FreeType, libjpeg-turbo, ICU (+ icudtl.dat), HarfBuzz, libpng, zlib, Expat, libwebp, Wuffs | Fonts, image codecs (photo open/save from stage 3), text shaping | FTL, IJG/BSD-3, Unicode-3.0, MIT, libpng-2.0, Zlib, MIT, BSD-3, Apache-2.0/MIT — credited in NOTICE; full texts in `third_party/licenses/` (Skia, libjpeg-turbo, libpng, libwebp, HarfBuzz, Expat, Wuffs, FreeType, Unicode; stage 3) | Stage 1, 3 |
-| Material Icons path data (Google material-design-icons), copied into `EcIcons.kt` | Toolbar, layer-list, video player and timeline icons not in the core set | Apache-2.0 | Stage 3, 5, 7 |
+| Material Icons path data (Google material-design-icons), copied into `EcIcons.kt` | Toolbar, layer-list, video player, timeline and video panel (music, transitions) icons not in the core set | Apache-2.0 | Stage 3, 5, 7, 8 |
 | material-kolor 5.0.1 | Builds the colour scheme from the brand colour | MIT | Stage 1 |
 | material-color-utilities 5.0.1 (MaterialKolor's port of Google's code) | Colour maths for material-kolor | Apache-2.0 (its POM wrongly says MIT; the code is Google's Apache-2.0 material-color-utilities) | Stage 1 |
 | colormath 3.6.1 | Pulled in by material-kolor | MIT | Stage 1 |
 | poko-annotations | Pulled in by material-kolor (annotations only) | Apache-2.0 | Stage 1 |
 | JetBrains annotations, JSpecify, jbr-api | Annotations / runtime API | Apache-2.0 | Stage 1 |
 | kotlinx.serialization-json 1.13.0 | Reading FFprobe output; video project data (stage 7) | Apache-2.0 | Stage 2 |
-| JNA 5.19.1 | Loading Cisco's OpenH264 library | Dual Apache-2.0 / LGPL-2.1+; **used under Apache-2.0**. Its native `jnidispatch` includes libffi (MIT, text in `third_party/licenses/libffi-MIT.txt`) | Stage 2 |
+| JNA 5.19.1 | Loading Cisco's OpenH264 library and, from stage 8, encoding with it (`OpenH264Encoder`) | Dual Apache-2.0 / LGPL-2.1+; **used under Apache-2.0**. Its native `jnidispatch` includes libffi (MIT, text in `third_party/licenses/libffi-MIT.txt`) | Stage 2 |
 | Apache Commons Compress 1.28.0 (+ commons-io 2.20.0, commons-lang3 3.18.0, commons-codec 1.19.0) | Unpacking Cisco's `.bz2` download | Apache-2.0 | Stage 2 |
 
 ## Bundled runtime
@@ -75,7 +75,7 @@ the installed app's `ffmpeg/licenses` folder; exact sources are published with e
 
 | Component | Source | Licence | Check |
 |---|---|---|---|
-| Cisco OpenH264 2.7.0 binary | `https://ciscobinary.openh264.org/` | Cisco binary licence (BSD-2-Clause code; Cisco pays the H.264 patent fees for its own binaries) | SHA-256 of the download and of the library, pinned in `OpenH264Release`. Cisco's full licence text ships in `legal/OpenH264-BINARY_LICENSE.txt` |
+| Cisco OpenH264 2.7.0 binary | `https://ciscobinary.openh264.org/` | Cisco binary licence (BSD-2-Clause code; Cisco pays the H.264 patent fees for its own binaries) | SHA-256 of the download and of the library, pinned in `OpenH264Release`. Cisco's full licence text ships in `legal/OpenH264-BINARY_LICENSE.txt`. Export uses it only when the computer has no working H.264 encoder; it is called through JNA (written from `codec_api.h`), never linked into FFmpeg, and the exported file's `encoder` tag carries Cisco's notice |
 
 ## AI (stage 6)
 

@@ -14,7 +14,9 @@ data class MediaInfo(
     val durationSeconds: Double?,
     val sizeBytes: Long?,
     val video: List<VideoStream>,
-    val audio: List<AudioStream>
+    val audio: List<AudioStream>,
+    /** When the file's first moment is (usually 0); "-ss" positions count from here. */
+    val startSeconds: Double? = null
 ) {
     val hasVideo: Boolean get() = video.isNotEmpty()
     val hasAudio: Boolean get() = audio.isNotEmpty()
@@ -79,6 +81,7 @@ class MediaProbe(
                 container = format?.formatName.orEmpty(),
                 durationSeconds = format?.duration?.toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0 },
                 sizeBytes = format?.size?.toLongOrNull(),
+                startSeconds = format?.startTime?.toDoubleOrNull()?.takeIf { it.isFinite() && kotlin.math.abs(it) < 1e7 },
                 video = raw.streams.filter { it.codecType == "video" && (it.width ?: 0) > 0 }.map { s ->
                     VideoStream(
                         index = s.index,
@@ -151,5 +154,6 @@ private data class RawSideData(val rotation: Int? = null)
 private data class RawFormat(
     @SerialName("format_name") val formatName: String? = null,
     val duration: String? = null,
-    val size: String? = null
+    val size: String? = null,
+    @SerialName("start_time") val startTime: String? = null
 )

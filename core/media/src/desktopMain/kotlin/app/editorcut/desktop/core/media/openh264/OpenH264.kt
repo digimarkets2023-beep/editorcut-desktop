@@ -228,11 +228,19 @@ object OpenH264Native {
         @JvmField var uReserved: Int = 0
     }
 
+    private var loaded: Pair<String, String>? = null // checked copy's path, release hash
+
     /**
      * Copies [library] to a new private temporary file, checks that copy against [release] and
-     * loads the copy, so the file cannot be swapped between the check and the load.
+     * returns the copy's path, so the file cannot be swapped between the check and the load. Done
+     * once per run of the app.
      */
-    fun version(library: File, release: OpenH264Release): String {
+    @Synchronized
+    fun checkedCopy(library: File, release: OpenH264Release): String {
+        loaded?.let { (path, hash) ->
+            val f = File(path)
+            if (hash == release.librarySha256 && f.isFile && f.length() == release.librarySize && OpenH264Installer.sha256(f) == hash) return path
+        }
         val copy = Files.createTempFile("ec-openh264-", "-" + release.fileName).toFile()
         copy.deleteOnExit()
         library.copyTo(copy, overwrite = true)
@@ -240,7 +248,12 @@ object OpenH264Native {
             copy.delete()
             throw OpenH264Exception("OpenH264 library failed its check.")
         }
-        val api = Native.load(copy.absolutePath, Api::class.java)
+        loaded = copy.absolutePath to release.librarySha256
+        return copy.absolutePath
+    }
+
+    fun version(library: File, release: OpenH264Release): String {
+        val api = Native.load(checkedCopy(library, release), Api::class.java)
         val v = Version()
         api.WelsGetCodecVersionEx(v)
         v.read()

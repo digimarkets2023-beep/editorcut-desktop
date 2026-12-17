@@ -70,7 +70,9 @@ class AppActions(
     val chooseConvertOutput: () -> Unit = {},
     val openFolder: (File) -> Unit = {},
     val addPhotoLayer: () -> Unit = {},
-    val importVideo: () -> Unit = {}
+    val importVideo: () -> Unit = {},
+    val importMusic: () -> Unit = {},
+    val exportVideo: () -> Unit = {}
 )
 
 /** Window layout: navigation rail on the left, the selected screen on the right. */
@@ -125,6 +127,8 @@ fun AppShell(
                         Destination.Photo -> PhotoEditorScreen(photo, onOpen = actions.openPhoto, onSave = actions.savePhoto, dropTarget = photoDrop, onAddImageLayer = actions.addPhotoLayer)
                         Destination.Video -> app.editorcut.desktop.ui.video.VideoEditorScreen(
                             video, onImport = actions.importVideo, dropTarget = videoDrop,
+                            onImportMusic = actions.importMusic, onExport = actions.exportVideo,
+                            onShowFile = { f -> f.parentFile?.let(actions.openFolder) },
                             engineProblem = when (val f = engine.ffmpeg) {
                                 null -> if (video.ffmpeg == null) "Checking the video engine..." else null
                                 is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Ready -> null

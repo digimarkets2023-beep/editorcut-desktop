@@ -8,7 +8,7 @@ from source with [`tools/ffmpeg/build.sh`](../tools/ffmpeg/build.sh).
 
 - FFmpeg is built as **LGPL-2.1-or-later**: never `--enable-gpl`, `--enable-nonfree` or
   `--enable-version3`, and never with GPL-only libraries (x264, x265, Xvid, fdk-aac, libpostproc).
-- The checks run in four places:
+- The checks run in five places:
   1. `build.sh` refuses those options before configuring and stops unless FFmpeg's own
      configure reports `License: LGPL version 2.1 or later`.
   2. [`check-lgpl.sh`](../tools/ffmpeg/check-lgpl.sh) checks the finished programs (licence
@@ -50,9 +50,26 @@ x264 because it is GPL.
 fees only for binaries users download from Cisco, so the app never bundles it. The user
 downloads it in *Settings > Video engine*. The app checks the SHA-256 of both the download and
 the library against hashes pinned in `OpenH264Release` (taken from Cisco's signed hash files),
-and the user can remove it at any time. The export step (stage 8) will call it through JNA:
-FFmpeg renders raw frames, OpenH264 encodes them, and FFmpeg muxes the result. FFmpeg itself is
-not linked to OpenH264, so it still starts when OpenH264 is missing.
+and the user can remove it at any time. Export uses it only when the computer's own encoders
+fail: FFmpeg renders the raw pictures (to the app) and the sound (to a temporary file), the app
+encodes the pictures with OpenH264 through JNA (`OpenH264Encoder`, from Cisco's public
+`codec_api.h`), and FFmpeg puts both into the MP4 without re-encoding. Only a copy of the library
+that passed the SHA-256 check is loaded. FFmpeg itself is not linked to OpenH264, so it still
+starts when OpenH264 is missing. The finished file's `encoder` tag carries Cisco's notice.
+
+## How export works (stage 8)
+
+- The whole edit (clips, transitions, text, music) becomes one FFmpeg filter graph, written to a
+  file and passed with `-/filter_complex <file>` (no command-length limit). File names in it are
+  escaped for both levels of FFmpeg's graph syntax; control characters are refused.
+- Clips are opened inside the graph with `movie`/`amovie`, so the app turns phone videos upright
+  itself (from the display matrix) and corrects each file's start time.
+- Every clip edge is rounded to whole pictures and sound lengths follow the pictures, so sound
+  and pictures never drift. Transitions use `xfade` and `acrossfade`; text is drawn by the app to
+  a PNG and laid on with `overlay`; music uses `afade`, `adelay` and `amix`.
+- Encoders are tried in order with a 0.3-second test, and the first that works is used.
+- The file is written to a hidden `.part` file next to the target and moved into place only when
+  complete; stopping deletes it.
 
 ## Security choices
 
