@@ -38,8 +38,8 @@ private data class Tool(val title: String, val summary: String, val icon: ImageV
 private val tools by lazy {
     listOf(
         Tool("Edit photo", "Crop, rotate, resize, filters, curves, text and picture layers.", Icons.Outlined.Edit, null, Destination.Photo),
-        Tool("Create video", "Trim, split and join clips and photos. Text, music and export are coming.", Icons.Outlined.PlayArrow, null, Destination.Video),
-        Tool("Edit audio", "Trim, fade and convert audio files", MusicNoteIcon, "Stage 9"),
+        Tool("Create video", "Clips and photos, text, music, transitions. Export MP4 up to 4K.", Icons.Outlined.PlayArrow, null, Destination.Video),
+        Tool("Edit audio", "Trim, fade, even out loudness, and convert many sound files at once", MusicNoteIcon, null, Destination.Audio),
         Tool("AI tools", "Remove background, upscale - in the photo editor's AI tab, on your computer", Icons.Outlined.Star, null, Destination.Photo),
         Tool("Convert photos", "Change the format and size of many photos at once", EcIcons.Convert, null, Destination.Convert)
     )

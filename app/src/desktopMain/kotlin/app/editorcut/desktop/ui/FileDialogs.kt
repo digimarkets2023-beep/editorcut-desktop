@@ -36,9 +36,9 @@ object FileDialogs {
     /** Sound files, plus videos (their sound is used). */
     val audioExtensions = setOf("mp3", "m4a", "aac", "wav", "flac", "ogg", "oga", "opus", "wma", "aif", "aiff", "mka", "ac3", "amr") + videoExtensions
 
-    fun openAudio(parent: Frame?, startDir: File? = null): List<File> {
-        val d = FileDialog(parent, "Add music or sound", FileDialog.LOAD)
-        d.isMultipleMode = true
+    fun openAudio(parent: Frame?, startDir: File? = null, title: String = "Add music or sound", multiple: Boolean = true): List<File> {
+        val d = FileDialog(parent, title, FileDialog.LOAD)
+        d.isMultipleMode = multiple
         startDir?.takeIf { it.isDirectory }?.let { d.directory = it.absolutePath }
         d.setFilenameFilter { _, name -> name.substringAfterLast('.', "").lowercase() in audioExtensions }
         if (isWindows) d.file = audioExtensions.joinToString(";") { "*.$it" }
@@ -49,8 +49,8 @@ object FileDialogs {
     /** Where to save a video; the extension is set to [extension]. Null if cancelled. */
     private val isWindowsOrMac = System.getProperty("os.name").lowercase().let { it.startsWith("windows") || it.startsWith("mac") }
 
-    fun saveVideo(parent: Frame?, suggested: File, extension: String): File? {
-        val d = FileDialog(parent, "Export video", FileDialog.SAVE)
+    private fun saveMedia(parent: Frame?, title: String, suggested: File, extension: String, known: Set<String>): File? {
+        val d = FileDialog(parent, title, FileDialog.SAVE)
         d.directory = suggested.parentFile?.absolutePath
         d.file = suggested.name
         d.isVisible = true
@@ -59,7 +59,7 @@ object FileDialogs {
         val chosen = File(dir, name)
         val ext = chosen.name.substringAfterLast('.', "").lowercase()
         val final = if (ext == extension) chosen
-        else File(chosen.parentFile, (if (ext in videoExtensions) chosen.name.substringBeforeLast('.') else chosen.name.removeSuffix(".")) + ".$extension")
+        else File(chosen.parentFile, (if (ext in known) chosen.name.substringBeforeLast('.') else chosen.name.removeSuffix(".")) + ".$extension")
         // Windows and macOS dialogs ask about replacing the name they show; Linux ones may not.
         val dialogAsked = final == chosen && isWindowsOrMac
         if (final.exists() && !dialogAsked) {
@@ -71,6 +71,12 @@ object FileDialogs {
         }
         return final
     }
+
+    fun saveVideo(parent: Frame?, suggested: File, extension: String): File? =
+        saveMedia(parent, "Export video", suggested, extension, videoExtensions)
+
+    fun saveSound(parent: Frame?, suggested: File, extension: String): File? =
+        saveMedia(parent, "Save sound as", suggested, extension, audioExtensions)
 
     fun openPhotos(parent: Frame?, multiple: Boolean, startDir: File? = null): List<File> {
         val d = FileDialog(parent, if (multiple) "Choose photos" else "Open photo", FileDialog.LOAD)

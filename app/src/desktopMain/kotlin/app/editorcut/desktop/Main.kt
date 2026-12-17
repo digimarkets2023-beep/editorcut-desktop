@@ -75,9 +75,15 @@ fun main(args: Array<String>) {
         val photo = remember { PhotoEditorController(scope, ai) }
         val convert = remember { ConvertController(scope) }
         val video = remember { app.editorcut.desktop.video.VideoEditorController(scope) { engine.openH264Library() } }
-        LaunchedEffect(ffmpegStatus) { video.setEngine((ffmpegStatus as? FfmpegStatus.Ready)?.install) }
-        fun unsavedWork() = photo.hasUnsavedChanges || convert.running || video.hasClips
-        fun quit() { video.dispose(); exitApplication() }
+        val audio = remember { app.editorcut.desktop.audio.AudioEditorController(scope) }
+        val audioTab = remember { mutableStateOf(0) }
+        LaunchedEffect(ffmpegStatus) {
+            val install = (ffmpegStatus as? FfmpegStatus.Ready)?.install
+            video.setEngine(install)
+            audio.setEngine(install)
+        }
+        fun unsavedWork() = photo.hasUnsavedChanges || convert.running || video.hasClips || audio.saving || audio.batchRunning
+        fun quit() { video.dispose(); audio.dispose(); exitApplication() }
         var confirmExit by remember { mutableStateOf(false) }
         val windowState = rememberWindowState(
             size = DpSize(1280.dp, 820.dp),
@@ -108,6 +114,15 @@ fun main(args: Array<String>) {
             fun exportVideo() {
                 FileDialogs.saveVideo(frame, video.suggestedExportFile(), video.exportSettings.format.extension)?.let(video::export)
             }
+            fun showAudio(tab: Int, action: () -> Unit = {}) { nav.value = Destination.Audio; audioTab.value = tab; action() }
+            fun openSound() {
+                val f = FileDialogs.openAudio(frame, startDir = audio.file?.absoluteFile?.parentFile, title = "Open sound file", multiple = false).firstOrNull() ?: return
+                showAudio(0) { audio.open(f) }
+            }
+            fun saveSound() {
+                if (!audio.hasFile) return
+                FileDialogs.saveSound(frame, audio.suggestedSaveFile(), audio.settings.format.extension)?.let(audio::save)
+            }
             fun key(k: Key, shift: Boolean = false) =
                 if (isMac) KeyShortcut(k, meta = true, shift = shift) else KeyShortcut(k, ctrl = true, shift = shift)
             val has = photo.photo != null
@@ -122,9 +137,14 @@ fun main(args: Array<String>) {
                 Menu("Edit", mnemonic = 'E') {
                     // Undo and redo act on the editor that is showing.
                     val onVideo = nav.value == Destination.Video
-                    Item("Undo", shortcut = key(Key.Z), enabled = if (onVideo) video.canUndo else photo.canUndo, onClick = { if (onVideo) video.undo() else showPhoto(photo::undo) })
-                    Item("Redo", shortcut = key(Key.Y), enabled = if (onVideo) video.canRedo else photo.canRedo, onClick = { if (onVideo) video.redo() else showPhoto(photo::redo) })
-                    Item("Redo", shortcut = key(Key.Z, shift = true), enabled = if (onVideo) video.canRedo else photo.canRedo, onClick = { if (onVideo) video.redo() else showPhoto(photo::redo) })
+                    val onAudio = nav.value == Destination.Audio
+                    val canUndo = when { onVideo -> video.canUndo; onAudio -> audio.canUndo; else -> photo.canUndo }
+                    val canRedo = when { onVideo -> video.canRedo; onAudio -> audio.canRedo; else -> photo.canRedo }
+                    fun undo() = when { onVideo -> video.undo(); onAudio -> audio.undo(); else -> showPhoto(photo::undo) }
+                    fun redo() = when { onVideo -> video.redo(); onAudio -> audio.redo(); else -> showPhoto(photo::redo) }
+                    Item("Undo", shortcut = key(Key.Z), enabled = canUndo, onClick = ::undo)
+                    Item("Redo", shortcut = key(Key.Y), enabled = canRedo, onClick = ::redo)
+                    Item("Redo", shortcut = key(Key.Z, shift = true), enabled = canRedo, onClick = ::redo)
                 }
                 Menu("Video", mnemonic = 'V') {
                     fun showVideo(action: () -> Unit) { nav.value = Destination.Video; action() }
@@ -141,6 +161,13 @@ fun main(args: Array<String>) {
                     Item("Add text", enabled = hasClips, onClick = { showVideo(video::addText) })
                     Item("Add music or sound...", shortcut = key(Key.M), enabled = hasClips && video.ffmpeg != null, onClick = { showVideo(::importMusic) })
                     Item("Export video...", shortcut = key(Key.E), enabled = hasClips && video.ffmpeg != null && !video.exporting, onClick = { showVideo(::exportVideo) })
+                }
+                Menu("Audio", mnemonic = 'A') {
+                    Item("Open sound file...", shortcut = key(Key.O, shift = true), enabled = audio.ffmpeg != null, onClick = ::openSound)
+                    Item("Save sound as...", shortcut = key(Key.S, shift = true), enabled = audio.hasFile && !audio.saving, onClick = { showAudio(0, ::saveSound) })
+                    Item(if (audio.playing) "Pause" else "Play", enabled = audio.hasFile, onClick = { showAudio(0, audio::togglePlay) })
+                    Separator()
+                    Item("Convert many sound files...", onClick = { showAudio(1) })
                 }
                 Menu("Photo", mnemonic = 'P') {
                     Item(if (photo.cropMode) "Done cropping" else "Crop", shortcut = key(Key.K), enabled = has, onClick = { showPhoto(photo::toggleCrop) })
@@ -164,6 +191,8 @@ fun main(args: Array<String>) {
                         onDiscard = { convert.cancel(); quit() }, onKeep = { confirmExit = false },
                         text = when {
                             video.exporting -> "A video is being exported. Closing stops it and nothing is saved."
+                            audio.saving -> "A sound file is being saved. Closing stops it and nothing is saved."
+                            audio.batchRunning -> "Sound files are still being converted. Closing stops it (files already done are kept)."
                             convert.running -> "Photos are still being converted. Closing stops it (photos already done are kept)."
                             video.hasClips && !photo.hasUnsavedChanges -> "Your video timeline will be lost: saving video projects arrives in a later update."
                             else -> null
@@ -175,7 +204,13 @@ fun main(args: Array<String>) {
                     photo = photo,
                     convert = convert,
                     video = video,
+                    audio = audio,
+                    audioTab = audioTab,
                     actions = AppActions(
+                        openSound = ::openSound,
+                        saveSound = ::saveSound,
+                        addSoundBatch = { audio.addBatch(FileDialogs.openAudio(frame, startDir = audio.batch.lastOrNull()?.file?.absoluteFile?.parentFile, title = "Add sound files")) },
+                        chooseSoundBatchOutput = { FileDialogs.chooseFolder(frame, "Save converted sound files to", audio.batchOutput?.parentFile)?.let(audio::chooseBatchOutput) },
                         importVideo = ::importVideo,
                         importMusic = ::importMusic,
                         exportVideo = ::exportVideo,

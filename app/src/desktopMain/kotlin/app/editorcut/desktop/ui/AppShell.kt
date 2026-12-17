@@ -56,6 +56,7 @@ enum class Destination(val label: String, val icon: ImageVector) {
     Home("Home", Icons.Outlined.Home),
     Photo("Photo", EcIcons.Photo),
     Video("Video", EcIcons.Movie),
+    Audio("Audio", EcIcons.MusicNote),
     Convert("Convert", EcIcons.Convert),
     Projects("Projects", Icons.AutoMirrored.Outlined.List),
     Settings("Settings", Icons.Outlined.Settings)
@@ -72,7 +73,11 @@ class AppActions(
     val addPhotoLayer: () -> Unit = {},
     val importVideo: () -> Unit = {},
     val importMusic: () -> Unit = {},
-    val exportVideo: () -> Unit = {}
+    val exportVideo: () -> Unit = {},
+    val openSound: () -> Unit = {},
+    val saveSound: () -> Unit = {},
+    val addSoundBatch: () -> Unit = {},
+    val chooseSoundBatchOutput: () -> Unit = {}
 )
 
 /** Window layout: navigation rail on the left, the selected screen on the right. */
@@ -85,6 +90,8 @@ fun AppShell(
     photo: PhotoEditorController = rememberCoroutineScope().let { s -> remember { PhotoEditorController(s) } },
     convert: ConvertController = rememberCoroutineScope().let { s -> remember { ConvertController(s) } },
     video: app.editorcut.desktop.video.VideoEditorController = rememberCoroutineScope().let { s -> remember { app.editorcut.desktop.video.VideoEditorController(s) } },
+    audio: app.editorcut.desktop.audio.AudioEditorController = rememberCoroutineScope().let { s -> remember { app.editorcut.desktop.audio.AudioEditorController(s) } },
+    audioTab: MutableState<Int> = rememberSaveable { mutableStateOf(0) },
     actions: AppActions = AppActions()
 ) {
     var destination by nav
@@ -93,6 +100,10 @@ fun AppShell(
     }
     val convertDrop = Modifier.fileDrop { files -> convert.addFiles(files) }
     val videoDrop = Modifier.fileDrop { files -> video.import(files.filter { it.isFile }) }
+    val audioDrop = Modifier.fileDrop { files ->
+        val f = files.filter { it.isFile }
+        if (audioTab.value == 0) f.firstOrNull()?.let(audio::open) else audio.addBatch(f)
+    }
 
     Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
         Row(Modifier.fillMaxSize()) {
@@ -135,6 +146,18 @@ fun AppShell(
                                 is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Missing -> "FFmpeg is missing from this copy of the app. Please reinstall it."
                                 is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Rejected -> "FFmpeg did not pass its check: ${f.reason}"
                             }?.takeIf { video.ffmpeg == null }
+                        )
+                        Destination.Audio -> app.editorcut.desktop.ui.audio.AudioEditorScreen(
+                            audio, onOpen = actions.openSound, onSave = actions.saveSound,
+                            onAddBatch = actions.addSoundBatch, onChooseBatchOutput = actions.chooseSoundBatchOutput,
+                            onShowFile = { f -> f.parentFile?.let(actions.openFolder) }, dropTarget = audioDrop,
+                            engineProblem = when (val f = engine.ffmpeg) {
+                                null -> "Checking the sound engine..."
+                                is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Ready -> null
+                                is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Missing -> "FFmpeg is missing from this copy of the app. Please reinstall it."
+                                is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Rejected -> "FFmpeg did not pass its check: ${f.reason}"
+                            }?.takeIf { audio.ffmpeg == null },
+                            tab = audioTab.value, onTab = { audioTab.value = it }
                         )
                         Destination.Convert -> ConvertScreen(
                             convert, onAddFiles = actions.addConvertFiles, onAddFolder = actions.addConvertFolder,
