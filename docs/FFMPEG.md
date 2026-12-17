@@ -71,6 +71,16 @@ starts when OpenH264 is missing. The finished file's `encoder` tag carries Cisco
 - The file is written to a hidden `.part` file next to the target and moved into place only when
   complete; stopping deletes it.
 
+## How audio export works (stage 9)
+
+- One FFmpeg command per file: `-ss`/`-t` for the kept part, `-af` with `loudnorm` (optional),
+  `volume` and `afade`, then the encoder: `libmp3lame` (MP3), `aac` (M4A), `pcm_s16le` (WAV),
+  `flac`, `vorbis` (OGG; FFmpeg's own experimental encoder, stereo only) or `libopus`.
+- Mono files are copied to both sides with `pan` where stereo is needed, so they keep their level.
+- Tags are copied with `-map_metadata 0` or removed with `-map_metadata -1`; pictures and
+  chapters are not copied.
+- Like video, the result is written to a hidden part file and moved into place when complete.
+
 ## Security choices
 
 - Only the `file` and `pipe` protocols are built in. FFmpeg cannot open network addresses, so a

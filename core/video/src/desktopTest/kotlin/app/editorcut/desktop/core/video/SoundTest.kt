@@ -83,10 +83,21 @@ class SoundTest {
         if (install == null) return
         val src = tone()
         val tools = SoundTools(install)
-        fun title(f: File): String {
-            val p = ProcessBuilder(install.ffprobe.path, "-v", "error", "-show_entries", "format_tags=title", "-of", "csv=p=0", f.path).start()
+        fun tag(f: File, key: String = "title"): String {
+            val p = ProcessBuilder(install.ffprobe.path, "-v", "error", "-show_entries", "format_tags=$key", "-of", "csv=p=0", f.path).start()
             return p.inputStream.readAllBytes().decodeToString().trim().also { p.waitFor() }
         }
+        fun title(f: File) = tag(f)
+        // A phone recording's place and device must never be copied.
+        val phone = File(dir, "phone.m4a").also {
+            ffmpeg("-filter_complex", "sine=f=440:d=1", "-metadata", "title=Walk", "-metadata", "location=+48.8584+002.2945/",
+                "-metadata", "artist=Sam", "-c:a", "aac", it.path)
+        }
+        assertEquals("+48.8584+002.2945/", tag(phone, "location"), "the test file has a place")
+        val shared = File(dir, "shared.mp3")
+        runBlocking { tools.export(edit(phone), SoundSettings(SoundFormat.Mp3), shared) {} }
+        assertEquals("Walk", tag(shared)); assertEquals("Sam", tag(shared, "artist"))
+        assertEquals("", tag(shared, "location"))
         val kept = File(dir, "kept.mp3")
         runBlocking { tools.export(edit(src), SoundSettings(SoundFormat.Mp3, keepTags = true), kept) {} }
         assertEquals("My song", title(kept))
@@ -170,6 +181,35 @@ class SoundTest {
     }
 
     @Test
+    fun untrimmedFilesAreNotCutAtTheEstimatedLength() {
+        if (install == null) return
+        val tools = SoundTools(install)
+        // The probed length can be an estimate: an untrimmed edit must not pass -ss/-t at all.
+        val whole = SoundEdit("C:/a.mp3", 5_000_000)
+        val cmd = tools.exportCommand(whole, SoundSettings(), 44_100, File("C:/b.mp3"))
+        assertTrue("-ss" !in cmd && "-t" !in cmd, cmd.toString())
+        val cut = tools.exportCommand(whole.copy(inUs = 1_000_000, outUs = 4_000_000), SoundSettings(), 44_100, File("C:/b.mp3"))
+        assertTrue("-ss" in cmd.plus(cut) && "-t" in cut)
+        // A real file whose probe says less than it holds keeps everything.
+        val src = tone("full.wav", 3)
+        val out = File(dir, "full.flac")
+        runBlocking { tools.export(SoundEdit(src.path, 2_000_000, channels = 1), SoundSettings(SoundFormat.Flac), out) {} }
+        val d = runBlocking { MediaProbe(install).probe(out) }.durationSeconds!!
+        assertTrue(abs(d - 3.0) < 0.05, "kept all: $d")
+    }
+
+    @Test
+    fun playlistsAreRefused() {
+        if (install == null) return
+        tone("a.wav", 1)
+        val list = File(dir, "list.m3u8").apply { writeText("#EXTM3U\n#EXT-X-TARGETDURATION:1\n#EXTINF:1,\na.wav\n#EXT-X-ENDLIST\n") }
+        val e = assertFailsWith<ExportException> {
+            runBlocking { SoundTools(install).export(SoundEdit(list.path, 1_000_000), SoundSettings(SoundFormat.Wav), File(dir, "x.wav")) {} }
+        }
+        assertTrue(e.message!!.contains("cannot be used") || e.message!!.contains("Cannot read"), e.message)
+    }
+
+    @Test
     fun badValuesAreMadeSafe() {
         val e = SoundEdit("x.mp3", 5_000_000, inUs = -9, outUs = 99_000_000, volume = Float.NaN, fadeInUs = 9_000_000, fadeOutUs = -1).sanitized()
         assertEquals(0, e.inUs); assertEquals(5_000_000, e.outUs); assertEquals(1f, e.volume)
@@ -180,5 +220,7 @@ class SoundTest {
         assertEquals(44_100, SoundSettings(SoundFormat.Mp3).rateFor(44_100))
         assertEquals(48_000, SoundSettings(SoundFormat.Mp3).rateFor(96_000))
         assertEquals(null, SoundSettings(SoundFormat.Flac).rateFor(0))
+        assertEquals(listOf("title" to "A b", "artist" to "x".repeat(500)),
+            SoundTools.keptTags(mapOf("title" to " A\u0007 b ", "artist" to "x".repeat(900), "location" to "+1+2", "make" to "Phone")))
     }
 }

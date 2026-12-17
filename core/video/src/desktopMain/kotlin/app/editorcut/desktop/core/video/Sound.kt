@@ -145,11 +145,13 @@ class SoundTools(private val ffmpeg: FfmpegInstall, private val runner: ProcessR
     suspend fun waveform(path: String, durationUs: Long, buckets: Int): FloatArray {
         val n = buckets.coerceIn(1, 20_000)
         val rate = WAVE_RATE
-        val total = max(1L, durationUs * rate / 1_000_000)
+        val total = max(1L, (durationUs.coerceIn(0, Timeline.MAX_TIME_US).toDouble() * rate / 1_000_000).toLong())
         val perBucket = max(1L, (total + n - 1) / n)
         val peaks = FloatArray(n)
         val cmd = base().apply {
-            addAll(listOf("-i", "file:" + File(path).absolutePath, "-map", "0:a:0", "-vn", "-sn", "-dn",
+            // Stops at the known length, so a broken file cannot keep FFmpeg busy for ever.
+            addAll(listOf("-i", "file:" + File(path).absolutePath, "-t", seconds(durationUs.coerceIn(SoundEdit.MIN_US, Timeline.MAX_TIME_US) + 1_000_000),
+                "-map", "0:a:0", "-vn", "-sn", "-dn",
                 "-ac", "1", "-ar", "$rate", "-f", "s16le", "pipe:1"))
         }
         FfmpegPipe.running(cmd) { pipe ->
@@ -186,9 +188,12 @@ class SoundTools(private val ffmpeg: FfmpegInstall, private val runner: ProcessR
     }
 
     /** The FFmpeg command that writes [e] to [target] with [s]. */
-    fun exportCommand(e: SoundEdit, s: SoundSettings, sourceRate: Int, target: File): List<String> = base().apply {
+    fun exportCommand(e: SoundEdit, s: SoundSettings, sourceRate: Int, target: File, tags: Map<String, String> = emptyMap()): List<String> = base().apply {
         addAll(listOf("-nostats", "-progress", "pipe:1"))
-        addAll(listOf("-ss", seconds(e.inUs), "-t", seconds(e.durationUs), "-i", "file:" + File(e.path).absolutePath))
+        // The probed length can be an estimate (some MP3s): an untrimmed end is not cut there.
+        if (e.inUs > 0) addAll(listOf("-ss", seconds(e.inUs)))
+        if (e.outUs < e.sourceDurationUs) addAll(listOf("-t", seconds(e.durationUs)))
+        addAll(listOf("-i", "file:" + File(e.path).absolutePath))
         // FFmpeg's Vorbis is stereo only; a mono file is copied to both sides at full level.
         val chain = if (s.format == SoundFormat.Ogg && e.channels == 1) "$MONO_TO_STEREO,${e.filters()}" else e.filters()
         addAll(listOf("-map", "0:a:0", "-vn", "-sn", "-dn", "-af", chain))
@@ -201,12 +206,17 @@ class SoundTools(private val ffmpeg: FfmpegInstall, private val runner: ProcessR
         // loudnorm works at a high rate inside; always say what comes out.
         val rate = s.rateFor(sourceRate) ?: if (e.normalize) sourceRate.takeIf { it > 0 } ?: 48_000 else null
         rate?.let { addAll(listOf("-ar", "$it")) }
-        addAll(listOf("-map_metadata", if (s.keepTags) "0" else "-1", "-map_chapters", "-1"))
+        // Only descriptive tags are copied: never place, device or date-taken tags from phone videos.
+        addAll(listOf("-map_metadata", "-1", "-map_chapters", "-1"))
+        if (s.keepTags) keptTags(tags).forEach { (k, v) -> addAll(listOf("-metadata", "$k=$v")) }
         addAll(listOf("-metadata", "encoder=EditorCut Desktop", "-f", s.format.muxer, "-y", "file:" + target.absolutePath))
     }
 
-    /** Writes [edit] to [out]. The result appears only when complete; stopping leaves nothing. */
-    suspend fun export(edit: SoundEdit, settings: SoundSettings, out: File, onProgress: (Float) -> Unit) {
+    /**
+     * Writes [edit] to [out]. The result appears only when complete; stopping leaves nothing.
+     * With [replace] false an existing [out] is never replaced ([java.nio.file.FileAlreadyExistsException]).
+     */
+    suspend fun export(edit: SoundEdit, settings: SoundSettings, out: File, replace: Boolean = true, onProgress: (Float) -> Unit) {
         var e = edit.sanitized()
         val s = settings.sanitized()
         if (!Timeline.isSafeLocalPath(e.path)) throw ExportException("This file cannot be used: ${File(e.path).name}")
@@ -215,14 +225,14 @@ class SoundTools(private val ffmpeg: FfmpegInstall, private val runner: ProcessR
         val same = withContext(Dispatchers.IO) { runCatching { src.canonicalFile == out.canonicalFile }.getOrDefault(false) }
         if (same) throw ExportException("Choose a different name: that is the file being edited.")
         val info = try { MediaProbe(ffmpeg, runner).probe(src) } catch (x: Exception) { throw ExportException("Cannot read ${src.name}") }
-        if (info.container.split(',').any { it.trim() in VideoExporter.LIST_FORMATS }) throw ExportException("This file cannot be used: ${src.name}")
+        if (VideoExporter.isListFormat(info)) throw ExportException("This file cannot be used: ${src.name}")
         val sound = info.audio.firstOrNull() ?: throw ExportException("${src.name} has no sound.")
         if (sound.channels > 0 && sound.channels != e.channels) e = e.copy(channels = sound.channels)
         val part = partFileFor(out, s.format.extension)
         try {
             coroutineContext.ensureActive()
-            runWithProgress(exportCommand(e, s, sound.sampleRate, part), e.durationUs, "sound file", onProgress)
-            moveIntoPlace(part, out, "The sound file could not be made.")
+            runWithProgress(exportCommand(e, s, sound.sampleRate, part, info.tags), e.durationUs, "sound file", onProgress)
+            moveIntoPlace(part, out, "The sound file could not be made.", replace)
             onProgress(1f)
         } finally {
             withContext(NonCancellable + Dispatchers.IO) { deletePart(part) }
@@ -230,6 +240,15 @@ class SoundTools(private val ffmpeg: FfmpegInstall, private val runner: ProcessR
     }
 
     companion object {
+        /** Tags that describe the recording; everything else (place, device, dates taken) is left out. */
+        val KEPT_TAGS = listOf("title", "artist", "album", "album_artist", "track", "disc", "date", "genre", "comment", "composer", "copyright", "publisher", "language", "lyrics")
+
+        /** The tags copied to a saved file: allowed keys, no control characters, limited length. */
+        fun keptTags(tags: Map<String, String>): List<Pair<String, String>> = KEPT_TAGS.mapNotNull { k ->
+            val v = tags[k]?.filter { it >= ' ' || it == '\n' }?.trim()?.take(500)
+            if (v.isNullOrEmpty()) null else k to v
+        }
+
         /** Copies a mono channel to both sides (FFmpeg's own conversion makes it 3 dB quieter). */
         const val MONO_TO_STEREO = "pan=stereo|c0=c0|c1=c0"
 
@@ -281,7 +300,7 @@ class SoundPlayer(
                 try {
                     play(out)
                 } catch (e: Throwable) {
-                    if (!stopped.get()) onError("Playback stopped: ${e.message ?: e.javaClass.simpleName}")
+                    if (!stopped.get()) onError("Playback stopped: the sound could not be read.")
                 }
             }, "sound-preview").apply { isDaemon = true; start() }
         }

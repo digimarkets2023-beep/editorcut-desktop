@@ -40,15 +40,19 @@ done
 need() { # need <list> <name> <what>
   if grep -qE "^ [A-Z.]{6} $2 " <<<"$1"; then ok "$3 $2"; else bad "$3 $2 missing"; fi
 }
-for e in aac libopus libmp3lame libvpx libvpx-vp9 flac pcm_s16le png mjpeg; do need "$encoders" "$e" encoder; done
+for e in aac libopus libmp3lame libvpx libvpx-vp9 flac pcm_s16le vorbis png mjpeg; do need "$encoders" "$e" encoder; done
 for d in h264 hevc vp9 libdav1d aac mp3 opus flac png mjpeg prores; do need "$decoders" "$d" decoder; done
 case "$PLATFORM" in
   windows-x64) for e in h264_mf h264_nvenc hevc_nvenc; do need "$encoders" "$e" encoder; done ;;
   linux-x64)   for e in h264_nvenc hevc_nvenc; do need "$encoders" "$e" encoder; done ;;
   macos-arm64) for e in h264_videotoolbox hevc_videotoolbox; do need "$encoders" "$e" encoder; done ;;
 esac
-for f in xfade overlay amix afade scale trim atrim setpts concat acrossfade movie amovie tpad premultiply transpose hflip vflip adelay apad loop fade anullsrc aformat; do
+for f in xfade overlay amix afade scale trim atrim setpts concat acrossfade movie amovie tpad premultiply transpose hflip vflip adelay apad loop fade anullsrc aformat loudnorm pan volume anull; do
   if grep -qE "^ [A-Z.]{2,3} +$f " <<<"$filters"; then ok "filter $f"; else bad "filter $f missing"; fi
+done
+muxers="$("$FF" -hide_banner -muxers 2>&1)"
+for m in mp3 ipod ogg opus wav flac s16le mp4 webm; do
+  if grep -qE "^ +[DE.]{1,2} +$m " <<<"$muxers"; then ok "muxer $m"; else bad "muxer $m missing"; fi
 done
 
 # Only file: and pipe: may be readable/writable.

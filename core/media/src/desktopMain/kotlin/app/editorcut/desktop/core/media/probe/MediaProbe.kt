@@ -16,7 +16,9 @@ data class MediaInfo(
     val video: List<VideoStream>,
     val audio: List<AudioStream>,
     /** When the file's first moment is (usually 0); "-ss" positions count from here. */
-    val startSeconds: Double? = null
+    val startSeconds: Double? = null,
+    /** Text tags of the file and of its first sound (title, artist...), keys in lower case. */
+    val tags: Map<String, String> = emptyMap()
 ) {
     val hasVideo: Boolean get() = video.isNotEmpty()
     val hasAudio: Boolean get() = audio.isNotEmpty()
@@ -82,6 +84,9 @@ class MediaProbe(
                 durationSeconds = format?.duration?.toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0 },
                 sizeBytes = format?.size?.toLongOrNull(),
                 startSeconds = format?.startTime?.toDoubleOrNull()?.takeIf { it.isFinite() && kotlin.math.abs(it) < 1e7 },
+                // OGG, FLAC and Opus keep their tags on the sound stream, MP3 and MP4 on the file.
+                tags = (textTags(raw.streams.firstOrNull { it.codecType == "audio" }?.tags) + textTags(format?.tags))
+                    .entries.take(MAX_TAGS).associate { it.key to it.value },
                 video = raw.streams.filter { it.codecType == "video" && (it.width ?: 0) > 0 }.map { s ->
                     VideoStream(
                         index = s.index,
@@ -105,6 +110,14 @@ class MediaProbe(
             )
         }
 
+        private const val MAX_TAGS = 100
+
+        private fun textTags(o: kotlinx.serialization.json.JsonObject?): Map<String, String> =
+            o.orEmpty().mapNotNull { (k, v) ->
+                val s = (v as? kotlinx.serialization.json.JsonPrimitive)?.takeIf { it.isString }?.content ?: return@mapNotNull null
+                k.lowercase().take(64) to s.take(1000)
+            }.toMap()
+
         /** "30000/1001" -> 29.97; "0/0" -> null. */
         fun parseRate(rate: String?): Double? {
             val parts = rate?.split('/') ?: return null
@@ -116,7 +129,7 @@ class MediaProbe(
 
         /** FFprobe reports a counter-clockwise display-matrix rotation (e.g. -90); returns 0/90/180/270 clockwise. */
         private fun rotation(s: RawStream): Int {
-            val r = s.sideData.firstNotNullOfOrNull { it.rotation } ?: s.tags?.rotate?.toIntOrNull()?.let { -it } ?: 0
+            val r = s.sideData.firstNotNullOfOrNull { it.rotation } ?: (s.tags?.get("rotate") as? kotlinx.serialization.json.JsonPrimitive)?.content?.toIntOrNull()?.let { -it } ?: 0
             return Math.floorMod(-r, 360) / 90 * 90
         }
     }
@@ -140,12 +153,9 @@ private data class RawStream(
     @SerialName("sample_rate") val sampleRate: String? = null,
     val channels: Int? = null,
     val duration: String? = null,
-    val tags: RawTags? = null,
+    val tags: kotlinx.serialization.json.JsonObject? = null,
     @SerialName("side_data_list") val sideData: List<RawSideData> = emptyList()
 )
-
-@Serializable
-private data class RawTags(val rotate: String? = null)
 
 @Serializable
 private data class RawSideData(val rotation: Int? = null)
@@ -155,5 +165,6 @@ private data class RawFormat(
     @SerialName("format_name") val formatName: String? = null,
     val duration: String? = null,
     val size: String? = null,
-    @SerialName("start_time") val startTime: String? = null
+    @SerialName("start_time") val startTime: String? = null,
+    val tags: kotlinx.serialization.json.JsonObject? = null
 )

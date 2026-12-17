@@ -83,7 +83,8 @@ fun main(args: Array<String>) {
             audio.setEngine(install)
         }
         fun unsavedWork() = photo.hasUnsavedChanges || convert.running || video.hasClips || audio.saving || audio.batchRunning
-        fun quit() { video.dispose(); audio.dispose(); exitApplication() }
+        // Lets a stopped export delete its half-written file before the app ends.
+        fun quit() { scope.launch { video.stopAndWait(); audio.stopAndWait(); exitApplication() } }
         var confirmExit by remember { mutableStateOf(false) }
         val windowState = rememberWindowState(
             size = DpSize(1280.dp, 820.dp),

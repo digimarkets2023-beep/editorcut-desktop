@@ -15,6 +15,7 @@ import app.editorcut.desktop.core.video.SoundPlayer
 import app.editorcut.desktop.core.video.SoundSettings
 import app.editorcut.desktop.core.video.SoundTools
 import app.editorcut.desktop.core.video.Timeline
+import app.editorcut.desktop.core.video.VideoExporter
 import app.editorcut.desktop.core.video.secondsToUs
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -107,8 +108,8 @@ class AudioEditorController(private val scope: CoroutineScope) {
             busy = "Opening ${f.name}..."
             try {
                 val probed = withContext(Dispatchers.IO) {
-                    if (!f.isFile || !Timeline.isSafeLocalPath(f.absolutePath)) null
-                    else runCatching { MediaProbe(install).probe(f) }.getOrNull()
+                    if (!Timeline.isSafeLocalPath(f.absolutePath) || !f.isFile) null
+                    else runCatching { MediaProbe(install).probe(f) }.getOrNull()?.takeIf { !VideoExporter.isListFormat(it) }
                 }
                 val a = probed?.audio?.firstOrNull()
                 val d = secondsToUs(a?.durationSeconds ?: probed?.durationSeconds ?: 0.0)
@@ -130,7 +131,7 @@ class AudioEditorController(private val scope: CoroutineScope) {
                 peaks = null
                 waveJob?.cancel()
                 waveJob = scope.launch {
-                    peaks = try { t.waveform(e.path, d, WAVE_BUCKETS) } catch (x: CancellationException) { throw x } catch (x: Exception) { FloatArray(WAVE_BUCKETS) }
+                    peaks = try { t.waveform(e.path, e.sourceDurationUs, WAVE_BUCKETS) } catch (x: CancellationException) { throw x } catch (x: Exception) { FloatArray(WAVE_BUCKETS) }
                 }
             } finally {
                 busy = null
@@ -269,7 +270,7 @@ class AudioEditorController(private val scope: CoroutineScope) {
     fun addBatch(files: List<File>) {
         if (batchRunning) return
         val known = batch.map { it.file.absoluteFile }.toHashSet()
-        val fresh = files.filter { it.isFile && known.add(it.absoluteFile) }
+        val fresh = files.filter { Timeline.isSafeLocalPath(it.absolutePath) && it.isFile && known.add(it.absoluteFile) }
         fresh.take((MAX_BATCH - batch.size).coerceAtLeast(0)).forEach { batch += BatchItem(it) }
         if (fresh.size > 0 && batch.size >= MAX_BATCH) message = "Up to $MAX_BATCH files at a time."
         if (!batchOutputChosen) batchOutput = batch.firstOrNull()?.file?.absoluteFile?.parentFile?.let { File(it, "converted") }
@@ -292,6 +293,7 @@ class AudioEditorController(private val scope: CoroutineScope) {
         val install = ffmpeg ?: return
         val out = batchOutput ?: run { message = "Choose where to save the files."; return }
         if (batchRunning || batch.isEmpty()) return
+        if (!Timeline.isSafeLocalPath(out.absolutePath)) { message = "Choose a folder on this computer."; return }
         val s = settings.sanitized()
         batchRunning = true
         batchJob = scope.launch {
@@ -311,12 +313,25 @@ class AudioEditorController(private val scope: CoroutineScope) {
                         }
                         val sound = a?.audio?.firstOrNull() ?: throw ExportException("No sound this app can read")
                         val d = secondsToUs(sound.durationSeconds ?: a.durationSeconds ?: 0.0)
-                        val target = withContext(Dispatchers.IO) {
-                            BatchConverter.candidateNames(f.nameWithoutExtension, s.format.extension).map { File(out, it) }.firstOrNull { !it.exists() }
-                        } ?: throw ExportException("Too many files with this name")
-                        t.export(SoundEdit(f.absolutePath, d, channels = sound.channels.coerceAtLeast(1)), s, target) {}
+                        if (d < SoundEdit.MIN_US) throw ExportException("No sound this app can read")
+                        val e = SoundEdit(f.absolutePath, d, channels = sound.channels.coerceAtLeast(1))
+                        // Never replace a file: if one of the chosen name appears meanwhile, take the next name.
+                        var saved: File? = null
+                        for (attempt in 0 until 3) {
+                            val target = withContext(Dispatchers.IO) {
+                                BatchConverter.candidateNames(f.nameWithoutExtension, s.format.extension).map { File(out, it) }.firstOrNull { !it.exists() }
+                            } ?: throw ExportException("Too many files with this name")
+                            try {
+                                t.export(e, s, target, replace = false) {}
+                                saved = target
+                                break
+                            } catch (x: java.nio.file.FileAlreadyExistsException) {
+                                continue
+                            }
+                        }
+                        val name = saved?.name ?: throw ExportException("Too many files with this name")
                         done++
-                        item.copy(status = BatchItem.Status.Done, note = target.name)
+                        item.copy(status = BatchItem.Status.Done, note = name)
                     } catch (x: CancellationException) {
                         batch[i] = item.copy(status = BatchItem.Status.Waiting, note = "")
                         throw x
@@ -348,6 +363,13 @@ class AudioEditorController(private val scope: CoroutineScope) {
     fun dispose() {
         pause()
         saveJob?.cancel(); batchJob?.cancel(); openJob?.cancel(); waveJob?.cancel()
+    }
+
+    /** Stops everything and waits (briefly) until half-written files are deleted. */
+    suspend fun stopAndWait() {
+        val jobs = listOfNotNull(saveJob, batchJob)
+        dispose()
+        kotlinx.coroutines.withTimeoutOrNull(3000) { jobs.forEach { it.join() } }
     }
 
     companion object {

@@ -282,9 +282,42 @@
       file; leftovers from a crash are cleaned at start; the checked OpenH264 copy is checked
       again before each use; network-share files are refused when added, not only at export.
 
+- **Stage 9 — Audio editor and conversion** (2026-12-18)
+  - New Audio screen (side bar, home "Edit audio", Audio menu):
+    - **Edit a sound:** open a sound file or a video (its sound is used) by button, Ctrl+Shift+O or
+      drag and drop; the whole sound is drawn; drag the edges to trim, or I / O at the playhead;
+      volume 0–200 %, fade in/out (up to 10 s), "even out loudness" (EBU R128, -16 LUFS); play
+      with Space; every change can be undone; Save as (Ctrl+Shift+S).
+    - **Convert many:** add files (or drop them), pick a format and a folder; each file is
+      converted in turn; files that already exist are never replaced (a number is added); files
+      that fail are named with the reason; Stop keeps what is done.
+    - Formats: MP3, M4A (AAC), WAV, FLAC, OGG (Vorbis), Opus; 96–320 kbps; same rate as the file,
+      44.1 or 48 kHz; title, artist and other tags kept or removed.
+  - The video exporter's "run FFmpeg with progress" and "move the finished file into place" are
+    now shared with sound saving, so both stop and clean up the same way.
+  - Tests: 138 in the whole project (new: every format written with trim, fades and level
+    checked by measuring the sound; tags kept and removed; loudness raised; the waveform shows
+    where the sound is; stopping leaves no file; saving over the open file refused; preview
+    level and length; bad values made safe; the screen flow with trim, undo of a drag, play,
+    save; a video without sound refused; batch conversion with a duplicate, a bad file and an
+    existing name; place tags dropped; untrimmed files not cut short; playlists refused).
+    Screenshots of both tabs.
+  - End-of-stage reviews (2026-12-18):
+    - Licence audit: compliant. No new libraries; all audio encoders and filters are in the LGPL
+      FFmpeg build (LAME LGPL, Opus BSD). The FFmpeg check now also requires the Vorbis encoder,
+      the loudnorm/pan/volume filters and the file types audio saving needs.
+    - Security review (0 high, 2 medium, 8 low), fixed: only descriptive tags (title, artist,
+      album...) are copied, so the place and device from a phone video never end up in a shared
+      sound file; a file kept whole is no longer cut at FFprobe's estimated length (some MP3s),
+      and files with no known length are refused in "Convert many"; playlists are refused when
+      opened; network folders are refused for converted files; a file that appears during
+      conversion is never replaced; quitting waits up to 3 s so half-written files are deleted
+      (also for video export); the waveform stops at the file's length; error texts hide more of
+      a path; very long names no longer break saving.
+
 ## Next
 
-- **Stage 9** — Audio editor and conversion (see PLAN.md).
+- **Stage 10** — Project files (`.ecproj`), autosave, recent projects (see PLAN.md).
 
 ## Known issues / open items
 
@@ -296,6 +329,10 @@
 - On this test PC, Windows' H.264 encoder only makes "Constrained Baseline" files (plays
   everywhere, files somewhat larger). NVIDIA and Mac encoders use the High profile.
 - Video projects are not saved yet (stage 10).
+- Mono sound in the video editor plays and exports 3 dB quieter than in the audio editor
+  (FFmpeg's mono-to-stereo step); the audio editor already copies mono to both sides.
+- OGG uses FFmpeg's own Vorbis encoder (stereo only, average quality). Adding libvorbis
+  (BSD-3-Clause) to our FFmpeg build would be better; it needs the FFmpeg rebuild on 3 systems.
 
 - ONNX Runtime unpacks its native library into the temp folder at each start, and the jar carries
   the libraries for every OS (about 55 MB). Shipping only this OS's library next to the app (with

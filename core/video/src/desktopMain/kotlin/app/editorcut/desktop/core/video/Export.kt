@@ -348,7 +348,7 @@ class VideoExporter(
                 val info = try { probe.probe(File(path)) } catch (e: Exception) { throw ExportException("Cannot read ${File(path).name}") }
                 // Playlists and lists of other files are never media of their own: they could pull
                 // other files on this computer into the video.
-                if (info.container.split(',').any { it.trim() in LIST_FORMATS }) throw ExportException("This file cannot be used: ${File(path).name}")
+                if (isListFormat(info)) throw ExportException("This file cannot be used: ${File(path).name}")
                 sources[path] = SourceInfo(
                     startUs = secondsToSignedUs(info.startSeconds ?: 0.0),
                     rotation = info.video.firstOrNull()?.rotationDegrees ?: 0
@@ -438,6 +438,10 @@ class VideoExporter(
         /** FFmpeg readers that open other files named inside the file. */
         val LIST_FORMATS = setOf("hls", "applehttp", "concat", "dash", "ffmetadata", "sdp", "rtsp", "rtp", "tee")
 
+        /** True for playlists and lists of other files ([LIST_FORMATS]). */
+        fun isListFormat(info: app.editorcut.desktop.core.media.probe.MediaInfo): Boolean =
+            info.container.split(',').any { it.trim() in LIST_FORMATS }
+
         /** Deletes export leftovers (from a crash or a killed app) older than a day. */
         fun cleanLeftovers() {
             val tmp = File(System.getProperty("java.io.tmpdir") ?: return)
@@ -449,7 +453,7 @@ class VideoExporter(
         fun explain(errors: String, what: String = "video"): String {
             val last = errors.lineSequence().map { it.trim() }.filter { it.isNotEmpty() }.lastOrNull().orEmpty()
             val clean = last
-                .replace(Regex("""'[^']*'|"[^"]*"|file:\S*"""), "…")                 // quoted names, file: inputs
+                .replace(Regex("""'[^']*'|"[^"]*"|file:.*$"""), "…")                  // quoted names, file: to the end
                 .replace(Regex("""\\\\\S*|[A-Za-z]:[\\/]\S*|/\S*/\S*"""), "…") // UNC, drive and POSIX paths
                 .take(200)
             return when {
@@ -484,11 +488,15 @@ internal suspend fun runWithProgress(command: List<String>, totalUs: Long, what:
 
 /** A hidden file next to [out] that the result is written to first (so a stop never leaves half a file). */
 internal fun partFileFor(out: File, extension: String): File =
-    File(out.absoluteFile.parentFile, ".${out.nameWithoutExtension}.part-${System.nanoTime()}.$extension")
+    File(out.absoluteFile.parentFile, ".${out.nameWithoutExtension.take(150)}.part-${System.nanoTime()}.$extension")
 
 /** Moves the finished [part] over [out] (atomically where the disk allows). */
-internal suspend fun moveIntoPlace(part: File, out: File, failMessage: String) = withContext(Dispatchers.IO) {
+internal suspend fun moveIntoPlace(part: File, out: File, failMessage: String, replace: Boolean = true) = withContext(Dispatchers.IO) {
     if (!part.isFile || part.length() == 0L) throw ExportException(failMessage)
+    if (!replace) {
+        Files.move(part.toPath(), out.toPath()) // fails if a file of that name appeared meanwhile
+        return@withContext
+    }
     try {
         Files.move(part.toPath(), out.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
     } catch (e: AtomicMoveNotSupportedException) {

@@ -498,6 +498,13 @@ class VideoEditorController(
     private fun showFrame() { wanted.value = project to positionUs }
 
     /** Stops everything at once (on quit): FFmpeg programs are killed, nothing is waited for. */
+    /** Stops everything and waits (briefly) until a half-written export is deleted. */
+    suspend fun stopAndWait() {
+        val job = exportJob
+        dispose()
+        if (job != null) kotlinx.coroutines.withTimeoutOrNull(3000) { job.join() }
+    }
+
     fun dispose() {
         exportJob?.cancel()
         playing = false

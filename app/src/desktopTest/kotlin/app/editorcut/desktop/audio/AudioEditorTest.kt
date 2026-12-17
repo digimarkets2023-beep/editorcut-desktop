@@ -106,6 +106,12 @@ class AudioEditorTest {
         onUi { c.open(silent) }
         waitFor("refused") { c.busy == null && c.message != null }
         assertTrue(onUi { c.message!!.contains("silent.mp4") && c.edit == null })
+        // A playlist is not opened (it would read other files).
+        File(dir, "a.wav").also { ffmpeg("-filter_complex", "sine=d=1", it.path) }
+        val list = File(dir, "list.m3u8").apply { writeText("#EXTM3U\n#EXT-X-TARGETDURATION:1\n#EXTINF:1,\na.wav\n#EXT-X-ENDLIST\n") }
+        onUi { c.message = null; c.open(list) }
+        waitFor("refused") { c.busy == null && c.message != null }
+        assertTrue(onUi { c.message!!.contains("list.m3u8") && c.edit == null })
     }
 
     @Test
