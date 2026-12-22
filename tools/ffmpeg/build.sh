@@ -82,9 +82,12 @@ for n in $NAMES; do fetch "$n"; done
 lic() { cp "$WORK/$1/$2" "$BIN/licenses/$1-$(basename "$2")"; }
 
 # --- zlib (Zlib licence): compiled directly, the same way on every OS -----------------------------
+# (zlib's own configure would find unistd.h; without it lseek/read/write are undeclared.)
 ( cd "$WORK/zlib"
+  unistd=-DHAVE_UNISTD_H
+  [ "$PLATFORM" = windows-x64 ] && unistd=
   for c in adler32 compress crc32 deflate gzclose gzlib gzread gzwrite infback inffast inflate inftrees trees uncompr zutil; do
-    cc $CFLAGS -c "$c.c" -o "$c.o"
+    cc $CFLAGS $unistd -c "$c.c" -o "$c.o"
   done
   ar rcs "$PREFIX/lib/libz.a" ./*.o
   cp zlib.h zconf.h "$PREFIX/include/" )
@@ -92,9 +95,9 @@ sed -n '/^Copyright notice:/,$p' "$WORK/zlib/README" > "$BIN/licenses/zlib-LICEN
 
 # --- libvpx (BSD-3-Clause + patent grant): VP8/VP9 for WebM ---------------------------------------
 ( cd "$WORK/libvpx"
-  target=()
+  target=()  # used as ${target[@]+...} below: bash 3.2 (macOS) calls an empty list "unbound"
   [ "$PLATFORM" = windows-x64 ] && target=(--target=x86_64-win64-gcc)
-  ./configure --prefix="$PREFIX" "${target[@]}" --disable-shared --enable-static --enable-pic \
+  ./configure --prefix="$PREFIX" ${target[@]+"${target[@]}"} --disable-shared --enable-static --enable-pic \
     --disable-examples --disable-tools --disable-docs --disable-unit-tests --enable-vp9-highbitdepth
   make -j"$JOBS" && make install )
 lic libvpx LICENSE; lic libvpx PATENTS
