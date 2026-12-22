@@ -82,7 +82,7 @@ jobs:
       # Rebuilt only when tools/ffmpeg/ changes; otherwise restored from the cache.
       - name: Restore FFmpeg
         id: ffmpeg-cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ffmpeg-bin/${{ matrix.platform }}/bin
@@ -126,6 +126,16 @@ jobs:
         if: runner.os == 'Windows' && steps.ffmpeg-cache.outputs.cache-hit == 'true'
         shell: msys2 {0}
         run: tools/ffmpeg/check-lgpl.sh ffmpeg-bin/windows-x64/bin windows-x64
+
+      # Saved here, not at the end: a failing test must not cost another half hour of FFmpeg.
+      - name: Keep FFmpeg for the next builds
+        if: steps.ffmpeg-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ffmpeg-bin/${{ matrix.platform }}/bin
+            ffmpeg-bin/${{ matrix.platform }}/sources
+          key: ${{ steps.ffmpeg-cache.outputs.cache-primary-key }}
 
       - name: Build and test
         run: ./gradlew build "-Psource.url=https://github.com/${{ github.repository }}/releases" --console=plain
