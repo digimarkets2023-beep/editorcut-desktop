@@ -22,6 +22,10 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -43,29 +47,13 @@ data class EngineUi(
     val onOpenFfmpegFolder: (() -> Unit)? = null
 )
 
-/** Open-source parts in this build. The full licences screen arrives in stage 11. */
-private val openSourceParts = listOf(
-    "Kotlin, kotlinx.coroutines - Apache-2.0",
-    "Compose Multiplatform, Material 3, Material icons - Apache-2.0",
-    "Skia / Skiko - BSD-3-Clause / Apache-2.0",
-    "Inside Skia: libjpeg-turbo (IJG/BSD-3), libpng, libwebp (BSD-3), Wuffs (Apache-2.0), zlib, FreeType, HarfBuzz, ICU, Expat - see legal folder",
-    "material-kolor - MIT; material-color-utilities - Apache-2.0",
-    "kotlinx.serialization - Apache-2.0",
-    "JNA - Apache-2.0 (includes libffi - MIT)",
-    "Apache Commons Compress, IO, Lang, Codec - Apache-2.0",
-    "FFmpeg - LGPL-2.1 or later, with libvpx, Opus, dav1d (BSD), LAME (LGPL), zlib",
-    "Inter font - SIL Open Font License 1.1",
-    "OpenH264 (only if you download it) - Cisco binary licence (BSD), see legal/OpenH264-BINARY_LICENSE.txt",
-    "ONNX Runtime - MIT (with its third-party notices, see legal folder)",
-    "AI models: U²-Net / U²-Netp (Apache-2.0), MODNet (Apache-2.0), Real-ESRGAN (BSD-3-Clause)",
-    "Java runtime - GPLv2 with Classpath Exception"
-)
-
 @Composable
 fun SettingsScreen(
     settings: AppSettings, onSettingsChange: (AppSettings) -> Unit, engine: EngineUi = EngineUi(),
     photo: app.editorcut.desktop.photo.PhotoEditorController? = null
 ) {
+    var licences by remember { mutableStateOf(false) }
+    if (licences) { LicencesScreen(onBack = { licences = false }); return }
     Column(
         Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(40.dp).widthIn(max = 720.dp)
     ) {
@@ -102,9 +90,7 @@ fun SettingsScreen(
             Body("Free and open source under the Apache License 2.0.")
             Body("No account, no ads, no tracking. Your files never leave your computer.")
             Spacer(Modifier.height(16.dp))
-            Text("Open-source parts", style = MaterialTheme.typography.titleSmall)
-            Spacer(Modifier.height(4.dp))
-            openSourceParts.forEach { Body(it) }
+            OutlinedButton(onClick = { licences = true }) { Text("Open-source licences") }
         }
     }
 }

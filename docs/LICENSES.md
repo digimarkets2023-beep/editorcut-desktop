@@ -13,13 +13,13 @@ The licence gate (`./gradlew checkLicense`) checks all Maven libraries automatic
 | Kotlin standard library, kotlinx.coroutines (+ swing), kotlinx.serialization-core, kotlinx.datetime, atomicfu | Language, background work | Apache-2.0 | Stage 1 |
 | Compose Multiplatform 1.13.0 (runtime, ui, foundation, animation, resources) | UI | Apache-2.0 | Stage 1 |
 | Compose Material 3 1.13.0, Material icons core 1.7.3 | UI components, icons | Apache-2.0 | Stage 1 |
-| AndroidX (JetBrains multiplatform builds): lifecycle, savedstate, navigationevent, collection, annotation, graphics-shapes | Pulled in by Compose | Apache-2.0 | Stage 1 |
+| AndroidX (JetBrains multiplatform builds): lifecycle, savedstate, navigationevent, collection, annotation, graphics-shapes, arch.core | Pulled in by Compose | Apache-2.0 | Stage 1 |
 | Skiko / Skia | Drawing | Apache-2.0 (Skiko), BSD-3-Clause (Skia) | Stage 1 |
-| Inside Skia's native library: FreeType, libjpeg-turbo, ICU (+ icudtl.dat), HarfBuzz, libpng, zlib, Expat, libwebp, Wuffs | Fonts, image codecs (photo open/save from stage 3), text shaping | FTL, IJG/BSD-3, Unicode-3.0, MIT, libpng-2.0, Zlib, MIT, BSD-3, Apache-2.0/MIT — credited in NOTICE; full texts in `third_party/licenses/` (Skia, libjpeg-turbo, libpng, libwebp, HarfBuzz, Expat, Wuffs, FreeType, Unicode; stage 3) | Stage 1, 3 |
+| Inside Skia's native library: FreeType, libjpeg-turbo, ICU (+ icudtl.dat), HarfBuzz, libpng, zlib, Expat, libwebp, Wuffs, SPIRV-Cross, D3D12 Memory Allocator (Windows) | Fonts, image codecs (photo open/save from stage 3), text shaping | FTL, IJG/BSD-3, Unicode-3.0, MIT, libpng-2.0, Zlib, MIT, BSD-3, Apache-2.0/MIT, Apache-2.0, MIT — credited in NOTICE; full texts in `third_party/licenses/` (Skia, libjpeg-turbo, libpng, libwebp, HarfBuzz, Expat, Wuffs, FreeType; stage 3; full ICU 78 licence, SPIRV-Cross, D3D12MA: stage 11) | Stage 1, 3 |
 | Material Icons path data (Google material-design-icons), copied into `EcIcons.kt` | Toolbar, layer-list, video player, timeline and video panel (music, transitions) icons not in the core set | Apache-2.0 | Stage 3, 5, 7, 8 |
-| material-kolor 5.0.1 | Builds the colour scheme from the brand colour | MIT | Stage 1 |
+| material-kolor 5.0.1 | Builds the colour scheme from the brand colour | MIT, Copyright (c) 2026 Jordon de Hoog (`legal/MaterialKolor-MIT.txt`) | Stage 1 |
 | material-color-utilities 5.0.1 (MaterialKolor's port of Google's code) | Colour maths for material-kolor | Apache-2.0 (its POM wrongly says MIT; the code is Google's Apache-2.0 material-color-utilities) | Stage 1 |
-| colormath 3.6.1 | Pulled in by material-kolor | MIT | Stage 1 |
+| colormath 3.6.1 | Pulled in by material-kolor | MIT, Copyright 2021 AJ Alt (`legal/colormath-MIT.txt`) | Stage 1 |
 | poko-annotations | Pulled in by material-kolor (annotations only) | Apache-2.0 | Stage 1 |
 | JetBrains annotations, JSpecify, jbr-api | Annotations / runtime API | Apache-2.0 | Stage 1 |
 | kotlinx.serialization-json 1.13.0 | Reading FFprobe output; video project data (stage 7) | Apache-2.0 | Stage 2 |
@@ -30,7 +30,7 @@ The licence gate (`./gradlew checkLicense`) checks all Maven libraries automatic
 
 | Component | Licence | Note |
 |---|---|---|
-| Java runtime (Eclipse Temurin 21, trimmed by jlink; from stage 3 also its ImageIO for TIFF/BMP/GIF, from stage 7 its Java Sound for preview sound) | GPLv2 with Classpath Exception | The Classpath Exception allows shipping it with apps under any licence |
+| Java runtime (Eclipse Temurin 21, trimmed by jlink; from stage 3 also its ImageIO for TIFF/BMP/GIF, from stage 7 its Java Sound for preview sound) | GPLv2 with Classpath Exception | The Classpath Exception allows shipping it with apps under any licence. The duty to offer its source stays: each release carries the matching `OpenJDK21U-jdk-sources_*` archive; the JDK version is pinned in `build.yml`. On Windows it includes Microsoft's redistributable C++ runtime (`msvcp140`, `vcruntime140`, `ucrtbase`) |
 
 ## Fonts
 

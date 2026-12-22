@@ -59,6 +59,9 @@ class ProjectsTest {
         }
     }
 
+    /** Windows refuses while FFmpeg still reads the file for the timeline pictures: waits for that. */
+    private fun move(from: File, to: File) = waitFor("${from.name} to be free") { from.renameTo(to) }
+
     private fun <T> onUi(block: () -> T): T = runBlocking { withContext(Dispatchers.Main) { block() } }
 
     private fun controller(store: ProjectStore = ProjectStore(data)) = onUi {
@@ -171,7 +174,7 @@ class ProjectsTest {
 
         // b was moved; a file with the same name but too short is not taken for it.
         val moved = File(dir, "elsewhere/deep/b.mp4").apply { parentFile.mkdirs() }
-        assertTrue(b.renameTo(moved))
+        move(b, moved)
         onUi { p.open(out) }
         waitFor("opened") { p.work == null && p.missing.isNotEmpty() }
         assertEquals(listOf(b.path), onUi { p.missing })
@@ -205,6 +208,16 @@ class ProjectsTest {
         val p = controller()
         val a = video("day1/clip.mp4"); val b = video("day2/clip.mp4")
         p.add(a, b)
+        // A private file named by someone's project is never packed into a copy.
+        val secret = File(dir, "taxes.mp4").apply { writeText("private notes") }
+        onUi { p.video.commit(p.video.project.copy(clips = p.video.project.clips.map { it.copy(path = secret.path) })) }
+        val leak = File(dir, "leak.ecproj")
+        onUi { p.chooseSaveFile = { leak }; p.savePacked() }
+        p.idle()
+        assertTrue("taxes.mp4 is not a video" in onUi { p.message }!!)
+        assertFalse(leak.exists())
+        onUi { p.video.undo(); p.chooseSaveFile = { null } }
+
         // Stopping an export (as closing the app does) keeps the project and its question.
         onUi { p.video.export(File(dir, "out.mp4")) }
         assertTrue(onUi { p.video.exporting })
@@ -235,7 +248,7 @@ class ProjectsTest {
 
         // Two missing files with one name each find their own.
         val moved = File(dir, "moved").apply { mkdirs() }
-        assertTrue(a.parentFile.renameTo(File(moved, "day1")) && b.parentFile.renameTo(File(moved, "day2")))
+        move(a.parentFile, File(moved, "day1")); move(b.parentFile, File(moved, "day2"))
         onUi { p.open(out) }
         waitFor("opened") { p.work == null && p.missing.size == 2 }
         onUi { p.findMissing(moved) }

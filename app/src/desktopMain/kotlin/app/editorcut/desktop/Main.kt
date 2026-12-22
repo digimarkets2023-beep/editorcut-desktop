@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
@@ -42,7 +43,8 @@ import java.awt.Desktop
 import java.awt.Dimension
 import java.util.concurrent.atomic.AtomicReference
 
-fun main(args: Array<String>) {
+fun main(given: Array<String>) {
+    val args = app.editorcut.desktop.core.media.process.CommandLine.repaired(given)
     // `--self-check`: run the video-engine start-up check without a window, print the result and
     // exit 0 (ready) or 1. Used to test installed builds (CI, release checks).
     if ("--self-check" in args) {
@@ -53,7 +55,15 @@ fun main(args: Array<String>) {
             is FfmpegStatus.Rejected -> "FFmpeg refused: ${status.reason}"
         }
         println("EditorCut Desktop $APP_VERSION self-check: $summary")
-        kotlin.system.exitProcess(if (status is FfmpegStatus.Ready) 0 else 1)
+        val ai = AiEngine(ModelStore(File(System.getProperty("java.io.tmpdir"), "editorcut-self-check")))
+        val aiVersion = try { ai.runtimeVersion.takeIf { ai.reportingIsOff } } catch (e: Throwable) { null }
+        println("AI engine: " + (aiVersion?.let { "ready - ONNX Runtime $it, usage reporting off" } ?: "does not start"))
+        val texts = app.editorcut.desktop.legal.LegalParts.all.flatMap { it.files }.distinct()
+        val absent = texts.filter { app.editorcut.desktop.legal.LegalParts.read(it) == null }
+        println("Licence texts: " + if (absent.isEmpty()) "all ${texts.size} there" else "missing: ${absent.joinToString()}")
+        val project = args.firstOrNull { it.endsWith(".ecproj", ignoreCase = true) }
+        if (project != null) println("Project file argument: " + if (File(project).isFile) "found" else "not found")
+        kotlin.system.exitProcess(if (status is FfmpegStatus.Ready && aiVersion != null && absent.isEmpty() && (project == null || File(project).isFile)) 0 else 1)
     }
 
     // Read settings once before the window opens (tiny file, avoids a theme flash).
@@ -85,6 +95,16 @@ fun main(args: Array<String>) {
         // A project file given on the command line ("Open with") opens as soon as the app is ready.
         val startFile = remember { args.firstOrNull { it.endsWith(".ecproj", ignoreCase = true) }?.let { File(it).absoluteFile } }
         LaunchedEffect(Unit) { startFile?.let { f -> projects.open(f) { nav.value = Destination.Video } } }
+        // macOS hands over a double-clicked project as an event, not as an argument.
+        LaunchedEffect(Unit) {
+            runCatching {
+                if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.APP_OPEN_FILE))
+                    Desktop.getDesktop().setOpenFileHandler { e ->
+                        val f = e.files.firstOrNull { it.extension.equals("ecproj", ignoreCase = true) }
+                        if (f != null) scope.launch { projects.open(f) { nav.value = Destination.Video } }
+                    }
+            }
+        }
         val audioTab = remember { mutableStateOf(0) }
         LaunchedEffect(ffmpegStatus) {
             val install = (ffmpegStatus as? FfmpegStatus.Ready)?.install
@@ -108,6 +128,7 @@ fun main(args: Array<String>) {
         Window(
             onCloseRequest = ::askToQuit,
             state = windowState,
+            icon = appIcon,
             title = (projects.name?.let { n -> n + (if (projects.unsaved) " *" else "") + " - " } ?: "") + "EditorCut Desktop"
         ) {
             window.minimumSize = Dimension(960, 640)
@@ -285,6 +306,11 @@ fun main(args: Array<String>) {
             }
         }
     }
+}
+
+private val appIcon by lazy {
+    val bytes = AppDirs::class.java.getResourceAsStream("/editorcut-icon.png")!!.use { it.readBytes() }
+    androidx.compose.ui.graphics.painter.BitmapPainter(org.jetbrains.skia.Image.makeFromEncoded(bytes).toComposeImageBitmap())
 }
 
 private val isMac = System.getProperty("os.name").lowercase().startsWith("mac")

@@ -19,6 +19,11 @@ Fonts bundled in the app, SIL Open Font License 1.1
 
 - Inter: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
+MIT-licensed libraries (texts in third_party/licenses, in the app: legal/):
+
+- MaterialKolor: Copyright (c) 2026 Jordon de Hoog (MaterialKolor-MIT.txt)
+- colormath: Copyright 2021 AJ Alt (colormath-MIT.txt)
+
 ----------------------------------------------------------------------
 FFmpeg (bundled as separate programs)
 ----------------------------------------------------------------------
@@ -30,7 +35,7 @@ Its exact source code and build script are published with every release at
 (files "ffmpeg-sources-<platform>"); licence texts are in the app's
 "ffmpeg/licenses" folder.
 FFmpeg includes libvpx and Opus (BSD-3-Clause), dav1d (BSD-2-Clause),
-LAME (LGPL-2.0 or later), zlib (Zlib licence) and nv-codec-headers (MIT).
+LAME (LGPL-2.0 or later, https://www.mp3dev.org), zlib (Zlib licence) and nv-codec-headers (MIT).
 
 OpenH264 Video Codec provided by Cisco Systems, Inc. (downloaded by the user
 from Cisco on request; not included in this product). Cisco's licence for
@@ -56,6 +61,19 @@ This product includes software developed at
 The Apache Software Foundation (https://www.apache.org/).
 
 ----------------------------------------------------------------------
+Java runtime (bundled)
+----------------------------------------------------------------------
+
+OpenJDK 21, built by Eclipse Adoptium (Temurin), GNU General Public License version 2
+with the Classpath Exception. Licence texts: "runtime/legal" in the installed app.
+Its exact source code is published with every release at
+@SOURCE_URL@
+(file "OpenJDK21U-jdk-sources_..."), and by Adoptium at
+https://github.com/adoptium/temurin21-binaries/releases
+On Windows it brings Microsoft's C++ runtime libraries (redistributable files of
+Visual Studio, Copyright (c) Microsoft Corporation).
+
+----------------------------------------------------------------------
 Skia graphics library (bundled inside Skiko's native library)
 ----------------------------------------------------------------------
 
@@ -68,12 +86,14 @@ Skia's native build includes third-party components, credited here:
 - This software is based in part on the work of the Independent JPEG Group
   (libjpeg-turbo; IJG License and BSD-3-Clause).
 - ICU: Copyright (c) 2016 and later Unicode, Inc. and others
-  (Unicode License V3, third_party/licenses/Unicode-3.0-ICU.txt).
+  (Unicode License V3 and others, third_party/licenses/ICU-LICENSE.txt).
+- SPIRV-Cross (Apache-2.0), The Khronos Group Inc., Arm Limited and others.
+- D3D12 Memory Allocator (MIT), Copyright (c) 2019-2026 Advanced Micro Devices, Inc.
 - HarfBuzz (MIT/"Old MIT"), libpng (PNG Reference Library License v2),
   zlib (Zlib License), Expat (MIT), libwebp (BSD-3-Clause), Wuffs (Apache-2.0 / MIT, GIF decoding).
 Full licence texts: legal/Skia-BSD-3-Clause.txt, libjpeg-turbo-LICENSE.md, libpng-LICENSE.txt,
 libwebp-BSD-3-Clause.txt, HarfBuzz-MIT.txt, Expat-MIT.txt, Wuffs-LICENSE.txt, FreeType-FTL.txt,
-Unicode-3.0-ICU.txt.
+ICU-LICENSE.txt, SPIRV-Cross-LICENSE.txt, D3D12MemoryAllocator-MIT.txt.
 
 Material Icons path data (in app/.../ui/EcIcons.kt)
 Copyright Google LLC. Apache License 2.0 (https://github.com/google/material-design-icons).

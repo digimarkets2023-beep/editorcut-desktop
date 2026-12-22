@@ -93,7 +93,8 @@ class ProjectsController(
 
     /** Runs [action] now, or after the user decided what happens to unsaved changes. */
     fun guarded(action: () -> Unit) {
-        if (work != null) return
+        if (work != null) { message = "Wait until the current work is finished."; return }
+        if (pending != null) { message = "Answer the open question first."; return }
         if (video.exporting) { message = "Wait until the video is exported, or stop it first."; return }
         // Files still being added are changes too.
         if (unsaved || video.busy != null) pending = action else action()
@@ -191,7 +192,16 @@ class ProjectsController(
         val f = chooseSaveFile(suggested(" with media")) ?: return
         if (f.absoluteFile == file) { message = "Choose a different name: this is the open project."; return }
         val p = video.project
+        val install = video.ffmpeg ?: run { message = "The video engine is not ready yet."; return }
         run("Packing ${f.name}") {
+            // Only media goes into a copy that is meant to be given away: a project from someone else
+            // could name a private file of this computer.
+            val probe = MediaProbe(install)
+            for (path in (p.clips.map { it.path } + p.music.map { it.path }).distinct()) {
+                if (!Timeline.isSafeLocalPath(path) || !File(path).isFile) throw ProjectException("A file is missing: ${ProjectFiles.fileName(path)}")
+                val info = try { probe.probe(File(path)) } catch (e: CancellationException) { throw e } catch (e: Exception) { null }
+                if (info == null || !(info.hasVideo || info.hasAudio)) throw ProjectException("${ProjectFiles.fileName(path)} is not a video, photo or sound, so no copy was made.")
+            }
             ProjectFiles.pack(p, f) { x -> progress(x) }
             message = "Saved ${f.name} with all its media"
             null

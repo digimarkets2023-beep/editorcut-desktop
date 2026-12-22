@@ -385,7 +385,7 @@ class VideoExporter(
         } finally {
             withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) {
                 deletePart(part)
-                dir.deleteRecursively()
+                TempFiles.deleteTree(dir)
             }
         }
     }
@@ -449,8 +449,8 @@ class VideoExporter(
         fun cleanLeftovers() {
             val tmp = File(System.getProperty("java.io.tmpdir") ?: return)
             val old = System.currentTimeMillis() - 24L * 3600_000
-            tmp.listFiles { f -> (f.name.startsWith("editorcut-export") || f.name.startsWith("ec-openh264-")) && f.lastModified() < old }
-                ?.forEach { runCatching { if (it.isDirectory) it.deleteRecursively() else it.delete() } }
+            tmp.listFiles { f -> (f.name.startsWith("editorcut-export") || f.name.startsWith("ec-openh264-")) && f.lastModified() < old && TempFiles.isOurs(f) }
+                ?.forEach { TempFiles.deleteTree(it) }
         }
 
         fun explain(errors: String, what: String = "video"): String {

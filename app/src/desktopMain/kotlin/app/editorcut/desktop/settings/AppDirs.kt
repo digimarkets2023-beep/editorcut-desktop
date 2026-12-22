@@ -5,6 +5,11 @@ import java.io.File
 /** Per-user folders for settings and data, following each operating system's convention. */
 object AppDirs {
     private const val APP_FOLDER = "EditorCut Desktop"
+    /**
+     * Never the same as the program's own folder: Windows installs the app to
+     * "AppData/Local/EditorCut Desktop" and deletes that whole folder on every update and uninstall.
+     */
+    private const val WINDOWS_DATA_FOLDER = "EditorCut Desktop Data"
 
     /**
      * The settings folder, or null if no safe absolute location is known (then nothing is saved,
@@ -46,7 +51,7 @@ object AppDirs {
         return when {
             lower.startsWith("windows") ->
                 (absolute(env("LOCALAPPDATA")) ?: homeDir?.let { File(it, "AppData/Local").path })
-                    ?.let { File(it, APP_FOLDER) }
+                    ?.let { File(it, WINDOWS_DATA_FOLDER) }
             lower.startsWith("mac") ->
                 homeDir?.let { File(it, "Library/Application Support/$APP_FOLDER") }
             else ->

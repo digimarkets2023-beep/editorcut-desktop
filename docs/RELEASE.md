@@ -1,0 +1,46 @@
+# Release checklist
+
+Everything here is done by GitHub Actions or by the maintainer; nothing needs a password in the
+repository. The version number lives in one place: `appVersion` in `app/build.gradle.kts`.
+
+## Before the first public release (owner decisions, PLAN.md section 8)
+
+- [ ] Name, copyright line, and where the repository lives (decisions 1, 2, 5)
+- [ ] Contact address: replace `maintainers@editorcut.invalid` (`debMaintainer`) with a real one
+- [ ] Repository settings: private vulnerability reporting on, branch protection on `main`,
+      tag protection for `v*`
+- [ ] Code signing: now or later (decision 8). Without it Windows and macOS warn users.
+
+## Every release
+
+1. All checks green on `main` for Windows, macOS and Linux (*Actions > Build*). The packaged app's
+   `--self-check` runs there: FFmpeg, the AI engine and all licence texts.
+2. Install each installer on a real computer: start, open a photo, export a short video,
+   save a project, close, double-click the project file, uninstall.
+   On Windows also: install over the previous version, then uninstall, and check that
+   `%LOCALAPPDATA%\EditorCut Desktop Data` is still there. Run `--self-check` once on a clean Windows
+   (Windows Sandbox): the AI engine needs Microsoft's C++ runtime (`msvcp140_1.dll`), which test
+   machines always have.
+3. Security and licence reviews done, findings fixed; `docs/LICENSES.md`, `NOTICE` and the
+   licences screen (`LegalParts.kt`) agree.
+4. `CHANGELOG.md`: put the date on the version.
+5. Tag it: `git tag v0.1.0`, then push the tag. The *Draft release* job makes a draft with the
+   installers, their SHA-256 sums **and the exact sources** of FFmpeg (`ffmpeg-sources-*`, LGPL) and of the
+   Java runtime (`OpenJDK21U-jdk-sources_*`, GPL). The licences require those sources next to the
+   installers: never delete them from a release.
+   The job stops if the tag is not `v` + `appVersion`.
+6. Check the draft (3 systems, sources, sums), then publish it by hand.
+
+## Never
+
+- Never publish an installer built on your own computer: it does not say where the sources are.
+
+## Updating Java
+
+Change `JDK_VERSION`, `JDK_BUILD` and `JDK_SOURCES_SHA256` in `.github/workflows/build.yml` together.
+
+## Version numbers
+
+- macOS installers need a version of 1.0.0 or higher, so the `.dmg` says 1.0.0 while the app shows
+  its real version. Raise `packageVersion` in the `macOS` block with each release.
+- Never change `upgradeUuid`: it lets a new Windows installer replace the old version.

@@ -38,13 +38,32 @@ class AiCancelledException : RuntimeException("Cancelled.")
 class AiEngine(val store: ModelStore) : AutoCloseable {
     private val env: OrtEnvironment by lazy {
         // Usage reporting off before the native library starts, then the remaining events too.
-        OrtPrivacy.disableTelemetry()
-        OrtEnvironment.getEnvironment().also { runCatching { it.setTelemetry(false) } }
+        // Without this switch the engine is not started at all.
+        if (!OrtPrivacy.disableTelemetry()) throw AiException("The AI engine could not be started privately on this computer.")
+        OrtPrivacy.secureLibrarySearch()
+        // The installed app has the native library in its own folder; otherwise (tests) ONNX Runtime
+        // unpacks it from its jar into the temp folder.
+        System.getProperty("compose.application.resources.dir")?.takeIf { it.isNotBlank() }
+            ?.let { java.io.File(it, "onnxruntime") }?.takeIf { it.isDirectory }
+            ?.let { System.setProperty("onnxruntime.native.path", it.absolutePath) }
+        try {
+            OrtEnvironment.getEnvironment().also { runCatching { it.setTelemetry(false) } }
+        } catch (e: LinkageError) {
+            // Its library needs Microsoft's C++ runtime, which nearly every Windows PC has.
+            throw AiException(
+                if (System.getProperty("os.name").lowercase().startsWith("windows"))
+                    "The AI tools cannot start. Please install the free \"Microsoft Visual C++ Redistributable (x64)\" from microsoft.com, then restart EditorCut."
+                else "The AI tools cannot start on this computer.", e
+            )
+        }
     }
     private var loaded: Pair<String, OrtSession>? = null
 
     /** ONNX Runtime version (also proves its native library loads on this computer). */
     val runtimeVersion: String get() = env.version
+
+    /** True once usage reporting is off in this process (for the self-check). */
+    val reportingIsOff: Boolean get() = OrtPrivacy.isDisabled()
 
     @Synchronized
     private fun session(m: AiModel): OrtSession {

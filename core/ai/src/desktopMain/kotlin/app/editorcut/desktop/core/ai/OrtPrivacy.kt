@@ -19,6 +19,7 @@ internal object OrtPrivacy {
 
     private interface Kernel32 : Library {
         fun SetEnvironmentVariableW(name: WString, value: WString): Boolean
+        fun SetDllDirectoryW(path: WString): Boolean
     }
 
     private interface Ucrt : Library {
@@ -44,6 +45,15 @@ internal object OrtPrivacy {
             }
         }.getOrDefault(false)
         return done
+    }
+
+    /**
+     * Windows: libraries are never looked for in the current folder (that is the folder of a
+     * double-clicked project, which may come from someone else).
+     */
+    fun secureLibrarySearch() {
+        if (System.getProperty("os.name").lowercase().startsWith("windows"))
+            runCatching { Native.load("kernel32", Kernel32::class.java).SetDllDirectoryW(WString("")) }
     }
 
     /** What the C runtime of this process sees (for the self-check and tests). */

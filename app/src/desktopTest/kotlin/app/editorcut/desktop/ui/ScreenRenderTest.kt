@@ -239,4 +239,28 @@ class ScreenRenderTest {
             }
         }
     }
+
+    /** Every licence text named on the licences screen exists in the project (or in the FFmpeg build). */
+    @Test
+    fun licencesScreen() {
+        val root = generateSequence(File("").absoluteFile) { it.parentFile }.first { File(it, "third_party/licenses").isDirectory }
+        val parts = app.editorcut.desktop.legal.LegalParts
+        for (f in parts.all.flatMap { it.files }.filter { it.startsWith("legal/") }) {
+            val name = f.removePrefix("legal/")
+            assertTrue(File(root, name).isFile || File(root, "third_party/licenses/$name").isFile, name)
+        }
+        assertTrue(parts.forSystem("Mac OS X").none { p -> p.files.any { "mingw" in it || "nv-codec" in it } })
+        assertTrue(parts.forSystem("Windows 11").any { p -> p.files.any { "mingw" in it } })
+        // And nothing in the folder is forgotten on the screen.
+        val named = parts.all.flatMap { it.files }.map { it.substringAfterLast('/') }.toSet()
+        File(root, "third_party/licenses").listFiles()!!.forEach { assertTrue(it.name in named, "${it.name} is not on the licences screen") }
+        val res = java.nio.file.Files.createTempDirectory("ec-legal").toFile()
+        try {
+            File(root, "third_party/licenses").copyRecursively(File(res, "legal"))
+            File(root, "LICENSE").copyTo(File(res, "legal/LICENSE"))
+            assertTrue(parts.read("legal/LICENSE", res)!!.any { "Apache License" in it })
+            assertTrue(parts.read(parts.JAVA)!!.any { "GNU General Public License" in it })
+            render("licences") { EditorCutTheme(ThemeMode.Light) { androidx.compose.material3.Surface { LicencesScreen({}, res) } } }
+        } finally { res.deleteRecursively() }
+    }
 }

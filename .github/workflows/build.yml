@@ -15,6 +15,13 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 
+# The Java version whose runtime ships in the app. The release carries its exact source (GPLv2 with
+# Classpath Exception), so version and checksum change together.
+env:
+  JDK_VERSION: "21.0.12.1"
+  JDK_BUILD: "1"
+  JDK_SOURCES_SHA256: 573057d03584ae793fb7ec9a14c76d826d9187a53efeefd99da47403a5308234
+
 jobs:
   build:
     name: ${{ matrix.name }}
@@ -46,7 +53,19 @@ jobs:
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: ${{ env.JDK_VERSION }}
+
+      - name: Check versions (Java as pinned; tag matches the app)
+        shell: bash
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          grep -q "SEMANTIC_VERSION=\"$JDK_VERSION+$JDK_BUILD\"" "$JAVA_HOME/release"
+          version="$(sed -n 's/^val appVersion = "\(.*\)"$/\1/p' app/build.gradle.kts)"
+          echo "App version: $version"
+          test -n "$version"
+          if [ "$REF_TYPE" = tag ]; then test "$TAG" = "v$version"; fi
 
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
@@ -152,7 +171,6 @@ jobs:
 
       # LGPL: the exact FFmpeg sources go with every build that ships FFmpeg.
       - name: Upload FFmpeg corresponding source
-        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ffmpeg-sources-${{ matrix.platform }}
@@ -175,15 +193,26 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: dist
-      - name: Pack FFmpeg sources per platform
+      - name: Collect files, pack FFmpeg sources, make checksums
         run: |
           cd dist
-          for d in ffmpeg-sources-*; do tar -czf "$d.tar.gz" -C "$d" .; done
+          mkdir files
+          for d in ffmpeg-sources-*; do tar -czf "files/$d.tar.gz" -C "$d" .; done
+          find installer-* -type f -exec mv {} files/ \;
+          # The Java runtime's source (GPLv2 with Classpath Exception), checked.
+          src="OpenJDK21U-jdk-sources_${JDK_VERSION}_${JDK_BUILD}.tar.gz"
+          curl -fsSL --retry 3 -o "files/$src" \
+            "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-${JDK_VERSION}%2B${JDK_BUILD}/$src"
+          echo "$JDK_SOURCES_SHA256  files/$src" | sha256sum -c -
+          # File names without spaces, so the sums match what GitHub offers for download.
+          cd files
+          for f in *' '*; do [ -e "$f" ] && mv "$f" "${f// /-}"; done
+          sha256sum * > SHA256SUMS.txt
       - name: Create draft release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --title "$TAG" \
-            --notes "Installers and the exact FFmpeg (LGPL) sources they contain." \
-            dist/installer-*/* dist/ffmpeg-sources-*.tar.gz
+            --notes "Installers and the exact FFmpeg (LGPL) and Java runtime (GPLv2+CE) sources they contain. What is new: see CHANGELOG.md." \
+            dist/files/*

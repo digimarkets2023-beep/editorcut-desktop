@@ -1,0 +1,31 @@
+# Changelog
+
+## 0.1.0 - not released yet
+
+First version of EditorCut Desktop: a free, offline photo, video and audio editor for Windows,
+macOS (Apple Silicon) and Linux. No account, no ads, no tracking.
+
+**Photo:** open and save JPEG, PNG, WebP, BMP, GIF and TIFF; crop, rotate, straighten, resize;
+filters, adjustments and curves; text and picture layers; convert many photos at once; AI remove
+background and upscale, on your own computer.
+
+**Video:** a timeline with trim, split, join, transitions, text and music; export MP4 or WebM
+up to 4K.
+
+**Audio:** trim, volume, fades and even loudness; convert many files between MP3, M4A, WAV, FLAC,
+OGG and Opus.
+
+**Projects:** save video projects (`.ecproj`), with all media packed in if you like; automatic
+recovery after a crash; recent projects.
+
+**Good to know**
+
+- The installers are not signed yet. Windows shows "Windows protected your PC": choose *More info*,
+  then *Run anyway*. macOS refuses the first start: open *System Settings > Privacy & Security* and
+  choose *Open Anyway*. Only do this for files from our releases page, and check them
+  first: the SHA-256 sum must be the one in `SHA256SUMS.txt` there. Windows (PowerShell):
+  `Get-FileHash <file>`; macOS: `shasum -a 256 <file>`; Linux: `sha256sum <file>`.
+- Macs with Intel processors are not supported.
+- AI tools on Windows need the "Microsoft Visual C++ Redistributable (x64)". Nearly every PC has it.
+- MP4 export needs an H.264 encoder. If your computer has none, the app offers Cisco's OpenH264
+  (Settings), or you can export WebM.
