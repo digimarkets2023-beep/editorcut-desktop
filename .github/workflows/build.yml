@@ -219,6 +219,8 @@ jobs:
           # File names without spaces, so the sums match what GitHub offers for download.
           cd files
           for f in *' '*; do [ -e "$f" ] && mv "$f" "${f// /-}"; done
+          # Apple's packaging refuses versions starting with 0, so the file says 1.0.0 inside.
+          for f in *-1.0.0.dmg; do [ -e "$f" ] && mv "$f" "${f%-1.0.0.dmg}-${GITHUB_REF_NAME#v}.dmg"; done
           sha256sum * > SHA256SUMS.txt
       - name: Create draft release
         env:

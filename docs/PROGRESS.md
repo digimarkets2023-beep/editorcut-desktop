@@ -407,9 +407,9 @@
   no Android code copied (only the public brand values: colours, type sizes, corner sizes, timings).
 - FFmpeg was built and tested locally on Windows only. The Linux and macOS builds are written
   but have not run yet (they need CI or those computers).
-- `verification-metadata.xml` was generated on Windows. Compose 1.13 uses one Skia package for all
-  OSes, so it should also hold on macOS/Linux; if CI reports a missing checksum there, regenerate
-  it on that OS and merge.
+- `verification-metadata.xml` must cover all three systems and an empty Gradle folder: a computer that
+  already has the libraries hides missing entries. After changing a library, run Gradle with
+  `--write-verification-metadata sha256` on each system (e.g. in a temporary CI job) and merge.
 - FFmpeg corresponding source: CI keeps it for 90 days; every public release must attach the
   `ffmpeg-sources-*` archives (LGPL): done by the release job.
 - The Windows installer is ~114 MB (225 MB installed), partly because ffmpeg.exe and ffprobe.exe each contain all the
