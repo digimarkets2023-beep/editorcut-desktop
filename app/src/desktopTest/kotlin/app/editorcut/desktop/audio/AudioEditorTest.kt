@@ -9,6 +9,7 @@ import app.editorcut.desktop.core.designsystem.EditorCutTheme
 import app.editorcut.desktop.core.designsystem.ThemeMode
 import app.editorcut.desktop.core.media.ffmpeg.FfmpegLocator
 import app.editorcut.desktop.core.media.probe.MediaProbe
+import app.editorcut.desktop.core.video.JavaSoundOutput
 import app.editorcut.desktop.core.video.SoundFormat
 import app.editorcut.desktop.settings.AppSettings
 import app.editorcut.desktop.ui.AppShell
@@ -82,10 +83,12 @@ class AudioEditorTest {
         assertEquals(0L, onUi { c.edit!!.fadeOutUs }, "a drag is one undo step")
         onUi { c.redo() }
         assertEquals(1_000_000L, onUi { c.edit!!.fadeOutUs })
-        // Play a little.
-        onUi { c.seek(0); c.play() }
-        waitFor("playing") { c.positionUs > 300_000 }
-        onUi { c.pause() }
+        // Play a little. A computer without sound output (such as a build server) must say so and stop.
+        val hasSound = JavaSoundOutput.open()?.also { it.close() } != null
+        onUi { c.message = null; c.seek(0); c.play() }
+        if (hasSound) waitFor("playing") { c.positionUs > 300_000 }
+        else waitFor("no sound device") { c.message == "No sound device was found." && !c.playing }
+        onUi { c.pause(); c.message = null }
         assertTrue(!onUi { c.playing })
         // Save as FLAC.
         val out = File(dir, "clip.flac")

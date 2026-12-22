@@ -79,7 +79,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y rpm
 
       # --- Bundled FFmpeg (LGPL build) --------------------------------------------------------
-      # Rebuilt only when tools/ffmpeg/ changes; otherwise restored from the cache.
+      # Rebuilt only when its sources or build script change; otherwise restored from the cache.
+      # (The licence checks run on every build, also on a restored FFmpeg.)
       - name: Restore FFmpeg
         id: ffmpeg-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -87,7 +88,7 @@ jobs:
           path: |
             ffmpeg-bin/${{ matrix.platform }}/bin
             ffmpeg-bin/${{ matrix.platform }}/sources
-          key: ffmpeg-${{ matrix.platform }}-${{ hashFiles('tools/ffmpeg/**') }}
+          key: ffmpeg-${{ matrix.platform }}-${{ hashFiles('tools/ffmpeg/build.sh', 'tools/ffmpeg/sources.lock') }}
 
       - name: FFmpeg build tools (Linux)
         if: runner.os == 'Linux' && steps.ffmpeg-cache.outputs.cache-hit != 'true'

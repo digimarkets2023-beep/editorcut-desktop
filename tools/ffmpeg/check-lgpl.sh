@@ -56,7 +56,7 @@ for m in mp3 ipod ogg opus wav flac s16le mp4 webm; do
 done
 
 # Only file: and pipe: may be readable/writable.
-protos="$("$FF" -hide_banner -protocols 2>&1 | tr -d '\r' | sed 's/^ *//' | grep -vE '^(Supported file protocols:|Input:|Output:|)$' | LC_ALL=C sort -u | tr '\n' ' ')"
+protos="$("$FF" -hide_banner -protocols 2>&1 | tr -d '\r' | sed 's/^ *//' | grep -vE '^(Supported file protocols:|Input:|Output:)$|^$' | LC_ALL=C sort -u | tr '\n' ' ')"
 if [ "$protos" = "file pipe " ]; then ok "protocols: $protos"; else bad "unexpected protocols: $protos"; fi
 
 # Runtime dependencies: operating-system libraries only.
