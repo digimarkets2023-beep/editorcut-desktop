@@ -341,13 +341,38 @@
       replaces a newer save; files with the same name are not mixed up; projects on a network
       folder whose files cannot be reached are refused instead of losing clips.
 
+- **Stage 11 — Polish, licences, installers, release preparation** (2026-12-22)
+  - **Open-source licences** screen (Settings > About): every part of the app made by others, with
+    its full licence text.
+  - **App icon:** original artwork, drawn by `tools/icon/MakeIcon.java` (Windows, macOS, Linux files).
+  - **Double-clicking an `.ecproj` file** opens the app (all three systems). File names in every
+    script work (Java alone loses e.g. Hindi letters on an English Windows).
+  - **Smaller package:** only this system's AI library is shipped, next to the app; it is no longer
+    unpacked into the temp folder at each start.
+  - **Self-check** (`--self-check`, also run by CI on the packaged app) now covers the AI engine and
+    all licence texts as well as FFmpeg.
+  - **Release job:** installers, SHA-256 sums and the exact sources of FFmpeg and Java in one draft
+    release; stops if tag, app version or Java version do not match. Steps: `docs/RELEASE.md`;
+    what users read: `CHANGELOG.md`.
+  - Code shrinking stays off on purpose (little gain, can break libraries that find classes by name).
+  - Intel Macs are not supported in 0.1 (GitHub is phasing out the machines needed to build for them).
+  - End-of-stage reviews (2026-12-22):
+    - Security review of the whole release (2 high, 1 medium, 5 low), all handled: on Windows, app data
+      now lives in `EditorCut Desktop Data`, because updating or uninstalling deletes the program folder,
+      and the installer no longer offers a choice of folder; cleaning up old temp files never follows
+      links and skips other users' files; the AI engine shows a clear message when Microsoft's C++
+      runtime is missing, and does not start unless its usage reporting is off; packed copies
+      contain only real media; a busy app answers instead of ignoring a project.
+    - Licence audit: three gaps, fixed: Java's source is attached to every release; notices for
+      SPIRV-Cross and the D3D12 Memory Allocator (inside Skia); the full ICU licence.
+
 ## Next
 
-- **Stage 11** — Polish, licences screen, installers, 0.1 release (see PLAN.md).
+- **Release 0.1:** needs the owner's decisions (PLAN.md section 8, checklist in `docs/RELEASE.md`), then
+  the repository on GitHub, a green build on all three systems and a test on real computers.
 
 ## Known issues / open items
 
-- Double-clicking an `.ecproj` file does not open the app yet: that needs the installer (stage 11).
 - Media on network folders (`\\server\...`) cannot be used in videos, on purpose.
 - Video timeline: on very long projects the zoom is limited so the timeline stays drawable;
   showing only the visible part (so any zoom works) is a later improvement.
@@ -361,9 +386,8 @@
 - OGG uses FFmpeg's own Vorbis encoder (stereo only, average quality). Adding libvorbis
   (BSD-3-Clause) to our FFmpeg build would be better; it needs the FFmpeg rebuild on 3 systems.
 
-- ONNX Runtime unpacks its native library into the temp folder at each start, and the jar carries
-  the libraries for every OS (about 55 MB). Shipping only this OS's library next to the app (with
-  `onnxruntime.native.path`) is done with the installer work in stage 11.
+- AI tools on Windows need `msvcp140_1.dll` (Microsoft Visual C++ Redistributable). It is not bundled:
+  it is not open source. Without it the app says what to install. To be tried once on a clean Windows.
 - Only the 3 newest AI results stay reachable by Undo (each can be hundreds of MB).
 - The Real-ESRGAN `.ort` files were matched to the official models by name, type and size, not by
   content (all official Real-ESRGAN weights are BSD-3-Clause).
@@ -376,7 +400,6 @@
   optimisation; until then such saves may show "Not enough memory... Try a smaller size."
 
 - CI has not run yet: the repo is not on GitHub (owner decision 5 in PLAN.md section 8).
-- No app icon yet (uses the default); the icon is drawn in stage 11 or when the owner supplies one.
 - macOS and Linux installers are untested on real machines; unsigned installers will show
   Gatekeeper / SmartScreen warnings until code signing (decision 8).
 - Defaults used until the owner decides (PLAN.md section 8): name "EditorCut Desktop",
@@ -388,9 +411,8 @@
   OSes, so it should also hold on macOS/Linux; if CI reports a missing checksum there, regenerate
   it on that OS and merge.
 - FFmpeg corresponding source: CI keeps it for 90 days; every public release must attach the
-  `ffmpeg-sources-*` archives (LGPL). Add this to the release checklist in stage 11.
-- OpenH264 is downloaded and checked but not used for encoding yet (stage 8 export).
-- The Windows installer is now ~100 MB because ffmpeg.exe and ffprobe.exe each contain all the
+  `ffmpeg-sources-*` archives (LGPL): done by the release job.
+- The Windows installer is ~114 MB (225 MB installed), partly because ffmpeg.exe and ffprobe.exe each contain all the
   libraries. Option for later (0.8): shared FFmpeg libraries (LGPL-friendly, about half the size).
 - Local (non-CI) builds show a placeholder instead of the releases address; only CI builds
   (`-Psource.url=...`) may be published.
