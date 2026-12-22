@@ -150,7 +150,7 @@ class SoundTools(private val ffmpeg: FfmpegInstall, private val runner: ProcessR
         val peaks = FloatArray(n)
         val cmd = base().apply {
             // Stops at the known length, so a broken file cannot keep FFmpeg busy for ever.
-            addAll(listOf("-i", "file:" + File(path).absolutePath, "-t", seconds(durationUs.coerceIn(SoundEdit.MIN_US, Timeline.MAX_TIME_US) + 1_000_000),
+            addAll(app.editorcut.desktop.core.media.ffmpeg.MediaInput.args(File(path)) + listOf("-t", seconds(durationUs.coerceIn(SoundEdit.MIN_US, Timeline.MAX_TIME_US) + 1_000_000),
                 "-map", "0:a:0", "-vn", "-sn", "-dn",
                 "-ac", "1", "-ar", "$rate", "-f", "s16le", "pipe:1"))
         }
@@ -181,7 +181,7 @@ class SoundTools(private val ffmpeg: FfmpegInstall, private val runner: ProcessR
     /** Sound of [e] from [offsetUs] into the kept part: 48 kHz stereo 16-bit, without level changes. */
     fun playCommand(e: SoundEdit, offsetUs: Long): List<String> = base().apply {
         val start = e.inUs + offsetUs.coerceIn(0, e.durationUs)
-        addAll(listOf("-ss", seconds(start), "-t", seconds(e.outUs - start), "-i", "file:" + File(e.path).absolutePath))
+        addAll(listOf("-ss", seconds(start), "-t", seconds(e.outUs - start)) + app.editorcut.desktop.core.media.ffmpeg.MediaInput.args(File(e.path)))
         addAll(listOf("-map", "0:a:0", "-vn", "-sn", "-dn"))
         if (e.channels == 1) addAll(listOf("-af", MONO_TO_STEREO))
         addAll(listOf("-ac", "2", "-ar", "${ClipDecoder.SAMPLE_RATE}", "-f", "s16le", "pipe:1"))
@@ -193,7 +193,7 @@ class SoundTools(private val ffmpeg: FfmpegInstall, private val runner: ProcessR
         // The probed length can be an estimate (some MP3s): an untrimmed end is not cut there.
         if (e.inUs > 0) addAll(listOf("-ss", seconds(e.inUs)))
         if (e.outUs < e.sourceDurationUs) addAll(listOf("-t", seconds(e.durationUs)))
-        addAll(listOf("-i", "file:" + File(e.path).absolutePath))
+        addAll(app.editorcut.desktop.core.media.ffmpeg.MediaInput.args(File(e.path)))
         // FFmpeg's Vorbis is stereo only; a mono file is copied to both sides at full level.
         val chain = if (s.format == SoundFormat.Ogg && e.channels == 1) "$MONO_TO_STEREO,${e.filters()}" else e.filters()
         addAll(listOf("-map", "0:a:0", "-vn", "-sn", "-dn", "-af", chain))
@@ -224,7 +224,9 @@ class SoundTools(private val ffmpeg: FfmpegInstall, private val runner: ProcessR
         if (!src.isFile) throw ExportException("The file is missing: ${src.name}")
         val same = withContext(Dispatchers.IO) { runCatching { src.canonicalFile == out.canonicalFile }.getOrDefault(false) }
         if (same) throw ExportException("Choose a different name: that is the file being edited.")
-        val info = try { MediaProbe(ffmpeg, runner).probe(src) } catch (x: Exception) { throw ExportException("Cannot read ${src.name}") }
+        val info = try { MediaProbe(ffmpeg, runner).probe(src) } catch (x: Exception) {
+            throw ExportException(if ((x as? app.editorcut.desktop.core.media.probe.MediaProbeException)?.notMedia == true) "This file cannot be used: ${src.name}" else "Cannot read ${src.name}")
+        }
         if (VideoExporter.isListFormat(info)) throw ExportException("This file cannot be used: ${src.name}")
         val sound = info.audio.firstOrNull() ?: throw ExportException("${src.name} has no sound.")
         if (sound.channels > 0 && sound.channels != e.channels) e = e.copy(channels = sound.channels)

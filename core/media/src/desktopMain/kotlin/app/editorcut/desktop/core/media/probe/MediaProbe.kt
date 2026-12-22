@@ -1,6 +1,7 @@
 package app.editorcut.desktop.core.media.probe
 
 import app.editorcut.desktop.core.media.ffmpeg.FfmpegInstall
+import app.editorcut.desktop.core.media.ffmpeg.MediaInput
 import app.editorcut.desktop.core.media.process.ProcessRunner
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -48,7 +49,8 @@ data class AudioStream(
     val durationSeconds: Double?
 )
 
-class MediaProbeException(message: String) : Exception(message)
+/** [notMedia]: a playlist or another kind of file that is never opened. */
+class MediaProbeException(message: String, val notMedia: Boolean = false) : Exception(message)
 
 class MediaProbe(
     private val install: FfmpegInstall,
@@ -59,12 +61,11 @@ class MediaProbe(
         val result = runner.run(
             listOf(
                 install.ffprobe.path, "-hide_banner", "-v", "error",
-                "-print_format", "json", "-show_format", "-show_streams",
-                // "file:" makes sure a name like "-x.mp4" is read as a file, never as an option.
-                "file:" + file.absolutePath
-            ),
+                "-print_format", "json", "-show_format", "-show_streams"
+            ) + MediaInput.ALLOW + MediaInput.url(file),
             timeout = 60.seconds
         )
+        if (!result.ok && "not on whitelist" in result.stderr) throw MediaProbeException("This file cannot be used: ${file.name}", notMedia = true)
         if (!result.ok) throw MediaProbeException("Cannot read ${file.name}: ${result.stderr.lineSequence().firstOrNull().orEmpty()}")
         return parse(result.stdout)
     }

@@ -47,7 +47,11 @@ private val tools by lazy {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun HomeScreen(onOpen: (Destination) -> Unit = {}) {
+fun HomeScreen(
+    onOpen: (Destination) -> Unit = {},
+    recent: List<app.editorcut.desktop.core.video.RecentProject> = emptyList(),
+    onOpenRecent: (app.editorcut.desktop.core.video.RecentProject) -> Unit = {}
+) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(40.dp)
     ) {
@@ -64,6 +68,14 @@ fun HomeScreen(onOpen: (Destination) -> Unit = {}) {
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             tools.forEach { t -> ToolCard(t, onClick = t.opens?.let { d -> { onOpen(d) } }) }
+        }
+        if (recent.isNotEmpty()) {
+            Spacer(Modifier.height(32.dp))
+            Text("Recent projects", style = MaterialTheme.typography.titleLarge)
+            Spacer(Modifier.height(12.dp))
+            Column(Modifier.widthIn(max = 872.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                recent.take(4).forEach { r -> RecentRow(r, onClick = { onOpenRecent(r) }, onRemove = null) }
+            }
         }
     }
 }

@@ -78,6 +78,18 @@ object FileDialogs {
     fun saveSound(parent: Frame?, suggested: File, extension: String): File? =
         saveMedia(parent, "Save sound as", suggested, extension, audioExtensions)
 
+    fun openProject(parent: Frame?, startDir: File? = null): File? {
+        val d = FileDialog(parent, "Open video project", FileDialog.LOAD)
+        startDir?.takeIf { it.isDirectory }?.let { d.directory = it.absolutePath }
+        d.setFilenameFilter { _, name -> name.lowercase().endsWith(".ecproj") }
+        if (isWindows) d.file = "*.ecproj"
+        d.isVisible = true
+        return d.files.orEmpty().firstOrNull()
+    }
+
+    fun saveProject(parent: Frame?, suggested: File): File? =
+        saveMedia(parent, "Save video project", suggested, "ecproj", setOf("ecproj"))
+
     fun openPhotos(parent: Frame?, multiple: Boolean, startDir: File? = null): List<File> {
         val d = FileDialog(parent, if (multiple) "Choose photos" else "Open photo", FileDialog.LOAD)
         d.isMultipleMode = multiple

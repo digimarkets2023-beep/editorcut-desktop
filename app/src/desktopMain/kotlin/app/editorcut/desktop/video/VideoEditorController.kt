@@ -142,13 +142,22 @@ class VideoEditorController(
 
     // ---------------------------------------------------------------- import
 
+    private var importJob: Job? = null
+
+    /** Stops adding files; nothing of that import is added. */
+    fun cancelImport() {
+        if (importJob?.isActive == true) busy = null // a job that never began cannot clear it itself
+        importJob?.cancel()
+        importJob = null
+    }
+
     /** Adds videos and photos after the selected clip (or at the end). */
     fun import(files: List<File>) {
         val install = ffmpeg ?: run { message = "The video engine is not ready yet."; return }
-        if (files.isEmpty()) return
+        if (files.isEmpty() || locked) return
         pause()
-        scope.launch {
-            busy = if (files.size == 1) "Adding ${files[0].name}..." else "Adding ${files.size} files..."
+        busy = if (files.size == 1) "Adding ${files[0].name}..." else "Adding ${files.size} files..."
+        importJob = scope.launch {
             val skipped = mutableListOf<String>()
             val clips = mutableListOf<Clip>()
             try {
@@ -181,7 +190,8 @@ class VideoEditorController(
         }
     }
 
-    private fun clipFrom(f: File, info: MediaInfo): Clip? {
+    internal fun clipFrom(f: File, info: MediaInfo): Clip? {
+        if (VideoExporter.isListFormat(info)) return null // a playlist would read other files
         val v = info.video.firstOrNull() ?: return null // sound-only files arrive with music in stage 8
         if (v.displayWidth <= 0 || v.displayHeight <= 0) return null
         val still = info.container.endsWith("_pipe") || info.container == "image2" ||
@@ -199,26 +209,53 @@ class VideoEditorController(
 
     /** Shows [value] without an undo step (while dragging). */
     fun preview(value: VideoProject) {
+        if (locked) return
         project = value
         afterChange(live = true)
     }
 
     /** Shows [value] and records it as one undo step. */
     fun commit(value: VideoProject = project) {
+        if (locked) return
         project = value
         history.push(value)
         sync()
         afterChange()
     }
 
-    fun undo() { history.undo()?.let { project = it; sync(); afterChange() } }
-    fun redo() { history.redo()?.let { project = it; sync(); afterChange() } }
+    fun undo() { if (locked) return; history.undo()?.let { project = it; sync(); afterChange() } }
+    fun redo() { if (locked) return; history.redo()?.let { project = it; sync(); afterChange() } }
 
     private fun sync() {
         canUndo = history.canUndo
         canRedo = history.canRedo
         if (project.clip(selected) == null && selectedText == null && selectedMusic == null) selected = null
         transitionFor?.let { id -> if (project.indexOf(id) <= 0) transitionFor = null }
+    }
+
+    /** True while a project file is opened or saved: changes wait, so none can get lost. */
+    var locked by mutableStateOf(false)
+
+    /** Called after every change of the project (for the recovery copy). */
+    var onChanged: () -> Unit = {}
+
+    /** Shows another project from its start, with nothing to undo. */
+    fun load(value: VideoProject) {
+        pause()
+        cancelImport() // files still being added belong to the project before
+        stripJobs.values.forEach { it.cancel() }
+        stripJobs.clear(); stripKeys.clear()
+        strips = emptyMap()
+        frame = null
+        selected = null
+        transitionFor = null
+        positionUs = 0
+        lastExport = null
+        message = null
+        history.reset(value)
+        project = value
+        sync()
+        afterChange()
     }
 
     private var restartJob: Job? = null
@@ -228,6 +265,7 @@ class VideoEditorController(
      * playing preview restarts only once the value rests for a moment (not on every mouse move).
      */
     private fun afterChange(live: Boolean = false) {
+        onChanged()
         positionUs = positionUs.coerceIn(0, project.durationUs)
         if (!live) refreshStrips()
         restartJob?.cancel()
@@ -242,6 +280,7 @@ class VideoEditorController(
     private fun playerPositionNow() { player?.let { positionUs = it.clockUs().coerceIn(0, project.durationUs) } }
 
     fun split() {
+        if (locked) return
         val p = Timeline.split(project, positionUs)
         if (p == project) { message = "Move the playhead inside a clip, a little away from its ends, to split it."; return }
         commit(p)
@@ -250,6 +289,7 @@ class VideoEditorController(
     }
 
     fun deleteSelected() {
+        if (locked) return
         transitionFor?.let { setTransition(it, null); transitionFor = null; return }
         val id = selected ?: return
         when {
@@ -277,7 +317,7 @@ class VideoEditorController(
     // ---------------------------------------------------------------- texts
 
     fun addText() {
-        if (!hasClips) return
+        if (!hasClips || locked) return
         pause()
         val (p, id) = Timeline.addText(project, positionUs)
         if (id < 0) { message = "A video can have up to ${Timeline.MAX_TEXTS} texts."; return }
@@ -299,10 +339,10 @@ class VideoEditorController(
     /** Adds sound files (music, voice, or the sound of a video) to the music track at the playhead. */
     fun importMusic(files: List<File>) {
         val install = ffmpeg ?: run { message = "The video engine is not ready yet."; return }
-        if (files.isEmpty() || !hasClips) return
+        if (files.isEmpty() || !hasClips || locked) return
         pause()
-        scope.launch {
-            busy = if (files.size == 1) "Adding ${files[0].name}..." else "Adding ${files.size} files..."
+        busy = if (files.size == 1) "Adding ${files[0].name}..." else "Adding ${files.size} files..."
+        importJob = scope.launch {
             val skipped = mutableListOf<String>()
             val items = mutableListOf<MusicItem>()
             try {
@@ -346,7 +386,7 @@ class VideoEditorController(
     /** Makes the video file [out] with [exportSettings]. Editing waits until it is done. */
     fun export(out: File) {
         val install = ffmpeg ?: run { message = "The video engine is not ready yet."; return }
-        if (!hasClips || exporting) return
+        if (!hasClips || exporting || locked) return
         pause()
         val settings = exportSettings.sanitized()
         val p = project
@@ -379,6 +419,13 @@ class VideoEditorController(
     }
 
     fun cancelExport() { exportJob?.cancel() }
+
+    /** Stops the export and waits (briefly) until its half-written file is deleted; editing goes on. */
+    suspend fun stopExport() {
+        val job = exportJob ?: return
+        job.cancel()
+        kotlinx.coroutines.withTimeoutOrNull(3000) { job.join() }
+    }
 
     fun duplicateSelected() { selected?.let { commit(Timeline.duplicate(project, it)) } }
 
@@ -506,6 +553,7 @@ class VideoEditorController(
     }
 
     fun dispose() {
+        cancelImport()
         exportJob?.cancel()
         playing = false
         tickJob?.cancel()

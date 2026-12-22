@@ -117,8 +117,7 @@ class ClipDecoder(private val ffmpeg: FfmpegInstall) {
 
     private fun base() = mutableListOf(ffmpeg.ffmpeg.path, "-hide_banner", "-nostdin", "-v", "error")
 
-    // "file:" makes sure a name like "-x.mp4" is read as a file, never as an option.
-    private fun input(c: Clip) = "file:" + File(c.path).absolutePath
+    private fun input(c: Clip) = app.editorcut.desktop.core.media.ffmpeg.MediaInput.args(File(c.path))
 
     // A photo named like "img%03d.png" would otherwise be read as a numbered series of pictures.
     private fun MutableList<String>.photoInput(c: Clip) {
@@ -128,7 +127,7 @@ class ClipDecoder(private val ffmpeg: FfmpegInstall) {
     /** Pictures of [c] from [offsetUs] into the clip to its end, [fps] per second, [w] x [h]. */
     fun videoCommand(c: Clip, offsetUs: Long, w: Int, h: Int, fps: Double): List<String> = base().apply {
         val start = c.inUs + offsetUs.coerceIn(0, c.durationUs)
-        addAll(listOf("-ss", seconds(start), "-t", seconds(c.outUs - start), "-i", input(c)))
+        addAll(listOf("-ss", seconds(start), "-t", seconds(c.outUs - start)) + input(c))
         addAll(listOf("-map", "0:v:0", "-an", "-sn", "-dn"))
         addAll(listOf("-vf", "fps=${num(fps)},scale=$w:$h:flags=bilinear", "-pix_fmt", "rgba", "-f", "rawvideo", "pipe:1"))
     }
@@ -141,7 +140,7 @@ class ClipDecoder(private val ffmpeg: FfmpegInstall) {
             addAll(listOf("-ss", seconds(t)))
         }
         photoInput(c)
-        addAll(listOf("-i", input(c), "-map", "0:v:0", "-frames:v", "1", "-an", "-sn", "-dn"))
+        addAll(input(c) + listOf("-map", "0:v:0", "-frames:v", "1", "-an", "-sn", "-dn"))
         addAll(listOf("-vf", "scale=$w:$h:flags=bicubic", "-pix_fmt", "rgba", "-f", "rawvideo", "pipe:1"))
     }
 
@@ -157,7 +156,7 @@ class ClipDecoder(private val ffmpeg: FfmpegInstall) {
                 addAll(listOf("-loop", "1", "-framerate", num(fps), "-t", d))
                 photoInput(c)
             } else addAll(listOf("-ss", seconds(startUs), "-t", d))
-            addAll(listOf("-i", input(c)))
+            addAll(input(c))
         }
         input(a, max(a.inUs, a.outUs - durationUs))
         input(b, b.inUs)
@@ -171,14 +170,14 @@ class ClipDecoder(private val ffmpeg: FfmpegInstall) {
     /** Sound of music piece [m] from [offsetUs] into it, like [audioCommand]. */
     fun musicCommand(m: MusicItem, offsetUs: Long): List<String> = base().apply {
         val start = m.inUs + offsetUs.coerceIn(0, m.durationUs)
-        addAll(listOf("-ss", seconds(start), "-t", seconds(m.outUs - start), "-i", "file:" + File(m.path).absolutePath))
+        addAll(listOf("-ss", seconds(start), "-t", seconds(m.outUs - start)) + app.editorcut.desktop.core.media.ffmpeg.MediaInput.args(File(m.path)))
         addAll(listOf("-map", "0:a:0", "-vn", "-sn", "-dn", "-ac", "2", "-ar", "$SAMPLE_RATE", "-f", "s16le", "pipe:1"))
     }
 
     /** Sound of [c] from [offsetUs] into the clip: 48 kHz stereo 16-bit little-endian. */
     fun audioCommand(c: Clip, offsetUs: Long): List<String> = base().apply {
         val start = c.inUs + offsetUs.coerceIn(0, c.durationUs)
-        addAll(listOf("-ss", seconds(start), "-t", seconds(c.outUs - start), "-i", input(c)))
+        addAll(listOf("-ss", seconds(start), "-t", seconds(c.outUs - start)) + input(c))
         addAll(listOf("-map", "0:a:0", "-vn", "-sn", "-dn", "-ac", "2", "-ar", "$SAMPLE_RATE", "-f", "s16le", "pipe:1"))
     }
 

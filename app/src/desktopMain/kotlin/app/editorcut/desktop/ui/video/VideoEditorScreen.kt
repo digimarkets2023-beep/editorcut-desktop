@@ -92,7 +92,8 @@ import kotlin.math.roundToLong
 @Composable
 fun VideoEditorScreen(
     c: VideoEditorController, onImport: () -> Unit, dropTarget: Modifier = Modifier, engineProblem: String? = null,
-    onImportMusic: () -> Unit = {}, onExport: () -> Unit = {}, onShowFile: (java.io.File) -> Unit = {}
+    onImportMusic: () -> Unit = {}, onExport: () -> Unit = {}, onShowFile: (java.io.File) -> Unit = {},
+    projects: app.editorcut.desktop.projects.ProjectsController? = null, onFindMissing: () -> Unit = {}
 ) {
     val focus = remember { FocusRequester() }
     var showExport by remember { mutableStateOf(false) }
@@ -117,7 +118,8 @@ fun VideoEditorScreen(
             }
     ) {
         Column(Modifier.weight(1f).fillMaxHeight()) {
-            TopBar(c, onImport, onImportMusic, onExport = { showExport = true })
+            TopBar(c, onImport, onImportMusic, onExport = { showExport = true }, projects = projects)
+            if (projects != null) app.editorcut.desktop.ui.MissingFilesBar(projects, onFindMissing)
             Box(
                 Modifier.weight(1f).fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerLowest)
                     .pointerInput(Unit) { detectTapGestures { runCatching { focus.requestFocus() } } },
@@ -154,10 +156,13 @@ fun VideoEditorScreen(
 }
 
 @Composable
-private fun TopBar(c: VideoEditorController, onImport: () -> Unit, onImportMusic: () -> Unit, onExport: () -> Unit) {
+private fun TopBar(c: VideoEditorController, onImport: () -> Unit, onImportMusic: () -> Unit, onExport: () -> Unit, projects: app.editorcut.desktop.projects.ProjectsController?) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text("Video", style = MaterialTheme.typography.titleMedium)
+            Text(
+                (projects?.name ?: "Video") + if (projects?.unsaved == true) " *" else "",
+                style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis
+            )
             Text(
                 if (c.hasClips) {
                     "${c.project.clips.size} clip${if (c.project.clips.size == 1) "" else "s"} - ${formatTime(c.project.durationUs)}"
@@ -178,6 +183,10 @@ private fun TopBar(c: VideoEditorController, onImport: () -> Unit, onImportMusic
         Spacer(Modifier.width(6.dp))
         OutlinedButton(onClick = onImportMusic, enabled = c.hasClips && c.ffmpeg != null) {
             Icon(EcIcons.MusicNote, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Music")
+        }
+        if (projects != null) {
+            Spacer(Modifier.width(6.dp))
+            OutlinedButton(onClick = { projects.save() }, enabled = projects.unsaved && projects.work == null) { Text("Save") }
         }
         Spacer(Modifier.width(8.dp))
         Button(onClick = onExport, enabled = c.hasClips && c.ffmpeg != null && !c.exporting) {
@@ -601,12 +610,12 @@ private fun StatusBar(c: VideoEditorController, onShowFile: (java.io.File) -> Un
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(
             if (c.hasClips) "Space play/pause - S split - T text - Delete remove - arrows step - drag to move, edges to trim"
-            else "Projects are not saved yet: saving arrives in stage 10.",
+            else "Add clips to start, or open a project from the File menu.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f)
         )
         c.message?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
-            c.lastExport?.takeIf { _ -> it.startsWith("Saved") }?.let { f -> TextButton(onClick = { onShowFile(f) }) { Text("Show in folder") } }
+            c.lastExport?.takeIf { f -> it == "Saved ${f.name}" }?.let { f -> TextButton(onClick = { onShowFile(f) }) { Text("Show in folder") } }
             TextButton(onClick = { c.message = null }) { Text("OK") }
         }
     }

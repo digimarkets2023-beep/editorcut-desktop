@@ -315,12 +315,40 @@
       (also for video export); the waveform stops at the file's length; error texts hide more of
       a path; very long names no longer break saving.
 
+- **Stage 10 — Project files, autosave, recent projects** (2026-12-22)
+  - **Save and open** video projects as `.ecproj` files (File menu, Ctrl+N / Ctrl+O / Ctrl+S in the
+    video editor, a Save button, drag and drop, or as a start argument). The media stays where it
+    is; a project moved together with its files finds them again.
+  - **"Save a copy with all media"** packs every file into the project, to move it to another
+    computer. Folder names are not written into it. Opening it unpacks the media to a folder
+    next to it; files already there are never replaced.
+  - **Missing files** are listed above the preview; "Look in a folder..." finds them by name.
+  - **Autosave:** two seconds after a change a recovery copy is written to the app's own folder. After
+    a crash the app offers to restore it. It is deleted on save and on a normal close.
+  - **Recent projects** on the home and Projects screens (20 kept). New, open and close ask
+    "Save your video project?" when something is not saved.
+  - Format: a zip with `project.json`, our own schema with a version number. No code or schema was
+    taken from the Android app (owner decision 3 is still open).
+  - Tests: 151 in the whole project.
+  - End-of-stage reviews (2026-12-22):
+    - Licence audit: compliant, no new libraries.
+    - Security review (2 high, 4 medium, 4 low), all fixed: FFmpeg now only opens real media
+      formats (`MediaInput`), everywhere in the app, so a playlist hidden in a project cannot make it
+      contact another computer or read other files; closing during an export still offers to save
+      the project; changes wait while a project is opened or saved; files still being added never
+      land in the next project; packed media is checked for damage, unpacked once and limited
+      in size, and cleaned up when stopped; "New" asks once; an old recovery copy never
+      replaces a newer save; files with the same name are not mixed up; projects on a network
+      folder whose files cannot be reached are refused instead of losing clips.
+
 ## Next
 
-- **Stage 10** — Project files (`.ecproj`), autosave, recent projects (see PLAN.md).
+- **Stage 11** — Polish, licences screen, installers, 0.1 release (see PLAN.md).
 
 ## Known issues / open items
 
+- Double-clicking an `.ecproj` file does not open the app yet: that needs the installer (stage 11).
+- Media on network folders (`\\server\...`) cannot be used in videos, on purpose.
 - Video timeline: on very long projects the zoom is limited so the timeline stays drawable;
   showing only the visible part (so any zoom works) is a later improvement.
 - Video preview is at most 960 x 540 and 30 pictures a second; export uses full quality.
@@ -328,7 +356,6 @@
   memory; exporting in parts is a later improvement.
 - On this test PC, Windows' H.264 encoder only makes "Constrained Baseline" files (plays
   everywhere, files somewhat larger). NVIDIA and Mac encoders use the High profile.
-- Video projects are not saved yet (stage 10).
 - Mono sound in the video editor plays and exports 3 dB quieter than in the audio editor
   (FFmpeg's mono-to-stereo step); the audio editor already copies mono to both sides.
 - OGG uses FFmpeg's own Vorbis encoder (stereo only, average quality). Adding libvorbis

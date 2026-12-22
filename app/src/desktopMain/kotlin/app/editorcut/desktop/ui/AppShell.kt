@@ -77,7 +77,9 @@ class AppActions(
     val openSound: () -> Unit = {},
     val saveSound: () -> Unit = {},
     val addSoundBatch: () -> Unit = {},
-    val chooseSoundBatchOutput: () -> Unit = {}
+    val chooseSoundBatchOutput: () -> Unit = {},
+    val openProject: () -> Unit = {},
+    val findMissing: () -> Unit = {}
 )
 
 /** Window layout: navigation rail on the left, the selected screen on the right. */
@@ -91,6 +93,9 @@ fun AppShell(
     convert: ConvertController = rememberCoroutineScope().let { s -> remember { ConvertController(s) } },
     video: app.editorcut.desktop.video.VideoEditorController = rememberCoroutineScope().let { s -> remember { app.editorcut.desktop.video.VideoEditorController(s) } },
     audio: app.editorcut.desktop.audio.AudioEditorController = rememberCoroutineScope().let { s -> remember { app.editorcut.desktop.audio.AudioEditorController(s) } },
+    projects: app.editorcut.desktop.projects.ProjectsController = rememberCoroutineScope().let { s ->
+        remember { app.editorcut.desktop.projects.ProjectsController(s, video, app.editorcut.desktop.core.video.ProjectStore(null), null) }
+    },
     audioTab: MutableState<Int> = rememberSaveable { mutableStateOf(0) },
     actions: AppActions = AppActions()
 ) {
@@ -99,7 +104,12 @@ fun AppShell(
         files.firstOrNull()?.let { photo.requestOpen(it) } // a folder or bad file just shows a message
     }
     val convertDrop = Modifier.fileDrop { files -> convert.addFiles(files) }
-    val videoDrop = Modifier.fileDrop { files -> video.import(files.filter { it.isFile }) }
+    fun openProject(f: File) = projects.open(f) { destination = Destination.Video }
+    // A project file opens; anything else is added to the timeline.
+    fun projectIn(files: List<File>) = files.firstOrNull { it.extension.equals("ecproj", ignoreCase = true) }
+    val videoDrop = Modifier.fileDrop { files -> projectIn(files)?.let(::openProject) ?: video.import(files.filter { it.isFile }) }
+    val projectDrop = Modifier.fileDrop { files -> projectIn(files)?.let(::openProject) }
+    ProjectDialogs(projects, onRestored = { destination = Destination.Video })
     val audioDrop = Modifier.fileDrop { files ->
         val f = files.filter { it.isFile }
         if (audioTab.value == 0) f.firstOrNull()?.let(audio::open) else audio.addBatch(f)
@@ -134,12 +144,13 @@ fun AppShell(
                     }
                 ) { d ->
                     when (d) {
-                        Destination.Home -> HomeScreen(onOpen = { destination = it })
+                        Destination.Home -> HomeScreen(onOpen = { destination = it }, recent = projects.recent, onOpenRecent = { openProject(File(it.path)) })
                         Destination.Photo -> PhotoEditorScreen(photo, onOpen = actions.openPhoto, onSave = actions.savePhoto, dropTarget = photoDrop, onAddImageLayer = actions.addPhotoLayer)
                         Destination.Video -> app.editorcut.desktop.ui.video.VideoEditorScreen(
                             video, onImport = actions.importVideo, dropTarget = videoDrop,
                             onImportMusic = actions.importMusic, onExport = actions.exportVideo,
                             onShowFile = { f -> f.parentFile?.let(actions.openFolder) },
+                            projects = projects, onFindMissing = actions.findMissing,
                             engineProblem = when (val f = engine.ffmpeg) {
                                 null -> if (video.ffmpeg == null) "Checking the video engine..." else null
                                 is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Ready -> null
@@ -163,7 +174,10 @@ fun AppShell(
                             convert, onAddFiles = actions.addConvertFiles, onAddFolder = actions.addConvertFolder,
                             onChooseOutput = actions.chooseConvertOutput, onOpenFolder = actions.openFolder, dropTarget = convertDrop
                         )
-                        Destination.Projects -> ProjectsScreen()
+                        Destination.Projects -> ProjectsScreen(
+                            projects, onNew = { projects.new { destination = Destination.Video } }, onOpen = actions.openProject,
+                            onOpenRecent = { openProject(File(it.path)) }, dropTarget = projectDrop
+                        )
                         Destination.Settings -> SettingsScreen(settings, onSettingsChange, engine, photo)
                     }
                 }

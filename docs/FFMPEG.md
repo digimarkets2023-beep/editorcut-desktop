@@ -83,8 +83,12 @@ starts when OpenH264 is missing. The finished file's `encoder` tag carries Cisco
 
 ## Security choices
 
-- Only the `file` and `pipe` protocols are built in. FFmpeg cannot open network addresses, so a
-  crafted project or playlist cannot make it fetch anything.
+- Only the `file` and `pipe` protocols are built in. FFmpeg cannot open web addresses.
+- On Windows the `file` protocol can still reach network folders (`\\server\share`). So the app
+  refuses such paths, and every media file is opened with a list of allowed readers
+  (`MediaInput.READERS`, FFmpeg's `-format_whitelist`) without playlists and lists of files: a
+  crafted project or playlist cannot make FFmpeg open anything else. New FFmpeg inputs must use
+  `MediaInput.args`.
 - No capture devices and no `ffplay`.
 - Programs are static apart from operating-system libraries, so they cannot pick up another
   library of the same name from the user's PATH.

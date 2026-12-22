@@ -198,7 +198,8 @@ video, keyboard shortcuts, drag-and-drop from the file manager, undo/redo everyw
 - Trim, fade, volume, convert between MP3, AAC/M4A, WAV, FLAC, OGG, Opus.
 
 **Projects**
-- `.ecproj` project file: a zip with `project.json` (same schema as the Android project) and a
+- `.ecproj` project file: a zip with `project.json` (our own versioned schema; the phone link
+  in the later stage converts to and from the Android project) and a
   "pack media into the file" option. Autosave, recent projects on the home screen.
 
 **Look**

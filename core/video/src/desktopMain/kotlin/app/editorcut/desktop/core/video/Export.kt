@@ -345,7 +345,10 @@ class VideoExporter(
             val sources = HashMap<String, SourceInfo>()
             for (path in paths) {
                 coroutineContext.ensureActive()
-                val info = try { probe.probe(File(path)) } catch (e: Exception) { throw ExportException("Cannot read ${File(path).name}") }
+                val info = try { probe.probe(File(path)) } catch (e: Exception) {
+                    val notMedia = (e as? app.editorcut.desktop.core.media.probe.MediaProbeException)?.notMedia == true
+                    throw ExportException(if (notMedia) "This file cannot be used: ${File(path).name}" else "Cannot read ${File(path).name}")
+                }
                 // Playlists and lists of other files are never media of their own: they could pull
                 // other files on this computer into the video.
                 if (isListFormat(info)) throw ExportException("This file cannot be used: ${File(path).name}")

@@ -76,25 +76,39 @@ fun main(args: Array<String>) {
         val convert = remember { ConvertController(scope) }
         val video = remember { app.editorcut.desktop.video.VideoEditorController(scope) { engine.openH264Library() } }
         val audio = remember { app.editorcut.desktop.audio.AudioEditorController(scope) }
+        val projects = remember {
+            app.editorcut.desktop.projects.ProjectsController(
+                scope, video, app.editorcut.desktop.core.video.ProjectStore(AppDirs.dataDir()), AppDirs.dataDir()?.let { File(it, "project media") }
+            )
+        }
+        LaunchedEffect(Unit) { projects.start() }
+        // A project file given on the command line ("Open with") opens as soon as the app is ready.
+        val startFile = remember { args.firstOrNull { it.endsWith(".ecproj", ignoreCase = true) }?.let { File(it).absoluteFile } }
+        LaunchedEffect(Unit) { startFile?.let { f -> projects.open(f) { nav.value = Destination.Video } } }
         val audioTab = remember { mutableStateOf(0) }
         LaunchedEffect(ffmpegStatus) {
             val install = (ffmpegStatus as? FfmpegStatus.Ready)?.install
             video.setEngine(install)
             audio.setEngine(install)
         }
-        fun unsavedWork() = photo.hasUnsavedChanges || convert.running || video.hasClips || audio.saving || audio.batchRunning
+        fun unsavedWork() = photo.hasUnsavedChanges || convert.running || video.exporting || audio.saving || audio.batchRunning
         // Lets a stopped export delete its half-written file before the app ends.
-        fun quit() { scope.launch { video.stopAndWait(); audio.stopAndWait(); exitApplication() } }
+        fun quit() { scope.launch { video.stopAndWait(); audio.stopAndWait(); projects.close(); exitApplication() } }
         var confirmExit by remember { mutableStateOf(false) }
+        // First the video project (with a Save button), then everything else that would be lost.
+        fun askToQuit() {
+            fun rest() { if (unsavedWork()) confirmExit = true else quit() }
+            if (video.exporting) confirmExit = true else projects.guarded(::rest)
+        }
         val windowState = rememberWindowState(
             size = DpSize(1280.dp, 820.dp),
             position = WindowPosition.PlatformDefault
         )
 
         Window(
-            onCloseRequest = { if (unsavedWork()) confirmExit = true else quit() },
+            onCloseRequest = ::askToQuit,
             state = windowState,
-            title = "EditorCut Desktop"
+            title = (projects.name?.let { n -> n + (if (projects.unsaved) " *" else "") + " - " } ?: "") + "EditorCut Desktop"
         ) {
             window.minimumSize = Dimension(960, 640)
             val frame = window
@@ -111,6 +125,11 @@ fun main(args: Array<String>) {
             fun importMusic() {
                 val files = FileDialogs.openAudio(frame, startDir = video.project.music.lastOrNull()?.path?.let { File(it).parentFile })
                 if (files.isNotEmpty()) { nav.value = Destination.Video; video.importMusic(files) }
+            }
+            projects.chooseSaveFile = { suggested -> FileDialogs.saveProject(frame, suggested) }
+            fun openProject() {
+                val f = FileDialogs.openProject(frame, startDir = projects.file?.parentFile ?: projects.recent.firstOrNull()?.let { File(it.path).parentFile }) ?: return
+                projects.open(f) { nav.value = Destination.Video }
             }
             fun exportVideo() {
                 FileDialogs.saveVideo(frame, video.suggestedExportFile(), video.exportSettings.format.extension)?.let(video::export)
@@ -129,18 +148,27 @@ fun main(args: Array<String>) {
             val has = photo.photo != null
             MenuBar {
                 Menu("File", mnemonic = 'F') {
-                    Item("Open photo...", shortcut = key(Key.O), onClick = ::openPhoto)
-                    Item("Save photo as...", shortcut = key(Key.S), enabled = has, onClick = { showPhoto { photo.saveDialogOpen = true } })
+                    // Ctrl+O and Ctrl+S act on the editor that is showing.
+                    val onVideo = nav.value == Destination.Video || nav.value == Destination.Projects
+                    val free = projects.work == null
+                    Item("New video project", shortcut = key(Key.N), enabled = free, onClick = { projects.new { nav.value = Destination.Video } })
+                    Item("Open video project...", shortcut = if (onVideo) key(Key.O) else null, enabled = free, onClick = ::openProject)
+                    Item("Save video project", shortcut = if (onVideo) key(Key.S) else null, enabled = free && projects.unsaved, onClick = { projects.save() })
+                    Item("Save video project as...", enabled = free && video.hasClips, onClick = { projects.saveAs() })
+                    Item("Save a copy with all media...", enabled = free && video.hasClips, onClick = projects::savePacked)
+                    Separator()
+                    Item("Open photo...", shortcut = if (onVideo) null else key(Key.O), onClick = ::openPhoto)
+                    Item("Save photo as...", shortcut = if (onVideo) null else key(Key.S), enabled = has, onClick = { showPhoto { photo.saveDialogOpen = true } })
                     Item("Convert photos...", onClick = { nav.value = Destination.Convert })
                     Separator()
-                    Item("Exit", onClick = { if (unsavedWork()) confirmExit = true else quit() })
+                    Item("Exit", onClick = ::askToQuit)
                 }
                 Menu("Edit", mnemonic = 'E') {
                     // Undo and redo act on the editor that is showing.
                     val onVideo = nav.value == Destination.Video
                     val onAudio = nav.value == Destination.Audio
-                    val canUndo = when { onVideo -> video.canUndo; onAudio -> audio.canUndo; else -> photo.canUndo }
-                    val canRedo = when { onVideo -> video.canRedo; onAudio -> audio.canRedo; else -> photo.canRedo }
+                    val canUndo = when { onVideo -> video.canUndo && !video.locked; onAudio -> audio.canUndo; else -> photo.canUndo }
+                    val canRedo = when { onVideo -> video.canRedo && !video.locked; onAudio -> audio.canRedo; else -> photo.canRedo }
                     fun undo() = when { onVideo -> video.undo(); onAudio -> audio.undo(); else -> showPhoto(photo::undo) }
                     fun redo() = when { onVideo -> video.redo(); onAudio -> audio.redo(); else -> showPhoto(photo::redo) }
                     Item("Undo", shortcut = key(Key.Z), enabled = canUndo, onClick = ::undo)
@@ -149,12 +177,12 @@ fun main(args: Array<String>) {
                 }
                 Menu("Video", mnemonic = 'V') {
                     fun showVideo(action: () -> Unit) { nav.value = Destination.Video; action() }
-                    val hasClips = video.hasClips
-                    Item("Add videos and photos...", shortcut = key(Key.I), enabled = video.ffmpeg != null, onClick = { showVideo(::importVideo) })
+                    val hasClips = video.hasClips && !video.locked
+                    Item("Add videos and photos...", shortcut = key(Key.I), enabled = video.ffmpeg != null && !video.locked, onClick = { showVideo(::importVideo) })
                     Item(if (video.playing) "Pause" else "Play", enabled = hasClips, onClick = { showVideo(video::togglePlay) })
                     Item("Split at playhead", shortcut = key(Key.B), enabled = hasClips, onClick = { showVideo(video::split) })
-                    Item("Duplicate clip", enabled = video.selected != null, onClick = { showVideo(video::duplicateSelected) })
-                    Item("Delete selected", enabled = video.selected != null || video.transitionFor != null, onClick = { showVideo(video::deleteSelected) })
+                    Item("Duplicate clip", enabled = hasClips && video.selected != null, onClick = { showVideo(video::duplicateSelected) })
+                    Item("Delete selected", enabled = hasClips && (video.selected != null || video.transitionFor != null), onClick = { showVideo(video::deleteSelected) })
                     Separator()
                     Item("Go to start", enabled = hasClips, onClick = { showVideo(video::jumpToStart) })
                     Item("Go to end", enabled = hasClips, onClick = { showVideo(video::jumpToEnd) })
@@ -189,13 +217,17 @@ fun main(args: Array<String>) {
             EditorCutTheme(mode = settings.themeMode) {
                 if (confirmExit) {
                     DiscardDialog(
-                        onDiscard = { convert.cancel(); quit() }, onKeep = { confirmExit = false },
+                        onDiscard = {
+                            confirmExit = false
+                            // After stopping the export, the project itself may still need saving.
+                            if (video.exporting) scope.launch { video.stopExport(); askToQuit() }
+                            else { convert.cancel(); quit() }
+                        }, onKeep = { confirmExit = false },
                         text = when {
-                            video.exporting -> "A video is being exported. Closing stops it and nothing is saved."
+                            video.exporting -> "A video is being exported. Closing stops it and no video file is made."
                             audio.saving -> "A sound file is being saved. Closing stops it and nothing is saved."
                             audio.batchRunning -> "Sound files are still being converted. Closing stops it (files already done are kept)."
                             convert.running -> "Photos are still being converted. Closing stops it (photos already done are kept)."
-                            video.hasClips && !photo.hasUnsavedChanges -> "Your video timeline will be lost: saving video projects arrives in a later update."
                             else -> null
                         }
                     )
@@ -207,7 +239,10 @@ fun main(args: Array<String>) {
                     video = video,
                     audio = audio,
                     audioTab = audioTab,
+                    projects = projects,
                     actions = AppActions(
+                        openProject = ::openProject,
+                        findMissing = { FileDialogs.chooseFolder(frame, "Look for the missing files in", projects.file?.parentFile)?.let(projects::findMissing) },
                         openSound = ::openSound,
                         saveSound = ::saveSound,
                         addSoundBatch = { audio.addBatch(FileDialogs.openAudio(frame, startDir = audio.batch.lastOrNull()?.file?.absoluteFile?.parentFile, title = "Add sound files")) },
