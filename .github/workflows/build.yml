@@ -20,6 +20,8 @@ concurrency:
 env:
   JDK_VERSION: "21.0.12.1"
   JDK_BUILD: "1"
+  # The same version as setup-java and Adoptium's list write it (api.adoptium.net, "semver").
+  JDK_SETUP_VERSION: "21.0.12+101.0.LTS"
   JDK_SOURCES_SHA256: 573057d03584ae793fb7ec9a14c76d826d9187a53efeefd99da47403a5308234
 
 jobs:
@@ -53,7 +55,7 @@ jobs:
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
-          java-version: ${{ env.JDK_VERSION }}
+          java-version: ${{ env.JDK_SETUP_VERSION }}
 
       - name: Check versions (Java as pinned; tag matches the app)
         shell: bash

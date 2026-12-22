@@ -37,7 +37,7 @@ repository. The version number lives in one place: `appVersion` in `app/build.gr
 
 ## Updating Java
 
-Change `JDK_VERSION`, `JDK_BUILD` and `JDK_SOURCES_SHA256` in `.github/workflows/build.yml` together.
+Change `JDK_VERSION`, `JDK_BUILD`, `JDK_SETUP_VERSION` and `JDK_SOURCES_SHA256` in `.github/workflows/build.yml` together.
 
 ## Version numbers
 
