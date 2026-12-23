@@ -145,7 +145,7 @@ jobs:
         run: ./gradlew checkLicense --console=plain
 
       - name: Build installer
-        run: ./gradlew :app:packageDistributionForCurrentOS -Pffmpeg.required=true "-Psource.url=https://github.com/${{ github.repository }}/releases" --console=plain
+        run: ./gradlew :app:packageDistributionForCurrentOS "-Pffmpeg.required=true" "-Psource.url=https://github.com/${{ github.repository }}/releases" --console=plain
 
       - name: Self-check the packaged app (finds and accepts its bundled FFmpeg)
         shell: bash
@@ -158,6 +158,29 @@ jobs:
           esac
           echo "Launcher: $exe"
           "$exe" --self-check
+
+      # The finished installers, not only the folder they are made from.
+      - name: Self-check the app inside the installers
+        shell: bash
+        run: |
+          out="$RUNNER_TEMP/unpacked"; mkdir -p "$out"; bin=app/build/compose/binaries/main
+          case "$RUNNER_OS" in
+            Windows)
+              MSYS2_ARG_CONV_EXCL='*' msiexec.exe /a "$(cygpath -w "$(ls "$bin"/msi/*.msi)")" /qn "TARGETDIR=$(cygpath -w "$out")"
+              exe="$(find "$out" -name 'EditorCut Desktop.exe' | head -1)" ;;
+            macOS)
+              hdiutil attach -nobrowse -readonly -mountpoint "$out" "$(ls "$bin"/dmg/*.dmg)"
+              exe="$(find "$out" -path '*.app/Contents/MacOS/*' -type f | head -1)" ;;
+            Linux)
+              dpkg-deb -x "$(ls "$bin"/deb/*.deb)" "$out"
+              exe="$(find "$out" -path '*/bin/*' -type f -perm -u+x | head -1)"
+              for p in ffmpeg ffprobe; do
+                rpm -qplv "$(ls "$bin"/rpm/*.rpm)" | grep -E "^-rwxr-xr-x .*/ffmpeg/$p\$"
+              done ;;
+          esac
+          echo "Launcher: $exe"
+          "$exe" --self-check
+          if [ "$RUNNER_OS" = macOS ]; then hdiutil detach "$out"; fi
 
       - name: Upload installer
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -66,6 +66,14 @@ class FfmpegChecker(private val runner: ProcessRunner = ProcessRunner()) {
 
     suspend fun check(install: FfmpegInstall?): FfmpegStatus {
         install ?: return FfmpegStatus.Missing
+        return try {
+            checkPrograms(install)
+        } catch (e: java.io.IOException) { // not allowed to run, damaged, or for another system
+            FfmpegStatus.Rejected("FFmpeg cannot be started: ${e.message}")
+        }
+    }
+
+    private suspend fun checkPrograms(install: FfmpegInstall): FfmpegStatus {
         val version = runner.run(listOf(install.ffmpeg.path, "-hide_banner", "-version"), 30.seconds)
         val conf = runner.run(listOf(install.ffmpeg.path, "-hide_banner", "-buildconf"), 30.seconds)
         val lic = runner.run(listOf(install.ffmpeg.path, "-hide_banner", "-L"), 30.seconds)

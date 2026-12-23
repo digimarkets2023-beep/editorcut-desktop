@@ -1,6 +1,7 @@
 package app.editorcut.desktop.core.media
 
 import app.editorcut.desktop.core.media.ffmpeg.FfmpegChecker
+import app.editorcut.desktop.core.media.ffmpeg.FfmpegInstall
 import app.editorcut.desktop.core.media.ffmpeg.FfmpegLocator
 import app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus
 import app.editorcut.desktop.core.media.probe.MediaProbe
@@ -31,6 +32,18 @@ class FfmpegIntegrationTest {
         assertIs<FfmpegStatus.Ready>(status, "status: $status")
         assertTrue(status.build.version.startsWith("9."), status.build.version)
         assertTrue("--disable-network" in status.build.configureFlags)
+    }
+
+    @Test
+    fun aProgramThatCannotRunIsRefusedNotACrash() = runBlocking {
+        val dir = Files.createTempDirectory("ec-ff-bad").toFile()
+        try {
+            val exe = if (System.getProperty("os.name").startsWith("Windows")) ".exe" else ""
+            val f = File(dir, "ffmpeg$exe").apply { writeText("not a program") }
+            val p = File(dir, "ffprobe$exe").apply { writeText("not a program") }
+            assertIs<FfmpegStatus.Rejected>(FfmpegChecker(runner).check(FfmpegInstall(dir, f, p)))
+            Unit
+        } finally { dir.deleteRecursively() }
     }
 
     @Test

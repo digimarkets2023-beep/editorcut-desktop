@@ -202,6 +202,17 @@ val collectFfmpeg = tasks.register<Sync>("collectFfmpeg") {
 collectLegalFiles.configure { mustRunAfter(collectFfmpeg) }
 tasks.matching { it.name == "prepareAppResources" }.configureEach { dependsOn(collectFfmpeg, collectLegalFiles) }
 
+// Packaging copies FFmpeg without its "may be run" permission (macOS, Linux): given back here, before
+// the .dmg, .deb and .rpm are made from this folder. An installed copy could not repair it itself.
+tasks.matching { it.name in setOf("createDistributableImpl", "createDistributable", "createReleaseDistributableImpl", "createReleaseDistributable") }.configureEach {
+    val images = layout.buildDirectory.dir("compose/binaries")
+    doLast {
+        images.get().asFile.walkTopDown()
+            .filter { it.name in setOf("ffmpeg", "ffprobe") && it.isFile && it.parentFile.name == "ffmpeg" }
+            .forEach { if (!it.setExecutable(true, false)) throw GradleException("Cannot make $it executable") }
+    }
+}
+
 // Generates APP_VERSION so the version lives in one place.
 val generateVersion = tasks.register("generateVersion") {
     val out = layout.buildDirectory.dir("generated/version")
