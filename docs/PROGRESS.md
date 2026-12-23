@@ -366,10 +366,15 @@
     - Licence audit: three gaps, fixed: Java's source is attached to every release; notices for
       SPIRV-Cross and the D3D12 Memory Allocator (inside Skia); the full ICU licence.
 
+- **First builds on GitHub** (2026-12-23): private repository `editorcut-desktop`; all tests, licence checks
+  and installers pass on Windows, macOS (Apple Silicon) and Linux. Found and fixed on the way: FFmpeg lost
+  its run permission in the macOS/Linux packages (video and sound would not have worked), 12 missing
+  library checksums, zlib and shell differences on macOS.
+
 ## Next
 
 - **Release 0.1:** needs the owner's decisions (PLAN.md section 8, checklist in `docs/RELEASE.md`), then
-  the repository on GitHub, a green build on all three systems and a test on real computers.
+  a test on real computers and a public place for the source code.
 
 ## Known issues / open items
 
@@ -405,8 +410,9 @@
 - Defaults used until the owner decides (PLAN.md section 8): name "EditorCut Desktop",
   copyright "The EditorCut Desktop authors", DCO, security reports via GitHub private reporting only,
   no Android code copied (only the public brand values: colours, type sizes, corner sizes, timings).
-- FFmpeg was built and tested locally on Windows only. The Linux and macOS builds are written
-  but have not run yet (they need CI or those computers).
+- macOS and Linux: built, tested and self-checked (also from inside the .dmg and .deb) by CI only. Nobody
+  has yet opened the window or clicked through the app on a real Mac or Linux computer. The .rpm is
+  built, but only its FFmpeg permissions are checked.
 - `verification-metadata.xml` must cover all three systems and an empty Gradle folder: a computer that
   already has the libraries hides missing entries. After changing a library, run Gradle with
   `--write-verification-metadata sha256` on each system (e.g. in a temporary CI job) and merge.
