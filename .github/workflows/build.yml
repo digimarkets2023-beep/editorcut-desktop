@@ -169,7 +169,8 @@ jobs:
               MSYS2_ARG_CONV_EXCL='*' msiexec.exe /a "$(cygpath -w "$(ls "$bin"/msi/*.msi)")" /qn "TARGETDIR=$(cygpath -w "$out")"
               exe="$(find "$out" -name 'EditorCut Desktop.exe' | head -1)" ;;
             macOS)
-              hdiutil attach -nobrowse -readonly -mountpoint "$out" "$(ls "$bin"/dmg/*.dmg)"
+              # The image shows our own licence first and waits for "Y".
+              PAGER=cat hdiutil attach -nobrowse -readonly -mountpoint "$out" "$(ls "$bin"/dmg/*.dmg)" <<< "Y" > /dev/null
               exe="$(find "$out" -path '*.app/Contents/MacOS/*' -type f | head -1)" ;;
             Linux)
               dpkg-deb -x "$(ls "$bin"/deb/*.deb)" "$out"
