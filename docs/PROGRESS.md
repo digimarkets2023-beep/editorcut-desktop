@@ -374,6 +374,14 @@
 - **Owner decisions applied** (2026-12-25, PLAN.md section 8): name final, copyright line "Copyright 2026
   Sarthak Agiwal" (LICENSE, NOTICE, About screen, installers), security contact, DCO; code signing later.
   Other people's Apache-2.0 libraries show a plain copy of the licence, without our copyright line.
+  - **Build result** (commit `ae79171`, [run 51672591146](https://github.com/digimarkets2023-beep/editorcut-desktop/actions/runs/51672591146)):
+    Windows, macOS and Linux all green: tests, licence gate, installers, self-check from inside the
+    `.msi`, `.dmg` and `.deb`. Windows needed a second try: GitHub's computer lost its connection during the
+    tests (no test failed). If that repeats, look for a test that overloads it.
+  - The run before it failed because Adoptium's download service was offline. Java now comes from Adoptium's
+    GitHub releases with a fixed checksum.
+  - Windows installer of this run, for trying out: `dist-test/EditorCut Desktop-0.1.0.msi` (not in git), SHA-256
+    `191c9659999a2f1c5e09793ae2ba1d27f13a067dac8d67684ec5066f07e4e86a`.
 
 ## Next
 
