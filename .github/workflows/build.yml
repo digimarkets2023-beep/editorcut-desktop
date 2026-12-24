@@ -34,12 +34,21 @@ jobs:
           - name: Windows
             os: windows-latest
             platform: windows-x64
+            jdk: OpenJDK21U-jdk_x64_windows_hotspot
+            jdk_ext: zip
+            jdk_sha256: f9d6e191ab098c0d416e7d588a24420a8621cd2f4720dab2459b8b7b2d2d8b4e
           - name: macOS (Apple Silicon)
             os: macos-latest
             platform: macos-arm64
+            jdk: OpenJDK21U-jdk_aarch64_mac_hotspot
+            jdk_ext: tar.gz
+            jdk_sha256: 3623232f33a9c3baadf304480b2535f9a3cba8a58d42ecbb438ba267315d9998
           - name: Linux
             os: ubuntu-22.04
             platform: linux-x64
+            jdk: OpenJDK21U-jdk_x64_linux_hotspot
+            jdk_ext: tar.gz
+            jdk_sha256: ce79869e1307ed8ee1e2baa86a412b1eb5b75d10a01006d788a6f968bcfaee94
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
 
@@ -52,9 +61,25 @@ jobs:
       - name: Check the Gradle wrapper is genuine
         uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
+      # Straight from Adoptium's GitHub releases with a fixed checksum. (Their download service, which
+      # setup-java normally asks, was offline on 2026-12-25 and stopped every build.)
+      - name: Download Java
+        shell: bash
+        env:
+          JDK_FILE: ${{ matrix.jdk }}
+          JDK_EXT: ${{ matrix.jdk_ext }}
+          JDK_SHA256: ${{ matrix.jdk_sha256 }}
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors --proto '=https' -o "jdk.$JDK_EXT" \
+            "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-${JDK_VERSION}%2B${JDK_BUILD}/${JDK_FILE}_${JDK_VERSION}_${JDK_BUILD}.$JDK_EXT"
+          if command -v sha256sum > /dev/null; then sum="$(sha256sum < "jdk.$JDK_EXT")"; else sum="$(shasum -a 256 < "jdk.$JDK_EXT")"; fi
+          if [ "${sum%% *}" != "$JDK_SHA256" ]; then echo "Wrong checksum: $sum" >&2; exit 1; fi
+          mv "jdk.$JDK_EXT" "$RUNNER_TEMP/"
+
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
-          distribution: temurin
+          distribution: jdkfile
+          jdk-file: ${{ runner.temp }}/jdk.${{ matrix.jdk_ext }}
           java-version: ${{ env.JDK_SETUP_VERSION }}
 
       - name: Check versions (Java as pinned; tag matches the app)

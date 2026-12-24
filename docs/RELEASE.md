@@ -47,7 +47,9 @@ right after making the repository public, **before** pushing the tag:
 
 ## Updating Java
 
-Change `JDK_VERSION`, `JDK_BUILD`, `JDK_SETUP_VERSION` and `JDK_SOURCES_SHA256` in `.github/workflows/build.yml` together.
+Change these in `.github/workflows/build.yml` together: `JDK_VERSION`, `JDK_BUILD`, `JDK_SETUP_VERSION`,
+`JDK_SOURCES_SHA256` and the three `jdk_sha256` values (each file has a `.sha256.txt` next to it on
+Adoptium's `temurin21-binaries` releases page).
 
 ## Version numbers
 
