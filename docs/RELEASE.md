@@ -3,13 +3,23 @@
 Everything here is done by GitHub Actions or by the maintainer; nothing needs a password in the
 repository. The version number lives in one place: `appVersion` in `app/build.gradle.kts`.
 
-## Before the first public release (owner decisions, PLAN.md section 8)
+## Before the first public release
 
-- [ ] Name, copyright line, and where the repository lives (decisions 1, 2, 5)
-- [ ] Contact address: replace `maintainers@editorcut.invalid` (`debMaintainer`) with a real one
-- [ ] Repository settings: private vulnerability reporting on, branch protection on `main`,
-      tag protection for `v*`
-- [ ] Code signing: now or later (decision 8). Without it Windows and macOS warn users.
+Owner decisions: PLAN.md section 8 (all made, 2026-12-25).
+
+- [x] Name, copyright line, home of the repository, contact address (`debMaintainer`, `SECURITY.md`)
+- [x] Code signing: later. Until then Windows and macOS warn users (explained in `CHANGELOG.md`).
+- [ ] Installers tried on real computers (step 2 below)
+- [ ] The owner says "make it public". Not before. Everything in the git history becomes public too,
+      including the name and e-mail address in each commit.
+
+GitHub offers these only for public repositories on a free account (tried 2026-12-25: refused). Do them
+right after making the repository public, **before** pushing the tag:
+
+- [ ] Private vulnerability reporting (`SECURITY.md` relies on it; until then the e-mail address works):
+      `gh api -X PUT repos/digimarkets2023-beep/editorcut-desktop/private-vulnerability-reporting`
+- [ ] Settings > Rules > Rulesets, branch `main`: no deletion, no force push
+- [ ] Settings > Rules > Rulesets, tags `v*`: no deletion, no moving
 
 ## Every release
 

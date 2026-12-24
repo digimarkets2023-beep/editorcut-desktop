@@ -339,16 +339,15 @@ Things that cost money and are the owner's choice (not needed to start):
 
 ---
 
-## 8. Decisions needed from the owner
+## 8. Owner decisions (2026-12-25)
 
-1. Is the name **EditorCut Desktop** final for the public repo and installers?
-2. Copyright line for `LICENSE`/`NOTICE`: your name, or "The EditorCut Desktop authors"?
-3. OK to publish the pure-Kotlin Android parts listed in section 2.1 (Apache-2.0, public) so both
-   apps can share them?
-4. OK to add the phone-link exception to Android hard rule 2 (section 4.4, item 1) when we reach 0.2?
-5. Where will the public repo live (your GitHub account or a new organisation), and when should it
-   become public — at stage 1, or at the 0.1 release?
-6. A contact address for security reports (or GitHub's private reporting only)?
-7. DCO sign-off for contributors (recommended, simple) or a CLA (lets you re-license later, but puts
-   off contributors)?
-8. Code signing (Apple, Windows): now, at 0.1, or later?
+1. **Name:** EditorCut Desktop. Final.
+2. **Copyright line:** "Copyright 2026 Sarthak Agiwal" in `LICENSE`, `NOTICE` and the About screen.
+3. **Shared code:** yes. Pure-Kotlin, non-secret parts (section 2.1) may later be shared with the Android
+   app. Never ad IDs, keys or keystore files.
+4. **Phone link:** yes, the phone-to-computer Wi-Fi link comes in version 0.2 (section 4.4).
+5. **Repository:** `github.com/digimarkets2023-beep/editorcut-desktop`, private. It becomes public only at
+   the 0.1 release, when the owner says so.
+6. **Security contact:** digimarkets2023@gmail.com and GitHub private vulnerability reporting.
+7. **Contributors:** DCO sign-off (no CLA).
+8. **Code signing:** later.

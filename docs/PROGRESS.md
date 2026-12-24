@@ -328,7 +328,7 @@
   - **Recent projects** on the home and Projects screens (20 kept). New, open and close ask
     "Save your video project?" when something is not saved.
   - Format: a zip with `project.json`, our own schema with a version number. No code or schema was
-    taken from the Android app (owner decision 3 is still open).
+    taken from the Android app (sharing such parts later is allowed: PLAN.md section 8, decision 3).
   - Tests: 151 in the whole project.
   - End-of-stage reviews (2026-12-22):
     - Licence audit: compliant, no new libraries.
@@ -371,10 +371,14 @@
   its run permission in the macOS/Linux packages (video and sound would not have worked), 12 missing
   library checksums, zlib and shell differences on macOS.
 
+- **Owner decisions applied** (2026-12-25, PLAN.md section 8): name final, copyright line "Copyright 2026
+  Sarthak Agiwal" (LICENSE, NOTICE, About screen, installers), security contact, DCO; code signing later.
+  Other people's Apache-2.0 libraries show a plain copy of the licence, without our copyright line.
+
 ## Next
 
-- **Release 0.1:** needs the owner's decisions (PLAN.md section 8, checklist in `docs/RELEASE.md`), then
-  a test on real computers and a public place for the source code.
+- **Release 0.1** (checklist in `docs/RELEASE.md`): try the installers on real computers; then, only when the
+  owner says so: make the repository public, add the protection rules, tag `v0.1.0`, publish.
 
 ## Known issues / open items
 
@@ -404,12 +408,9 @@
   pictures in memory (shape pass, then colour pass). Joining both into one pass is a later
   optimisation; until then such saves may show "Not enough memory... Try a smaller size."
 
-- CI has not run yet: the repo is not on GitHub (owner decision 5 in PLAN.md section 8).
 - macOS and Linux installers are untested on real machines; unsigned installers will show
   Gatekeeper / SmartScreen warnings until code signing (decision 8).
-- Defaults used until the owner decides (PLAN.md section 8): name "EditorCut Desktop",
-  copyright "The EditorCut Desktop authors", DCO, security reports via GitHub private reporting only,
-  no Android code copied (only the public brand values: colours, type sizes, corner sizes, timings).
+- No Android code has been copied so far (only the public brand values: colours, type sizes, corner sizes, timings).
 - macOS and Linux: built, tested and self-checked (also from inside the .dmg and .deb) by CI only. Nobody
   has yet opened the window or clicked through the app on a real Mac or Linux computer. The .rpm is
   built, but only its FFmpeg permissions are checked.
@@ -428,7 +429,6 @@
 - Photo editor: no zoom-in yet (the picture always fits the window); HEIC/AVIF/JPEG XL opening
   comes later (via FFmpeg or a new decoder, licence check first). Multi-page TIFF and animated GIF
   open their first page/frame only.
-- When the repo is on GitHub: turn on Security > Private vulnerability reporting (SECURITY.md relies on it).
+- Private vulnerability reporting and the protection rules for `main` and `v*` tags are not on yet: GitHub
+  refuses them for private repositories on a free account. Do it when the repository becomes public (RELEASE.md).
 - The first start after installing can take ~8 s on Windows (antivirus scan of new files).
-- `debMaintainer` is a placeholder address (`maintainers@editorcut.invalid`) until there is a
-  project contact.

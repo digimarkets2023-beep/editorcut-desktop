@@ -38,6 +38,9 @@ third_party/ffmpeg/build/
 *.ort
 models/
 
+# Installers fetched from CI for trying out
+dist-test/
+
 # OS junk
 .DS_Store
 Thumbs.db

@@ -3,8 +3,13 @@
 ## Reporting a problem
 
 Please **do not** open a public issue for a security problem.
-Use GitHub's private vulnerability reporting: the repository's **Security** tab >
-**Report a vulnerability**. We aim to reply within 7 days and to publish a fix for
+Use one of these private ways instead:
+
+- GitHub's private vulnerability reporting: the repository's **Security** tab >
+  **Report a vulnerability** (preferred), or
+- e-mail: **digimarkets2023@gmail.com**
+
+Please say which version and system you use and how to repeat the problem. We aim to reply within 7 days and to publish a fix for
 confirmed high-severity problems within 30 days.
 
 ## In scope

@@ -7,10 +7,11 @@ data class LegalPart(val name: String, val use: String, val licence: String, val
 
 /** Everything in the app that others made. Keep in step with docs/LICENSES.md and NOTICE. */
 object LegalParts {
-    private const val APACHE = "legal/LICENSE"
+    /** The plain text: LICENSE itself carries our own copyright line, which is not true for libraries. */
+    private const val APACHE = "legal/Apache-2.0.txt"
 
     private val everywhere = listOf(
-        LegalPart("EditorCut Desktop", "This app", "Apache-2.0", "The EditorCut Desktop authors", listOf("legal/LICENSE", "legal/NOTICE")),
+        LegalPart("EditorCut Desktop", "This app", "Apache-2.0", "Copyright 2026 Sarthak Agiwal", listOf("legal/LICENSE", "legal/NOTICE")),
         LegalPart("FFmpeg", "Reads and writes video and sound (separate programs)", "LGPL-2.1 or later", "The FFmpeg developers",
             listOf("ffmpeg/licenses/ffmpeg-COPYING.LGPLv2.1", "ffmpeg/licenses/ffmpeg-LICENSE.md", "ffmpeg/BUILDINFO.txt")),
         LegalPart("LAME", "MP3 sound, inside FFmpeg", "LGPL-2.0 or later", "The LAME project", listOf("ffmpeg/licenses/lame-COPYING")),

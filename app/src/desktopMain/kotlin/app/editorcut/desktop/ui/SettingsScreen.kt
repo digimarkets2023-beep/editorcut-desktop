@@ -87,6 +87,7 @@ fun SettingsScreen(
         Section("About") {
             Text("EditorCut Desktop $APP_VERSION", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(4.dp))
+            Body("Copyright 2026 Sarthak Agiwal")
             Body("Free and open source under the Apache License 2.0.")
             Body("No account, no ads, no tracking. Your files never leave your computer.")
             Spacer(Modifier.height(16.dp))

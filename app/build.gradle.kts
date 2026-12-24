@@ -112,7 +112,7 @@ compose.desktop {
             packageVersion = appVersion
             description = "Free, offline photo, video and audio editor"
             vendor = "The EditorCut Desktop authors"
-            copyright = "Copyright 2026 The EditorCut Desktop authors. Apache-2.0."
+            copyright = "Copyright 2026 Sarthak Agiwal. Apache-2.0."
             licenseFile.set(rootProject.file("LICENSE"))
             // Only the Java modules the app needs (smaller installer, less attack surface).
             // This is exactly what `./gradlew :app:suggestRuntimeModules` reports; re-run it when adding libraries.
@@ -147,7 +147,7 @@ compose.desktop {
             linux {
                 iconFile.set(project.file("icons/editorcut.png"))
                 packageName = "editorcut-desktop"
-                debMaintainer = "maintainers@editorcut.invalid"
+                debMaintainer = "digimarkets2023@gmail.com"
                 menuGroup = "Graphics;AudioVideo"
                 appCategory = "graphics"
             }
