@@ -374,7 +374,7 @@
 - **Owner decisions applied** (2026-12-25, PLAN.md section 8): name final, copyright line "Copyright 2026
   Sarthak Agiwal" (LICENSE, NOTICE, About screen, installers), security contact, DCO; code signing later.
   Other people's Apache-2.0 libraries show a plain copy of the licence, without our copyright line.
-  - **Build result** (commit `ae79171`, [run 51672591146](https://github.com/digimarkets2023-beep/editorcut-desktop/actions/runs/51672591146)):
+  - **Build result** (commit `58d5ee7`, before the history rewrite `ae79171`, [run 51672591146](https://github.com/digimarkets2023-beep/editorcut-desktop/actions/runs/51672591146)):
     Windows, macOS and Linux all green: tests, licence gate, installers, self-check from inside the
     `.msi`, `.dmg` and `.deb`. Windows needed a second try: GitHub's computer lost its connection during the
     tests (no test failed). If that repeats, look for a test that overloads it.
