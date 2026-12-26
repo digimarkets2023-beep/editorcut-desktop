@@ -12,6 +12,10 @@ Owner decisions: PLAN.md section 8 (all made, 2026-12-25).
 - [ ] Installers tried on real computers (step 2 below)
 - [ ] The owner says "make it public". Not before. Everything in the git history becomes public too,
       including the name and e-mail address in each commit.
+- [ ] Ask the owner first: 23 early commits carry an older name and a personal e-mail address. A corrected
+      history is on the owner's computer only (local branch `clean-history`, made 2026-12-26; add later
+      commits to it). Pushing it here is not enough, because GitHub keeps the old commits in the update
+      requests (`refs/pull/*`): it needs a fresh repository. Never push that branch to this one.
 
 GitHub offers these only for public repositories on a free account (tried 2026-12-25: refused). Do them
 right after making the repository public, **before** pushing the tag:
