@@ -18,6 +18,8 @@ concurrency:
 # The Java version whose runtime ships in the app. The release carries its exact source (GPLv2 with
 # Classpath Exception), so version and checksum change together.
 env:
+  # Releases and builds started by hand really run every test; others may reuse earlier results.
+  CACHE: ${{ (startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch') && '--no-build-cache' || '--build-cache' }}
   JDK_VERSION: "21.0.12.1"
   JDK_BUILD: "1"
   # The same version as setup-java and Adoptium's list write it (api.adoptium.net, "semver").
@@ -183,7 +185,7 @@ jobs:
           Set-Content "$env:RUNNER_TEMP/watch.ps1" $watch
           $w = Start-Process pwsh -ArgumentList '-NoProfile', '-File', "$env:RUNNER_TEMP/watch.ps1" -NoNewWindow -PassThru
           try {
-            ./gradlew build "-Psource.url=https://github.com/${{ github.repository }}/releases" --console=plain
+            ./gradlew build ${{ env.CACHE }} "-Psource.url=https://github.com/${{ github.repository }}/releases" --console=plain
             $code = $LASTEXITCODE
           } finally { Stop-Process -Id $w.Id -ErrorAction SilentlyContinue }
           exit $code
@@ -191,7 +193,7 @@ jobs:
       - name: Build and test
         if: runner.os != 'Windows'
         timeout-minutes: 30
-        run: ./gradlew build "-Psource.url=https://github.com/${{ github.repository }}/releases" --console=plain
+        run: ./gradlew build ${{ env.CACHE }} "-Psource.url=https://github.com/${{ github.repository }}/releases" --console=plain
 
       - name: Licence gate
         run: ./gradlew checkLicense --console=plain
