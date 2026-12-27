@@ -163,7 +163,34 @@ jobs:
             ffmpeg-bin/${{ matrix.platform }}/sources
           key: ${{ steps.ffmpeg-cache.outputs.cache-primary-key }}
 
+      # Twice (2026-12-24 and 27) GitHub's Windows computer could suddenly start no more programs during
+      # the tests. These numbers in the log show what runs out.
+      - name: Build and test (Windows)
+        if: runner.os == 'Windows'
+        timeout-minutes: 30
+        shell: pwsh
+        run: |
+          $watch = @'
+          while ($true) {
+            $o = Get-CimInstance Win32_OperatingSystem
+            $d = (Get-PSDrive C, D | ForEach-Object { "$($_.Name)=$([math]::Round($_.Free / 1GB, 1))" }) -join ' '
+            $all = Get-Process
+            $top = ($all | Sort-Object PrivateMemorySize64 -Descending | Select-Object -First 5 | ForEach-Object { "$($_.Name)=$([math]::Round($_.PrivateMemorySize64 / 1GB, 1))" }) -join ' '
+            "[watch] $(Get-Date -Format HH:mm:ss) freeRAM=$([math]::Round($o.FreePhysicalMemory / 1MB, 1)) freeCommit=$([math]::Round($o.FreeVirtualMemory / 1MB, 1)) disk $d processes=$($all.Count) handles=$(($all | Measure-Object HandleCount -Sum).Sum) top: $top"
+            Start-Sleep 5
+          }
+          '@
+          Set-Content "$env:RUNNER_TEMP/watch.ps1" $watch
+          $w = Start-Process pwsh -ArgumentList '-NoProfile', '-File', "$env:RUNNER_TEMP/watch.ps1" -NoNewWindow -PassThru
+          try {
+            ./gradlew build "-Psource.url=https://github.com/${{ github.repository }}/releases" --console=plain
+            $code = $LASTEXITCODE
+          } finally { Stop-Process -Id $w.Id -ErrorAction SilentlyContinue }
+          exit $code
+
       - name: Build and test
+        if: runner.os != 'Windows'
+        timeout-minutes: 30
         run: ./gradlew build "-Psource.url=https://github.com/${{ github.repository }}/releases" --console=plain
 
       - name: Licence gate

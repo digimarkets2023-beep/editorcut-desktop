@@ -39,8 +39,9 @@ class VideoEditorTest {
 
     private fun ffmpeg(vararg args: String) {
         val p = ProcessBuilder(listOf(install!!.ffmpeg.path, "-hide_banner", "-v", "error", "-y") + args).redirectErrorStream(true).start()
-        p.inputStream.readAllBytes()
-        check(p.waitFor() == 0) { "ffmpeg failed" }
+        val said = String(p.inputStream.readAllBytes()).takeLast(2000)
+        val code = p.waitFor()
+        check(code == 0) { "ffmpeg failed (exit $code): $said" }
     }
 
     private fun media(): List<File> {
