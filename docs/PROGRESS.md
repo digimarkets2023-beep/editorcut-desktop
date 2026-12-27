@@ -383,10 +383,20 @@
   - Windows installer of this run, for trying out: `dist-test/EditorCut Desktop-0.1.0.msi` (not in git), SHA-256
     `191c9659999a2f1c5e09793ae2ba1d27f13a067dac8d67684ec5066f07e4e86a`.
 
+- **Version 0.1.0 released** (2026-12-27): https://github.com/digimarkets2023-beep/editorcut-desktop/releases/tag/v0.1.0
+  - New public repository with a clean history. The earlier private one is kept as
+    `editorcut-desktop-private-backup` (private; links to builds before 2026-12-27 point there).
+  - On: private vulnerability reporting, rules for `main` and `v*` tags, Dependabot alerts, secret scanning
+    with push protection.
+  - Release build ([run 52089067110](https://github.com/digimarkets2023-beep/editorcut-desktop/actions/runs/52089067110)): every test really run on
+    Windows, macOS and Linux (releases never use saved test results).
+  - All 9 files downloaded again before publishing: SHA-256 sums match, all 21 FFmpeg source archives match
+    `sources.lock`, Java source is there, self-check of the app inside the `.msi` passed.
+
 ## Next
 
-- **Release 0.1** (checklist in `docs/RELEASE.md`): try the installers on real computers; then, only when the
-  owner says so: make the repository public, add the protection rules, tag `v0.1.0`, publish.
+- Try every installer on real computers and collect problem reports (0.1.1 if something needs fixing).
+- Then version 0.2: phone link (PLAN.md section 4).
 
 ## Known issues / open items
 
@@ -437,6 +447,7 @@
 - Photo editor: no zoom-in yet (the picture always fits the window); HEIC/AVIF/JPEG XL opening
   comes later (via FFmpeg or a new decoder, licence check first). Multi-page TIFF and animated GIF
   open their first page/frame only.
-- Private vulnerability reporting and the protection rules for `main` and `v*` tags are not on yet: GitHub
-  refuses them for private repositories on a free account. Do it when the repository becomes public (RELEASE.md).
+- GitHub's Windows computer twice stopped starting programs in the middle of the tests (2026-12-24, 2026-12-27;
+  no test found a fault in the app). Cause not found: measured since then, it has plenty of memory and disk left.
+  The Windows build log now shows these numbers (`[watch]` lines) and FFmpeg's own error.
 - The first start after installing can take ~8 s on Windows (antivirus scan of new files).

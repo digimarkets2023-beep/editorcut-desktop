@@ -11,6 +11,7 @@ Decided by the owner (PLAN.md section 8). Done:
 - [x] New public repository with a clean history (one name and address in every commit)
 - [x] Private vulnerability reporting, Dependabot alerts, secret scanning with push protection
 - [x] Rules: `main` cannot be deleted or force-pushed; tags `v*` cannot be deleted or moved
+- [x] Tag `v0.1.0`, 9 files checked, release published, topics and README link added
 - [ ] Still open: every installer tried by a person on a real computer (step 2 below)
 
 A pushed version tag cannot be changed any more: if something is wrong, raise the version.
@@ -33,7 +34,8 @@ A pushed version tag cannot be changed any more: if something is wrong, raise th
    Java runtime (`OpenJDK21U-jdk-sources_*`, GPL). The licences require those sources next to the
    installers: never delete them from a release.
    The job stops if the tag is not `v` + `appVersion`.
-6. Check the draft (3 systems, sources, sums), then publish it by hand.
+6. Check the draft: download all files, `sha256sum -c SHA256SUMS.txt`, 4 installers, 3 `ffmpeg-sources-*`,
+   `OpenJDK21U-jdk-sources_*`; run the app from the `.msi`. Put the changelog text into the release, publish.
 
 ## Never
 
