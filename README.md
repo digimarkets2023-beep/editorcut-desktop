@@ -7,10 +7,11 @@ A free, open-source photo, video and audio editor for **Windows, macOS and Linux
 - **Same look as the EditorCut Android app**, and (from version 0.2) send files and projects
   between your phone and computer over your home Wi-Fi.
 
-> Status: **early development.** Stages 1–10 are done: photo editor, AI tools, the video
-> editor (timeline, text, music, transitions, export up to 4K), audio editing and conversion, and
-> saved video projects. Version 0.1 is being prepared. See [docs/PLAN.md](docs/PLAN.md) for the plan and
-> [docs/PROGRESS.md](docs/PROGRESS.md) for what is done.
+**[Download the latest release](https://github.com/digimarkets2023-beep/editorcut-desktop/releases/latest)** (Windows, macOS, Linux)
+
+> Status: **first public version, 0.1.** Please report what does not work under
+> [Issues](https://github.com/digimarkets2023-beep/editorcut-desktop/issues). [docs/PLAN.md](docs/PLAN.md) has the plan,
+> [docs/PROGRESS.md](docs/PROGRESS.md) what is done.
 
 ## In version 0.1
 
@@ -22,10 +23,17 @@ A free, open-source photo, video and audio editor for **Windows, macOS and Linux
 
 ## Download
 
-Installers for each system are built automatically on every change
-(GitHub **Actions** tab → latest *Build* run → *Artifacts*). Releases will be on the *Releases* page.
-The installers are not signed yet, so Windows and macOS show a warning: see [CHANGELOG.md](CHANGELOG.md).
-Macs need an Apple Silicon processor.
+From the [latest release](https://github.com/digimarkets2023-beep/editorcut-desktop/releases/latest):
+
+| System | File |
+|---|---|
+| Windows 10/11, 64-bit | `.msi` |
+| macOS 14 or later, Apple Silicon (M1 or newer) | `.dmg` |
+| Ubuntu 22.04 or later, Debian 12 or later | `.deb` |
+| Fedora and similar (current versions) | `.rpm` |
+
+The installers are not signed yet, so Windows and macOS show a warning: [CHANGELOG.md](CHANGELOG.md) says
+what to do and how to check a file with `SHA256SUMS.txt`.
 
 ## Build it yourself
 

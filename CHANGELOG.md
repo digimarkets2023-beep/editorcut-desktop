@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 - not released yet
+## 0.1.0 - 2026-12-27
 
 First version of EditorCut Desktop: a free, offline photo, video and audio editor for Windows,
 macOS (Apple Silicon) and Linux. No account, no ads, no tracking.
@@ -25,7 +25,10 @@ recovery after a crash; recent projects.
   choose *Open Anyway*. Only do this for files from our releases page, and check them
   first: the SHA-256 sum must be the one in `SHA256SUMS.txt` there. Windows (PowerShell):
   `Get-FileHash <file>`; macOS: `shasum -a 256 <file>`; Linux: `sha256sum <file>`.
-- Macs with Intel processors are not supported.
+- The macOS and Linux versions have so far been tested only by automatic checks, not by people on real
+  computers. Please report problems.
+- macOS 14 or later is needed; Macs with Intel processors are not supported. Linux needs glibc 2.35 or
+  later (Ubuntu 22.04, Debian 12).
 - AI tools on Windows need the "Microsoft Visual C++ Redistributable (x64)". Nearly every PC has it.
 - MP4 export needs an H.264 encoder. If your computer has none, the app offers Cisco's OpenH264
   (Settings), or you can export WebM.

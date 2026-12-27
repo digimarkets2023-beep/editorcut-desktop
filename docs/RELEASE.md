@@ -3,27 +3,17 @@
 Everything here is done by GitHub Actions or by the maintainer; nothing needs a password in the
 repository. The version number lives in one place: `appVersion` in `app/build.gradle.kts`.
 
-## Before the first public release
+## First public release (0.1.0, 2026-12-27)
 
-Owner decisions: PLAN.md section 8 (all made, 2026-12-25).
+Decided by the owner (PLAN.md section 8). Done:
 
-- [x] Name, copyright line, home of the repository, contact address (`debMaintainer`, `SECURITY.md`)
-- [x] Code signing: later. Until then Windows and macOS warn users (explained in `CHANGELOG.md`).
-- [ ] Installers tried on real computers (step 2 below)
-- [ ] The owner says "make it public". Not before. Everything in the git history becomes public too,
-      including the name and e-mail address in each commit.
-- [ ] Ask the owner first: 23 early commits carry an older name and a personal e-mail address. A corrected
-      history is on the owner's computer only (local branch `clean-history`, made 2026-12-26; add later
-      commits to it). Pushing it here is not enough, because GitHub keeps the old commits in the update
-      requests (`refs/pull/*`): it needs a fresh repository. Never push that branch to this one.
+- [x] Name, copyright line, contact address; code signing later (users are told in `CHANGELOG.md`)
+- [x] New public repository with a clean history (one name and address in every commit)
+- [x] Private vulnerability reporting, Dependabot alerts, secret scanning with push protection
+- [x] Rules: `main` cannot be deleted or force-pushed; tags `v*` cannot be deleted or moved
+- [ ] Still open: every installer tried by a person on a real computer (step 2 below)
 
-GitHub offers these only for public repositories on a free account (tried 2026-12-25: refused). Do them
-right after making the repository public, **before** pushing the tag:
-
-- [ ] Private vulnerability reporting (`SECURITY.md` relies on it; until then the e-mail address works):
-      `gh api -X PUT repos/digimarkets2023-beep/editorcut-desktop/private-vulnerability-reporting`
-- [ ] Settings > Rules > Rulesets, branch `main`: no deletion, no force push
-- [ ] Settings > Rules > Rulesets, tags `v*`: no deletion, no moving
+A pushed version tag cannot be changed any more: if something is wrong, raise the version.
 
 ## Every release
 
