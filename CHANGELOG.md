@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0-beta.1 - not released yet
+## 0.2.0-beta.1 - 2027-01-02
 
 Test version for Windows.
 
