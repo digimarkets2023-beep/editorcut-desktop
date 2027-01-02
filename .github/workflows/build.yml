@@ -61,7 +61,7 @@ jobs:
           persist-credentials: false
 
       - name: Check the Gradle wrapper is genuine
-        uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
       # Straight from Adoptium's GitHub releases with a fixed checksum. (Their download service, which
       # setup-java normally asks, was offline on 2026-12-25 and stopped every build.)
@@ -96,7 +96,7 @@ jobs:
           test -n "$version"
           if [ "$REF_TYPE" = tag ]; then test "$TAG" = "v$version"; fi
 
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           # Only builds on main may write the shared cache.
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
@@ -128,7 +128,7 @@ jobs:
       # Always set up on Windows: the licence check below needs MSYS2's objdump even for cached builds.
       - name: FFmpeg build tools (Windows)
         if: runner.os == 'Windows'
-        uses: msys2/setup-msys2@3c51bf698df1e37b2261f53cb67797b97761185c # v2.34.0
+        uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2.35.0
         with:
           msystem: UCRT64
           update: true
