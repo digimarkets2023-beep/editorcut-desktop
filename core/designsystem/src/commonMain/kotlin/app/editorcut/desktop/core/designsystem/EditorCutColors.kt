@@ -24,6 +24,9 @@ object EditorCutColors {
 
     val Error = Color(0xFFE5484D)
 
-    fun scheme(dark: Boolean): ColorScheme =
-        dynamicColorScheme(seedColor = Ember, isDark = dark, style = PaletteStyle.TonalSpot)
+    private val light by lazy { dynamicColorScheme(seedColor = Ember, isDark = false, style = PaletteStyle.TonalSpot) }
+    private val dark by lazy { dynamicColorScheme(seedColor = Ember, isDark = true, style = PaletteStyle.TonalSpot) }
+
+    /** Worked out once; safe to ask for from any thread. */
+    fun scheme(dark: Boolean): ColorScheme = if (dark) this.dark else light
 }

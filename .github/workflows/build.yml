@@ -103,7 +103,7 @@ jobs:
 
       - name: Install rpm tools (Linux)
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y rpm
+        run: sudo apt-get update && sudo apt-get install -y rpm xvfb
 
       # --- Bundled FFmpeg (LGPL build) --------------------------------------------------------
       # Rebuilt only when its sources or build script change; otherwise restored from the cache.
@@ -235,7 +235,12 @@ jobs:
           esac
           echo "Launcher: $exe"
           "$exe" --self-check
-          if [ "$RUNNER_OS" = macOS ]; then hdiutil detach "$out"; fi
+          # The fast start file is there and Java accepts it (Windows: after the first start has put file times right).
+          if [ "$RUNNER_OS" != Windows ]; then
+            n="$(JAVA_TOOL_OPTIONS=-Xlog:class+load=info "$exe" --self-check 2>/dev/null | grep -c 'shared objects file')"
+            echo "Classes ready from the fast start file: $n"; test "$n" -gt 1000
+          fi
+          if [ "$RUNNER_OS" = macOS ]; then codesign --verify --strict "$(find "$out" -maxdepth 2 -name '*.app' | head -1)"; hdiutil detach "$out"; fi
 
       - name: Upload installer
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

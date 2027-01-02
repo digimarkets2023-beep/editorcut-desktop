@@ -1,3 +1,4 @@
+import java.util.concurrent.TimeUnit
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
@@ -17,7 +18,7 @@ plugins {
 }
 
 /** App version shown to users (About screen). Change it only here. */
-val appVersion = "0.1.0"
+val appVersion = "0.2.0"
 
 /**
  * Where users find the exact FFmpeg sources (LGPL). CI passes the repository's releases page
@@ -98,7 +99,8 @@ compose.desktop {
     application {
         mainClass = "app.editorcut.desktop.MainKt"
         // Up to half the computer's memory for photos (Java's default is a quarter).
-        jvmArgs += listOf("-Dfile.encoding=UTF-8", "-XX:MaxRAMPercentage=50")
+        // The simple collector and a small start: a third less memory while the app is idle (docs/PERFORMANCE.md).
+        jvmArgs += listOf("-Dfile.encoding=UTF-8", "-XX:MaxRAMPercentage=50", "-XX:+UseSerialGC", "-Xms24m")
 
         buildTypes.release.proguard {
             // Off on purpose: little to gain (most of the size is Java, Skia, FFmpeg and AI), and
@@ -213,11 +215,78 @@ tasks.matching { it.name in setOf("createDistributableImpl", "createDistributabl
     }
 }
 
+// --- Fast start --------------------------------------------------------------------------------------------
+// Java normally reads and checks thousands of classes one by one at every start. Here the finished app is
+// started once (--record-start walks through its screens and ends), and the classes it used are stored ready
+// to use in one file next to it (Java's "class data sharing" archive). If the file ever does not fit (another
+// Java, changed jars), Java ignores it and starts the normal way.
+/** Java only accepts the archive when the jars still carry the time they had when it was made. */
+val jarTime = 1767225600000L // 2026-01-01 00:00 UTC; StartArchive.kt puts it back where an installer changed it
+val recordStart = providers.gradleProperty("fast.start").map { it.toBoolean() }.orElse(true)
+tasks.matching { it.name in setOf("createDistributable", "createReleaseDistributable") }.configureEach {
+    inputs.property("fastStart", recordStart)
+    val images = layout.buildDirectory.dir("compose/binaries")
+    val work = layout.buildDirectory.dir("fast-start")
+    val kind = if (name.contains("Release")) "main-release" else "main"
+    val required = providers.gradleProperty("ffmpeg.required").map { it.toBoolean() }.orElse(false)
+    doLast {
+        if (!recordStart.get()) return@doLast
+        val windows = System.getProperty("os.name").startsWith("Windows")
+        val mac = System.getProperty("os.name").startsWith("Mac")
+        val root = images.get().asFile.resolve("$kind/app")
+        val cfg = root.walkTopDown().first { it.extension == "cfg" && it.parentFile.name == "app" }
+        val appDir = cfg.parentFile
+        val launcher = root.walkTopDown().first {
+            it.isFile && if (windows) it.extension == "exe" && it.parentFile == appDir.parentFile
+            else it.parentFile.name == (if (mac) "MacOS" else "bin") && it.name == cfg.nameWithoutExtension
+        }
+        appDir.listFiles()!!.filter { it.extension == "jar" }.forEach { if (!it.setLastModified(jarTime)) throw GradleException("Cannot set the time of $it") }
+        val dir = work.get().asFile.apply { deleteRecursively(); mkdirs() }
+        val classes = dir.resolve("classes.lst")
+        val archive = appDir.resolve("editorcut.jsa").apply { delete() }
+        val made = dir.resolve(archive.name) // first here: no space in the folder name
+        val plain = cfg.readLines().filterNot { "SharedArchiveFile" in it }.joinToString(System.lineSeparator())
+        fun start(step: String, options: String, vararg args: String) {
+            val log = dir.resolve("$step.log")
+            val command = mutableListOf(launcher.path).apply { addAll(args) }
+            // A computer without a screen (CI on Linux) gets a pretended one.
+            if (!windows && !mac && System.getenv("DISPLAY").isNullOrEmpty()) command.addAll(0, listOf("xvfb-run", "-a"))
+            val p = ProcessBuilder(command).redirectErrorStream(true).redirectOutput(log).apply {
+                environment()["JAVA_TOOL_OPTIONS"] = options
+                // Its own empty settings folder: nothing of this computer's user is read or changed.
+                listOf("APPDATA", "LOCALAPPDATA", "XDG_CONFIG_HOME", "XDG_DATA_HOME").forEach { environment()[it] = dir.resolve("home").path }
+            }.start()
+            if (!p.waitFor(120, TimeUnit.SECONDS)) { p.descendants().forEach { it.destroyForcibly() }; p.destroyForcibly() }
+        }
+        start("record", "-Xshare:off \"-XX:DumpLoadedClassList=${classes.path}\"", "--record-start")
+        // Java can only store ready-made objects in the archive with its standard collector.
+        cfg.writeText(plain.lines().filterNot { "UseSerialGC" in it }.joinToString(System.lineSeparator()))
+        if (classes.isFile) start("dump", "-Xshare:dump \"-XX:SharedClassListFile=${classes.path}\" \"-XX:SharedArchiveFile=${made.path}\"")
+        cfg.writeText(plain.trimEnd() + System.lineSeparator())
+        if (made.isFile) made.copyTo(archive)
+        if (archive.isFile) {
+            val option = "java-options=-XX:SharedArchiveFile=\$APPDIR" + (if (windows) "\\" else "/") + archive.name
+            cfg.writeText(plain.trimEnd() + System.lineSeparator() + option + System.lineSeparator())
+            if (mac) {
+                // The app's seal covers every file in it: sealed again ("-": without a certificate, as before).
+                val bundle = generateSequence(appDir) { it.parentFile }.first { it.extension == "app" }
+                val sign = ProcessBuilder("codesign", "--force", "--sign", "-", bundle.path).redirectErrorStream(true).redirectOutput(dir.resolve("sign.log")).start()
+                if (sign.waitFor() != 0) throw GradleException("codesign failed: " + dir.resolve("sign.log").readText())
+            }
+            logger.lifecycle("Fast start: ${classes.readLines().size} classes, ${archive.length() / 1_000_000} MB")
+        } else {
+            val why = "Fast start archive was not made, see $dir"
+            if (required.get()) throw GradleException(why) else logger.warn(why)
+        }
+    }
+}
+
 // Generates APP_VERSION so the version lives in one place.
 val generateVersion = tasks.register("generateVersion") {
     val out = layout.buildDirectory.dir("generated/version")
     val version = appVersion
     val url = sourceUrl
+    val time = jarTime
     inputs.property("version", version)
     inputs.property("sourceUrl", url)
     outputs.dir(out)
@@ -225,6 +294,7 @@ val generateVersion = tasks.register("generateVersion") {
         val f = out.get().file("app/editorcut/desktop/AppVersion.kt").asFile
         f.parentFile.mkdirs()
         f.writeText("package app.editorcut.desktop\n\ninternal const val APP_VERSION = \"$version\"\n\n" +
+            "/** Time of the app's jar files, see \"Fast start\" in build.gradle.kts. */\ninternal const val JAR_TIME = ${time}L\n\n" +
             "/** Releases page with the exact FFmpeg sources (LGPL). */\ninternal const val SOURCE_URL = \"${url.replace("\"", "")}\"\n")
     }
 }

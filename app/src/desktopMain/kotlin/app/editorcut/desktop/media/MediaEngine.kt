@@ -45,7 +45,12 @@ class MediaEngine(
     val openH264: StateFlow<OpenH264State> = _openH264.asStateFlow()
     private var downloadJob: Job? = null
 
+    private var started = false
+
+    /** Checks the engine; further calls do nothing. */
     fun start() {
+        if (started) return
+        started = true
         scope.launch(Dispatchers.IO) {
             _ffmpeg.value = runCatching { FfmpegChecker().check(FfmpegLocator.locate()) }
                 .getOrElse { FfmpegStatus.Rejected(it.message ?: "FFmpeg check failed") }

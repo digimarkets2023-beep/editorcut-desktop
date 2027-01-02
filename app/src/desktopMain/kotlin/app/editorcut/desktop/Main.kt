@@ -33,7 +33,12 @@ import app.editorcut.desktop.ui.EngineUi
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import app.editorcut.desktop.start.Opening
+import app.editorcut.desktop.start.StartArchive
+import app.editorcut.desktop.start.WarmUp
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import app.editorcut.desktop.core.media.ffmpeg.FfmpegChecker
@@ -69,19 +74,19 @@ fun main(given: Array<String>) {
     // Read settings once before the window opens (tiny file, avoids a theme flash).
     val store = SettingsStore(AppDirs.configDir())
     val initial = store.load()
-
-    app.editorcut.desktop.ui.photo.AppFonts.register()
+    WarmUp.start(initial.themeMode)
     application {
         var settings by remember { mutableStateOf(initial) }
         val scope = rememberCoroutineScope()
         val saveLock = remember { Mutex() }
         val latest = remember { AtomicReference(initial) }
         val engine = remember { MediaEngine(scope, AppDirs.dataDir()) }
-        LaunchedEffect(Unit) { engine.start() }
+        // `--record-start`: used once while building, see StartArchive. Shows every screen, then ends.
+        val recording = remember { "--record-start" in args }
         val ffmpegStatus by engine.ffmpeg.collectAsState()
         val openH264 by engine.openH264.collectAsState()
         val nav = remember { mutableStateOf(Destination.Home) }
-        val ai = remember { AiEngine(ModelStore(File(AppDirs.dataDir(), "models")).also { runCatching { it.cleanUp() } }) }
+        val ai = remember { AiEngine(ModelStore(File(AppDirs.dataDir(), "models"))) }
         val photo = remember { PhotoEditorController(scope, ai) }
         val convert = remember { ConvertController(scope) }
         val video = remember { app.editorcut.desktop.video.VideoEditorController(scope) { engine.openH264Library() } }
@@ -92,6 +97,22 @@ fun main(given: Array<String>) {
             )
         }
         LaunchedEffect(Unit) { projects.start() }
+        // The video engine is checked when something needs it, or once the app has been open for a moment:
+        // opening the window never waits for it.
+        val needsEngine = nav.value != Destination.Home && nav.value != Destination.Photo && nav.value != Destination.Convert
+        LaunchedEffect(needsEngine) { if (!needsEngine) delay(3_000); engine.start() }
+        LaunchedEffect(Unit) {
+            if (recording) {
+                delay(1_500)
+                Destination.entries.drop(1).forEach { nav.value = it; delay(700) }
+                nav.value = Destination.Home; delay(500)
+                exitApplication()
+            } else withContext(Dispatchers.IO) {
+                delay(2_000)
+                runCatching { StartArchive.appFolder()?.let { StartArchive.repair(it) } }
+                runCatching { ai.store.cleanUp() }
+            }
+        }
         // A project file given on the command line ("Open with") opens as soon as the app is ready.
         val startFile = remember { args.firstOrNull { it.endsWith(".ecproj", ignoreCase = true) }?.let { File(it).absoluteFile } }
         LaunchedEffect(Unit) { startFile?.let { f -> projects.open(f) { nav.value = Destination.Video } } }
@@ -125,6 +146,8 @@ fun main(given: Array<String>) {
             position = WindowPosition.PlatformDefault
         )
 
+        // First the window with the logo, then the menus and Home behind it: something is on screen at once.
+        var opened by remember { mutableStateOf(false) }
         Window(
             onCloseRequest = ::askToQuit,
             state = windowState,
@@ -167,7 +190,7 @@ fun main(given: Array<String>) {
             fun key(k: Key, shift: Boolean = false) =
                 if (isMac) KeyShortcut(k, meta = true, shift = shift) else KeyShortcut(k, ctrl = true, shift = shift)
             val has = photo.photo != null
-            MenuBar {
+            if (opened) MenuBar {
                 Menu("File", mnemonic = 'F') {
                     // Ctrl+O and Ctrl+S act on the editor that is showing.
                     val onVideo = nav.value == Destination.Video || nav.value == Destination.Projects
@@ -235,7 +258,7 @@ fun main(given: Array<String>) {
                     Item("Undo all edits", enabled = has && !photo.edits.isIdentity, onClick = { showPhoto(photo::resetAll) })
                 }
             }
-            EditorCutTheme(mode = settings.themeMode) {
+            Opening(onShown = { opened = true }) { EditorCutTheme(mode = settings.themeMode) {
                 if (confirmExit) {
                     DiscardDialog(
                         onDiscard = {
@@ -303,12 +326,12 @@ fun main(given: Array<String>) {
                         }
                     }
                 )
-            }
+            } }
         }
     }
 }
 
-private val appIcon by lazy {
+internal val appIcon by lazy {
     val bytes = AppDirs::class.java.getResourceAsStream("/editorcut-icon.png")!!.use { it.readBytes() }
     androidx.compose.ui.graphics.painter.BitmapPainter(org.jetbrains.skia.Image.makeFromEncoded(bytes).toComposeImageBitmap())
 }

@@ -392,6 +392,7 @@
     Windows, macOS and Linux (releases never use saved test results).
   - All 9 files downloaded again before publishing: SHA-256 sums match, all 21 FFmpeg source archives match
     `sources.lock`, Java source is there, self-check of the app inside the `.msi` passed.
+- **0.2 Stage 1 (2027-01-02): fast start, lighter app.** Numbers and what was done: [PERFORMANCE.md](PERFORMANCE.md).
 
 ## Next
 
