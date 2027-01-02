@@ -531,3 +531,7 @@ Installer of the green build 5a97c8f, used like a normal person would (Windows 1
   self-check passed, uninstall clean. Build green on all three systems; the Windows job needed a second run, because GitHub's computer
   could again start no more programs (third time, see build.yml).
 - Next: the owner's OK to publish v0.2.0-beta.1 as a pre-release for Windows testers.
+- **Published 2027-01-03: v0.2.0-beta.1, pre-release "EditorCut Desktop 0.2 beta 1 (Windows test)"**, Windows installer and its SHA-256 only.
+  FFmpeg and Java sources: linked to the files of v0.1.0, compared and identical, so **never delete the source files of v0.1.0**.
+  Before publishing, the release file was installed, self-checked (AI included) and uninstalled on a real PC.
+- Next: read the testers' reports, native speakers' look at the languages, a try on a real Mac and Linux computer.
