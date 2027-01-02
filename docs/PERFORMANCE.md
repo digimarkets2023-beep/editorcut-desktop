@@ -12,6 +12,21 @@ drawn. Both versions are started in turns, so a busy PC slows both down equally.
 
 ## Version 0.2.0 against 0.1.0 (2027-01-02, quiet PC, 7 starts each in turns)
 
+**Correction (same day):** these numbers were measured in the folder where the app was built. Trying the real installer
+showed that Java 21 refuses a class archive made in another folder, so an installed 0.2.0 would have started as slowly as
+0.1.0. Since 0.2.0-beta.1 the installed Windows app makes the archive itself, once, in the background after its first start
+(about 15 to 30 s of one processor core, 63 MB); the installer only brings the list of classes and became 15 MB smaller.
+
+| Installed app, PC at about half speed, in turns | Window | Home |
+|---|---|---|
+| 0.1.0 | 3,527 ms | 3,557 ms |
+| 0.2.0-beta.1, very first starts (no archive yet) | 3,574 ms | 4,373 ms |
+| **0.2.0-beta.1, later starts** | **1,825 ms** (48% faster) | 2,596 ms |
+
+Not on macOS and Linux yet: there the app starts without the archive.
+
+Measured in the build folder:
+
 | | Window | Home | Memory used | Memory reserved |
 |---|---|---|---|---|
 | 0.1.0 | 1,883 ms | 1,926 ms | 268 MB | 291 MB |

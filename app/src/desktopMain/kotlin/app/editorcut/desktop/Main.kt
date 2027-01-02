@@ -70,6 +70,12 @@ fun main(given: Array<String>) {
         val ai = AiEngine(ModelStore(File(System.getProperty("java.io.tmpdir"), "editorcut-self-check")))
         val aiVersion = try { ai.runtimeVersion.takeIf { ai.reportingIsOff } } catch (e: Throwable) { null }
         println("AI engine: " + (aiVersion?.let { "ready - ONNX Runtime $it, usage reporting off" } ?: "does not start"))
+        // A real run on a small picture: proves that the model and its library work in the installed app.
+        val aiWorks = aiVersion != null && try {
+            val square = org.jetbrains.skia.Surface.makeRasterN32Premul(64, 64).apply { canvas.clear(0xFFFFFFFF.toInt()) }.makeImageSnapshot()
+            AiEngine(ModelStore(File(System.getProperty("java.io.tmpdir"), "editorcut-self-check"))).use { it.removeBackground(square, app.editorcut.desktop.core.ai.AiModels.U2NETP) }.width == 64
+        } catch (e: Throwable) { println("  $e"); false }
+        println("AI remove background: " + if (aiWorks) "works" else "does not work")
         val pages = runCatching { app.editorcut.desktop.core.documents.Pdfium.isReady }.getOrDefault(false)
         println("PDF pages: " + if (pages) "ready - PDFium" else "PDFium does not start")
         val texts = app.editorcut.desktop.legal.LegalParts.all.flatMap { it.files }.distinct()
@@ -77,7 +83,14 @@ fun main(given: Array<String>) {
         println("Licence texts: " + if (absent.isEmpty()) "all ${texts.size} there" else "missing: ${absent.joinToString()}")
         val project = args.firstOrNull { it.endsWith(".ecproj", ignoreCase = true) }
         if (project != null) println("Project file argument: " + if (File(project).isFile) "found" else "not found")
-        kotlin.system.exitProcess(if (status is FfmpegStatus.Ready && aiVersion != null && pages && absent.isEmpty() && (project == null || File(project).isFile)) 0 else 1)
+        kotlin.system.exitProcess(if (status is FfmpegStatus.Ready && aiWorks && pages && absent.isEmpty() && (project == null || File(project).isFile)) 0 else 1)
+    }
+
+    // `--prepare-start`: makes the "fast start" file now and says whether it is there (release checks).
+    if ("--prepare-start" in args) {
+        val made = StartArchive.appFolder()?.let { f -> ProcessHandle.current().info().command().orElse(null)?.let { StartArchive.make(f, File(it)) } } == true
+        println("Fast start: " + when { StartArchive.inUse -> "in use"; made -> "made"; else -> "not made" })
+        kotlin.system.exitProcess(if (StartArchive.inUse || made) 0 else 1)
     }
 
     // Read settings once before the window opens (tiny file, avoids a theme flash).
@@ -120,9 +133,10 @@ fun main(given: Array<String>) {
                 exitApplication()
             } else withContext(Dispatchers.IO) {
                 delay(2_000)
-                runCatching { StartArchive.appFolder()?.let { StartArchive.repair(it) } }
                 runCatching { ai.store.cleanUp() }
                 runCatching { documents.cleanUp() }
+                delay(3_000)
+                runCatching { StartArchive.prepare() }
             }
         }
         // A project file given on the command line ("Open with") opens as soon as the app is ready.
@@ -210,6 +224,9 @@ fun main(given: Array<String>) {
             fun key(k: Key, shift: Boolean = false) =
                 if (isMac) KeyShortcut(k, meta = true, shift = shift) else KeyShortcut(k, ctrl = true, shift = shift)
             val has = photo.photo != null
+            // Before the menus are made, and again for the same menus when the language is changed.
+            remember(settings.language) { app.editorcut.desktop.ui.MenuFont.use(settings.language) }
+            LaunchedEffect(settings.language) { app.editorcut.desktop.ui.MenuFont.refresh(window.jMenuBar) }
             if (opened) MenuBar {
                 Menu(tr("File"), mnemonic = 'F') {
                     // Ctrl+O and Ctrl+S act on the editor that is showing.

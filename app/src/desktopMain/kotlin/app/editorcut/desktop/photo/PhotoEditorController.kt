@@ -571,6 +571,8 @@ class PhotoEditorController(
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
                 message = tr("The AI tool failed: {0}", e.message ?: e.javaClass.simpleName)
+            } catch (e: LinkageError) { // a missing library must never end the whole app
+                message = tr("The AI tool failed: {0}", e.javaClass.simpleName)
             } finally {
                 aiTask = null
             }

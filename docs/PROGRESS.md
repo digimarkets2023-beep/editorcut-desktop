@@ -505,3 +505,25 @@
 - 0.2.0 is **not released**: no tag, no release. Before a release: owner's OK, RELEASE.md, native speakers' look at the languages,
   a try on a real Mac and Linux computer.
 - Moved to a later version: the phone link.
+
+### 0.2.0-beta.1 - the Windows installer tried on a real PC (2027-01-02)
+
+Installer of the green build 5a97c8f, used like a normal person would (Windows 11). **It did not pass**, so nothing was published:
+
+| Check | First try | After the repair |
+|---|---|---|
+| Install (no administrator needed), start from the Start menu | good | good |
+| `--self-check` | passed, but did not notice the faults below | passed, now really runs the AI |
+| Open a photo | good | good |
+| **Remove a background** | **the whole app crashed, every time** | good, saved as see-through PNG |
+| Export a 5 second video | good (MP4, H.264 + AAC, 1920x1080, 5.0 s) | not changed |
+| Open a PDF, sign it, save, open again | good | good |
+| Hindi and back | **menu bar showed empty boxes** | good |
+| Close (asks about unsaved work), uninstall | good; nothing left but settings and projects, on purpose | good |
+| **Fast start** | **never used in the installed app** | works from the second start on |
+
+- Crash: the AI library was looked for before the app had said where it is. Only the installed app was affected (since 0.2, where the library
+  moved out of the jar), so no test saw it. A missing library can no longer end the app, and the self-check runs the model.
+- GitHub now also tries the fast start with the unpacked installer on Windows.
+- 257 tests, all passing. Bug report form added. Beta version numbers: docs/RELEASE.md.
+- Steps "private backup, clean public repository, protections" were already done for 0.1.0 and were only checked.

@@ -235,10 +235,12 @@ jobs:
           esac
           echo "Launcher: $exe"
           "$exe" --self-check
-          # The fast start file is there and Java accepts it (Windows: after the first start has put file times right).
-          if [ "$RUNNER_OS" != Windows ]; then
-            n="$(JAVA_TOOL_OPTIONS=-Xlog:class+load=info "$exe" --self-check 2>/dev/null | grep -c 'shared objects file')"
-            echo "Classes ready from the fast start file: $n"; test "$n" -gt 1000
+          # Windows: the app can make its fast start file in the folder where it is now, and the next start uses it.
+          if [ "$RUNNER_OS" = Windows ]; then
+            "$exe" --prepare-start
+            "$exe" --prepare-start | tee "$RUNNER_TEMP/start.txt"
+            grep -q "Fast start: in use" "$RUNNER_TEMP/start.txt"
+            "$exe" --self-check
           fi
           if [ "$RUNNER_OS" = macOS ]; then codesign --verify --strict "$(find "$out" -maxdepth 2 -name '*.app' | head -1)"; hdiutil detach "$out"; fi
 
@@ -300,6 +302,11 @@ jobs:
           curl -fsSL --retry 3 -o "files/$src" \
             "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-${JDK_VERSION}%2B${JDK_BUILD}/$src"
           echo "$JDK_SOURCES_SHA256  files/$src" | sha256sum -c -
+          # A beta goes to Windows testers only. The installer says 0.1.901 inside (see app/build.gradle.kts).
+          case "$GITHUB_REF_NAME" in *-beta.*)
+            find files -type f ! -name '*.msi' ! -name 'ffmpeg-sources-windows-x64.tar.gz' ! -name 'OpenJDK21U-jdk-sources_*' -delete
+            mv files/*.msi "files/EditorCut-Desktop-${GITHUB_REF_NAME#v}.msi" ;;
+          esac
           # File names without spaces, so the sums match what GitHub offers for download.
           cd files
           for f in *' '*; do [ -e "$f" ] && mv "$f" "${f// /-}"; done

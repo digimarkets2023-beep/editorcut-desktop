@@ -19,7 +19,7 @@ A pushed version tag cannot be changed any more: if something is wrong, raise th
 ## Every release
 
 1. All checks green on `main` for Windows, macOS and Linux (*Actions > Build*). The packaged app's
-   `--self-check` runs there: FFmpeg, the AI engine and all licence texts.
+   `--self-check` runs there: FFmpeg, a real run of the AI "remove background", PDF pages and all licence texts.
 2. Install each installer on a real computer: start, open a photo, export a short video,
    save a project, close, double-click the project file, uninstall.
    On Windows also: install over the previous version, then uninstall, and check that
@@ -49,6 +49,9 @@ Adoptium's `temurin21-binaries` releases page).
 
 ## Version numbers
 
+- Betas are called `0.2.0-beta.1` (tag `v0.2.0-beta.1`). The draft release then holds only the Windows installer and its sources.
+- Windows only replaces a lower number by a higher one, so the installer of beta 1 says 0.1.901, beta 2 says 0.1.902 and the finished
+  version 0.2.0 (worked out in `app/build.gradle.kts`).
 - macOS installers need a version of 1.0.0 or higher, so the `.dmg` says 1.0.0 while the app shows
   its real version. Raise `packageVersion` in the `macOS` block with each release.
 - Never change `upgradeUuid`: it lets a new Windows installer replace the old version.

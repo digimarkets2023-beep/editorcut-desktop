@@ -1,0 +1,42 @@
+name: Bug report
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing EditorCut Desktop! Everything here is public: please do not attach private photos or documents.
+        Found a security problem? Please use "Report a vulnerability" in the Security tab instead.
+  - type: textarea
+    id: did
+    attributes:
+      label: What you did
+      description: Step by step, for example "1. Opened a photo  2. Clicked Remove background"
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: And what did you expect instead? If there was a message, please copy its words.
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Press the Windows key, type "winver", press Enter.
+      placeholder: Windows 11, version 24H2
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: EditorCut Desktop version
+      description: See Settings, at the bottom.
+      placeholder: 0.2.0-beta.1
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag a picture into this box (Windows key + Shift + S makes one).

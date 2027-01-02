@@ -69,6 +69,8 @@ class AiEngine(val store: ModelStore) : AutoCloseable {
     private fun session(m: AiModel): OrtSession {
         loaded?.let { (id, s) -> if (id == m.id) return s }
         close()
+        // First of all: only this tells ONNX Runtime where its library is, and keeps usage reporting off.
+        val env = env
         val opts = OrtSession.SessionOptions()
         try {
             opts.setOptimizationLevel(OrtSession.SessionOptions.OptLevel.ALL_OPT)
