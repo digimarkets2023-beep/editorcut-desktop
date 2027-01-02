@@ -485,3 +485,13 @@
 - Tests: planner sentences, CLIP numbers, selection, fill, photo round trip, plan editing, cut-out on white, another photo during a run.
   With `-Dmodels.dir=... -Dphotos.dir=...` the real models run on real photos (results in `core/ai/build/ai-edit`).
 - Known: no speech input; people are found with the same model as other things; names of things nobody listed must be English.
+
+### 0.2 - 48 languages (2027-01-02)
+
+- `tr("English text {0}", value)` everywhere; the English text is the key. Tables: `core/designsystem/.../resources/i18n/<language>.tsv`
+  (356 to 401 of about 780 texts each). A missing line shows in English. About half of the texts come from the phone app (same owner),
+  the others were written new and not yet checked by native speakers. Still English: long help, rare error texts, filter names.
+- `trMessage` translates finished sentences from the engines. Settings > Language; right-to-left windows, timelines always left to right.
+- `LanguagesTest`: same placeholders, no broken lines, no texts the app no longer has; pictures of Home and Settings in 5 languages.
+- Tests now end after 10 minutes instead of hanging; on GitHub the log names the test that runs (a Windows build of Stage 4 hung once,
+  the next one was fine; cause unknown).

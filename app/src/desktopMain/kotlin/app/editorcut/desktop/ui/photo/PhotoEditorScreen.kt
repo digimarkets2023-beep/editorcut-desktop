@@ -1,5 +1,6 @@
 package app.editorcut.desktop.ui.photo
 
+import app.editorcut.desktop.core.designsystem.i18n.tr
 import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
 import app.editorcut.desktop.core.designsystem.mascot.TaskOverlay
 import app.editorcut.desktop.core.designsystem.rememberDissolve
@@ -124,7 +125,7 @@ private fun TopBar(c: PhotoEditorController, onOpen: () -> Unit, onSaveClick: ()
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(Modifier.weight(1f)) {
-            Text(c.file?.name ?: "Edit photo", style = MaterialTheme.typography.titleMedium, maxLines = 1)
+            Text(c.file?.name ?: tr("Edit photo"), style = MaterialTheme.typography.titleMedium, maxLines = 1)
             c.photo?.let { p ->
                 Text(
                     "${p.width} x ${p.height} - ${p.format.label}" + (c.photo?.exif?.let { e -> listOfNotNull(e.make, e.model).joinToString(" ").takeIf { it.isNotBlank() }?.let { " - $it" } } ?: ""),
@@ -137,15 +138,15 @@ private fun TopBar(c: PhotoEditorController, onOpen: () -> Unit, onSaveClick: ()
             CompareButton(c)
             Spacer(Modifier.width(8.dp))
         }
-        IconButton(onClick = c::undo, enabled = c.canUndo) { Icon(EcIcons.Undo, contentDescription = "Undo (Ctrl+Z)") }
-        IconButton(onClick = c::redo, enabled = c.canRedo) { Icon(EcIcons.Redo, contentDescription = "Redo (Ctrl+Y)") }
+        IconButton(onClick = c::undo, enabled = c.canUndo) { Icon(EcIcons.Undo, contentDescription = tr("Undo (Ctrl+Z)")) }
+        IconButton(onClick = c::redo, enabled = c.canRedo) { Icon(EcIcons.Redo, contentDescription = tr("Redo (Ctrl+Y)")) }
         Spacer(Modifier.width(8.dp))
         OutlinedButton(onClick = onOpen) {
-            Icon(EcIcons.Photo, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Open")
+            Icon(EcIcons.Photo, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr("Open"))
         }
         Spacer(Modifier.width(8.dp))
         Button(onClick = onSaveClick, enabled = c.photo != null && c.busy == null) {
-            Icon(EcIcons.Save, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Save as...")
+            Icon(EcIcons.Save, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr("Save as..."))
         }
     }
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -158,16 +159,16 @@ private fun EmptyState(onOpen: () -> Unit) {
             Icon(EcIcons.Photo, contentDescription = null, Modifier.padding(20.dp).size(40.dp))
         }
         Spacer(Modifier.height(20.dp))
-        Text("Open a photo to start", style = MaterialTheme.typography.headlineSmall)
+        Text(tr("Open a photo to start"), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(8.dp))
         Text(
-            "Or drop a photo here. JPEG, PNG, WebP, GIF, BMP, TIFF and ICO.\nYour original file is never changed.",
+            tr("Or drop a photo here. JPEG, PNG, WebP, GIF, BMP, TIFF and ICO.\nYour original file is never changed."),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(20.dp))
-        Button(onClick = onOpen) { Text("Open photo...") }
+        Button(onClick = onOpen) { Text(tr("Open photo...")) }
     }
 }
 
@@ -177,14 +178,14 @@ private fun StatusBar(c: PhotoEditorController) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         val out = c.outputSize
         Text(
-            if (out != null) "Saved size: $out px" + (if (c.hasUnsavedChanges) "  -  unsaved changes" else "") else "No photo open",
+            if (out != null) tr("Saved size: {0} px", out) + (if (c.hasUnsavedChanges) "  -  " + tr("unsaved changes") else "") else tr("No photo open"),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f)
         )
         c.message?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
-            TextButton(onClick = { c.message = null }) { Text("OK") }
+            TextButton(onClick = { c.message = null }) { Text(tr("OK")) }
         }
     }
 }
@@ -205,7 +206,7 @@ private fun Picture(c: PhotoEditorController) {
         val h = bmp.height * scale
         val origin = Offset((boxW - w) / 2f, (boxH - h) / 2f)
         val imageRect = Rect(origin, Size(w, h))
-        val description = "Photo preview" + if (c.cropMode) ", crop box shown" else ""
+        val description = tr("Photo preview") + if (c.cropMode) ", " + tr("crop box shown") else ""
         Canvas(Modifier.fillMaxSize().semantics { contentDescription = description }) {
             // Squares behind the picture show where it is see-through (e.g. after removing the background).
             checkerboard(imageRect, Color(0xFFF2F2F2), Color(0xFFD6D6D6), 10f)
@@ -304,7 +305,7 @@ private fun ToolPanel(c: PhotoEditorController, modifier: Modifier, onAddImage: 
         PrimaryTabRow(selectedTabIndex = c.panel.ordinal) {
             PanelTab.entries.forEach { t ->
                 Tab(selected = c.panel == t, onClick = { c.panel = t; if (t != PanelTab.Crop && c.cropMode) c.toggleCrop() }) {
-                    Text(t.label, Modifier.padding(vertical = 14.dp), maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge)
+                    Text(tr(t.label), Modifier.padding(vertical = 14.dp), maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge)
                 }
             }
         }
@@ -320,7 +321,7 @@ private fun ToolPanel(c: PhotoEditorController, modifier: Modifier, onAddImage: 
                 PanelTab.Ai -> AiPanel(c)
             }
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            TextButton(onClick = c::resetAll, enabled = !c.edits.isIdentity) { Text("Undo all edits") }
+            TextButton(onClick = c::resetAll, enabled = !c.edits.isIdentity) { Text(tr("Undo all edits")) }
         }
     }
 }
@@ -329,11 +330,11 @@ private fun ToolPanel(c: PhotoEditorController, modifier: Modifier, onAddImage: 
 @Composable
 private fun ShapePanel(c: PhotoEditorController) {
     run {
-        Section("Crop", EcIcons.Crop)
+        Section(tr("Crop"), EcIcons.Crop)
         if (c.cropMode) {
-            Button(onClick = c::toggleCrop, modifier = Modifier.fillMaxWidth()) { Text("Done cropping") }
+            Button(onClick = c::toggleCrop, modifier = Modifier.fillMaxWidth()) { Text(tr("Done cropping")) }
         } else {
-            FilledTonalButton(onClick = c::toggleCrop, modifier = Modifier.fillMaxWidth()) { Text("Crop") }
+            FilledTonalButton(onClick = c::toggleCrop, modifier = Modifier.fillMaxWidth()) { Text(tr("Crop")) }
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             CropAspect.entries.forEach { a ->
@@ -350,37 +351,37 @@ private fun ShapePanel(c: PhotoEditorController) {
                         if (ratio != null) c.commit(c.edits.copy(crop = PhotoGeometry.cropForRatio(frame, ratio, c.edits.crop)))
                         if (!c.cropMode) c.toggleCrop()
                     },
-                    label = { Text(a.label) }
+                    label = { Text(tr(a.label)) }
                 )
             }
         }
-        TextButton(onClick = { c.commit(c.edits.copy(crop = CropRect())) }, enabled = !c.edits.crop.isFull) { Text("Reset crop") }
+        TextButton(onClick = { c.commit(c.edits.copy(crop = CropRect())) }, enabled = !c.edits.crop.isFull) { Text(tr("Reset crop")) }
 
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Section("Rotate and flip", EcIcons.RotateRight)
+        Section(tr("Rotate and flip"), EcIcons.RotateRight)
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            ToolButton(EcIcons.RotateLeft, "Rotate left (Ctrl+Shift+R)") { c.commit(c.edits.rotateLeft()) }
-            ToolButton(EcIcons.RotateRight, "Rotate right (Ctrl+R)") { c.commit(c.edits.rotateRight()) }
-            ToolButton(EcIcons.Flip, "Flip left to right") { c.commit(c.edits.flipHorizontally()) }
-            ToolButton(EcIcons.Flip, "Flip top to bottom", rotate = true) { c.commit(c.edits.flipVertically()) }
+            ToolButton(EcIcons.RotateLeft, tr("Rotate left (Ctrl+Shift+R)")) { c.commit(c.edits.rotateLeft()) }
+            ToolButton(EcIcons.RotateRight, tr("Rotate right (Ctrl+R)")) { c.commit(c.edits.rotateRight()) }
+            ToolButton(EcIcons.Flip, tr("Flip left to right")) { c.commit(c.edits.flipHorizontally()) }
+            ToolButton(EcIcons.Flip, tr("Flip top to bottom"), rotate = true) { c.commit(c.edits.flipVertically()) }
         }
 
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Section("Straighten", EcIcons.Straighten)
+        Section(tr("Straighten"), EcIcons.Straighten)
         Row(verticalAlignment = Alignment.CenterVertically) {
             Slider(
                 value = c.edits.straighten,
                 onValueChange = { c.preview(c.edits.copy(straighten = (it * 10).roundToInt() / 10f)) },
                 onValueChangeFinished = { c.commit() },
                 valueRange = -45f..45f,
-                modifier = Modifier.weight(1f).semantics { contentDescription = "Straighten angle" }
+                modifier = Modifier.weight(1f).semantics { contentDescription = tr("Straighten angle") }
             )
             Text("%.1f°".format(c.edits.straighten), Modifier.width(52.dp), textAlign = TextAlign.End)
         }
-        TextButton(onClick = { c.commit(c.edits.copy(straighten = 0f)) }, enabled = c.edits.straighten != 0f) { Text("Reset straighten") }
+        TextButton(onClick = { c.commit(c.edits.copy(straighten = 0f)) }, enabled = c.edits.straighten != 0f) { Text(tr("Reset straighten")) }
 
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        Section("Resize", EcIcons.Resize)
+        Section(tr("Resize"), EcIcons.Resize)
         ResizeTool(c)
     }
 }
@@ -427,16 +428,16 @@ private fun ResizeTool(c: PhotoEditorController) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         OutlinedTextField(
             value = w, onValueChange = { v -> w = v.filter(Char::isDigit).take(5) },
-            label = { Text("Width") }, singleLine = true, modifier = Modifier.weight(1f),
+            label = { Text(tr("Width")) }, singleLine = true, modifier = Modifier.weight(1f),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { apply('w') })
         )
         IconToggleButton(checked = lock, onCheckedChange = { lock = it }) {
-            Icon(if (lock) EcIcons.Lock else EcIcons.LockOpen, contentDescription = if (lock) "Keep shape: on" else "Keep shape: off")
+            Icon(if (lock) EcIcons.Lock else EcIcons.LockOpen, contentDescription = if (lock) tr("Keep shape: on") else tr("Keep shape: off"))
         }
         OutlinedTextField(
             value = h, onValueChange = { v -> h = v.filter(Char::isDigit).take(5) },
-            label = { Text("Height") }, singleLine = true, modifier = Modifier.weight(1f),
+            label = { Text(tr("Height")) }, singleLine = true, modifier = Modifier.weight(1f),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { apply('h') })
         )
@@ -444,8 +445,8 @@ private fun ResizeTool(c: PhotoEditorController) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         val changedW = w != out.width.toString()
         val changedH = h != out.height.toString()
-        FilledTonalButton(onClick = { apply(if (changedH && !changedW) 'h' else 'w') }, enabled = changedW || changedH) { Text("Apply size") }
-        TextButton(onClick = { c.commit(c.edits.copy(resize = null)) }, enabled = c.edits.resize != null) { Text("Original size") }
+        FilledTonalButton(onClick = { apply(if (changedH && !changedW) 'h' else 'w') }, enabled = changedW || changedH) { Text(tr("Apply size")) }
+        TextButton(onClick = { c.commit(c.edits.copy(resize = null)) }, enabled = c.edits.resize != null) { Text(tr("Original size")) }
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         listOf(25, 50, 75).forEach { p ->
@@ -468,44 +469,44 @@ private fun SaveDialog(c: PhotoEditorController, onDismiss: () -> Unit, onConfir
     val exif = c.photo?.exif
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Save as") },
+        title = { Text(tr("Save as")) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.width(420.dp)) {
-                Text("Format", style = MaterialTheme.typography.labelLarge)
+                Text(tr("Format"), style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     PhotoFormat.writable.forEach { f ->
                         FilterChip(selected = o.format == f, onClick = { o = o.copy(format = f) }, label = { Text(f.label) })
                     }
                 }
                 if (!o.format.alpha && c.photo?.hasAlpha == true) {
-                    Text("${o.format.label} has no transparency: see-through parts become white.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(tr("{0} has no transparency: see-through parts become white.", o.format.label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 if (o.format.quality) {
-                    Text("Quality: ${o.quality}", style = MaterialTheme.typography.labelLarge)
+                    Text(tr("Quality: {0}", o.quality), style = MaterialTheme.typography.labelLarge)
                     Slider(
                         value = o.quality.toFloat(), onValueChange = { o = o.copy(quality = it.roundToInt()) }, valueRange = 1f..100f,
-                        modifier = Modifier.semantics { contentDescription = "Quality" }
+                        modifier = Modifier.semantics { contentDescription = tr("Quality") }
                     )
                 }
                 if (o.format.metadata && exif != null && exif.hasKeepable(true)) {
-                    SwitchRow("Keep camera details", "Camera, date, exposure and copyright. Thumbnails, owner names and maker notes are always removed.", o.keepCameraDetails) {
+                    SwitchRow(tr("Keep camera details"), tr("Camera, date, exposure and copyright. Thumbnails, owner names and maker notes are always removed."), o.keepCameraDetails) {
                         o = o.copy(keepCameraDetails = it, keepLocation = o.keepLocation && it)
                     }
                     if (exif.hasLocation && o.keepCameraDetails) {
-                        SwitchRow("Keep location (GPS)", "Anyone you share the photo with can see where it was taken.", o.keepLocation) {
+                        SwitchRow(tr("Keep location (GPS)"), tr("Anyone you share the photo with can see where it was taken."), o.keepLocation) {
                             o = o.copy(keepLocation = it)
                         }
                     }
                 } else if (!o.format.metadata) {
-                    Text("Camera details are not saved in ${o.format.label}.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(tr("Camera details are not saved in {0}.", o.format.label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
-                    Text("Camera details: none in this photo.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(tr("Camera details: none in this photo."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Text("Size: ${c.outputSize} px", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tr("Size: {0} px", c.outputSize), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         },
-        confirmButton = { Button(onClick = { onConfirm(o) }) { Text("Choose where to save...") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
+        confirmButton = { Button(onClick = { onConfirm(o) }) { Text(tr("Choose where to save...")) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(tr("Cancel")) } }
     )
 }
 
@@ -526,9 +527,9 @@ internal fun SwitchRow(title: String, detail: String, checked: Boolean, onChange
 fun DiscardDialog(onDiscard: () -> Unit, onKeep: () -> Unit, text: String? = null, document: Boolean = false) {
     AlertDialog(
         onDismissRequest = onKeep,
-        title = { Text(if (text == null) "Discard changes?" else "Close EditorCut?") },
-        text = { Text(text ?: if (document) "Your changes to this document are not saved." else "Your edits to this photo are not saved.") },
-        confirmButton = { TextButton(onClick = onDiscard) { Text("Discard") } },
-        dismissButton = { Button(onClick = onKeep) { Text("Keep editing") } }
+        title = { Text(if (text == null) tr("Discard changes?") else tr("Close EditorCut?")) },
+        text = { Text(text ?: if (document) tr("Your changes to this document are not saved.") else tr("Your edits to this photo are not saved.")) },
+        confirmButton = { TextButton(onClick = onDiscard) { Text(tr("Discard")) } },
+        dismissButton = { Button(onClick = onKeep) { Text(tr("Keep editing")) } }
     )
 }

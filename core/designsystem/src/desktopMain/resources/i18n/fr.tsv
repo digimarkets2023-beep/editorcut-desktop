@@ -1,0 +1,373 @@
+# EditorCut Desktop - fr: English <tab> translation. A missing line stays English.
+Open sound file	Ouvrir un fichier audio
+Open document	Ouvrir un document
+File	Déposer
+New video project	Nouveau projet vidéo
+Open video project...	Projet ouvert...
+Save video project	Enregistrer le projet
+Save video project as...	Enregistrer le projet vidéo sous...
+Open photo...	Ouvrir une photo...
+Save photo as...	Enregistrer la photo sous...
+Open document...	Ouvrir un document...
+Save document as...	Enregistrer le document sous...
+Convert photos...	Convertir des photos...
+Exit	Quitter
+Edit	Modifier
+Undo	Annuler l’action
+Redo	Rétablir
+Video	Vidéo
+Add videos and photos...	Ajouter des vidéos et des photos...
+Play	Lire
+Split at playhead	Couper à la tête de lecture
+Duplicate clip	Dupliquer
+Delete selected	Supprimer la sélection
+Go to start	Aller au début
+Go to end	Aller à la fin
+Add text	Ajouter du texte
+Add music or sound...	Ajouter de la musique ou un son...
+Export video...	Exporter la vidéo...
+Open sound file...	Ouvrir un fichier audio...
+Save sound as...	Enregistrer le son...
+Convert many sound files...	Convertir plusieurs fichiers audio...
+Done cropping	Recadrage terminé
+Crop	Rogner
+Rotate right	Pivoter à droite
+Rotate left	Pivoter à gauche
+Flip left to right	Retourner de gauche à droite
+Flip top to bottom	Retourner de haut en bas
+Undo all edits	Annuler toutes les modifications
+Add pages	Ajouter des pages
+Save as PDF	Enregistrer en PDF
+Opening {0}...	Ouverture: {0}...
+Saved {0}	{0} enregistré
+Stopped.	Arrêté.
+Opening {0}	Ouverture: {0}
+New text	Nouveau texte
+Saving {0}	Enregistrement: {0}
+Downloading AI models	Téléchargement des modèles d'IA
+Editing your photo	Retouche de ta photo
+Step {0} of {1}	Étape {0} sur {1}
+Not enough memory for this. Try a smaller photo.	Mémoire insuffisante. Essayez une photo plus petite.
+Done.	OK.
+Can't open this file.	Impossible d'ouvrir ce fichier.
+Removing the background	Retrait de l’arrière-plan
+Saving {0}...	Enregistrement: {0}...
+Add videos and photos	Ajouter des vidéos et des photos
+Add music or sound	Ajouter de la musique ou un son
+"{0}" already exists. Replace it?	"{0}" existe déjà. Le remplacer ?
+Replace file?	Remplacer le fichier ?
+Export video	Exporter la vidéo
+Save sound as	Enregistrer le son
+Open video project	Projet ouvert
+Choose photos	Choisir une photo
+Open photo	Ouvrir une photo
+Save photo as {0}	Enregistrer la photo sous: {0}
+Choose	Choisir
+What do you want to make?	Que voulez-vous créer ?
+Free and offline. No account. Your files stay on your computer.	Gratuit et hors ligne. Sans compte. Vos fichiers restent sur votre ordinateur.
+Tell the AI what you want	Dites à l'IA ce que vous voulez
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Dites ce qui doit changer dans une photo. L'application prépare les étapes, vous pouvez les modifier, et tout se passe sur cet ordinateur.
+Recent projects	Projets récents
+Open	Ouvrir
+Open-source licences	Licences open source
+Projects	Projets
+Open project...	Projet ouvert...
+New video	Nouvelle vidéo
+No projects yet	Aucun projet
+Save your video project?	Enregistrer votre projet vidéo ?
+Save	Sauvegarder
+Don't save	Ne pas enregistrer
+Cancel	Annuler
+Restore	Restaurer
+Ask later	Demander plus tard
+Settings	Paramètres
+Language	Langue
+Appearance	Apparence
+Theme	Thème
+System follows the light or dark setting of your computer.	« Système » suit le réglage clair ou sombre de votre ordinateur.
+System follows the "reduce motion" setting of your computer.	« Système » suit le réglage « réduire les animations » de votre ordinateur.
+Show the mascot	Afficher la mascotte
+Cutto the fox, in the opening animation and while the app works.	Cutto le renard, dans l'animation d'ouverture et pendant que l'application travaille.
+Video engine	Moteur vidéo
+AI models	Modèles d'IA
+About	À propos
+System	Système
+Help texts that are not translated yet are shown in English.	Les textes d'aide pas encore traduits s'affichent en anglais.
+Checking...	Vérification...
+Remove	Retirer
+Try again	Réessayer
+Built in	Intégré
+Delete	Supprimer
+Download	Télécharger
+Edit a sound	Modifier un son
+Convert many	Convertir en série
+Save as...	Enregistrer en...
+Start here (I)	Commencer ici (I)
+End here (O)	Finir ici (O)
+Sound	Son
+Fade in	Fondu d’entrée
+Fade out	Fondu de sortie
+Even out loudness	Égaliser le volume
+Save as	Enregistrer en
+About {0}	À propos: {0}
+Save as {0}...	Enregistrer en: {0}...
+Your original file is never changed.	Votre fichier original n'est jamais modifié.
+Quality	Qualité
+Sample rate	Taux d'échantillonnage
+Open a sound file to edit	Ouvrez un fichier audio à modifier
+Files: {0}	Fichiers: {0}
+Add files...	Ajouter des fichiers...
+Clear	Effacer
+Save to	Enregistrer dans
+Change...	Changer...
+Open folder	Ouvrir le dossier
+Stop	Arrêter
+Waiting	En attente
+Converting...	Conversion...
+Remove {0}	Retirer: {0}
+Open a document to start	Ouvrez un document pour commencer
+Page {0} of {1}	Page {0} sur {1}
+Add pages...	Ajouter des pages...
+Save as PDF...	Enregistrer en PDF...
+Picture...	Image...
+APPROVED	APPROUVÉ
+Stamp	Timbre
+Text	Texte
+Thickness	Épaisseur
+Bold	Gras
+Plain	Simple
+Book	Livre
+Typewriter	Machine à écrire
+Highlight	Mettre en valeur
+Underline	Souligné
+Strike out	Barrer
+Draw	Dessiner
+Picture	Image
+Form field	Champs de formulaire
+Move up	Monter
+Move down	Descendre
+Delete page	Supprimer la page
+Duplicate	Dupliquer
+Whole document	Tout le document
+Page numbers	Numéros de pages
+Watermark	Filigrane
+Draw your signature	Dessiner une signature
+Add	Ajouter
+Split	Diviser
+Pictures	Images
+Password (optional)	Mot de passe (facultatif)
+Choose where to save...	Choisir où enregistrer...
+This document has a password	Ce fichier a un mot de passe
+Password	Mot de passe
+This password is not right.	Ce mot de passe n'est pas le bon.
+Open this link?	Ouvrir ce lien ?
+Open link	Ouvrir le lien
+Heading	Titre
+Italic	Italique
+List	Liste
+AI runs on this computer. Your photo is never uploaded.	L'IA fonctionne sur cet ordinateur. Votre photo n'est jamais envoyée.
+Remove background	Suppresseur d'arrière-plan
+Upscale	Agrandir par IA
+{0}× bigger	{0}× plus grand
+Ready	Prêt
+What should change?	Que faut-il changer ?
+Make a plan	Faire un plan
+Steps	Étapes
+Takes about {0} seconds on this computer	Prend environ {0} secondes sur cet ordinateur
+Takes about {0} minutes on this computer	Prend environ {0} minutes sur cet ordinateur
+Needs a one-time download of {0}	Nécessite un téléchargement unique de {0}
+Run	Lancer
+One-time download	Téléchargement unique
+Download and run	Télécharger et lancer
+What should be removed?	Que faut-il enlever ?
+What should get the new colour?	Qu'est-ce qui doit prendre la nouvelle couleur ?
+Which colour?	Quelle couleur ?
+I did not understand that. Try other words, or add steps yourself.	Je n'ai pas compris. Essaie d'autres mots ou ajoute toi-même des étapes.
+For example: car	Par exemple : voiture
+See-through	Transparent
+Done	OK
+Not found in this photo	Introuvable sur cette photo
+Already large: details made crisper	Déjà grande : détails rendus plus nets
+Earlier	Plus tôt
+Later	Plus tard
+Remove step	Retirer l'étape
+New background	Nouveau fond
+New colour	Nouvelle couleur
+Add a step	Ajouter une étape
+Light and colour	Lumière et couleur
+Curves	Courbes de tonalité
+Reset {0}	Réinitialiser: {0}
+Reset all curves	Réinitialiser les courbes
+Filters	Filtre
+Strength	Force
+None	Aucun
+Filter {0}	Filtre: {0}
+Hold to see the original colours	Maintenir pour voir l’original
+Hold to compare	Maintenir pour comparer
+Convert photos	Convertir des photos
+Add photos...	Ajouter des photos...
+Add folder...	Ajouter un dossier...
+Clear list	Vider la liste
+Quality {0}	Qualité: {0}
+Size	Taille
+Keep size	Garder la taille
+Keep camera details	Garder les données de l'appareil photo
+Keep location (GPS)	Garder la position (GPS)
+Add photos first	Ajoutez d'abord des photos
+Layers	Calques
+Add picture	Ajouter une image
+Hide {0}	Cacher: {0}
+Show {0}	Montrer: {0}
+Delete {0}	Supprimer: {0}
+Turn	Tourner
+Opacity	Opacité
+Straighten	Redresser
+Left	Gauche
+Right	Droite
+Colour	Couleur
+Text colour	Couleur du texte
+Outline	Contour
+Outline colour	Couleur du contour
+Outline thickness	Épaisseur des contours
+Shadow	Ombre
+Shadow softness	Douceur de l’ombre
+Font: {0}	Police: {0}
+Search fonts	Rechercher des polices
+Edit photo	Modifier une photo
+Undo (Ctrl+Z)	Annuler l’action (Ctrl+Z)
+Redo (Ctrl+Y)	Rétablir (Ctrl+Y)
+Open a photo to start	Ouvrez une photo pour commencer
+unsaved changes	modifications non enregistrées
+Rotate and flip	Pivoter et retourner
+Rotate left (Ctrl+Shift+R)	Pivoter à gauche (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Pivoter à droite (Ctrl+R)
+Straighten angle	Redresser
+Resize	Redimensionner
+Width	Largeur
+Height	Hauteur
+Original size	Original
+Quality: {0}	Qualité: {0}
+Discard changes?	Abandonner les modifications ?
+Close EditorCut?	Fermer EditorCut ?
+Your changes to this document are not saved.	Vos modifications de ce document ne sont pas enregistrées.
+Your edits to this photo are not saved.	Vos modifications de cette photo ne sont pas enregistrées.
+Discard	Abandonner
+Keep editing	Continuer à modifier
+Music	Musique
+Export	Exporter
+Add videos and photos to start	Ajoutez des vidéos ou des photos pour commencer
+Previous cut	Coupe précédente
+Play (Space)	Lire (Space)
+Next cut	Coupe suivante
+Split (S)	Diviser (S)
+Add a transition	Transition
+Video shape	Format de la vidéo
+no sound	pas de son
+Sound {0}%	Son: {0}%
+Mute	Couper le son
+Delete clip	Supprimer le clip
+From {0} into {1}	De {0} à {1}
+None (cut)	Aucune (coupe)
+Length	Longueur
+Remove all	Tout supprimer
+{0} to {1}	De {0} à {1}
+Top	Haut
+Middle	Milieu
+Bottom	Bas
+Delete text	Supprimer le texte
+Delete music	Supprimer la musique
+Export...	Exporter...
+Export stopped. Nothing was saved.	Exportation arrêtée. Rien n'a été enregistré.
+About {0} s left	encore environ {0} s
+About {0} min left	encore environ {0} min
+Home	Accueil
+Convert	Convertir
+Adjust	Régler
+Select	Sélectionner
+Oval	ovale
+Line	Doubler
+Arrow	Flèche
+Crop, rotate, resize, filters, curves, text and picture layers.	Recadrer, pivoter, redimensionner, filtres, courbes, calques de texte et d'image.
+Create video	Créer une vidéo
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Clips et photos, texte, musique, transitions. Export MP4 jusqu'à 4K.
+Edit audio	Modifier l’audio
+Trim, fade, even out loudness, and convert many sound files at once	Couper, fondre, égaliser le volume et convertir plusieurs fichiers audio à la fois
+Edit documents	Modifier des documents
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, texte et Word : écrire, surligner, signer, remplir des formulaires, organiser les pages.
+AI tools	Outils IA
+Remove background, upscale - in the photo editor's AI tab, on your computer	Supprimer l'arrière-plan, agrandir - dans l'onglet IA de l'éditeur photo, sur votre ordinateur
+Change the format and size of many photos at once	Changer le format et la taille de plusieurs photos à la fois
+Exposure	Exposition
+Brightness	Luminosité
+Contrast	Contraste
+Highlights	Points Saillants
+Shadows	Ombres
+Vibrance	Vibe
+Temperature	Température
+Tint	Teinte
+Fade	Fondu
+Vivid	Vif
+Warm	Chaud
+Sunset	Coucher de soleil
+Ocean	Océan
+Forest	Forêt
+Teal and orange	Bleu canard et orange
+Matte	Mat
+Retro	Rétro
+Dramatic	Dramatique
+Cinema	Cinéma
+Night	Nuit
+Noir	Film noir
+Red	Rouge
+Green	Vert
+Blue	Bleu
+Free	Libre
+High	Haute
+Through black	Fondu au noir
+Through white	Fondu au blanc
+Wipe	Balayage
+Slide	Glisser
+Circle	Cercle
+Repair	Réparer
+Unblur	Enlever le flou
+Remove rain	Enlever la pluie
+Add colour	Ajouter de la couleur
+Fill	Remplissage
+People	Personnes
+Best quality	Meilleure qualité
+Fast	Rapide
+Remove blur	Enlever le flou
+Change colour	Changer la couleur
+Blur	Flou
+Blur background	Flouter le fond
+Brighter	Plus clair
+Darker	Plus sombre
+More contrast	Plus de contraste
+Less contrast	Moins de contraste
+Stronger colours	Couleurs plus fortes
+Softer colours	Couleurs plus douces
+Warmer	Plus chaud
+Cooler	Plus froid
+Black and white	Noir et Blanc
+Sharpen	Affiner
+Cut out	Détourer
+Turn right	Tourner à droite
+Turn left	Tourner à gauche
+Mirror	Miroir
+Crop to a square	Recadrer en carré
+Enlarge	Agrandir
+White	Blanc
+Black	Noir
+Yellow	Jaune
+Pink	Rose
+Purple	Violet
+Brown	Marron
+Grey	Gris
+on the left	à gauche
+on the right	à droite
+in the background	à l'arrière-plan
+On	Activé
+Off	Désactivé
+{0} is damaged.	{0} est endommagé.
+Light	Clair
+Dark	Sombre

@@ -1,5 +1,6 @@
 package app.editorcut.desktop.video
 
+import app.editorcut.desktop.core.designsystem.i18n.trMessage
 import app.editorcut.desktop.core.designsystem.i18n.tr
 import app.editorcut.desktop.core.designsystem.mascot.Cheers
 import androidx.compose.runtime.getValue
@@ -155,10 +156,10 @@ class VideoEditorController(
 
     /** Adds videos and photos after the selected clip (or at the end). */
     fun import(files: List<File>) {
-        val install = ffmpeg ?: run { message = "The video engine is not ready yet."; return }
+        val install = ffmpeg ?: run { message = tr("The video engine is not ready yet."); return }
         if (files.isEmpty() || locked) return
         pause()
-        busy = if (files.size == 1) "Adding ${files[0].name}..." else "Adding ${files.size} files..."
+        busy = if (files.size == 1) tr("Adding {0}...", files[0].name) else tr("Adding {0} files...", files.size)
         importJob = scope.launch {
             val skipped = mutableListOf<String>()
             val clips = mutableListOf<Clip>()
@@ -186,8 +187,8 @@ class VideoEditorController(
             }
             message = when {
                 skipped.isEmpty() -> null
-                clips.isEmpty() -> "Could not add ${skipped.joinToString()}: not a video or photo this app can read."
-                else -> "Skipped ${skipped.joinToString()} (not a video or photo this app can read)."
+                clips.isEmpty() -> tr("Could not add {0}: not a video or photo this app can read.", skipped.joinToString())
+                else -> tr("Skipped {0} (not a video or photo this app can read).", skipped.joinToString())
             }
         }
     }
@@ -284,7 +285,7 @@ class VideoEditorController(
     fun split() {
         if (locked) return
         val p = Timeline.split(project, positionUs)
-        if (p == project) { message = "Move the playhead inside a clip, a little away from its ends, to split it."; return }
+        if (p == project) { message = tr("Move the playhead inside a clip, a little away from its ends, to split it."); return }
         commit(p)
         // The part after the cut is selected, so pressing Delete removes the end.
         p.at(positionUs)?.let { (i, _) -> selected = p.clips[i].id }
@@ -322,7 +323,7 @@ class VideoEditorController(
         if (!hasClips || locked) return
         pause()
         val (p, id) = Timeline.addText(project, positionUs)
-        if (id < 0) { message = "A video can have up to ${Timeline.MAX_TEXTS} texts."; return }
+        if (id < 0) { message = tr("A video can have up to {0} texts.", Timeline.MAX_TEXTS); return }
         commit(p)
         select(id)
     }
@@ -340,10 +341,10 @@ class VideoEditorController(
 
     /** Adds sound files (music, voice, or the sound of a video) to the music track at the playhead. */
     fun importMusic(files: List<File>) {
-        val install = ffmpeg ?: run { message = "The video engine is not ready yet."; return }
+        val install = ffmpeg ?: run { message = tr("The video engine is not ready yet."); return }
         if (files.isEmpty() || !hasClips || locked) return
         pause()
-        busy = if (files.size == 1) "Adding ${files[0].name}..." else "Adding ${files.size} files..."
+        busy = if (files.size == 1) tr("Adding {0}...", files[0].name) else tr("Adding {0} files...", files.size)
         importJob = scope.launch {
             val skipped = mutableListOf<String>()
             val items = mutableListOf<MusicItem>()
@@ -361,10 +362,10 @@ class VideoEditorController(
             if (items.isNotEmpty()) {
                 val before = project
                 val p = Timeline.addMusic(project, items, positionUs)
-                if (p.music.size == before.music.size) message = "A video can have up to ${Timeline.MAX_MUSIC} music pieces."
+                if (p.music.size == before.music.size) message = tr("A video can have up to {0} music pieces.", Timeline.MAX_MUSIC)
                 else { commit(p); select(p.music.last().id) }
             }
-            if (skipped.isNotEmpty()) message = "Skipped ${skipped.joinToString()} (no sound this app can read)."
+            if (skipped.isNotEmpty()) message = tr("Skipped {0} (no sound this app can read).", skipped.joinToString())
         }
     }
 
@@ -381,13 +382,13 @@ class VideoEditorController(
     fun suggestedExportFile(): File {
         val first = project.clips.firstOrNull()?.let { File(it.path) }
         val dir = first?.parentFile ?: File(System.getProperty("user.home"))
-        val base = first?.nameWithoutExtension?.let { "$it edited" } ?: "EditorCut video"
+        val base = first?.nameWithoutExtension?.let { tr("{0} edited", it) } ?: tr("EditorCut video")
         return File(dir, "$base.${exportSettings.format.extension}")
     }
 
     /** Makes the video file [out] with [exportSettings]. Editing waits until it is done. */
     fun export(out: File) {
-        val install = ffmpeg ?: run { message = "The video engine is not ready yet."; return }
+        val install = ffmpeg ?: run { message = tr("The video engine is not ready yet."); return }
         if (!hasClips || exporting || locked) return
         pause()
         val settings = exportSettings.sanitized()
@@ -399,21 +400,21 @@ class VideoEditorController(
                 val exporter = VideoExporter(install, openH264 = openH264)
                 val (w, h) = settings.frameSize(p)
                 val encoder = exporter.findEncoder(settings, w, h) ?: throw ExportException(
-                    if (settings.format == ExportFormat.Mp4) "This computer has no H.264 (MP4) encoder that the app can use at ${w} x $h. Download OpenH264 in Settings, or choose WebM."
-                    else "The WebM encoder did not start."
+                    if (settings.format == ExportFormat.Mp4) tr("This computer has no H.264 (MP4) encoder that the app can use at {0} x {1}. Download OpenH264 in Settings, or choose WebM.", w, h)
+                    else tr("The WebM encoder did not start.")
                 )
                 exporter.export(p, settings, encoder, out) { f -> scope.launch { if (exportProgress != null) exportProgress = f } }
                 lastExport = out
-                message = "Saved ${out.name}"
+                message = tr("Saved {0}", out.name)
                 Cheers.done(tr("Saved {0}", out.name))
             } catch (e: CancellationException) {
-                message = "Export stopped. Nothing was saved."
+                message = tr("Export stopped. Nothing was saved.")
                 throw e
             } catch (e: ExportException) {
-                message = e.message ?: "The video could not be made."
+                message = e.message?.let { m -> trMessage(m) } ?: tr("The video could not be made.")
             } catch (e: Exception) {
                 // Other errors can name folders (with the user's name): show a fixed text.
-                message = "The video could not be saved there. Try another folder."
+                message = tr("The video could not be saved there. Try another folder.")
             } finally {
                 exportProgress = null
                 exportJob = null

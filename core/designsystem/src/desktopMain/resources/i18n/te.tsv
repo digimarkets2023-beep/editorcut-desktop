@@ -1,0 +1,401 @@
+# EditorCut Desktop - te: English <tab> translation. A missing line stays English.
+Open sound file	ధ్వని ఫైల్ తెరవండి
+Open document	పత్రం తెరవండి
+File	ఫైల్
+New video project	కొత్త వీడియో ప్రాజెక్ట్
+Open video project...	ప్రాజెక్ట్ తెరవండి...
+Save video project	ప్రాజెక్ట్‌ను సేవ్ చేయండి
+Save video project as...	వీడియో ప్రాజెక్ట్‌ను ఇలా సేవ్ చేయండి...
+Open photo...	ఫోటో తెరువు...
+Save photo as...	ఫోటోను ఇలా సేవ్ చేయండి...
+Open document...	పత్రం తెరవండి...
+Save document as...	పత్రాన్ని ఇలా సేవ్ చేయండి...
+Convert photos...	ఫోటోలను మార్చండి...
+Exit	నిష్క్రమించండి
+Edit	సవరించు
+Undo	అన్‌డూ
+Redo	రీడూ
+Video	వీడియో
+Add videos and photos...	వీడియోలు, ఫోటోలు జోడించండి...
+Pause	పాజ్
+Play	ప్లే చేయి
+Split at playhead	ప్లేహెడ్ వద్ద విభజించండి
+Duplicate clip	నకలు చేయి
+Delete selected	ఎంచుకున్నది తొలగించండి
+Go to start	ప్రారంభానికి వెళ్లండి
+Go to end	చివరికి వెళ్లండి
+Add text	టెక్స్ట్ జోడించు
+Add music or sound...	సంగీతం లేదా ధ్వని జోడించండి...
+Export video...	వీడియో ఎగుమతి చేయండి...
+Audio	ఆడియో
+Open sound file...	ధ్వని ఫైల్ తెరవండి...
+Save sound as...	శబ్దం సేవ్ చేయి...
+Convert many sound files...	చాలా ధ్వని ఫైళ్లను మార్చండి...
+Photo	ఫోటో
+Done cropping	క్రాప్ పూర్తయింది
+Crop	కత్తిరించు
+Rotate right	కుడికి తిప్పండి
+Rotate left	ఎడమకు తిప్పండి
+Flip left to right	ఎడమ నుండి కుడికి తిరగేయండి
+Flip top to bottom	పై నుండి కిందికి తిరగేయండి
+Undo all edits	అన్ని మార్పులను రద్దు చేయండి
+Add pages	పేజీలు జోడించండి
+Save as PDF	Pdf గా సేవ్ చేయండి
+Opening {0}...	తెరవడం: {0}...
+Saved {0}	{0} సేవ్ అయింది
+Stopped.	ఆపబడింది.
+Opening {0}	తెరవడం: {0}
+New text	కొత్త వచనం
+Saving {0}	సేవ్ అవుతోంది: {0}
+Downloading AI models	AI మోడళ్లు డౌన్‌లోడ్ అవుతున్నాయి
+Editing your photo	మీ ఫోటోను మారుస్తోంది
+Step {0} of {1}	దశ {0} / {1}
+Not enough memory for this. Try a smaller photo.	మెమరీ సరిపోదు. చిన్న ఫోటో ప్రయత్నించండి.
+Done.	పూర్తయింది.
+Can't open this file.	ఈ ఫైల్ తెరవలేము.
+Removing the background	బ్యాక్‌గ్రౌండ్ తీసివేస్తోంది
+Saving {0}...	సేవ్ అవుతోంది: {0}...
+Add videos and photos	వీడియోలు, ఫోటోలు జోడించండి
+Add music or sound	సంగీతం లేదా ధ్వని జోడించండి
+"{0}" already exists. Replace it?	"{0}" ఇప్పటికే ఉంది. భర్తీ చేయాలా?
+Replace file?	ఫైల్‌ను భర్తీ చేయాలా?
+Export video	వీడియో ఎగుమతి చేయండి
+Save sound as	శబ్దం సేవ్ చేయి
+Open video project	ప్రాజెక్ట్ తెరవండి
+Choose photos	ఫోటో ఎంచుకోండి
+Open photo	ఫోటో తెరువు
+Save photo as {0}	ఫోటోను ఇలా సేవ్ చేయండి: {0}
+Choose	ఎంచుకోండి
+What do you want to make?	మీరు ఏమి చేయాలనుకుంటున్నారు?
+Free and offline. No account. Your files stay on your computer.	ఉచితం, ఆఫ్‌లైన్. ఖాతా అవసరం లేదు. మీ ఫైళ్లు మీ కంప్యూటర్‌లోనే ఉంటాయి.
+Tell the AI what you want	మీకు ఏమి కావాలో AI కి చెప్పండి
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	ఫోటోలో ఏమి మారాలో చెప్పండి. యాప్ దశలను ప్లాన్ చేస్తుంది, మీరు వాటిని మార్చవచ్చు, అంతా ఈ కంప్యూటర్‌లోనే జరుగుతుంది.
+Recent projects	ఇటీవలి ప్రాజెక్ట్‌లు
+Open	తెరువు
+Open-source licences	ఓపెన్ సోర్స్ లైసెన్స్‌లు
+Projects	ప్రాజెక్ట్‌లు
+Open project...	ప్రాజెక్ట్ తెరవండి...
+New video	కొత్త వీడియో
+No projects yet	ఇంకా ప్రాజెక్ట్‌లు లేవు
+OK	సరే
+Save your video project?	వీడియో ప్రాజెక్ట్ సేవ్ చేయాలా?
+Save	ఉంచు
+Don't save	సేవ్ చేయవద్దు
+Cancel	రద్దు
+Restore	పునరుద్ధరించు
+Ask later	తర్వాత అడగండి
+Settings	అమరికలు
+Language	భాష
+Appearance	స్వరూపం
+Theme	థీమ్
+System follows the light or dark setting of your computer.	సిస్టమ్ మీ కంప్యూటర్ లేత లేదా ముదురు సెట్టింగ్‌ను అనుసరిస్తుంది.
+Animations	యానిమేషన్లు
+System follows the "reduce motion" setting of your computer.	సిస్టమ్ మీ కంప్యూటర్ "కదలిక తగ్గించు" సెట్టింగ్‌ను అనుసరిస్తుంది.
+Show the mascot	మస్కట్‌ను చూపు
+Cutto the fox, in the opening animation and while the app works.	నక్క కట్టో, ప్రారంభ యానిమేషన్‌లో మరియు యాప్ పనిచేసేటప్పుడు.
+Video engine	వీడియో ఇంజిన్
+AI models	AI మోడళ్లు
+About	గురించి
+System	వ్యవస్థ
+Help texts that are not translated yet are shown in English.	ఇంకా అనువదించని సహాయ వచనాలు ఆంగ్లంలో కనిపిస్తాయి.
+Checking...	తనిఖీ చేస్తోంది...
+Remove	తొలగించు
+Try again	మళ్లీ ప్రయత్నించండి
+Built in	అంతర్నిర్మిత
+Delete	తొలగించు
+Download	డౌన్‌లోడ్ చేయండి
+Edit a sound	ధ్వనిని సవరించండి
+Convert many	చాలా మార్చండి
+Save as...	ఇలా సేవ్ చేయి...
+Start here (I)	ఇక్కడ మొదలు (I)
+End here (O)	ఇక్కడ ముగింపు (O)
+Sound	శబ్దం
+Volume	వాల్యూమ్
+Fade in	ఫేడ్ ఇన్
+Fade out	ఫేడ్ అవుట్
+Even out loudness	శబ్ద స్థాయిని సమం చేయండి
+Save as	ఇలా సేవ్ చేయి
+About {0}	గురించి: {0}
+Save as {0}...	ఇలా సేవ్ చేయి: {0}...
+Your original file is never changed.	మీ అసలు ఫైల్ ఎప్పటికీ మారదు.
+Format	ఫార్మాట్
+Quality	నాణ్యత
+Sample rate	నమూనా రేటు
+Open a sound file to edit	సవరించడానికి ధ్వని ఫైల్ తెరవండి
+Files: {0}	ఫైళ్లు: {0}
+Add files...	ఫైళ్లు జోడించండి...
+Clear	చెరిపి వేయి
+Save to	ఇక్కడ సేవ్ చేయండి
+Change...	మార్చండి...
+Open folder	ఫోల్డర్ తెరవండి
+Stop	ఆపు
+Waiting	వేచి ఉంది
+Converting...	మారుస్తోంది...
+Remove {0}	తొలగించు: {0}
+Open a document to start	ప్రారంభించడానికి పత్రం తెరవండి
+Page {0} of {1}	పేజీ {0} / {1}
+Add pages...	పేజీలు జోడించండి...
+Save as PDF...	Pdf గా సేవ్ చేయండి...
+Picture...	చిత్రం...
+Signature...	సంతకం...
+APPROVED	ఆమోదించబడింది
+Stamp	స్టాంప్
+Page {0}	పేజీ {0}
+Zoom	జూమ్ చేయండి
+Text	వచనం
+Thickness	మందం
+Bold	బోల్డ్
+Plain	సాదా
+Book	పుస్తకం
+Typewriter	టైప్‌రైటర్
+Note	గమనిక
+Highlight	హైలైట్ చేయి
+Underline	అండర్‌లైన్
+Strike out	మధ్యలో కొట్టివేయి
+Draw	గీయండి
+Signature	సంతకం
+Picture	చిత్రం
+Form field	ఫారమ్ ఫీల్డ్స్
+Move up	పైకి జరుపు
+Move down	కిందికి జరుపు
+Delete page	పేజీ తొలగించు
+Duplicate	నకలు చేయి
+Whole document	మొత్తం పత్రం
+Page numbers	పేజీ సంఖ్యలు
+Watermark	వాటర్‌మార్క్
+Draw your signature	సంతకం గీయండి
+Add	జోడించు
+Split	విభజించు
+Pictures	చిత్రాలు
+Password (optional)	పాస్‌వర్డ్ (ఐచ్ఛికం)
+Choose where to save...	ఎక్కడ సేవ్ చేయాలో ఎంచుకోండి...
+This document has a password	ఈ ఫైల్‌కు పాస్‌వర్డ్ ఉంది
+Password	పాస్వర్డ్
+This password is not right.	ఆ పాస్‌వర్డ్ సరికాదు.
+Open this link?	ఈ లింక్ తెరవాలా?
+Open link	లింక్ తెరవండి
+Heading	శీర్షిక
+Italic	ఇటాలిక్
+List	జాబితా
+AI runs on this computer. Your photo is never uploaded.	AI ఈ కంప్యూటర్‌లో నడుస్తుంది. మీ ఫోటో ఎప్పటికీ అప్‌లోడ్ కాదు.
+Remove background	బ్యాక్‌గ్రౌండ్ రిమూవర్
+Upscale	AI తో పెద్దది చేయండి
+{0}× bigger	{0}× పెద్దది
+Ready	సిద్ధం
+What should change?	ఏం మారాలి?
+Make a plan	ప్రణాళిక చేయి
+Steps	దశలు
+Takes about {0} seconds on this computer	ఈ కంప్యూటర్‌లో సుమారు {0} సెకన్లు పడుతుంది
+Takes about {0} minutes on this computer	ఈ కంప్యూటర్‌లో సుమారు {0} నిమిషాలు పడుతుంది
+Needs a one-time download of {0}	ఒకసారి {0} డౌన్‌లోడ్ అవసరం
+Run	నడుపు
+One-time download	ఒకసారి డౌన్‌లోడ్
+Download and run	డౌన్‌లోడ్ చేసి నడుపు
+What should be removed?	ఏం తొలగించాలి?
+What should get the new colour?	దేనికి కొత్త రంగు వేయాలి?
+Which colour?	ఏ రంగు?
+I did not understand that. Try other words, or add steps yourself.	అది అర్థం కాలేదు. వేరే పదాలు ప్రయత్నించండి లేదా మీరే దశలు చేర్చండి.
+For example: car	ఉదా: కారు
+See-through	పారదర్శకం
+Done	పూర్తయింది
+Not found in this photo	ఈ ఫోటోలో కనబడలేదు
+Already large: details made crisper	ఇప్పటికే పెద్దది: వివరాలు స్పష్టం చేయబడ్డాయి
+Earlier	ముందుగా
+Later	తర్వాత
+Remove step	దశ తీసివేయి
+New background	కొత్త నేపథ్యం
+New colour	కొత్త రంగు
+Add a step	దశ చేర్చు
+Light and colour	కాంతి మరియు రంగు
+Curves	టోన్ వక్రతలు
+Reset {0}	పూర్వ స్థితి: {0}
+Reset all curves	వక్రతలను రీసెట్ చేయండి
+Filters	ఫిల్టర్ చేయండి
+Strength	బలం
+None	ఏదీ లేదు
+Filter {0}	ఫిల్టర్: {0}
+Hold to see the original colours	అసలైనది చూడటానికి పట్టుకోండి
+Original	అసలైనది
+Hold to compare	పోల్చడానికి పట్టుకోండి
+Convert photos	ఫోటోలను మార్చండి
+Add photos...	ఫోటోలు జోడించు...
+Add folder...	ఫోల్డర్ జోడించండి...
+Clear list	జాబితా ఖాళీ చేయండి
+Quality {0}	నాణ్యత: {0}
+Size	పరిమాణం
+Keep size	పరిమాణం ఉంచండి
+Keep camera details	కెమెరా వివరాలు ఉంచండి
+Keep location (GPS)	స్థానం ఉంచండి (GPS)
+Add photos first	ముందుగా ఫోటోలు జోడించండి
+Layers	పొరలు
+Add picture	చిత్రం జోడించు
+Hide {0}	దాచు: {0}
+Show {0}	చూపించు: {0}
+Delete {0}	తొలగించు: {0}
+Turn	తిప్పు
+Opacity	అస్పష్టత
+Centre	మధ్య
+Straighten	నిటారు చేయి
+Left	ఎడమ
+Right	కుడి
+Colour	రంగు
+Text colour	టెక్స్ట్ రంగు
+Outline	అవుట్‌లైన్
+Outline colour	అవుట్‌లైన్ రంగు
+Outline thickness	అవుట్‌లైన్ మందం
+Shadow	నీడ
+Shadow softness	నీడ మృదుత్వం
+Font: {0}	ఫాంట్: {0}
+Search fonts	ఫాంట్‌లు వెతకండి
+Edit photo	ఫోటోను సవరించండి
+Undo (Ctrl+Z)	అన్‌డూ (Ctrl+Z)
+Redo (Ctrl+Y)	రీడూ (Ctrl+Y)
+Open a photo to start	ప్రారంభించడానికి ఫోటో తెరవండి
+unsaved changes	సేవ్ చేయని మార్పులు
+Rotate and flip	తిప్పండి, తిరగేయండి
+Rotate left (Ctrl+Shift+R)	ఎడమకు తిప్పండి (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	కుడికి తిప్పండి (Ctrl+R)
+Straighten angle	నిటారు చేయి
+Resize	సైజు మార్చు
+Width	వెడల్పు
+Height	ఎత్తు
+Original size	అసలైనది
+Quality: {0}	నాణ్యత: {0}
+Discard changes?	మార్పులు వదిలేయాలా?
+Close EditorCut?	EditorCut మూసివేయాలా?
+Your changes to this document are not saved.	ఈ పత్రం మార్పులు సేవ్ కాలేదు.
+Your edits to this photo are not saved.	ఈ ఫోటో మార్పులు సేవ్ కాలేదు.
+Discard	వదిలేయి
+Keep editing	ఎడిట్ కొనసాగించు
+Clips	క్లిప్‌లు
+Music	సంగీతం
+Export	ఎగుమతి చేయండి
+Add videos and photos to start	మొదలుపెట్టడానికి వీడియోలు లేదా ఫోటోలు జోడించండి
+Previous cut	మునుపటి కట్
+Pause (Space)	పాజ్ (Space)
+Play (Space)	ప్లే చేయి (Space)
+Next cut	తదుపరి కట్
+Split (S)	విభజించు (S)
+Transition: {0}	పరివర్తన: {0}
+Add a transition	పరివర్తన
+Video shape	వీడియో ఆకారం
+no sound	ధ్వని లేదు
+Sound {0}%	శబ్దం: {0}%
+Mute	మ్యూట్
+Delete clip	క్లిప్ తొలగించండి
+Transition	పరివర్తన
+From {0} into {1}	{0} నుండి {1}
+None (cut)	ఏదీ లేదు (కట్)
+Length	పొడవు
+Remove all	అన్నీ తొలగించండి
+{0} to {1}	{0} నుండి {1}
+Top	పైన
+Middle	మధ్య
+Bottom	కింద
+Delete text	టెక్స్ట్ తొలగించు
+Delete music	సంగీతం తొలగించండి
+Export...	ఎగుమతి చేయండి...
+Export stopped. Nothing was saved.	ఎగుమతి ఆగింది. ఏదీ సేవ్ కాలేదు.
+About {0} s left	సుమారు {0} సెకన్లు మిగిలాయి
+About {0} min left	సుమారు {0} నిమిషాలు మిగిలాయి
+Home	హోమ్
+Documents	పత్రాలు
+Convert	మార్చు
+Adjust	సర్దుబాటు
+Select	ఎంచుకో
+Rectangle	దీర్ఘచతురస్రం
+Oval	ఓవల్
+Line	లైన్
+Arrow	బాణం
+Crop, rotate, resize, filters, curves, text and picture layers.	క్రాప్, తిప్పడం, పరిమాణం, ఫిల్టర్లు, కర్వ్‌లు, టెక్స్ట్ మరియు చిత్ర పొరలు.
+Create video	వీడియో సృష్టించండి
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	క్లిప్‌లు, ఫోటోలు, టెక్స్ట్, సంగీతం, ట్రాన్సిషన్లు. 4K వరకు MP4 ఎగుమతి.
+Edit audio	ఆడియో ఎడిట్ చేయి
+Trim, fade, even out loudness, and convert many sound files at once	కత్తిరించండి, ఫేడ్ చేయండి, శబ్ద స్థాయిని సమం చేయండి, చాలా ధ్వని ఫైళ్లను ఒకేసారి మార్చండి
+Edit documents	పత్రాలను సవరించండి
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, టెక్స్ట్, Word: రాయండి, హైలైట్ చేయండి, సంతకం చేయండి, ఫారమ్‌లు నింపండి, పేజీలు అమర్చండి.
+AI tools	AI సాధనాలు
+Remove background, upscale - in the photo editor's AI tab, on your computer	నేపథ్యం తొలగించండి, పెద్దది చేయండి - ఫోటో ఎడిటర్ AI ట్యాబ్‌లో, మీ కంప్యూటర్‌లో
+Change the format and size of many photos at once	చాలా ఫోటోల ఫార్మాట్, పరిమాణం ఒకేసారి మార్చండి
+Exposure	బహిరంగపరచడం
+Brightness	ప్రకాశం
+Contrast	విరుద్ధంగా
+Highlights	ముఖ్యాంశాలు
+Shadows	నీడలు
+Saturation	సంతృప్తత
+Vibrance	కంపనం
+Temperature	ఉష్ణోగ్రత
+Tint	లేతరంగు
+Fade	ఫేడ్
+Vignette	విగ్నేట్
+Vivid	ఉజ్వలం
+Warm	వెచ్చగా
+Cool	కూల్
+Sunset	సూర్యాస్తమయం
+Ocean	మహాసముద్రం
+Forest	అడవి
+Teal and orange	టీల్ & నారింజ
+Matte	మ్యాట్
+Retro	రెట్రో
+Pastel	పాస్టెల్
+Dramatic	నాటకీయం
+Cinema	సినిమా
+Night	రాత్రి
+Noir	నాయర్
+Sepia	సెపియా
+Red	ఎరుపు
+Green	పచ్చ
+Blue	నీలం
+Free	స్వేచ్ఛ
+Standard	ప్రామాణికం
+High	ఎక్కువ
+Auto	దానంతట అదే
+Through black	నలుపు ద్వారా ఫేడ్
+Through white	తెలుపు ద్వారా ఫేడ్
+Wipe	వైప్
+Slide	స్లయిడ్
+Circle	వృత్తం
+Repair	బాగుచేయి
+Unblur	మసక తీసివేయి
+Remove rain	వాన తీసివేయి
+Add colour	రంగును జోడించండి
+Fill	పూరించండి
+People	మనుషులు
+Best quality	అత్యుత్తమ నాణ్యత
+Fast	వేగంగా
+Remove blur	మసక తీసివేయి
+Change colour	రంగు మార్చు
+Blur	బ్లర్
+Blur background	నేపథ్యాన్ని మసకగా చేయి
+Brighter	మరింత ప్రకాశం
+Darker	మరింత ముదురు
+More contrast	ఎక్కువ కాంట్రాస్ట్
+Less contrast	తక్కువ కాంట్రాస్ట్
+Stronger colours	బలమైన రంగులు
+Softer colours	మృదువైన రంగులు
+Warmer	మరింత వెచ్చగా
+Cooler	మరింత చల్లగా
+Black and white	నలుపు మరియు తెలుపు
+Sharpen	పదును పెట్టండి
+Cut out	కత్తిరించు
+Turn right	కుడికి తిప్పు
+Turn left	ఎడమకు తిప్పు
+Mirror	అద్దం
+Crop to a square	చతురస్రంగా కత్తిరించు
+Enlarge	పెద్దది చేయి
+White	తెలుపు
+Black	నలుపు
+Yellow	పసుపు
+Orange	నారింజ
+Pink	పింక్
+Purple	ఊదా రంగు
+Brown	గోధుమ
+Grey	బూడిద రంగు
+on the left	ఎడమవైపు
+on the right	కుడివైపు
+in the background	వెనుక
+On	ఆన్
+Off	ఆఫ్
+{0} is damaged.	{0} పాడైంది.
+Light	లేత
+Dark	ముదురు

@@ -1,0 +1,375 @@
+# EditorCut Desktop - fil: English <tab> translation. A missing line stays English.
+Open sound file	Buksan ang sound file
+Open document	Buksan ang dokumento
+File	file
+New video project	Bagong video project
+Open video project...	Buksan ang proyekto...
+Save video project	I-save ang proyekto
+Save video project as...	I-save ang video project bilang...
+Open photo...	Buksan ang larawan...
+Save photo as...	I-save ang larawan bilang...
+Open document...	Buksan ang dokumento...
+Save document as...	I-save ang dokumento bilang...
+Convert photos...	I-convert ang mga larawan...
+Exit	Lumabas
+Edit	I-edit
+Undo	I-undo
+Redo	I-redo
+Add videos and photos...	Magdagdag ng mga video at larawan...
+Pause	I-pause
+Play	I-play
+Split at playhead	Hatiin sa playhead
+Duplicate clip	I-duplicate
+Delete selected	I-delete ang napili
+Go to start	Pumunta sa simula
+Go to end	Pumunta sa dulo
+Add text	Magdagdag ng teksto
+Add music or sound...	Magdagdag ng musika o tunog...
+Export video...	I-export ang video...
+Open sound file...	Buksan ang sound file...
+Save sound as...	I-save ang tunog...
+Convert many sound files...	Mag-convert ng maraming sound file...
+Photo	Larawan
+Done cropping	Tapos na ang pag-crop
+Crop	Putulan
+Rotate right	I-rotate pakanan
+Rotate left	I-rotate pakaliwa
+Flip left to right	I-flip pakaliwa't pakanan
+Flip top to bottom	I-flip pataas at pababa
+Undo all edits	I-undo ang lahat ng pagbabago
+Add pages	Magdagdag ng mga pahina
+Save as PDF	I-save Bilang PDF
+Opening {0}...	Pagbubukas: {0}...
+Saved {0}	Na-save ang {0}
+Stopped.	Itinigil.
+Opening {0}	Pagbubukas: {0}
+New text	Bagong teksto
+Saving {0}	Sine-save: {0}
+Downloading AI models	Nagda-download ng mga AI model
+Editing your photo	Ine-edit ang larawan mo
+Step {0} of {1}	Hakbang {0} ng {1}
+Not enough memory for this. Try a smaller photo.	Kulang ang memory. Subukan ang mas maliit na larawan.
+Done.	Tapos na.
+Can't open this file.	Hindi mabuksan ang file na ito.
+Removing the background	Inaalis ang background
+Saving {0}...	Sine-save: {0}...
+Add videos and photos	Magdagdag ng mga video at larawan
+Add music or sound	Magdagdag ng musika o tunog
+"{0}" already exists. Replace it?	Mayroon nang "{0}". Palitan ito?
+Replace file?	Palitan ang file?
+Export video	I-export ang video
+Save sound as	I-save ang tunog
+Open video project	Buksan ang proyekto
+Choose photos	Pumili ng larawan
+Open photo	Buksan ang larawan
+Save photo as {0}	I-save ang larawan bilang: {0}
+Choose	Pumili
+What do you want to make?	Ano ang gusto mong gawin?
+Free and offline. No account. Your files stay on your computer.	Libre at offline. Walang account. Nananatili ang mga file mo sa computer mo.
+Tell the AI what you want	Sabihin sa AI ang gusto mo
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Sabihin kung ano ang babaguhin sa larawan. Pinaplano ng app ang mga hakbang, mababago mo ang mga ito, at lahat ay tumatakbo sa computer na ito.
+Recent projects	Mga kamakailang proyekto
+Open	Buksan
+Open-source licences	Mga open-source na lisensya
+Projects	Mga proyekto
+Open project...	Buksan ang proyekto...
+New video	Bagong video
+No projects yet	Wala pang proyekto
+OK	Sige
+Save your video project?	I-save ang video project mo?
+Save	I-save
+Don't save	Huwag i-save
+Cancel	Kanselahin
+Restore	Ibalik
+Ask later	Itanong mamaya
+Settings	Mga Setting
+Language	Wika
+Appearance	Hitsura
+Theme	Tema
+System follows the light or dark setting of your computer.	Sinusundan ng System ang maliwanag o madilim na setting ng computer mo.
+Animations	Mga animation
+System follows the "reduce motion" setting of your computer.	Sinusundan ng System ang setting na "bawasan ang galaw" ng computer mo.
+Show the mascot	Ipakita ang mascot
+Cutto the fox, in the opening animation and while the app works.	Si Cutto na soro, sa pambungad na animation at habang gumagana ang app.
+AI models	Mga AI model
+About	Tungkol sa app
+System	Sistema
+Help texts that are not translated yet are shown in English.	Nasa Ingles ang mga help text na hindi pa naisasalin.
+Checking...	Sinusuri...
+Remove	Tanggalin
+Try again	Subukan muli
+Built in	Naka-built-in
+Delete	Tanggalin
+Download	I-download
+Edit a sound	Mag-edit ng tunog
+Convert many	Mag-convert ng marami
+Save as...	I-save bilang...
+Start here (I)	Magsimula rito (I)
+End here (O)	Magtapos dito (O)
+Sound	Tunog
+Volume	Lakas ng tunog
+Even out loudness	Pantayin ang lakas ng tunog
+Save as	I-save bilang
+About {0}	Tungkol sa app: {0}
+Save as {0}...	I-save bilang: {0}...
+Your original file is never changed.	Hindi kailanman binabago ang orihinal mong file.
+Quality	Kalidad
+Sample rate	Sampling Rate
+Open a sound file to edit	Magbukas ng sound file para i-edit
+Files: {0}	Mga file: {0}
+Add files...	Magdagdag ng mga file...
+Clear	Burahin
+Save to	I-save sa
+Change...	Baguhin...
+Open folder	Buksan ang folder
+Stop	Ihinto
+Waiting	Naghihintay
+Converting...	Kino-convert...
+Remove {0}	Tanggalin: {0}
+Open a document to start	Magbukas ng dokumento para magsimula
+Page {0} of {1}	Pahina {0} ng {1}
+Add pages...	Magdagdag ng mga pahina...
+Save as PDF...	I-save Bilang PDF...
+Picture...	Larawan...
+Signature...	Lagda...
+APPROVED	INAPRUBAHAN
+Stamp	selyo
+Page {0}	Pahina {0}
+Zoom	Mag-zoom
+Thickness	kapal
+Bold	Makapal
+Plain	Simple
+Book	Aklat
+Typewriter	Makinilya
+Note	Tala
+Highlight	I-highlight
+Underline	May salungguhit
+Strike out	Guhitan sa gitna
+Draw	Gumuhit
+Signature	Lagda
+Picture	Larawan
+Form field	Mga Patlang ng Form
+Move up	Ilipat pataas
+Move down	Ilipat pababa
+Delete page	Tanggalin ang pahina
+Duplicate	I-duplicate
+Whole document	Buong dokumento
+Page numbers	Mga Numero ng Pahina
+Draw your signature	Iguhit ang pirma
+Add	Idagdag
+Split	Hatiin
+Pictures	Mga imahe
+Password (optional)	Password (opsyonal)
+Choose where to save...	Piliin kung saan ise-save...
+This document has a password	May password ang file na ito
+This password is not right.	Mali ang password na iyan.
+Open this link?	Buksan ang link na ito?
+Open link	Buksan ang link
+Heading	Pamagat
+Italic	Pahilig
+List	Listahan
+AI runs on this computer. Your photo is never uploaded.	Tumatakbo ang AI sa computer na ito. Hindi kailanman ina-upload ang larawan mo.
+Remove background	Pantanggal ng background
+Upscale	Palakihin gamit ang AI
+{0}× bigger	{0}× na mas malaki
+Ready	Handa nang gamitin
+What should change?	Ano ang babaguhin?
+Make a plan	Gumawa ng plano
+Steps	Mga hakbang
+Takes about {0} seconds on this computer	Mga {0} segundo sa computer na ito
+Takes about {0} minutes on this computer	Mga {0} minuto sa computer na ito
+Needs a one-time download of {0}	Kailangan ng isang beses na download na {0}
+Run	Simulan
+One-time download	Isang download
+Download and run	I-download at simulan
+What should be removed?	Ano ang aalisin?
+What should get the new colour?	Ano ang bibigyan ng bagong kulay?
+Which colour?	Anong kulay?
+I did not understand that. Try other words, or add steps yourself.	Hindi ko naintindihan iyon. Sumubok ng ibang salita, o ikaw ang magdagdag ng mga hakbang.
+For example: car	Halimbawa: kotse
+See-through	Naaaninag
+Done	Tapos na
+Not found in this photo	Hindi nakita sa larawang ito
+Already large: details made crisper	Malaki na: pinatalas ang mga detalye
+Earlier	Mas maaga
+Later	Mas huli
+Remove step	Alisin ang hakbang
+New background	Bagong background
+New colour	Bagong kulay
+Add a step	Magdagdag ng hakbang
+Light and colour	Liwanag at kulay
+Curves	Mga Kurba ng Tono
+Reset {0}	I-reset: {0}
+Reset all curves	I-reset ang Curves
+Filters	Salain
+Strength	Lakas
+None	wala
+Filter {0}	Filter: {0}
+Hold to see the original colours	I-hold para makita ang orihinal
+Original	Orihinal
+Hold to compare	I-hold para ihambing
+Convert photos	I-convert ang mga larawan
+Add photos...	Magdagdag ng larawan...
+Add folder...	Magdagdag ng folder...
+Clear list	I-clear ang listahan
+Quality {0}	Kalidad: {0}
+Size	Sukat
+Keep size	Panatilihin ang laki
+Keep camera details	Panatilihin ang detalye ng camera
+Keep location (GPS)	Panatilihin ang lokasyon (GPS)
+Add photos first	Magdagdag muna ng mga larawan
+Layers	Mga layer
+Add picture	Magdagdag ng imahe
+Hide {0}	Magtago: {0}
+Show {0}	Ipakita: {0}
+Delete {0}	Tanggalin: {0}
+Turn	Iikot
+Centre	Gitna
+Straighten	Ituwid
+Left	Kaliwa
+Right	Kanan
+Colour	Kulay
+Text colour	Kulay ng teksto
+Outline	Balangkas
+Outline colour	Kulay ng Balangkas
+Outline thickness	Kapal ng outline
+Shadow	Anino
+Shadow softness	Lambot ng anino
+Search fonts	Maghanap ng font
+Edit photo	I-edit ang larawan
+Undo (Ctrl+Z)	I-undo (Ctrl+Z)
+Redo (Ctrl+Y)	I-redo (Ctrl+Y)
+Open a photo to start	Magbukas ng larawan para magsimula
+unsaved changes	hindi pa naka-save na pagbabago
+Rotate and flip	I-rotate at i-flip
+Rotate left (Ctrl+Shift+R)	I-rotate pakaliwa (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	I-rotate pakanan (Ctrl+R)
+Straighten angle	Ituwid
+Resize	Baguhin ang laki
+Width	Lapad
+Height	taas
+Original size	Orihinal
+Quality: {0}	Kalidad: {0}
+Discard changes?	Itapon ang mga pagbabago?
+Close EditorCut?	Isara ang EditorCut?
+Your changes to this document are not saved.	Hindi pa naka-save ang mga pagbabago sa dokumentong ito.
+Your edits to this photo are not saved.	Hindi pa naka-save ang mga pagbabago sa larawang ito.
+Discard	Itapon
+Keep editing	Magpatuloy sa pag-edit
+Clips	Mga clip
+Music	Musika
+Export	I-export
+Add videos and photos to start	Magdagdag ng mga video o larawan para magsimula
+Previous cut	Nakaraang hiwa
+Pause (Space)	I-pause (Space)
+Play (Space)	I-play (Space)
+Next cut	Susunod na hiwa
+Split (S)	Hatiin (S)
+Transition: {0}	Transisyon: {0}
+Add a transition	Transisyon
+Video shape	Hugis ng video
+no sound	walang tunog
+Sound {0}%	Tunog: {0}%
+Mute	I-mute
+Delete clip	I-delete ang clip
+Transition	Transisyon
+From {0} into {1}	{0} hanggang {1}
+None (cut)	Wala (diretsong putol)
+Length	Ang haba
+Remove all	Alisin lahat
+{0} to {1}	{0} hanggang {1}
+Top	Itaas
+Middle	Gitna
+Bottom	Ibaba
+Delete text	Tanggalin ang teksto
+Delete music	I-delete ang musika
+Export...	I-export...
+Export stopped. Nothing was saved.	Itinigil ang pag-export. Walang na-save.
+About {0} s left	mga {0} s na lang
+About {0} min left	mga {0} min na lang
+Documents	Mga Dokumento
+Convert	Magbalik-loob
+Adjust	Ayusin
+Select	Piliin
+Rectangle	Parihaba
+Line	Linya
+Arrow	Palaso
+Crop, rotate, resize, filters, curves, text and picture layers.	Crop, rotate, resize, mga filter, curve, at layer ng text at larawan.
+Create video	Gumawa ng video
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Mga clip at larawan, text, musika, transition. Export ng MP4 hanggang 4K.
+Edit audio	I-edit ang audio
+Trim, fade, even out loudness, and convert many sound files at once	Mag-trim, mag-fade, pantayin ang lakas ng tunog, at mag-convert ng maraming sound file nang sabay
+Edit documents	Mag-edit ng mga dokumento
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, text at Word: magsulat, mag-highlight, pumirma, sagutan ang form, ayusin ang mga pahina.
+AI tools	Mga Tool ng AI
+Remove background, upscale - in the photo editor's AI tab, on your computer	Alisin ang background, palakihin - sa AI tab ng photo editor, sa computer mo
+Change the format and size of many photos at once	Baguhin ang format at laki ng maraming larawan nang sabay
+Exposure	Pagkalantad
+Brightness	Liwanag
+Highlights	Mga highlight
+Shadows	Mga anino
+Temperature	Temperatura
+Vivid	Matingkad
+Warm	Mainit
+Cool	Malamig
+Sunset	Paglubog ng araw
+Ocean	Karagatan
+Forest	kagubatan
+Teal and orange	Teal at kahel
+Dramatic	Dramatiko
+Cinema	Sine
+Night	Gabi
+Red	Pula
+Green	Berde
+Blue	Asul
+Free	Malaya
+Standard	Pamantayan
+High	Mataas
+Through black	Fade sa itim
+Through white	Fade sa puti
+Wipe	Punas
+Circle	Bilog
+Repair	Ayusin
+Unblur	Alisin ang labo
+Remove rain	Alisin ang ulan
+Add colour	Magdagdag ng Kulay
+Fill	Punan
+People	Mga tao
+Best quality	Pinakamahusay na kalidad
+Fast	Mabilis
+Remove blur	Alisin ang labo
+Change colour	Baguhin ang kulay
+Blur	Malabo
+Blur background	Palabuin ang background
+Brighter	Mas maliwanag
+Darker	Mas madilim
+More contrast	Mas malakas na contrast
+Less contrast	Mas mahinang contrast
+Stronger colours	Mas matingkad na kulay
+Softer colours	Mas malambot na kulay
+Warmer	Mas mainit
+Cooler	Mas malamig
+Black and white	Itim at puti
+Sharpen	Patalasin
+Cut out	Gupit
+Turn right	Iikot pakanan
+Turn left	Iikot pakaliwa
+Mirror	Salamin
+Crop to a square	I-crop nang parisukat
+Enlarge	Palakihin
+White	Puti
+Black	Itim
+Yellow	Dilaw
+Orange	Kahel
+Pink	Rosas
+Purple	Lila
+Brown	Kayumanggi
+Grey	Gray
+on the left	sa kaliwa
+on the right	sa kanan
+in the background	sa likuran
+On	Naka-on
+Off	Naka-off
+{0} is damaged.	Sira ang {0}.
+Light	Maliwanag
+Dark	Madilim

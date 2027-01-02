@@ -1,5 +1,6 @@
 package app.editorcut.desktop.ui
 
+import app.editorcut.desktop.core.designsystem.i18n.tr
 import app.editorcut.desktop.documents.DocumentController
 import app.editorcut.desktop.ui.documents.DocumentActions
 import app.editorcut.desktop.ui.documents.DocumentsScreen
@@ -141,7 +142,7 @@ fun AppShell(
                             val grow by animateFloatAsState(if (destination == d) 1.15f else 1f, Motion.quick(), label = "rail")
                             Icon(d.icon, contentDescription = null, Modifier.graphicsLayer { scaleX = grow; scaleY = grow })
                         },
-                        label = { Text(d.label) }
+                        label = { Text(tr(d.label)) }
                     )
                 }
             }
@@ -168,10 +169,10 @@ fun AppShell(
                             onShowFile = { f -> f.parentFile?.let(actions.openFolder) },
                             projects = projects, onFindMissing = actions.findMissing,
                             engineProblem = when (val f = engine.ffmpeg) {
-                                null -> if (video.ffmpeg == null) "Checking the video engine..." else null
+                                null -> if (video.ffmpeg == null) tr("Checking the video engine...") else null
                                 is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Ready -> null
-                                is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Missing -> "FFmpeg is missing from this copy of the app. Please reinstall it."
-                                is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Rejected -> "FFmpeg did not pass its check: ${f.reason}"
+                                is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Missing -> tr("FFmpeg is missing from this copy of the app. Please reinstall it.")
+                                is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Rejected -> tr("FFmpeg did not pass its check: {0}", f.reason)
                             }?.takeIf { video.ffmpeg == null }
                         )
                         Destination.Audio -> app.editorcut.desktop.ui.audio.AudioEditorScreen(
@@ -179,10 +180,10 @@ fun AppShell(
                             onAddBatch = actions.addSoundBatch, onChooseBatchOutput = actions.chooseSoundBatchOutput,
                             onShowFile = { f -> f.parentFile?.let(actions.openFolder) }, dropTarget = audioDrop,
                             engineProblem = when (val f = engine.ffmpeg) {
-                                null -> "Checking the sound engine..."
+                                null -> tr("Checking the sound engine...")
                                 is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Ready -> null
-                                is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Missing -> "FFmpeg is missing from this copy of the app. Please reinstall it."
-                                is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Rejected -> "FFmpeg did not pass its check: ${f.reason}"
+                                is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Missing -> tr("FFmpeg is missing from this copy of the app. Please reinstall it.")
+                                is app.editorcut.desktop.core.media.ffmpeg.FfmpegStatus.Rejected -> tr("FFmpeg did not pass its check: {0}", f.reason)
                             }?.takeIf { audio.ffmpeg == null },
                             tab = audioTab.value, onTab = { audioTab.value = it }
                         )

@@ -1,5 +1,6 @@
 package app.editorcut.desktop.ui.photo
 
+import app.editorcut.desktop.core.designsystem.i18n.trMessage
 import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
 import app.editorcut.desktop.core.designsystem.mascot.TaskBar
 import app.editorcut.desktop.core.designsystem.mascot.TaskMascot
@@ -54,33 +55,33 @@ fun ConvertScreen(
     dropTarget: Modifier = Modifier
 ) {
     Column(Modifier.fillMaxSize().then(dropTarget).verticalScroll(rememberScrollState()).padding(40.dp)) {
-        Text("Convert photos", style = MaterialTheme.typography.headlineLarge)
+        Text(tr("Convert photos"), style = MaterialTheme.typography.headlineLarge)
         Spacer(Modifier.size(8.dp))
         Text(
-            "Change the format or size of many photos at once. Your originals are never changed and no file is overwritten.",
+            tr("Change the format or size of many photos at once. Your originals are never changed and no file is overwritten."),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         Spacer(Modifier.size(24.dp))
 
-        Card("1. Photos") {
+        Card(tr("1. Photos")) {
             Text(
-                if (c.inputs.isEmpty()) "No photos yet. Add photos or a folder, or drop them here."
-                else "${c.inputs.size} photo(s): " + c.inputs.take(4).joinToString(", ") { it.name } + if (c.inputs.size > 4) ", ..." else "",
+                if (c.inputs.isEmpty()) tr("No photos yet. Add photos or a folder, or drop them here.")
+                else tr("{0} photo(s):", c.inputs.size) + " " + c.inputs.take(4).joinToString(", ") { it.name } + if (c.inputs.size > 4) ", ..." else "",
                 style = MaterialTheme.typography.bodyMedium
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                OutlinedButton(onClick = onAddFiles, enabled = !c.running) { Text("Add photos...") }
-                OutlinedButton(onClick = onAddFolder, enabled = !c.running) { Text("Add folder...") }
+                OutlinedButton(onClick = onAddFiles, enabled = !c.running) { Text(tr("Add photos...")) }
+                OutlinedButton(onClick = onAddFolder, enabled = !c.running) { Text(tr("Add folder...")) }
                 Checkbox(checked = c.includeSubfolders, onCheckedChange = { c.includeSubfolders = it }, enabled = !c.running,
-                    modifier = Modifier.semantics { contentDescription = "Include subfolders" })
-                Text("Include subfolders")
+                    modifier = Modifier.semantics { contentDescription = tr("Include subfolders") })
+                Text(tr("Include subfolders"))
                 Spacer(Modifier.weight(1f))
-                TextButton(onClick = c::clear, enabled = !c.running && c.inputs.isNotEmpty()) { Text("Clear list") }
+                TextButton(onClick = c::clear, enabled = !c.running && c.inputs.isNotEmpty()) { Text(tr("Clear list")) }
             }
         }
 
-        Card("2. Format and size") {
+        Card(tr("2. Format and size")) {
             val o = c.options
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 PhotoFormat.writable.forEach { f ->
@@ -89,49 +90,49 @@ fun ConvertScreen(
             }
             if (o.save.format.quality) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Quality ${o.save.quality}", Modifier.width(100.dp))
+                    Text(tr("Quality {0}", o.save.quality), Modifier.width(100.dp))
                     Slider(
                         value = o.save.quality.toFloat(), valueRange = 1f..100f, enabled = !c.running,
                         onValueChange = { c.options = o.copy(save = o.save.copy(quality = it.roundToInt())) },
-                        modifier = Modifier.widthIn(max = 360.dp).semantics { contentDescription = "Quality" }
+                        modifier = Modifier.widthIn(max = 360.dp).semantics { contentDescription = tr("Quality") }
                     )
                 }
             }
-            Text("Size", style = MaterialTheme.typography.labelLarge)
+            Text(tr("Size"), style = MaterialTheme.typography.labelLarge)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf(null to "Keep size", 3840 to "4K (3840)", 1920 to "1920 px", 1280 to "1280 px", 1080 to "1080 px", 640 to "640 px").forEach { (px, label) ->
+                listOf(null to tr("Keep size"), 3840 to "4K (3840)", 1920 to "1920 px", 1280 to "1280 px", 1080 to "1080 px", 640 to "640 px").forEach { (px, label) ->
                     FilterChip(selected = o.maxLongSide == px, enabled = !c.running, onClick = { c.options = o.copy(maxLongSide = px) }, label = { Text(label) })
                 }
             }
-            Text("Longest side at most this size. Smaller photos are not enlarged.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr("Longest side at most this size. Smaller photos are not enlarged."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (o.save.format.metadata) {
-                SwitchRow("Keep camera details", "Camera, date, exposure and copyright. Thumbnails, owner names and maker notes are always removed.", o.save.keepCameraDetails) {
+                SwitchRow(tr("Keep camera details"), tr("Camera, date, exposure and copyright. Thumbnails, owner names and maker notes are always removed."), o.save.keepCameraDetails) {
                     c.options = o.copy(save = o.save.copy(keepCameraDetails = it, keepLocation = o.save.keepLocation && it))
                 }
                 if (o.save.keepCameraDetails) {
-                    SwitchRow("Keep location (GPS)", "Anyone you share the photos with can see where they were taken.", o.save.keepLocation) {
+                    SwitchRow(tr("Keep location (GPS)"), tr("Anyone you share the photos with can see where they were taken."), o.save.keepLocation) {
                         c.options = o.copy(save = o.save.copy(keepLocation = it))
                     }
                 }
             }
         }
 
-        Card("3. Save to") {
+        Card(tr("3. Save to")) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(EcIcons.Folder, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 Spacer(Modifier.width(8.dp))
-                Text(c.outputDir?.path ?: "Add photos first", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                OutlinedButton(onClick = onChooseOutput, enabled = !c.running) { Text("Change...") }
+                Text(c.outputDir?.path ?: tr("Add photos first"), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                OutlinedButton(onClick = onChooseOutput, enabled = !c.running) { Text(tr("Change...")) }
             }
         }
 
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             if (c.running) {
-                Button(onClick = c::cancel) { Text("Stop") }
+                Button(onClick = c::cancel) { Text(tr("Stop")) }
             } else {
                 Button(onClick = { c.start() }, enabled = c.inputs.isNotEmpty() && c.outputDir != null) {
                     Icon(EcIcons.Convert, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp))
-                    Text("Convert ${c.inputs.size} photo(s)")
+                    Text(tr("Convert {0} photo(s)", c.inputs.size))
                 }
             }
             if (c.total > 0) {
@@ -146,12 +147,12 @@ fun ConvertScreen(
         if (c.results.isNotEmpty()) {
             Spacer(Modifier.size(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("${c.succeeded} converted, ${c.failed} could not be converted", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f, fill = false))
+                Text(tr("{0} converted, {1} could not be converted", c.succeeded, c.failed), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f, fill = false))
                 Spacer(Modifier.width(12.dp))
-                c.outputDir?.let { dir -> TextButton(onClick = { onOpenFolder(dir) }, enabled = dir.isDirectory) { Text("Open folder") } }
+                c.outputDir?.let { dir -> TextButton(onClick = { onOpenFolder(dir) }, enabled = dir.isDirectory) { Text(tr("Open folder")) } }
             }
             c.results.filterIsInstance<BatchResult.Failed>().take(50).forEach { f ->
-                Text("${f.input.name}: ${f.reason}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+                Text("${f.input.name}: ${trMessage(f.reason)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
             }
         }
     }

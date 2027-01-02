@@ -1,0 +1,394 @@
+# EditorCut Desktop - sk: English <tab> translation. A missing line stays English.
+Open sound file	Otvoriť zvukový súbor
+Open document	Otvoriť dokument
+File	Súbor
+New video project	Nový videoprojekt
+Open video project...	Otvorte projekt...
+Save video project	Uložiť projekt
+Save video project as...	Uložiť videoprojekt ako...
+Open photo...	Otvoriť fotku...
+Save photo as...	Uložiť fotku ako...
+Open document...	Otvoriť dokument...
+Save document as...	Uložiť dokument ako...
+Convert photos...	Previesť fotky...
+Exit	Ukončiť
+Edit	Upraviť
+Undo	Krok späť
+Redo	Znova
+Add videos and photos...	Pridať videá a fotky...
+Pause	Pozastaviť
+Play	Prehrať
+Split at playhead	Rozdeliť v mieste prehrávania
+Duplicate clip	Duplikovať
+Delete selected	Odstrániť vybrané
+Go to start	Na začiatok
+Go to end	Na koniec
+Add text	Pridať text
+Add music or sound...	Pridať hudbu alebo zvuk...
+Export video...	Exportovať video...
+Audio	Zvuk
+Open sound file...	Otvoriť zvukový súbor...
+Save sound as...	Uložiť zvuk...
+Convert many sound files...	Previesť veľa zvukových súborov...
+Photo	Fotka
+Done cropping	Orezanie hotové
+Crop	Orezať
+Rotate right	Otočiť doprava
+Rotate left	Otočiť doľava
+Flip left to right	Prevrátiť zľava doprava
+Flip top to bottom	Prevrátiť zhora nadol
+Undo all edits	Vrátiť všetky úpravy
+Add pages	Pridať strany
+Save as PDF	Uložiť ako Pdf
+Opening {0}...	Otvorenie: {0}...
+Saved {0}	Uložené: {0}
+Stopped.	Zastavené.
+Opening {0}	Otvorenie: {0}
+New text	Nový text
+Saving {0}	Ukladá sa: {0}
+Downloading AI models	Sťahujem modely AI
+Editing your photo	Upravujem vašu fotku
+Step {0} of {1}	Krok {0} z {1}
+Not enough memory for this. Try a smaller photo.	Nedostatok pamäte. Skúste menšiu fotku.
+Done.	Hotovo.
+Can't open this file.	Tento súbor sa nedá otvoriť.
+Removing the background	Odstraňuje sa pozadie
+Saving {0}...	Ukladá sa: {0}...
+Add videos and photos	Pridať videá a fotky
+Add music or sound	Pridať hudbu alebo zvuk
+"{0}" already exists. Replace it?	"{0}" už existuje. Nahradiť?
+Replace file?	Nahradiť súbor?
+Export video	Exportovať video
+Save sound as	Uložiť zvuk
+Open video project	Otvorte projekt
+Choose photos	Vybrať fotku
+Open photo	Otvoriť fotku
+Save photo as {0}	Uložiť fotku ako: {0}
+Choose	Vybrať
+What do you want to make?	Čo chcete vytvoriť?
+Free and offline. No account. Your files stay on your computer.	Zadarmo a offline. Bez účtu. Vaše súbory zostávajú v počítači.
+Tell the AI what you want	Povedzte AI, čo chcete
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Povedzte, čo sa má na fotke zmeniť. Aplikácia naplánuje kroky, môžete ich upraviť a všetko beží na tomto počítači.
+Recent projects	Posledné projekty
+Open	Otvoriť
+Open-source licences	Licencie open source
+Projects	Projekty
+Open project...	Otvorte projekt...
+New video	Nové video
+No projects yet	Zatiaľ žiadne projekty
+Save your video project?	Uložiť videoprojekt?
+Save	Uložiť
+Don't save	Neukladať
+Cancel	Zrušiť
+Restore	Obnoviť
+Ask later	Spýtať sa neskôr
+Settings	Nastavenia
+Language	Jazyk
+Appearance	Vzhľad
+Theme	Motív
+System follows the light or dark setting of your computer.	Systém sa riadi svetlým alebo tmavým nastavením počítača.
+Animations	Animácie
+System follows the "reduce motion" setting of your computer.	Systém sa riadi nastavením „obmedziť pohyb“ v počítači.
+Show the mascot	Zobraziť maskota
+Cutto the fox, in the opening animation and while the app works.	Lišiak Cutto v úvodnej animácii a pri práci aplikácie.
+Video engine	Videomotor
+AI models	Modely AI
+About	O aplikácii
+System	Systém
+Help texts that are not translated yet are shown in English.	Zatiaľ nepreložené texty pomoci sú v angličtine.
+Checking...	Kontroluje sa...
+Remove	Odstrániť
+Try again	Skúste to znova
+Built in	Vstavaný
+Delete	Vymazať
+Download	Stiahnuť
+Edit a sound	Upraviť zvuk
+Convert many	Previesť viac
+Save as...	Uložiť ako...
+Start here (I)	Začať tu (I)
+End here (O)	Skončiť tu (O)
+Sound	Zvuk
+Volume	Hlasitosť
+Fade in	Zosilnenie na začiatku
+Fade out	Zoslabenie na konci
+Even out loudness	Vyrovnať hlasitosť
+Save as	Uložiť ako
+About {0}	O aplikácii: {0}
+Save as {0}...	Uložiť ako: {0}...
+Your original file is never changed.	Pôvodný súbor sa nikdy nezmení.
+Format	Formát
+Quality	Kvalita
+Sample rate	Vzorkovacia frekvencia
+Open a sound file to edit	Otvorte zvukový súbor na úpravu
+Files: {0}	Súbory: {0}
+Add files...	Pridať súbory...
+Clear	Vymazať
+Save to	Uložiť do
+Change...	Zmeniť...
+Open folder	Otvoriť priečinok
+Stop	Zastaviť
+Waiting	Čaká
+Converting...	Prevádza sa...
+Remove {0}	Odstrániť: {0}
+Open a document to start	Začnite otvorením dokumentu
+Page {0} of {1}	Strana {0} z {1}
+Add pages...	Pridať strany...
+Save as PDF...	Uložiť ako Pdf...
+Picture...	Obrázok...
+Signature...	Podpis...
+APPROVED	SCHVÁLENÉ
+Stamp	Pečiatka
+Page {0}	Strana {0}
+Text	Jazyk a písmo
+Thickness	Hrúbka
+Bold	Tučné
+Plain	Obyčajné
+Book	Knižné
+Typewriter	Písací stroj
+Note	Poznámka
+Highlight	Zvýrazniť
+Underline	Podčiarknuté
+Strike out	Prečiarknuť
+Draw	Kresliť
+Signature	Podpis
+Picture	Obrázok
+Form field	Polia formulára
+Move up	Posunúť nahor
+Move down	Posunúť nadol
+Delete page	Vymazať stranu
+Duplicate	Duplikovať
+Whole document	Celý dokument
+Page numbers	Čísla strán
+Watermark	Vodoznak
+Draw your signature	Nakresliť podpis
+Add	Pridať
+Split	Rozdeliť
+Pictures	Obrázky
+Password (optional)	Heslo (voliteľné)
+Choose where to save...	Vyberte miesto uloženia...
+This document has a password	Tento súbor má heslo
+Password	heslo
+This password is not right.	Toto heslo nie je správne.
+Open this link?	Otvoriť tento odkaz?
+Open link	Otvoriť odkaz
+Heading	Nadpis
+Italic	Kurzíva
+List	Zoznam
+AI runs on this computer. Your photo is never uploaded.	AI beží na tomto počítači. Vaša fotka sa nikdy nikam nenahráva.
+Remove background	Odstránenie pozadia
+Upscale	Zväčšiť pomocou AI
+{0}× bigger	{0}× väčšia
+Ready	Pripravené na použitie
+What should change?	Čo sa má zmeniť?
+Make a plan	Vytvoriť plán
+Steps	Kroky
+Takes about {0} seconds on this computer	Na tomto počítači potrvá asi {0} s
+Takes about {0} minutes on this computer	Na tomto počítači potrvá asi {0} min
+Needs a one-time download of {0}	Vyžaduje jednorazové stiahnutie: {0}
+Run	Spustiť
+One-time download	Jedno stiahnutie
+Download and run	Stiahnuť a spustiť
+What should be removed?	Čo sa má odstrániť?
+What should get the new colour?	Čo má dostať novú farbu?
+Which colour?	Aká farba?
+I did not understand that. Try other words, or add steps yourself.	Nerozumel som. Skúste iné slová alebo pridajte kroky sami.
+For example: car	Napríklad: auto
+See-through	Priehľadné
+Done	Hotovo
+Not found in this photo	Na tejto fotke sa nenašlo
+Already large: details made crisper	Už je veľká: detaily boli doostrené
+Earlier	Skôr
+Later	Neskôr
+Remove step	Odstrániť krok
+New background	Nové pozadie
+New colour	Nová farba
+Add a step	Pridať krok
+Light and colour	Svetlo a farba
+Curves	Tónové krivky
+Reset {0}	Obnovenie: {0}
+Reset all curves	Resetovať krivky
+Filters	Filter
+Strength	Sila
+None	žiadne
+Filter {0}	Filtrovať: {0}
+Hold to see the original colours	Podržte pre pôvodnú
+Original	Originál
+Hold to compare	Podržte na porovnanie
+Convert photos	Previesť fotky
+Add photos...	Pridať fotku...
+Add folder...	Pridať priečinok...
+Clear list	Vymazať zoznam
+Quality {0}	Kvalita: {0}
+Size	Veľkosť
+Keep size	Zachovať veľkosť
+Keep camera details	Zachovať údaje fotoaparátu
+Keep location (GPS)	Zachovať polohu (GPS)
+Add photos first	Najprv pridajte fotky
+Layers	Vrstvy
+Add picture	Pridať obrázok
+Hide {0}	Skryť: {0}
+Show {0}	Zobraziť: {0}
+Delete {0}	Vymazať: {0}
+Turn	Otočiť
+Opacity	Nepriehľadnosť
+Centre	Na stred
+Straighten	Vyrovnať
+Left	Vľavo
+Right	Vpravo
+Colour	Farba
+Text colour	Farba textu
+Outline	Obrys
+Outline colour	Farba obrysu
+Outline thickness	Hrúbka obrysu
+Shadow	Tieň
+Shadow softness	Mäkkosť tieňa
+Font: {0}	Písmo: {0}
+Search fonts	Hľadať písma
+Edit photo	Upraviť fotku
+Undo (Ctrl+Z)	Krok späť (Ctrl+Z)
+Redo (Ctrl+Y)	Znova (Ctrl+Y)
+Open a photo to start	Začnite otvorením fotky
+unsaved changes	neuložené zmeny
+Rotate and flip	Otočiť a prevrátiť
+Rotate left (Ctrl+Shift+R)	Otočiť doľava (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Otočiť doprava (Ctrl+R)
+Straighten angle	Vyrovnať
+Resize	Zmeniť veľkosť
+Width	šírka
+Height	Výška
+Original size	Originál
+Quality: {0}	Kvalita: {0}
+Discard changes?	Zahodiť zmeny?
+Close EditorCut?	Zavrieť EditorCut?
+Your changes to this document are not saved.	Zmeny v tomto dokumente nie sú uložené.
+Your edits to this photo are not saved.	Úpravy tejto fotky nie sú uložené.
+Discard	Zahodiť zmeny
+Keep editing	Pokračovať v úpravách
+Clips	Klipy
+Music	Hudba
+Export	Exportovať
+Add videos and photos to start	Začnite pridaním videí alebo fotiek
+Previous cut	Predchádzajúci strih
+Pause (Space)	Pozastaviť (Space)
+Play (Space)	Prehrať (Space)
+Next cut	Ďalší strih
+Split (S)	Rozdeliť (S)
+Transition: {0}	Prechod: {0}
+Add a transition	Prechod
+Video shape	Tvar videa
+no sound	bez zvuku
+Sound {0}%	Zvuk: {0}%
+Mute	Stlmiť
+Delete clip	Odstrániť klip
+Transition	Prechod
+From {0} into {1}	{0} až {1}
+None (cut)	Žiadny (priamy strih)
+Length	Dĺžka
+Remove all	Odstrániť všetko
+{0} to {1}	{0} až {1}
+Top	Hore
+Middle	V strede
+Bottom	Dole
+Delete text	Vymazať text
+Delete music	Odstrániť hudbu
+Export...	Exportovať...
+Export stopped. Nothing was saved.	Export zastavený. Nič sa neuložilo.
+About {0} s left	zostáva asi {0} s
+About {0} min left	zostáva asi {0} min
+Home	Domov
+Documents	Dokumenty
+Convert	Konvertovať
+Adjust	Doladiť
+Select	Vybrať
+Rectangle	Obdĺžnik
+Oval	Ovál
+Line	Čiara
+Arrow	Šípka
+Crop, rotate, resize, filters, curves, text and picture layers.	Orezanie, otočenie, veľkosť, filtre, krivky, textové a obrázkové vrstvy.
+Create video	Vytvoriť video
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Klipy a fotky, text, hudba, prechody. Export MP4 až do 4K.
+Edit audio	Upraviť zvuk
+Trim, fade, even out loudness, and convert many sound files at once	Strih, prelínanie, vyrovnanie hlasitosti a prevod mnohých zvukových súborov naraz
+Edit documents	Upraviť dokumenty
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, text a Word: písať, zvýrazňovať, podpisovať, vypĺňať formuláre, usporiadať strany.
+AI tools	Nástroje AI
+Remove background, upscale - in the photo editor's AI tab, on your computer	Odstrániť pozadie, zväčšiť - na karte AI v editore fotiek, na vašom počítači
+Change the format and size of many photos at once	Zmeniť formát a veľkosť mnohých fotiek naraz
+Exposure	Expozícia
+Brightness	Jas
+Contrast	Kontrast
+Highlights	Zvýraznenie
+Shadows	Tiene
+Saturation	Sýtosť
+Vibrance	Vibrancia
+Temperature	Teplota
+Tint	Odtieň
+Fade	Prelínanie
+Vignette	Ďialničná známka
+Vivid	Živé
+Warm	Teplý
+Cool	Studený
+Sunset	Západ slnka
+Ocean	oceán
+Forest	les
+Teal and orange	Modrozelená a oranžová
+Matte	Matné
+Dramatic	Dramatické
+Cinema	Kino
+Night	Noc
+Sepia	Sépia
+Red	Červená
+Green	Zelená
+Blue	Modrá
+Free	Voľný
+Standard	Štandardne
+High	Vysoká
+Through black	Do čiernej
+Through white	Do bielej
+Wipe	Zotretie
+Slide	Sklz
+Circle	Kruh
+Repair	Opraviť
+Unblur	Odstrániť rozmazanie
+Remove rain	Odstrániť dážď
+Add colour	Pridať farbu
+Fill	Vyplňte
+People	Ľudia
+Best quality	Najlepšia kvalita
+Fast	Rýchlo
+Remove blur	Odstrániť rozmazanie
+Change colour	Zmeniť farbu
+Blur	Rozmazať
+Blur background	Rozmazať pozadie
+Brighter	Svetlejšie
+Darker	Tmavšie
+More contrast	Väčší kontrast
+Less contrast	Menší kontrast
+Stronger colours	Sýtejšie farby
+Softer colours	Jemnejšie farby
+Warmer	Teplejšie
+Cooler	Chladnejšie
+Black and white	Čierna a biela
+Sharpen	Zostriť
+Cut out	Vyrezať
+Turn right	Otočiť doprava
+Turn left	Otočiť doľava
+Mirror	Zrkadlo
+Crop to a square	Orezať na štvorec
+Enlarge	Zväčšiť
+White	Biela
+Black	Čierna
+Yellow	Žltá
+Orange	Oranžová
+Pink	Ružová
+Purple	Fialová
+Brown	Hnedá
+Grey	Šedá
+on the left	vľavo
+on the right	vpravo
+in the background	v pozadí
+On	Zapnuté
+Off	Vypnuté
+{0} is damaged.	Súbor {0} je poškodený.
+Light	Svetlý
+Dark	Tmavý

@@ -1,0 +1,385 @@
+# EditorCut Desktop - ca: English <tab> translation. A missing line stays English.
+Open sound file	Obre un fitxer de so
+Open document	Obre un document
+File	Fitxer
+New video project	Projecte de vídeo nou
+Open video project...	Projecte obert...
+Save video project	Guarda el projecte
+Save video project as...	Desa el projecte de vídeo com a...
+Open photo...	Obre una foto...
+Save photo as...	Desa la foto com a...
+Open document...	Obre un document...
+Save document as...	Desa el document com a...
+Convert photos...	Converteix fotos...
+Exit	Surt
+Edit	Edita
+Undo	Desfés
+Redo	Refés
+Video	Vídeo
+Add videos and photos...	Afegeix vídeos i fotos...
+Pause	Pausa
+Play	Reprodueix
+Split at playhead	Divideix al capçal
+Duplicate clip	Duplica
+Delete selected	Suprimeix la selecció
+Go to start	Ves al principi
+Go to end	Ves al final
+Add text	Afegeix text
+Add music or sound...	Afegeix música o so...
+Export video...	Exporta el vídeo...
+Audio	Àudio
+Open sound file...	Obre un fitxer de so...
+Save sound as...	Desa el so...
+Convert many sound files...	Converteix molts fitxers de so...
+Photo	Foto
+Done cropping	Retall acabat
+Crop	Escapça
+Rotate right	Gira a la dreta
+Rotate left	Gira a l'esquerra
+Flip left to right	Capgira d'esquerra a dreta
+Flip top to bottom	Capgira de dalt a baix
+Undo all edits	Desfés tots els canvis
+Add pages	Afegeix pàgines
+Save as PDF	Desa com a PDF
+Opening {0}...	Obertura: {0}...
+Saved {0}	{0} desat
+Stopped.	Aturat.
+Opening {0}	Obertura: {0}
+New text	Text nou
+Saving {0}	S'està desant: {0}
+Downloading AI models	Baixant models d'IA
+Editing your photo	Editant la teva foto
+Step {0} of {1}	Pas {0} de {1}
+Not enough memory for this. Try a smaller photo.	No hi ha prou memòria. Prova amb una foto més petita.
+Done.	Fet.
+Can't open this file.	No es pot obrir aquest fitxer.
+Removing the background	S'està eliminant el fons
+Saving {0}...	S'està desant: {0}...
+Add videos and photos	Afegeix vídeos i fotos
+Add music or sound	Afegeix música o so
+"{0}" already exists. Replace it?	"{0}" ja existeix. Vols substituir-lo?
+Replace file?	Vols substituir el fitxer?
+Export video	Exporta el vídeo
+Save sound as	Desa el so
+Open video project	Projecte obert
+Choose photos	Tria una foto
+Open photo	Obre una foto
+Save photo as {0}	Desa la foto com a: {0}
+Choose	Tria
+What do you want to make?	Què vols crear?
+Free and offline. No account. Your files stay on your computer.	Gratis i sense connexió. Sense compte. Els teus fitxers es queden al teu ordinador.
+Tell the AI what you want	Digues a la IA què vols
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Digues què ha de canviar en una foto. L'aplicació planifica els passos, els pots canviar i tot es fa en aquest ordinador.
+Recent projects	Projectes recents
+Open	Obre
+Open-source licences	Llicències de codi obert
+Projects	Projectes
+Open project...	Projecte obert...
+New video	Vídeo nou
+No projects yet	Encara no hi ha projectes
+OK	D'acord
+Save your video project?	Vols desar el projecte de vídeo?
+Save	Desa
+Don't save	No ho desis
+Cancel	Cancel·la
+Restore	Restaurar
+Ask later	Pregunta-ho després
+Settings	Configuració
+Language	Idioma
+Appearance	Aparença
+Theme	Tema
+System follows the light or dark setting of your computer.	Sistema segueix el mode clar o fosc de l'ordinador.
+Animations	Animacions
+System follows the "reduce motion" setting of your computer.	Sistema segueix l'opció "redueix el moviment" de l'ordinador.
+Show the mascot	Mostra la mascota
+Cutto the fox, in the opening animation and while the app works.	La guineu Cutto, a l'animació inicial i mentre l'aplicació treballa.
+Video engine	Motor de vídeo
+AI models	Models d'IA
+About	Quant a
+System	Sistema
+Help texts that are not translated yet are shown in English.	Els textos d'ajuda encara sense traduir surten en anglès.
+Checking...	S'està comprovant...
+Remove	Suprimeix
+Try again	Torna-ho a provar
+Built in	Integrat
+Delete	Suprimeix
+Download	descarregar
+Edit a sound	Edita un so
+Convert many	Converteix-ne molts
+Save as...	Desa com a...
+Start here (I)	Comença aquí (I)
+End here (O)	Acaba aquí (O)
+Sound	So
+Volume	Volum
+Fade in	Entrada gradual
+Fade out	Sortida gradual
+Even out loudness	Iguala el volum
+Save as	Desa com a
+About {0}	Quant a: {0}
+Save as {0}...	Desa com a: {0}...
+Your original file is never changed.	El teu fitxer original no es modifica mai.
+Quality	Qualitat
+Sample rate	Taxa de mostreig
+Open a sound file to edit	Obre un fitxer de so per editar
+Files: {0}	Fitxers: {0}
+Add files...	Afegeix fitxers...
+Clear	Esborra
+Save to	Desa a
+Change...	Canvia...
+Open folder	Obre la carpeta
+Stop	Atura
+Waiting	En espera
+Converting...	S'està convertint...
+Remove {0}	Suprimeix: {0}
+Open a document to start	Obre un document per començar
+Page {0} of {1}	Pàgina {0} de {1}
+Add pages...	Afegeix pàgines...
+Save as PDF...	Desa com a PDF...
+Picture...	Imatge...
+Signature...	Signatura...
+APPROVED	APROVAT
+Stamp	Segell
+Page {0}	Pàgina {0}
+Thickness	Gruix
+Bold	Negreta
+Plain	Senzilla
+Book	Llibre
+Typewriter	Màquina d'escriure
+Note	Nota
+Highlight	Destaca
+Underline	Subratllat
+Strike out	Ratlla el text
+Draw	Dibuixa
+Signature	Signatura
+Picture	Imatge
+Form field	Camps de formulari
+Move up	Mou amunt
+Move down	Mou avall
+Delete page	Suprimeix la pàgina
+Duplicate	Duplica
+Whole document	Tot el document
+Page numbers	Números de pàgina
+Watermark	Marca d'aigua
+Draw your signature	Dibuixa una signatura
+Add	Afegeix
+Split	Divideix
+Pictures	Imatges
+Password (optional)	Contrasenya (opcional)
+Choose where to save...	Tria on desar...
+This document has a password	Aquest fitxer té contrasenya
+Password	Contrasenya
+This password is not right.	Aquesta contrasenya no és correcta.
+Open this link?	Vols obrir aquest enllaç?
+Open link	Obre l'enllaç
+Heading	Títol
+Italic	Cursiva
+List	Llista
+AI runs on this computer. Your photo is never uploaded.	La IA funciona en aquest ordinador. La teva foto no es puja mai.
+Remove background	Eliminador de fons
+Upscale	Amplia amb IA
+{0}× bigger	{0}× més gran
+Ready	A punt per fer servir
+What should change?	Què ha de canviar?
+Make a plan	Fes un pla
+Steps	Passos
+Takes about {0} seconds on this computer	Triga uns {0} segons en aquest ordinador
+Takes about {0} minutes on this computer	Triga uns {0} minuts en aquest ordinador
+Needs a one-time download of {0}	Cal una baixada única de {0}
+Run	Comença
+One-time download	Una baixada
+Download and run	Baixa i comença
+What should be removed?	Què s'ha de treure?
+What should get the new colour?	Què ha de tenir el color nou?
+Which colour?	Quin color?
+I did not understand that. Try other words, or add steps yourself.	No ho he entès. Prova amb altres paraules o afegeix passos tu mateix.
+For example: car	Per exemple: cotxe
+See-through	Transparent
+Done	Fet
+Not found in this photo	No s'ha trobat en aquesta foto
+Already large: details made crisper	Ja és gran: detalls més nítids
+Earlier	Abans
+Later	Després
+Remove step	Treu el pas
+New background	Fons nou
+New colour	Color nou
+Add a step	Afegeix un pas
+Light and colour	Llum i color
+Curves	Corbes de to
+Reset {0}	Restableix: {0}
+Reset all curves	Restableix les corbes
+Filters	Filtre
+Strength	Força
+None	Cap
+Filter {0}	Filtre: {0}
+Hold to see the original colours	Mantén premut per a l'original
+Hold to compare	Mantén premut per comparar
+Convert photos	Converteix fotos
+Add photos...	Afegeix una foto...
+Add folder...	Afegeix una carpeta...
+Clear list	Buida la llista
+Quality {0}	Qualitat: {0}
+Size	Mida
+Keep size	Mantén la mida
+Keep camera details	Conserva les dades de la càmera
+Keep location (GPS)	Conserva la ubicació (GPS)
+Add photos first	Afegeix fotos primer
+Layers	Capes
+Add picture	Afegeix una imatge
+Hide {0}	Amaga: {0}
+Show {0}	Mostra: {0}
+Delete {0}	Suprimeix: {0}
+Turn	Gira
+Opacity	Opacitat
+Straighten	Redreça
+Left	Esquerra
+Right	Dreta
+Colour	Color
+Text colour	Color del text
+Outline	Contorn
+Outline colour	Color del contorn
+Outline thickness	Gruix del contorn
+Shadow	Ombra
+Shadow softness	Suavitat de l'ombra
+Search fonts	Cerca tipus de lletra
+Edit photo	Edita una foto
+Undo (Ctrl+Z)	Desfés (Ctrl+Z)
+Redo (Ctrl+Y)	Refés (Ctrl+Y)
+Open a photo to start	Obre una foto per començar
+unsaved changes	canvis sense desar
+Rotate and flip	Gira i capgira
+Rotate left (Ctrl+Shift+R)	Gira a l'esquerra (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Gira a la dreta (Ctrl+R)
+Straighten angle	Redreça
+Resize	Canvia la mida
+Width	Amplada
+Height	Alçada
+Original size	Original
+Quality: {0}	Qualitat: {0}
+Discard changes?	Vols descartar els canvis?
+Close EditorCut?	Vols tancar EditorCut?
+Your changes to this document are not saved.	Els canvis d'aquest document no s'han desat.
+Your edits to this photo are not saved.	Els canvis d'aquesta foto no s'han desat.
+Discard	Descarta els canvis
+Keep editing	Continua editant
+Music	Música
+Export	Exporta
+Add videos and photos to start	Afegeix vídeos o fotos per començar
+Previous cut	Tall anterior
+Pause (Space)	Pausa (Space)
+Play (Space)	Reprodueix (Space)
+Next cut	Tall següent
+Split (S)	Divideix (S)
+Transition: {0}	Transició: {0}
+Add a transition	Transició
+Video shape	Forma del vídeo
+no sound	sense so
+Sound {0}%	So: {0}%
+Mute	Silencia
+Delete clip	Suprimeix el clip
+Transition	Transició
+From {0} into {1}	{0} a {1}
+None (cut)	Cap (tall directe)
+Length	Longitud
+Remove all	Treu-ho tot
+{0} to {1}	{0} a {1}
+Top	A dalt
+Middle	Al mig
+Bottom	A baix
+Delete text	Suprimeix el text
+Delete music	Suprimeix la música
+Export...	Exporta...
+Export stopped. Nothing was saved.	Exportació aturada. No s'ha desat res.
+About {0} s left	queden uns {0} s
+About {0} min left	queden uns {0} min
+Home	Inici
+Convert	Converteix
+Adjust	Ajusta
+Select	Selecciona
+Line	Línia
+Arrow	Fletxa
+Crop, rotate, resize, filters, curves, text and picture layers.	Retalla, gira, canvia la mida, filtres, corbes, capes de text i imatge.
+Create video	Crea un vídeo
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Clips i fotos, text, música, transicions. Exporta MP4 fins a 4K.
+Edit audio	Edita l'àudio
+Trim, fade, even out loudness, and convert many sound files at once	Retalla, esvaeix, iguala el volum i converteix molts fitxers de so alhora
+Edit documents	Edita documents
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, text i Word: escriu, ressalta, signa, omple formularis, ordena pàgines.
+AI tools	Eines d'IA
+Remove background, upscale - in the photo editor's AI tab, on your computer	Treu el fons, amplia - a la pestanya IA de l'editor de fotos, al teu ordinador
+Change the format and size of many photos at once	Canvia el format i la mida de moltes fotos alhora
+Exposure	Exposició
+Brightness	Brillantor
+Highlights	Ressaltats
+Shadows	Ombres
+Saturation	Saturació
+Vibrance	Vivacitat
+Temperature	Temperatura
+Fade	Fosa
+Vignette	Vinyeta
+Vivid	Viu
+Warm	càlid
+Cool	Collonut
+Sunset	Posta de sol
+Ocean	Oceà
+Forest	Bosc
+Teal and orange	Blau verdós i taronja
+Matte	Mat
+Dramatic	Dramàtic
+Night	Nit
+Sepia	Sèpia
+Red	Vermell
+Green	Verd
+Blue	Blau
+Free	Lliure
+Standard	Estàndard
+High	Alta
+Auto	Automàtic
+Through black	Fosa a negre
+Through white	Fosa a blanc
+Wipe	Escombrada
+Slide	Diapositiva
+Circle	Cercle
+Repair	Repara
+Unblur	Treu el desenfocament
+Remove rain	Treu la pluja
+Add colour	Afegeix color
+Fill	Omple
+People	Persones
+Best quality	La millor qualitat
+Fast	Ràpid
+Remove blur	Treu el desenfocament
+Change colour	Canvia el color
+Blur	Difuminat
+Blur background	Desenfoca el fons
+Brighter	Més clar
+Darker	Més fosc
+More contrast	Més contrast
+Less contrast	Menys contrast
+Stronger colours	Colors més vius
+Softer colours	Colors més suaus
+Warmer	Més càlid
+Cooler	Més fred
+Black and white	Blanc i negre
+Sharpen	Aguditza
+Cut out	Retall
+Turn right	Gira a la dreta
+Turn left	Gira a l'esquerra
+Mirror	Mirall
+Crop to a square	Retalla en quadrat
+Enlarge	Amplia
+White	Blanc
+Black	Negre
+Yellow	Groc
+Orange	Taronja
+Pink	Rosa
+Purple	Lila
+Brown	Marró
+Grey	Gris
+on the left	a l'esquerra
+on the right	a la dreta
+in the background	al fons
+On	Activat
+Off	Desactivat
+{0} is damaged.	{0} està malmès.
+Light	Clar
+Dark	Fosc

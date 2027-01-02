@@ -1,0 +1,401 @@
+# EditorCut Desktop - ko: English <tab> translation. A missing line stays English.
+Open sound file	소리 파일 열기
+Open document	문서 열기
+File	파일
+New video project	새 동영상 프로젝트
+Open video project...	프로젝트 열기...
+Save video project	프로젝트 저장
+Save video project as...	다른 이름으로 동영상 프로젝트 저장...
+Open photo...	사진 열기...
+Save photo as...	다른 이름으로 사진 저장...
+Open document...	문서 열기...
+Save document as...	다른 이름으로 문서 저장...
+Convert photos...	사진 변환...
+Exit	종료
+Edit	편집하기
+Undo	실행 취소
+Redo	다시 실행
+Video	동영상
+Add videos and photos...	동영상과 사진 추가...
+Pause	일시정지
+Play	재생
+Split at playhead	재생 위치에서 나누기
+Duplicate clip	복제
+Delete selected	선택 항목 삭제
+Go to start	처음으로
+Go to end	끝으로
+Add text	텍스트 추가
+Add music or sound...	음악 또는 소리 추가...
+Export video...	동영상 내보내기...
+Audio	오디오
+Open sound file...	소리 파일 열기...
+Save sound as...	소리 저장...
+Convert many sound files...	여러 소리 파일 변환...
+Photo	사진
+Done cropping	자르기 완료
+Crop	자르기
+Rotate right	오른쪽으로 회전
+Rotate left	왼쪽으로 회전
+Flip left to right	좌우 뒤집기
+Flip top to bottom	상하 뒤집기
+Undo all edits	모든 편집 실행 취소
+Add pages	페이지 추가
+Save as PDF	PDF로 저장
+Opening {0}...	열기: {0}...
+Saved {0}	{0} 저장됨
+Stopped.	중지했습니다.
+Opening {0}	열기: {0}
+New text	새 텍스트
+Saving {0}	저장 중: {0}
+Downloading AI models	AI 모델 다운로드 중
+Editing your photo	사진을 편집하는 중
+Step {0} of {1}	{0}/{1}단계
+Not enough memory for this. Try a smaller photo.	메모리가 부족합니다. 더 작은 사진으로 해 보세요.
+Done.	완료.
+Can't open this file.	이 파일을 열 수 없습니다.
+Removing the background	배경 제거 중
+Saving {0}...	저장 중: {0}...
+Add videos and photos	동영상과 사진 추가
+Add music or sound	음악 또는 소리 추가
+"{0}" already exists. Replace it?	"{0}"이(가) 이미 있습니다. 바꿀까요?
+Replace file?	파일을 바꿀까요?
+Export video	동영상 내보내기
+Save sound as	소리 저장
+Open video project	프로젝트 열기
+Choose photos	사진 선택
+Open photo	사진 열기
+Save photo as {0}	다른 이름으로 사진 저장: {0}
+Choose	선택
+What do you want to make?	무엇을 만들고 싶으세요?
+Free and offline. No account. Your files stay on your computer.	무료, 오프라인. 계정이 필요 없습니다. 파일은 내 컴퓨터에만 있습니다.
+Tell the AI what you want	AI에게 원하는 것을 말하기
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	사진에서 무엇을 바꿀지 말해 주세요. 앱이 단계를 계획하고, 직접 바꿀 수 있으며, 모든 작업은 이 컴퓨터에서 실행됩니다.
+Recent projects	최근 프로젝트
+Open	열기
+Open-source licences	오픈소스 라이선스
+Projects	프로젝트
+Open project...	프로젝트 열기...
+New video	새 동영상
+No projects yet	아직 프로젝트가 없습니다
+Save your video project?	동영상 프로젝트를 저장할까요?
+Save	저장
+Don't save	저장 안 함
+Cancel	취소
+Restore	복원하다
+Ask later	나중에 묻기
+Settings	설정
+Language	언어
+Appearance	모습
+Theme	테마
+System follows the light or dark setting of your computer.	시스템은 컴퓨터의 밝은/어두운 설정을 따릅니다.
+Animations	애니메이션
+System follows the "reduce motion" setting of your computer.	시스템은 컴퓨터의 "동작 줄이기" 설정을 따릅니다.
+Show the mascot	마스코트 표시
+Cutto the fox, in the opening animation and while the app works.	여우 커토가 시작 애니메이션과 작업 중에 나타납니다.
+Video engine	동영상 엔진
+AI models	AI 모델
+About	정보
+System	시스템
+Help texts that are not translated yet are shown in English.	아직 번역되지 않은 도움말은 영어로 표시됩니다.
+Checking...	확인 중...
+Remove	삭제
+Try again	다시 시도하기
+Built in	내장
+Delete	삭제
+Download	다운로드
+Edit a sound	소리 편집
+Convert many	여러 개 변환
+Save as...	저장 형식...
+Start here (I)	여기서 시작 (I)
+End here (O)	여기서 끝 (O)
+Sound	소리
+Volume	음량
+Fade in	페이드 인
+Fade out	페이드 아웃
+Even out loudness	음량 맞추기
+Save as	저장 형식
+About {0}	정보: {0}
+Save as {0}...	저장 형식: {0}...
+Your original file is never changed.	원본 파일은 절대 바뀌지 않습니다.
+Format	형식
+Quality	품질
+Sample rate	샘플링 속도
+Open a sound file to edit	편집할 소리 파일을 여세요
+Files: {0}	파일: {0}
+Add files...	파일 추가...
+Clear	지우기
+Save to	저장 위치
+Change...	변경...
+Open folder	폴더 열기
+Stop	중지
+Waiting	대기 중
+Converting...	변환 중...
+Remove {0}	삭제: {0}
+Open a document to start	문서를 열어 시작하세요
+Page {0} of {1}	{1}쪽 중 {0}쪽
+Add pages...	페이지 추가...
+Save as PDF...	PDF로 저장...
+Picture...	그림...
+Signature...	서명...
+APPROVED	승인됨
+Stamp	우표
+Page {0}	{0}페이지
+Zoom	줌
+Text	텍스트
+Thickness	두께
+Bold	굵게
+Plain	기본
+Book	책
+Typewriter	타자기
+Note	메모
+Highlight	강조
+Underline	밑줄
+Strike out	취소선
+Draw	그리기
+Signature	서명
+Picture	그림
+Form field	양식 필드
+Move up	위로 이동
+Move down	아래로 이동
+Delete page	페이지 삭제
+Duplicate	복제
+Whole document	문서 전체
+Page numbers	페이지 번호
+Watermark	워터마크
+Draw your signature	서명 그리기
+Add	추가
+Split	분할
+Pictures	그림
+Password (optional)	비밀번호(선택사항)
+Choose where to save...	저장할 위치 선택...
+This document has a password	이 파일에는 비밀번호가 있습니다
+Password	비밀번호
+This password is not right.	비밀번호가 맞지 않습니다.
+Open this link?	이 링크를 열까요?
+Open link	링크 열기
+Heading	제목
+Italic	기울임꼴
+List	목록
+AI runs on this computer. Your photo is never uploaded.	AI는 이 컴퓨터에서 실행됩니다. 사진은 절대 업로드되지 않습니다.
+Remove background	배경 제거기
+Upscale	AI로 확대
+{0}× bigger	{0}배 크게
+Ready	준비됨
+What should change?	무엇을 바꿀까요?
+Make a plan	계획 만들기
+Steps	단계
+Takes about {0} seconds on this computer	이 컴퓨터에서 약 {0}초 걸립니다
+Takes about {0} minutes on this computer	이 컴퓨터에서 약 {0}분 걸립니다
+Needs a one-time download of {0}	한 번 {0} 다운로드가 필요합니다
+Run	실행
+One-time download	다운로드 한 번
+Download and run	다운로드 후 실행
+What should be removed?	무엇을 지울까요?
+What should get the new colour?	무엇의 색을 바꿀까요?
+Which colour?	어떤 색이요?
+I did not understand that. Try other words, or add steps yourself.	이해하지 못했습니다. 다른 말로 해 보거나 직접 단계를 추가하세요.
+For example: car	예: 자동차
+See-through	투명
+Done	완료
+Not found in this photo	이 사진에서 찾지 못했습니다
+Already large: details made crisper	이미 큽니다. 세부를 더 선명하게 했습니다
+Earlier	앞으로
+Later	뒤로
+Remove step	단계 제거
+New background	새 배경
+New colour	새 색
+Add a step	단계 추가
+Light and colour	밝기와 색상
+Curves	톤 곡선
+Reset {0}	초기화: {0}
+Reset all curves	곡선 재설정
+Filters	필터
+Strength	힘
+None	없음
+Filter {0}	필터: {0}
+Hold to see the original colours	길게 눌러 원본 보기
+Original	원본
+Hold to compare	길게 눌러 비교
+Convert photos	사진 변환
+Add photos...	사진 추가...
+Add folder...	폴더 추가...
+Clear list	목록 지우기
+Quality {0}	품질: {0}
+Size	크기
+Keep size	크기 유지
+Keep camera details	카메라 정보 유지
+Keep location (GPS)	위치 유지 (GPS)
+Add photos first	먼저 사진을 추가하세요
+Layers	레이어
+Add picture	그림 추가
+Hide {0}	숨다: {0}
+Show {0}	보여주다: {0}
+Delete {0}	삭제: {0}
+Turn	돌리기
+Opacity	불투명
+Centre	가운데
+Straighten	수평 맞추기
+Left	왼쪽
+Right	오른쪽
+Colour	색상
+Text colour	텍스트 색상
+Outline	윤곽선
+Outline colour	외곽선 색상
+Outline thickness	외곽선 두께
+Shadow	그림자
+Shadow softness	그림자 부드러움
+Font: {0}	폰트: {0}
+Search fonts	글꼴 검색
+Edit photo	사진 편집
+Undo (Ctrl+Z)	실행 취소 (Ctrl+Z)
+Redo (Ctrl+Y)	다시 실행 (Ctrl+Y)
+Open a photo to start	사진을 열어 시작하세요
+unsaved changes	저장하지 않은 변경
+Rotate and flip	회전 및 뒤집기
+Rotate left (Ctrl+Shift+R)	왼쪽으로 회전 (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	오른쪽으로 회전 (Ctrl+R)
+Straighten angle	수평 맞추기
+Resize	크기 조절
+Width	너비
+Height	키
+Original size	원본
+Quality: {0}	품질: {0}
+Discard changes?	변경 내용을 버릴까요?
+Close EditorCut?	EditorCut을 닫을까요?
+Your changes to this document are not saved.	이 문서의 변경 내용이 저장되지 않았습니다.
+Your edits to this photo are not saved.	이 사진의 편집 내용이 저장되지 않았습니다.
+Discard	버리기
+Keep editing	계속 편집
+Clips	클립
+Music	음악
+Export	내보내다
+Add videos and photos to start	동영상이나 사진을 추가해 시작하세요
+Previous cut	이전 컷
+Pause (Space)	일시정지 (Space)
+Play (Space)	재생 (Space)
+Next cut	다음 컷
+Split (S)	분할 (S)
+Transition: {0}	이행: {0}
+Add a transition	이행
+Video shape	동영상 비율
+no sound	소리 없음
+Sound {0}%	소리: {0}%
+Mute	음소거
+Delete clip	클립 삭제
+Transition	이행
+From {0} into {1}	{0}~{1}
+None (cut)	없음 (바로 전환)
+Length	길이
+Remove all	모두 제거
+{0} to {1}	{0}~{1}
+Top	위
+Middle	가운데
+Bottom	아래
+Delete text	텍스트 삭제
+Delete music	음악 삭제
+Export...	내보내다...
+Export stopped. Nothing was saved.	내보내기를 중지했습니다. 저장된 것이 없습니다.
+About {0} s left	약 {0}초 남음
+About {0} min left	약 {0}분 남음
+Home	홈
+Documents	문서
+Convert	전환하다
+Adjust	조정
+Select	선택
+Rectangle	사각형
+Oval	타원형
+Line	선
+Arrow	화살
+Crop, rotate, resize, filters, curves, text and picture layers.	자르기, 회전, 크기 조절, 필터, 곡선, 텍스트와 그림 레이어.
+Create video	동영상 만들기
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	클립과 사진, 텍스트, 음악, 전환 효과. 최대 4K MP4 내보내기.
+Edit audio	오디오 편집
+Trim, fade, even out loudness, and convert many sound files at once	자르기, 페이드, 음량 맞추기, 여러 소리 파일 한꺼번에 변환
+Edit documents	문서 편집
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, 텍스트, Word: 쓰기, 강조, 서명, 양식 작성, 페이지 정리.
+AI tools	AI 도구
+Remove background, upscale - in the photo editor's AI tab, on your computer	배경 제거, 확대 - 사진 편집기의 AI 탭에서, 내 컴퓨터에서
+Change the format and size of many photos at once	여러 사진의 형식과 크기를 한꺼번에 변경
+Exposure	노출
+Brightness	명도
+Contrast	차이
+Highlights	하이라이트
+Shadows	그림자
+Saturation	포화
+Vibrance	생동감
+Temperature	온도
+Tint	색조
+Fade	페이드
+Vignette	삽화
+Vivid	생생한
+Warm	따뜻한
+Cool	시원한
+Sunset	일몰
+Ocean	대양
+Forest	숲
+Teal and orange	틸 & 오렌지
+Matte	매트
+Retro	레트로
+Pastel	파스텔
+Chrome	크롬
+Dramatic	극적인
+Cinema	시네마
+Night	밤
+Noir	누아르
+Sepia	세피아
+Red	빨간색
+Green	초록색
+Blue	파란색
+Free	자유
+Standard	기준
+High	높음
+Auto	자동
+Through black	검은색으로 페이드
+Through white	흰색으로 페이드
+Wipe	와이프
+Slide	미끄러지 다
+Circle	원
+Repair	복원
+Unblur	흐림 제거
+Remove rain	비 제거
+Add colour	색상 추가
+Fill	채우다
+People	사람
+Best quality	최고의 품질
+Fast	빠른
+Remove blur	흐림 제거
+Change colour	색 바꾸기
+Blur	흐림
+Blur background	배경 흐리게
+Brighter	더 밝게
+Darker	더 어둡게
+More contrast	대비 높게
+Less contrast	대비 낮게
+Stronger colours	더 진한 색
+Softer colours	더 부드러운 색
+Warmer	더 따뜻하게
+Cooler	더 차갑게
+Black and white	검정색과 흰색
+Sharpen	갈다
+Cut out	오려내기
+Turn right	오른쪽으로 회전
+Turn left	왼쪽으로 회전
+Mirror	거울
+Crop to a square	정사각형으로 자르기
+Enlarge	크게 하기
+White	하얀색
+Black	검은색
+Yellow	노란색
+Orange	주황색
+Pink	분홍색
+Purple	보라
+Brown	갈색
+Grey	회색
+on the left	왼쪽
+on the right	오른쪽
+in the background	배경
+On	켜기
+Off	끄기
+{0} is damaged.	{0} 파일이 손상되었습니다.
+Light	라이트
+Dark	다크

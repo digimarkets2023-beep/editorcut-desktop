@@ -1,0 +1,402 @@
+# EditorCut Desktop - ru: English <tab> translation. A missing line stays English.
+Open sound file	Открыть звуковой файл
+Open document	Открыть документ
+File	Файл
+New video project	Новый видеопроект
+Open video project...	Открыть проект...
+Save video project	Сохранить проект
+Save video project as...	Сохранить видеопроект как...
+Open photo...	Открыть фото...
+Save photo as...	Сохранить фото как...
+Open document...	Открыть документ...
+Save document as...	Сохранить документ как...
+Convert photos...	Конвертировать фото...
+Exit	Выход
+Edit	Изменить
+Undo	Отменить
+Redo	Повторить
+Video	Видео
+Add videos and photos...	Добавить видео и фото...
+Pause	Пауза
+Play	Играть
+Split at playhead	Разделить на месте воспроизведения
+Duplicate clip	Дублировать
+Delete selected	Удалить выбранное
+Go to start	В начало
+Go to end	В конец
+Add text	Добавить текст
+Add music or sound...	Добавить музыку или звук...
+Export video...	Экспорт видео...
+Audio	Аудио
+Open sound file...	Открыть звуковой файл...
+Save sound as...	Сохранить звук...
+Convert many sound files...	Конвертировать много звуковых файлов...
+Photo	Фото
+Done cropping	Обрезка готова
+Crop	Обрезать
+Rotate right	Повернуть вправо
+Rotate left	Повернуть влево
+Flip left to right	Отразить слева направо
+Flip top to bottom	Отразить сверху вниз
+Undo all edits	Отменить все изменения
+Add pages	Добавить страницы
+Save as PDF	Сохранить как PDF
+Opening {0}...	Открытие: {0}...
+Saved {0}	Сохранено: {0}
+Stopped.	Остановлено.
+Opening {0}	Открытие: {0}
+New text	Новый текст
+Saving {0}	Сохранение: {0}
+Downloading AI models	Загрузка моделей ИИ
+Editing your photo	Редактируем ваше фото
+Step {0} of {1}	Шаг {0} из {1}
+Not enough memory for this. Try a smaller photo.	Недостаточно памяти. Попробуйте фото поменьше.
+Done.	Готово.
+Can't open this file.	Не удаётся открыть этот файл.
+Removing the background	Удаление фона
+Saving {0}...	Сохранение: {0}...
+Add videos and photos	Добавить видео и фото
+Add music or sound	Добавить музыку или звук
+"{0}" already exists. Replace it?	"{0}" уже существует. Заменить?
+Replace file?	Заменить файл?
+Export video	Экспорт видео
+Save sound as	Сохранить звук
+Open video project	Открыть проект
+Choose photos	Выбрать фото
+Open photo	Открыть фото
+Save photo as {0}	Сохранить фото как: {0}
+Choose	Выбрать
+What do you want to make?	Что вы хотите создать?
+Free and offline. No account. Your files stay on your computer.	Бесплатно и без интернета. Без аккаунта. Ваши файлы остаются на компьютере.
+Tell the AI what you want	Скажите ИИ, что вы хотите
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Скажите, что изменить на фото. Приложение составит план, его можно изменить, и всё выполняется на этом компьютере.
+Recent projects	Недавние проекты
+Open	Открыть
+Open-source licences	Лицензии открытого кода
+Projects	Проекты
+Open project...	Открыть проект...
+New video	Новое видео
+No projects yet	Проектов пока нет
+OK	Ок
+Save your video project?	Сохранить видеопроект?
+Save	Сохранить
+Don't save	Не сохранять
+Cancel	Отмена
+Restore	Восстановление
+Ask later	Спросить позже
+Settings	Настройки
+Language	Язык
+Appearance	Оформление
+Theme	Тема
+System follows the light or dark setting of your computer.	«Система» следует светлой или тёмной настройке компьютера.
+Animations	Анимация
+System follows the "reduce motion" setting of your computer.	«Система» следует настройке «уменьшить движение» компьютера.
+Show the mascot	Показывать талисман
+Cutto the fox, in the opening animation and while the app works.	Лис Катто: в начальной анимации и во время работы приложения.
+Video engine	Видеодвижок
+AI models	Модели ИИ
+About	О приложении
+System	Как в системе
+Help texts that are not translated yet are shown in English.	Ещё не переведённые подсказки показаны на английском.
+Checking...	Проверка...
+Remove	Убрать
+Try again	Попробовать снова
+Built in	Встроенные
+Delete	Удалить
+Download	Загрузить
+Edit a sound	Редактировать звук
+Convert many	Конвертировать много
+Save as...	Сохранить как...
+Start here (I)	Начать здесь (I)
+End here (O)	Закончить здесь (O)
+Sound	Звук
+Volume	Громкость
+Fade in	Нарастание
+Fade out	Затухание
+Even out loudness	Выровнять громкость
+Save as	Сохранить как
+About {0}	О приложении: {0}
+Save as {0}...	Сохранить как: {0}...
+Your original file is never changed.	Исходный файл никогда не меняется.
+Format	Формат
+Quality	Качество
+Sample rate	Частота выборки
+Open a sound file to edit	Откройте звуковой файл для редактирования
+Files: {0}	Файлы: {0}
+Add files...	Добавить файлы...
+Clear	Очистить
+Save to	Сохранить в
+Change...	Изменить...
+Open folder	Открыть папку
+Stop	Стоп
+Waiting	Ожидание
+Converting...	Конвертация...
+Remove {0}	Убрать: {0}
+Open a document to start	Откройте документ, чтобы начать
+Page {0} of {1}	Страница {0} из {1}
+Add pages...	Добавить страницы...
+Save as PDF...	Сохранить как PDF...
+Picture...	Картинка...
+Signature...	Подпись...
+APPROVED	УТВЕРЖДЕНО
+Stamp	Штамп
+Page {0}	Страница {0}
+Zoom	Увеличить
+Text	Текст
+Thickness	Толщина
+Bold	Жирный
+Plain	Обычный
+Book	Книжный
+Typewriter	Пишущая машинка
+Note	Заметка
+Highlight	Выделить
+Underline	Подчёркнутый
+Strike out	Зачеркнуть
+Draw	Рисование
+Signature	Подпись
+Picture	Картинка
+Form field	Поля формы
+Move up	Переместить вверх
+Move down	Переместить вниз
+Delete page	Удалить страницу
+Duplicate	Дублировать
+Whole document	Весь документ
+Page numbers	Номера страниц
+Watermark	Водяной знак
+Draw your signature	Нарисовать подпись
+Add	Добавить
+Split	Разделить
+Pictures	Картинки
+Password (optional)	Пароль (необязательно)
+Choose where to save...	Выбрать место сохранения...
+This document has a password	У этого файла есть пароль
+Password	Пароль
+This password is not right.	Пароль неверный.
+Open this link?	Открыть эту ссылку?
+Open link	Открыть ссылку
+Heading	Заголовок
+Italic	Курсив
+List	Список
+AI runs on this computer. Your photo is never uploaded.	ИИ работает на этом компьютере. Ваше фото никуда не отправляется.
+Remove background	Удаление фона
+Upscale	Увеличить с ИИ
+{0}× bigger	В {0}× больше
+Ready	Готово к работе
+What should change?	Что изменить?
+Make a plan	Составить план
+Steps	Шаги
+Takes about {0} seconds on this computer	Займёт около {0} с на этом компьютере
+Takes about {0} minutes on this computer	Займёт около {0} мин на этом компьютере
+Needs a one-time download of {0}	Нужна разовая загрузка: {0}
+Run	Запустить
+One-time download	Одна загрузка
+Download and run	Загрузить и запустить
+What should be removed?	Что убрать?
+What should get the new colour?	Чему дать новый цвет?
+Which colour?	Какой цвет?
+I did not understand that. Try other words, or add steps yourself.	Не удалось понять. Попробуйте другие слова или добавьте шаги сами.
+For example: car	Например: машина
+See-through	Прозрачный
+Done	Готово
+Not found in this photo	Не найдено на этом фото
+Already large: details made crisper	Уже большое: детали стали чётче
+Earlier	Раньше
+Later	Позже
+Remove step	Убрать шаг
+New background	Новый фон
+New colour	Новый цвет
+Add a step	Добавить шаг
+Light and colour	Свет и цвет
+Curves	Тоновые кривые
+Reset {0}	Сброс: {0}
+Reset all curves	Сбросить кривые
+Filters	Фильтр
+Strength	Сила
+None	Ничего
+Filter {0}	Фильтр: {0}
+Hold to see the original colours	Удерживайте, чтобы увидеть оригинал
+Original	Оригинал
+Hold to compare	Удерживайте для сравнения
+Convert photos	Конвертировать фото
+Add photos...	Добавить фото...
+Add folder...	Добавить папку...
+Clear list	Очистить список
+Quality {0}	Качество: {0}
+Size	Размер
+Keep size	Сохранить размер
+Keep camera details	Сохранить данные камеры
+Keep location (GPS)	Сохранить место съёмки (GPS)
+Add photos first	Сначала добавьте фото
+Layers	Слои
+Add picture	Добавить картинку
+Hide {0}	Скрыть: {0}
+Show {0}	Показать: {0}
+Delete {0}	Удалить: {0}
+Turn	Повернуть
+Opacity	Непрозрачность
+Centre	По центру
+Straighten	Выровнять
+Left	Слева
+Right	Справа
+Colour	Цвет
+Text colour	Цвет текста
+Outline	Контур
+Outline colour	Цвет контура
+Outline thickness	Толщина контура
+Shadow	Тень
+Shadow softness	Мягкость тени
+Font: {0}	Шрифт: {0}
+Search fonts	Поиск шрифтов
+Edit photo	Редактировать фото
+Undo (Ctrl+Z)	Отменить (Ctrl+Z)
+Redo (Ctrl+Y)	Повторить (Ctrl+Y)
+Open a photo to start	Откройте фото, чтобы начать
+unsaved changes	несохранённые изменения
+Rotate and flip	Поворот и отражение
+Rotate left (Ctrl+Shift+R)	Повернуть влево (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Повернуть вправо (Ctrl+R)
+Straighten angle	Выровнять
+Resize	Изменить размер
+Width	Ширина
+Height	Высота
+Original size	Оригинал
+Quality: {0}	Качество: {0}
+Discard changes?	Отменить изменения?
+Close EditorCut?	Закрыть EditorCut?
+Your changes to this document are not saved.	Изменения этого документа не сохранены.
+Your edits to this photo are not saved.	Изменения этого фото не сохранены.
+Discard	Отменить
+Keep editing	Продолжить правку
+Clips	Клипы
+Music	Музыка
+Export	Экспорт
+Add videos and photos to start	Добавьте видео или фото, чтобы начать
+Previous cut	Предыдущий стык
+Pause (Space)	Пауза (Space)
+Play (Space)	Играть (Space)
+Next cut	Следующий стык
+Split (S)	Разделить (S)
+Transition: {0}	Переход: {0}
+Add a transition	Переход
+Video shape	Форма видео
+no sound	без звука
+Sound {0}%	Звук: {0}%
+Mute	Без звука
+Delete clip	Удалить клип
+Transition	Переход
+From {0} into {1}	С {0} до {1}
+None (cut)	Нет (склейка)
+Length	Длина
+Remove all	Удалить все
+{0} to {1}	С {0} до {1}
+Top	Сверху
+Middle	Посередине
+Bottom	Снизу
+Delete text	Удалить текст
+Delete music	Удалить музыку
+Export...	Экспорт...
+Export stopped. Nothing was saved.	Экспорт остановлен. Ничего не сохранено.
+About {0} s left	осталось около {0} с
+About {0} min left	осталось около {0} мин
+Home	Главная
+Documents	Документы
+Convert	Конвертировать
+Adjust	Коррекция
+Select	Выбрать
+Rectangle	Прямоугольник
+Oval	Овал
+Line	Линия
+Arrow	Стрелка
+Crop, rotate, resize, filters, curves, text and picture layers.	Обрезка, поворот, размер, фильтры, кривые, слои текста и картинок.
+Create video	Создать видео
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Клипы и фото, текст, музыка, переходы. Экспорт MP4 до 4K.
+Edit audio	Редактировать аудио
+Trim, fade, even out loudness, and convert many sound files at once	Обрезка, затухание, выравнивание громкости и конвертация многих звуковых файлов сразу
+Edit documents	Редактировать документы
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, текст и Word: писать, выделять, подписывать, заполнять формы, упорядочивать страницы.
+AI tools	ИИ инструменты
+Remove background, upscale - in the photo editor's AI tab, on your computer	Удалить фон, увеличить - на вкладке ИИ в фоторедакторе, на вашем компьютере
+Change the format and size of many photos at once	Изменить формат и размер многих фото сразу
+Exposure	Экспозиция
+Brightness	Яркость
+Contrast	Контраст
+Highlights	Светлые
+Shadows	Тени
+Saturation	Насыщенность
+Vibrance	Вибранс
+Temperature	Температура
+Tint	Оттенок
+Fade	Растворение
+Vignette	Виньетка
+Vivid	Сочный
+Warm	Тепло
+Cool	Холод
+Sunset	Закат
+Ocean	Океан
+Forest	Лес
+Teal and orange	Бирюза и оранжевый
+Matte	Матовый
+Retro	Ретро
+Pastel	Пастель
+Chrome	Хром
+Dramatic	Драматичный
+Cinema	Кино
+Night	Ночь
+Noir	Нуар
+Sepia	Сепия
+Red	Красный
+Green	Зеленый
+Blue	Синий
+Free	Свободно
+Standard	Стандарт
+High	Высокое
+Auto	Автоматически
+Through black	Через чёрный
+Through white	Через белый
+Wipe	Шторка
+Slide	Слайд
+Circle	Круг
+Repair	Исправить
+Unblur	Убрать размытость
+Remove rain	Убрать дождь
+Add colour	Добавить цвет
+Fill	Заполнить
+People	Люди
+Best quality	Лучшее качество
+Fast	Быстро
+Remove blur	Убрать размытость
+Change colour	Изменить цвет
+Blur	Размытие
+Blur background	Размыть фон
+Brighter	Светлее
+Darker	Темнее
+More contrast	Больше контраста
+Less contrast	Меньше контраста
+Stronger colours	Ярче цвета
+Softer colours	Мягче цвета
+Warmer	Теплее
+Cooler	Холоднее
+Black and white	Ч/Б
+Sharpen	Резкость
+Cut out	Вырезать
+Turn right	Повернуть вправо
+Turn left	Повернуть влево
+Mirror	Зеркало
+Crop to a square	Обрезать в квадрат
+Enlarge	Увеличить
+White	Белый
+Black	Чёрный
+Yellow	Жёлтый
+Orange	Оранжевый
+Pink	Розовый
+Purple	Фиолетовый
+Brown	Коричневый
+Grey	Серая
+on the left	слева
+on the right	справа
+in the background	на фоне
+On	Вкл
+Off	Выкл
+{0} is damaged.	Файл {0} повреждён.
+Light	Светлая
+Dark	Тёмная

@@ -55,6 +55,27 @@ object Tr {
         }
     }.getOrNull().orEmpty()
 
+    private class Pattern(val key: String, val regex: Regex)
+    private var patterns: Pair<Table, List<Pattern>>? = null
+
+    /** A finished English sentence from the engines ("holiday.ecproj is damaged."): looks for the text it was made from. */
+    internal fun message(text: String): String {
+        val t = table
+        if (t.texts.isEmpty() || text in t.texts) return find(text)
+        val known = patterns?.takeIf { it.first === t } ?: (t to t.texts.keys.filter { "{0}" in it && it.count(Char::isLetter) > 8 }.sortedByDescending { it.length }.map { k ->
+            Pattern(k, Regex(k.split(PLACE).joinToString("(.+?)") { Regex.escape(it) }, RegexOption.DOT_MATCHES_ALL))
+        }).also { patterns = it }
+        for (p in known.second) p.regex.matchEntire(text)?.let { m ->
+            val order = PLACE.findAll(p.key).map { it.value[1] - '0' }.toList()
+            val values = arrayOfNulls<Any?>(10)
+            order.forEachIndexed { i, n -> values[n] = m.groupValues[i + 1] }
+            return tr(p.key, *values)
+        }
+        return text
+    }
+
+    private val PLACE = Regex("\\{\\d\\}")
+
     internal fun find(text: String): String = table.texts[text]?.takeIf { it.isNotEmpty() } ?: text
 }
 
@@ -73,3 +94,9 @@ fun tr(text: String, vararg values: Any?): String {
     }
     return out.toString()
 }
+
+/** A sentence the engines made in English, in the chosen language if it is known. */
+fun trMessage(text: String): String = Tr.message(text)
+
+@JvmName("trMessageOrNull")
+fun trMessage(text: String?): String? = text?.let(Tr::message)

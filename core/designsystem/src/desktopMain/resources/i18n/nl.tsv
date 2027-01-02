@@ -1,0 +1,387 @@
+# EditorCut Desktop - nl: English <tab> translation. A missing line stays English.
+Open sound file	Geluidsbestand openen
+Open document	Document openen
+File	Bestand
+New video project	Nieuw videoproject
+Open video project...	Project openen...
+Save video project	Project opslaan
+Save video project as...	Videoproject opslaan als...
+Open photo...	Foto openen...
+Save photo as...	Foto opslaan als...
+Open document...	Document openen...
+Save document as...	Document opslaan als...
+Convert photos...	Foto's omzetten...
+Exit	Afsluiten
+Edit	Bewerken
+Undo	Ongedaan maken
+Redo	Opnieuw uitvoeren
+Add videos and photos...	Video's en foto's toevoegen...
+Pause	Pauze
+Play	Afspelen
+Split at playhead	Splitsen bij afspeelkop
+Duplicate clip	Dupliceren
+Delete selected	Selectie verwijderen
+Go to start	Naar begin
+Go to end	Naar einde
+Add text	Tekst toevoegen
+Add music or sound...	Muziek of geluid toevoegen...
+Export video...	Video exporteren...
+Open sound file...	Geluidsbestand openen...
+Save sound as...	Geluid opslaan...
+Convert many sound files...	Veel geluidsbestanden omzetten...
+Photo	Foto
+Done cropping	Klaar met bijsnijden
+Crop	Bijsnijden
+Rotate right	Rechtsom draaien
+Rotate left	Linksom draaien
+Flip left to right	Links en rechts spiegelen
+Flip top to bottom	Boven en onder spiegelen
+Undo all edits	Alle bewerkingen ongedaan maken
+Add pages	Pagina's toevoegen
+Save as PDF	Opslaan als PDF
+Opening {0}...	Openen: {0}...
+Saved {0}	{0} opgeslagen
+Stopped.	Gestopt.
+Opening {0}	Openen: {0}
+New text	Nieuwe tekst
+Saving {0}	Opslaan: {0}
+Downloading AI models	AI-modellen downloaden
+Editing your photo	Je foto wordt bewerkt
+Step {0} of {1}	Stap {0} van {1}
+Not enough memory for this. Try a smaller photo.	Niet genoeg geheugen. Probeer een kleinere foto.
+Done.	Klaar.
+Can't open this file.	Dit bestand kan niet worden geopend.
+Removing the background	Achtergrond wordt verwijderd
+Saving {0}...	Opslaan: {0}...
+Add videos and photos	Video's en foto's toevoegen
+Add music or sound	Muziek of geluid toevoegen
+"{0}" already exists. Replace it?	"{0}" bestaat al. Vervangen?
+Replace file?	Bestand vervangen?
+Export video	Video exporteren
+Save sound as	Geluid opslaan
+Open video project	Project openen
+Choose photos	Foto kiezen
+Open photo	Foto openen
+Save photo as {0}	Foto opslaan als: {0}
+Choose	Kiezen
+What do you want to make?	Wat wil je maken?
+Free and offline. No account. Your files stay on your computer.	Gratis en offline. Geen account. Je bestanden blijven op je computer.
+Tell the AI what you want	Vertel de AI wat je wilt
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Zeg wat er in een foto moet veranderen. De app plant de stappen, jij kunt ze aanpassen en alles gebeurt op deze computer.
+Recent projects	Recente projecten
+Open	Openen
+Open-source licences	Opensourcelicenties
+Projects	Projecten
+Open project...	Project openen...
+New video	Nieuwe video
+No projects yet	Nog geen projecten
+OK	Ok
+Save your video project?	Videoproject opslaan?
+Save	Opslaan
+Don't save	Niet opslaan
+Cancel	Annuleren
+Restore	Herstellen
+Ask later	Later vragen
+Settings	Instellingen
+Language	Taal
+Appearance	Verschijning
+Theme	Thema
+System follows the light or dark setting of your computer.	Systeem volgt de lichte of donkere instelling van je computer.
+Animations	Animaties
+System follows the "reduce motion" setting of your computer.	Systeem volgt de instelling "minder beweging" van je computer.
+Show the mascot	Mascotte tonen
+Cutto the fox, in the opening animation and while the app works.	Cutto de vos, in de openingsanimatie en terwijl de app werkt.
+Video engine	Videomotor
+AI models	AI-modellen
+About	Over
+System	Systeem
+Help texts that are not translated yet are shown in English.	Helpteksten die nog niet vertaald zijn, staan in het Engels.
+Checking...	Controleren...
+Remove	Verwijderen
+Try again	Probeer het opnieuw
+Built in	Ingebouwd
+Delete	Verwijderen
+Download	Downloaden
+Edit a sound	Geluid bewerken
+Convert many	Veel omzetten
+Save as...	Opslaan als...
+Start here (I)	Hier beginnen (I)
+End here (O)	Hier eindigen (O)
+Sound	Geluid
+Fade in	Infaden
+Fade out	Uitfaden
+Even out loudness	Volume gelijkmaken
+Save as	Opslaan als
+About {0}	Over: {0}
+Save as {0}...	Opslaan als: {0}...
+Your original file is never changed.	Je originele bestand wordt nooit gewijzigd.
+Format	Formaat
+Quality	Kwaliteit
+Sample rate	Bemonsteringssnelheid
+Open a sound file to edit	Open een geluidsbestand om te bewerken
+Files: {0}	Bestanden: {0}
+Add files...	Bestanden toevoegen...
+Clear	Duidelijk
+Save to	Opslaan in
+Change...	Wijzigen...
+Open folder	Map openen
+Stop	Stoppen
+Waiting	Wachten
+Converting...	Bezig met omzetten...
+Remove {0}	Verwijderen: {0}
+Open a document to start	Open een document om te beginnen
+Page {0} of {1}	Pagina {0} van {1}
+Add pages...	Pagina's toevoegen...
+Save as PDF...	Opslaan als PDF...
+Picture...	Afbeelding...
+Signature...	Handtekening...
+APPROVED	GOEDGEKEURD
+Stamp	Stempel
+Page {0}	Pagina {0}
+Text	Tekst
+Thickness	Dikte
+Bold	Vet
+Plain	Gewoon
+Book	Boek
+Typewriter	Typemachine
+Note	Notitie
+Highlight	Uitlichten
+Underline	Onderstrepen
+Strike out	Doorhalen
+Draw	Tekenen
+Signature	Handtekening
+Picture	Afbeelding
+Form field	Formuliervelden
+Move up	Omhoog
+Move down	Omlaag
+Delete page	Pagina verwijderen
+Duplicate	Dupliceren
+Whole document	Hele document
+Page numbers	Paginanummers
+Watermark	Watermerk
+Draw your signature	Handtekening tekenen
+Add	Toevoegen
+Split	Splitsen
+Pictures	Afbeeldingen
+Password (optional)	Wachtwoord (optioneel)
+Choose where to save...	Kies waar je opslaat...
+This document has a password	Dit bestand heeft een wachtwoord
+Password	Wachtwoord
+This password is not right.	Dat wachtwoord klopt niet.
+Open this link?	Deze link openen?
+Open link	Link openen
+Heading	Kop
+Italic	Cursief
+List	Lijst
+AI runs on this computer. Your photo is never uploaded.	AI draait op deze computer. Je foto wordt nooit geüpload.
+Remove background	Achtergrondverwijderaar
+Upscale	Opschalen
+{0}× bigger	{0}× groter
+Ready	Klaar voor gebruik
+What should change?	Wat moet er veranderen?
+Make a plan	Plan maken
+Steps	Stappen
+Takes about {0} seconds on this computer	Duurt ongeveer {0} seconden op deze computer
+Takes about {0} minutes on this computer	Duurt ongeveer {0} minuten op deze computer
+Needs a one-time download of {0}	Eenmalige download van {0} nodig
+Run	Uitvoeren
+One-time download	Eén download
+Download and run	Downloaden en uitvoeren
+What should be removed?	Wat moet er weg?
+What should get the new colour?	Wat moet de nieuwe kleur krijgen?
+Which colour?	Welke kleur?
+I did not understand that. Try other words, or add steps yourself.	Dat begreep ik niet. Probeer andere woorden of voeg zelf stappen toe.
+For example: car	Bijvoorbeeld: auto
+See-through	Doorzichtig
+Done	Klaar
+Not found in this photo	Niet gevonden in deze foto
+Already large: details made crisper	Al groot: details scherper gemaakt
+Earlier	Eerder
+Remove step	Stap verwijderen
+New background	Nieuwe achtergrond
+New colour	Nieuwe kleur
+Add a step	Stap toevoegen
+Light and colour	Licht en kleur
+Curves	Kleurtooncurven
+Reset {0}	Terugzetten: {0}
+Reset all curves	Curven terugzetten
+Filters	Filter
+Strength	Kracht
+None	Geen
+Filter {0}	Filter: {0}
+Hold to see the original colours	Vasthouden om het origineel te zien
+Original	Origineel
+Hold to compare	Vasthouden om te vergelijken
+Convert photos	Foto's omzetten
+Add photos...	Foto toevoegen...
+Add folder...	Map toevoegen...
+Clear list	Lijst leegmaken
+Quality {0}	Kwaliteit: {0}
+Size	Maat
+Keep size	Grootte behouden
+Keep camera details	Cameragegevens behouden
+Keep location (GPS)	Locatie behouden (GPS)
+Add photos first	Voeg eerst foto's toe
+Layers	Lagen
+Add picture	Afbeelding toevoegen
+Hide {0}	Verbergen: {0}
+Show {0}	Weergeven: {0}
+Delete {0}	Verwijderen: {0}
+Turn	Draaien
+Opacity	Dekking
+Centre	Midden
+Straighten	Rechtzetten
+Left	Links
+Right	Rechts
+Colour	Kleur
+Text colour	Tekst kleur
+Outline	Omtrek
+Outline colour	Contourkleur
+Outline thickness	Dikte van omtrek
+Shadow	Schaduw
+Shadow softness	Zachtheid van schaduw
+Font: {0}	Lettertype: {0}
+Search fonts	Lettertypen zoeken
+Edit photo	Foto bewerken
+Undo (Ctrl+Z)	Ongedaan maken (Ctrl+Z)
+Redo (Ctrl+Y)	Opnieuw uitvoeren (Ctrl+Y)
+Open a photo to start	Open een foto om te beginnen
+unsaved changes	niet-opgeslagen wijzigingen
+Rotate and flip	Draaien en spiegelen
+Rotate left (Ctrl+Shift+R)	Linksom draaien (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Rechtsom draaien (Ctrl+R)
+Straighten angle	Rechtzetten
+Resize	Grootte wijzigen
+Width	Breedte
+Height	Hoogte
+Original size	Origineel
+Quality: {0}	Kwaliteit: {0}
+Discard changes?	Wijzigingen weggooien?
+Close EditorCut?	EditorCut sluiten?
+Your changes to this document are not saved.	Je wijzigingen in dit document zijn niet opgeslagen.
+Your edits to this photo are not saved.	Je bewerkingen van deze foto zijn niet opgeslagen.
+Discard	Weggooien
+Keep editing	Verder bewerken
+Music	Muziek
+Export	Exporteren
+Add videos and photos to start	Voeg video’s of foto’s toe om te beginnen
+Previous cut	Vorige knip
+Pause (Space)	Pauze (Space)
+Play (Space)	Afspelen (Space)
+Next cut	Volgende knip
+Split (S)	Splitsen (S)
+Transition: {0}	Overgang: {0}
+Add a transition	Overgang
+Video shape	Videovorm
+no sound	geen geluid
+Sound {0}%	Geluid: {0}%
+Mute	Dempen
+Delete clip	Clip verwijderen
+Transition	Overgang
+From {0} into {1}	{0} tot {1}
+None (cut)	Geen (directe overgang)
+Length	Lengte
+Remove all	Alles verwijderen
+{0} to {1}	{0} tot {1}
+Top	Boven
+Middle	Midden
+Bottom	Onder
+Delete text	Tekst verwijderen
+Delete music	Muziek verwijderen
+Export...	Exporteren...
+Export stopped. Nothing was saved.	Export gestopt. Er is niets opgeslagen.
+About {0} s left	nog ongeveer {0} s
+About {0} min left	nog ongeveer {0} min
+Home	Start
+Documents	Documenten
+Convert	Converteren
+Adjust	Aanpassen
+Select	Selecteren
+Rectangle	Rechthoek
+Oval	ovaal
+Line	Lijn
+Arrow	Pijl
+Crop, rotate, resize, filters, curves, text and picture layers.	Bijsnijden, draaien, formaat wijzigen, filters, curven, tekst- en beeldlagen.
+Create video	Video maken
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Clips en foto's, tekst, muziek, overgangen. MP4-export tot 4K.
+Edit audio	Audio bewerken
+Trim, fade, even out loudness, and convert many sound files at once	Inkorten, faden, volume gelijkmaken en veel geluidsbestanden tegelijk omzetten
+Edit documents	Documenten bewerken
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, tekst en Word: schrijven, markeren, ondertekenen, formulieren invullen, pagina's ordenen.
+AI tools	AI-hulpmiddelen
+Remove background, upscale - in the photo editor's AI tab, on your computer	Achtergrond verwijderen, opschalen - op het AI-tabblad van de foto-editor, op je computer
+Change the format and size of many photos at once	Formaat en grootte van veel foto's tegelijk wijzigen
+Exposure	Blootstelling
+Brightness	Helderheid
+Highlights	Hoogtepunten
+Shadows	Schaduwen
+Saturation	Verzadiging
+Vibrance	Vitaliteit
+Temperature	Temperatuur
+Fade	Vervagen
+Vignette	Vignet
+Vivid	Levendig
+Cool	Koel
+Sunset	Zonsondergang
+Ocean	Oceaan
+Forest	Woud
+Teal and orange	Teal & oranje
+Matte	Mat
+Chrome	Chroom
+Dramatic	Dramatisch
+Cinema	Bioscoop
+Night	Nacht
+Red	Rood
+Green	Groente
+Blue	Blauw
+Free	Vrij
+Standard	Standaard
+High	Hoog
+Through black	Vervagen naar zwart
+Through white	Vervagen naar wit
+Wipe	Wegvegen
+Slide	Dia
+Circle	Cirkel
+Repair	Herstellen
+Unblur	Onscherpte verwijderen
+Remove rain	Regen verwijderen
+Add colour	Kleur toevoegen
+Fill	Vullen
+People	Mensen
+Best quality	Beste kwaliteit
+Fast	Snel
+Remove blur	Onscherpte verwijderen
+Change colour	Kleur wijzigen
+Blur	Vervaging
+Blur background	Achtergrond vervagen
+Brighter	Lichter
+Darker	Donkerder
+More contrast	Meer contrast
+Less contrast	Minder contrast
+Stronger colours	Sterkere kleuren
+Softer colours	Zachtere kleuren
+Cooler	Koeler
+Black and white	Zwart en wit
+Sharpen	Verscherpen
+Cut out	Uitknippen
+Turn right	Naar rechts draaien
+Turn left	Naar links draaien
+Mirror	Spiegelen
+Crop to a square	Vierkant bijsnijden
+Enlarge	Vergroten
+White	Wit
+Black	Zwart
+Yellow	Geel
+Orange	Oranje
+Pink	Roze
+Purple	Paars
+Brown	Bruin
+Grey	Grijs
+on the left	links
+on the right	rechts
+in the background	op de achtergrond
+On	Aan
+Off	Uit
+{0} is damaged.	{0} is beschadigd.
+Light	Licht
+Dark	Donker

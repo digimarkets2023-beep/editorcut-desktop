@@ -1,0 +1,381 @@
+# EditorCut Desktop - da: English <tab> translation. A missing line stays English.
+Open sound file	Åbn lydfil
+Open document	Åbn dokument
+File	Fil
+New video project	Nyt videoprojekt
+Open video project...	Åbent projekt...
+Save video project	Gem projekt
+Save video project as...	Gem videoprojekt som...
+Open photo...	Åbn et foto...
+Save photo as...	Gem foto som...
+Open document...	Åbn dokument...
+Save document as...	Gem dokument som...
+Convert photos...	Konvertér fotos...
+Exit	Afslut
+Edit	Redigere
+Undo	Fortryd
+Redo	Annuller fortryd
+Add videos and photos...	Tilføj videoer og fotos...
+Play	Afspil
+Split at playhead	Del ved afspilningshovedet
+Duplicate clip	Dublér
+Delete selected	Slet valgte
+Go to start	Gå til start
+Go to end	Gå til slut
+Add text	Tilføj tekst
+Add music or sound...	Tilføj musik eller lyd...
+Export video...	Eksportér video...
+Audio	Lyd
+Open sound file...	Åbn lydfil...
+Save sound as...	Gem lyd...
+Convert many sound files...	Konvertér mange lydfiler...
+Photo	Foto
+Done cropping	Færdig med beskæring
+Crop	Beskær
+Rotate right	Drej til højre
+Rotate left	Drej til venstre
+Flip left to right	Vend venstre mod højre
+Flip top to bottom	Vend top mod bund
+Undo all edits	Fortryd alle ændringer
+Add pages	Tilføj sider
+Save as PDF	Gem som pdf
+Opening {0}...	Åbning: {0}...
+Saved {0}	{0} er gemt
+Stopped.	Stoppet.
+Opening {0}	Åbning: {0}
+New text	Ny tekst
+Saving {0}	Gemmer: {0}
+Downloading AI models	Downloader AI-modeller
+Editing your photo	Redigerer dit foto
+Step {0} of {1}	Trin {0} af {1}
+Not enough memory for this. Try a smaller photo.	Ikke nok hukommelse. Prøv et mindre foto.
+Done.	Færdig.
+Can't open this file.	Filen kan ikke åbnes.
+Removing the background	Fjerner baggrunden
+Saving {0}...	Gemmer: {0}...
+Add videos and photos	Tilføj videoer og fotos
+Add music or sound	Tilføj musik eller lyd
+"{0}" already exists. Replace it?	"{0}" findes allerede. Erstat den?
+Replace file?	Erstat fil?
+Export video	Eksportér video
+Save sound as	Gem lyd
+Open video project	Åbent projekt
+Choose photos	Vælg et foto
+Open photo	Åbn et foto
+Save photo as {0}	Gem foto som: {0}
+Choose	Vælg
+What do you want to make?	Hvad vil du lave?
+Free and offline. No account. Your files stay on your computer.	Gratis og offline. Ingen konto. Dine filer bliver på din computer.
+Tell the AI what you want	Fortæl AI'en, hvad du vil have
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Sig, hvad der skal ændres i et foto. Appen planlægger trinnene, du kan ændre dem, og alt kører på denne computer.
+Recent projects	Seneste projekter
+Open	Åbn
+Open-source licences	Open source-licenser
+Projects	Projekter
+Open project...	Åbent projekt...
+New video	Ny video
+No projects yet	Ingen projekter endnu
+Save your video project?	Gem dit videoprojekt?
+Save	Gem
+Don't save	Gem ikke
+Cancel	Annuller
+Restore	Gendan
+Ask later	Spørg senere
+Settings	Indstillinger
+Language	Sprog
+Appearance	Udseende
+Theme	Tema
+System follows the light or dark setting of your computer.	System følger computerens lyse eller mørke indstilling.
+Animations	Animationer
+System follows the "reduce motion" setting of your computer.	System følger computerens indstilling "reducer bevægelse".
+Show the mascot	Vis maskotten
+Cutto the fox, in the opening animation and while the app works.	Ræven Cutto, i åbningsanimationen og mens appen arbejder.
+Video engine	Videomotor
+AI models	AI-modeller
+About	Om
+Help texts that are not translated yet are shown in English.	Hjælpetekster, der endnu ikke er oversat, vises på engelsk.
+Checking...	Kontrollerer...
+Remove	Fjern
+Try again	Prøv igen
+Built in	Indbygget
+Delete	Slet
+Download	Hent
+Edit a sound	Rediger en lyd
+Convert many	Konvertér mange
+Save as...	Gem som...
+Start here (I)	Start her (I)
+End here (O)	Slut her (O)
+Sound	Lyd
+Volume	Lydstyrke
+Fade in	Fade ind
+Fade out	Fade ud
+Even out loudness	Udjævn lydstyrken
+Save as	Gem som
+About {0}	Om: {0}
+Save as {0}...	Gem som: {0}...
+Your original file is never changed.	Din originale fil ændres aldrig.
+Quality	Kvalitet
+Sample rate	Sampling Rate
+Open a sound file to edit	Åbn en lydfil for at redigere
+Files: {0}	Filer: {0}
+Add files...	Tilføj filer...
+Clear	Klar
+Save to	Gem i
+Change...	Skift...
+Open folder	Åbn mappe
+Waiting	Venter
+Converting...	Konverterer...
+Remove {0}	Fjern: {0}
+Open a document to start	Åbn et dokument for at begynde
+Page {0} of {1}	Side {0} af {1}
+Add pages...	Tilføj sider...
+Save as PDF...	Gem som pdf...
+Picture...	Billede...
+Signature...	Signatur...
+APPROVED	GODKENDT
+Stamp	Stempel
+Page {0}	Side {0}
+Text	Tekst
+Thickness	Tykkelse
+Bold	Fed
+Plain	Enkel
+Book	Bog
+Typewriter	Skrivemaskine
+Highlight	Fremhæv
+Underline	Understreget
+Strike out	Streg over
+Draw	Tegne
+Signature	Signatur
+Picture	Billede
+Form field	Formularfelter
+Move up	Flyt op
+Move down	Flyt ned
+Delete page	Slet siden
+Duplicate	Dublér
+Whole document	Hele dokumentet
+Page numbers	Sidetal
+Watermark	Vandmærke
+Draw your signature	Tegn en underskrift
+Add	Tilføj
+Split	Del op
+Pictures	Billeder
+Password (optional)	Adgangskode (valgfrit)
+Choose where to save...	Vælg, hvor der skal gemmes...
+This document has a password	Filen har en adgangskode
+Password	Adgangskode
+This password is not right.	Adgangskoden er ikke rigtig.
+Open this link?	Åbn dette link?
+Open link	Åbn link
+Heading	Overskrift
+Italic	Kursiv
+List	Liste
+AI runs on this computer. Your photo is never uploaded.	AI kører på denne computer. Dit foto bliver aldrig uploadet.
+Remove background	Baggrundsfjerner
+Upscale	Opskalér
+{0}× bigger	{0}× større
+Ready	Klar til brug
+What should change?	Hvad skal ændres?
+Make a plan	Lav en plan
+Steps	Trin
+Takes about {0} seconds on this computer	Tager ca. {0} sekunder på denne computer
+Takes about {0} minutes on this computer	Tager ca. {0} minutter på denne computer
+Needs a one-time download of {0}	Kræver en engangsdownload på {0}
+Run	Kør
+One-time download	Hentes én gang
+Download and run	Download og kør
+What should be removed?	Hvad skal fjernes?
+What should get the new colour?	Hvad skal have den nye farve?
+Which colour?	Hvilken farve?
+I did not understand that. Try other words, or add steps yourself.	Det forstod jeg ikke. Prøv andre ord, eller tilføj selv trin.
+For example: car	For eksempel: bil
+See-through	Gennemsigtig
+Done	Færdig
+Not found in this photo	Ikke fundet på dette foto
+Already large: details made crisper	Allerede stort: detaljerne er gjort skarpere
+Earlier	Tidligere
+Later	Senere
+Remove step	Fjern trin
+New background	Ny baggrund
+New colour	Ny farve
+Add a step	Tilføj et trin
+Light and colour	Lys og farve
+Curves	Tonekurver
+Reset {0}	Nulstil: {0}
+Reset all curves	Nulstil kurver
+Filters	Filter
+Strength	Styrke
+None	Ingen
+Filter {0}	Filtrér: {0}
+Hold to see the original colours	Hold for originalen
+Hold to compare	Hold for at sammenligne
+Convert photos	Konvertér fotos
+Add photos...	Tilføj foto...
+Add folder...	Tilføj mappe...
+Clear list	Ryd listen
+Quality {0}	Kvalitet: {0}
+Size	Størrelse
+Keep size	Behold størrelse
+Keep camera details	Behold kameradata
+Keep location (GPS)	Behold placering (GPS)
+Add photos first	Tilføj fotos først
+Layers	Lag
+Add picture	Tilføj billede
+Hide {0}	Skjule: {0}
+Show {0}	Vise: {0}
+Delete {0}	Slet: {0}
+Turn	Drej
+Opacity	Gennemsigtighed
+Centre	Centreret
+Straighten	Ret op
+Left	Venstre
+Right	Højre
+Colour	Farve
+Text colour	Tekst farve
+Outline	Omrids
+Outline colour	Konturfarve
+Outline thickness	Omridsets tykkelse
+Shadow	Skygge
+Shadow softness	Skyggens blødhed
+Font: {0}	Skrifttype: {0}
+Search fonts	Søg skrifttyper
+Edit photo	Rediger foto
+Undo (Ctrl+Z)	Fortryd (Ctrl+Z)
+Redo (Ctrl+Y)	Annuller fortryd (Ctrl+Y)
+Open a photo to start	Åbn et foto for at begynde
+unsaved changes	ændringer, der ikke er gemt
+Rotate and flip	Drej og vend
+Rotate left (Ctrl+Shift+R)	Drej til venstre (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Drej til højre (Ctrl+R)
+Straighten angle	Ret op
+Resize	Skift størrelse
+Width	Bredde
+Height	Højde
+Original size	Original
+Quality: {0}	Kvalitet: {0}
+Discard changes?	Kassér ændringer?
+Close EditorCut?	Luk EditorCut?
+Your changes to this document are not saved.	Dine ændringer i dette dokument er ikke gemt.
+Your edits to this photo are not saved.	Dine ændringer af dette foto er ikke gemt.
+Discard	Kassér ændringer
+Keep editing	Fortsæt redigering
+Clips	Klip
+Music	Musik
+Export	Eksportere
+Add videos and photos to start	Tilføj videoer eller fotos for at starte
+Previous cut	Forrige klip
+Play (Space)	Afspil (Space)
+Next cut	Næste klip
+Split (S)	Del op (S)
+Transition: {0}	Overgang: {0}
+Add a transition	Overgang
+Video shape	Videoformat
+no sound	ingen lyd
+Sound {0}%	Lyd: {0}%
+Mute	Lyd fra
+Delete clip	Slet klip
+Transition	Overgang
+From {0} into {1}	{0} til {1}
+None (cut)	Ingen (direkte klip)
+Length	Længde
+Remove all	Fjern alle
+{0} to {1}	{0} til {1}
+Top	Øverst
+Middle	Midten
+Bottom	Nederst
+Delete text	Slet tekst
+Delete music	Slet musik
+Export...	Eksportere...
+Export stopped. Nothing was saved.	Eksporten blev stoppet. Intet blev gemt.
+About {0} s left	ca. {0} s tilbage
+About {0} min left	ca. {0} min tilbage
+Home	Hjem
+Documents	Dokumenter
+Convert	Konvertere
+Adjust	Juster
+Select	Vælg
+Rectangle	Rektangel
+Line	Linje
+Arrow	Pil
+Crop, rotate, resize, filters, curves, text and picture layers.	Beskær, drej, skift størrelse, filtre, kurver, tekst- og billedlag.
+Create video	Lav video
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Klip og fotos, tekst, musik, overgange. Eksportér MP4 op til 4K.
+Edit audio	Rediger lyd
+Trim, fade, even out loudness, and convert many sound files at once	Klip, fade, udjævn lydstyrken og konvertér mange lydfiler på én gang
+Edit documents	Rediger dokumenter
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, tekst og Word: skriv, markér, underskriv, udfyld formularer, ordn sider.
+AI tools	AI værktøjer
+Remove background, upscale - in the photo editor's AI tab, on your computer	Fjern baggrund, opskalér - i fotoeditorens AI-fane, på din computer
+Change the format and size of many photos at once	Skift format og størrelse på mange fotos på én gang
+Exposure	Eksponering
+Brightness	Lysstyrke
+Contrast	Kontrast
+Highlights	Højdepunkter
+Shadows	Skygger
+Saturation	Mætning
+Vibrance	Livskraft
+Temperature	Temperatur
+Tint	Farve
+Fade	Overtoning
+Vivid	Levende
+Warm	Varm
+Cool	Fedt nok
+Sunset	Solnedgang
+Forest	Skov
+Teal and orange	Petrol og orange
+Matte	Mat
+Dramatic	Dramatisk
+Cinema	Biograf
+Night	Nat
+Red	Rød
+Green	Grøn
+Blue	Blå
+Free	Fri
+High	Høj
+Through black	Fade til sort
+Through white	Fade til hvid
+Wipe	Visk
+Slide	Glide
+Circle	Cirkel
+Repair	Reparer
+Unblur	Fjern uskarphed
+Remove rain	Fjern regn
+Add colour	Tilføj farve
+Fill	Fylde
+People	Personer
+Best quality	Bedste kvalitet
+Fast	Hurtig
+Remove blur	Fjern uskarphed
+Change colour	Skift farve
+Blur	Slør
+Blur background	Slør baggrunden
+Brighter	Lysere
+Darker	Mørkere
+More contrast	Mere kontrast
+Less contrast	Mindre kontrast
+Stronger colours	Kraftigere farver
+Softer colours	Blødere farver
+Warmer	Varmere
+Cooler	Koldere
+Black and white	Sort og hvid
+Sharpen	Skærpe
+Cut out	Klip ud
+Turn right	Roter til højre
+Turn left	Roter til venstre
+Mirror	Spejl
+Crop to a square	Beskær til kvadrat
+Enlarge	Forstør
+White	Hvid
+Black	Sort
+Yellow	Gul
+Pink	Lyserød
+Purple	Lilla
+Brown	Brun
+Grey	Grå
+on the left	til venstre
+on the right	til højre
+in the background	i baggrunden
+On	Til
+Off	Fra
+{0} is damaged.	{0} er beskadiget.
+Light	Lys
+Dark	Mørk

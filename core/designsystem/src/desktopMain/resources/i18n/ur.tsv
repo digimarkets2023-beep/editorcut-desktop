@@ -1,0 +1,368 @@
+# EditorCut Desktop - ur: English <tab> translation. A missing line stays English.
+Open sound file	آواز کی فائل کھولیں
+Open document	دستاویز کھولیں
+New video project	نیا ویڈیو پروجیکٹ
+Save video project as...	ویڈیو پروجیکٹ بطور محفوظ کریں...
+Open photo...	تصویر کھولیں...
+Save photo as...	تصویر بطور محفوظ کریں...
+Open document...	دستاویز کھولیں...
+Save document as...	دستاویز بطور محفوظ کریں...
+Convert photos...	تصاویر تبدیل کریں...
+Exit	باہر نکلیں
+Edit	ترمیم کریں
+Undo	واپس کریں
+Redo	دوبارہ کریں
+Video	ویڈیو
+Add videos and photos...	ویڈیوز اور تصاویر شامل کریں...
+Pause	روکیں
+Play	چلائیں
+Split at playhead	پلے کی جگہ پر تقسیم کریں
+Duplicate clip	نقل بنائیں
+Delete selected	منتخب کو حذف کریں
+Go to start	شروع پر جائیں
+Go to end	آخر پر جائیں
+Add text	ٹیکسٹ شامل کریں
+Add music or sound...	موسیقی یا آواز شامل کریں...
+Export video...	ویڈیو ایکسپورٹ کریں...
+Audio	آڈیو
+Open sound file...	آواز کی فائل کھولیں...
+Save sound as...	آواز محفوظ کریں...
+Convert many sound files...	کئی آواز کی فائلیں تبدیل کریں...
+Photo	تصویر
+Done cropping	کاٹنا مکمل
+Crop	کراپ کریں
+Rotate right	دائیں گھمائیں
+Rotate left	بائیں گھمائیں
+Flip left to right	بائیں سے دائیں پلٹیں
+Flip top to bottom	اوپر سے نیچے پلٹیں
+Undo all edits	تمام تبدیلیاں واپس کریں
+Add pages	صفحات شامل کریں
+Saved {0}	{0} محفوظ ہو گئی
+Stopped.	رک گیا۔
+New text	نیا متن
+Saving {0}	محفوظ ہو رہا ہے: {0}
+Downloading AI models	AI ماڈل ڈاؤن لوڈ ہو رہے ہیں
+Editing your photo	آپ کی فوٹو میں ترمیم ہو رہی ہے
+Step {0} of {1}	مرحلہ {0} از {1}
+Not enough memory for this. Try a smaller photo.	میموری کافی نہیں۔ چھوٹی تصویر آزمائیں۔
+Done.	ہو گیا۔
+Can't open this file.	یہ فائل نہیں کھل سکتی۔
+Removing the background	پس منظر ہٹ رہا ہے
+Saving {0}...	محفوظ ہو رہا ہے: {0}...
+Add videos and photos	ویڈیوز اور تصاویر شامل کریں
+Add music or sound	موسیقی یا آواز شامل کریں
+"{0}" already exists. Replace it?	"{0}" پہلے سے موجود ہے۔ بدل دیں؟
+Replace file?	فائل بدل دیں؟
+Export video	ویڈیو ایکسپورٹ کریں
+Save sound as	آواز محفوظ کریں
+Choose photos	فوٹو چنیں
+Open photo	تصویر کھولیں
+Save photo as {0}	تصویر بطور محفوظ کریں: {0}
+Choose	چنیں
+What do you want to make?	آپ کیا بنانا چاہتے ہیں؟
+Free and offline. No account. Your files stay on your computer.	مفت اور آف لائن۔ کوئی اکاؤنٹ نہیں۔ آپ کی فائلیں آپ کے کمپیوٹر پر رہتی ہیں۔
+Tell the AI what you want	AI کو بتائیں آپ کیا چاہتے ہیں
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	بتائیں تصویر میں کیا بدلنا ہے۔ ایپ مراحل بناتی ہے، آپ انہیں بدل سکتے ہیں، اور سب کچھ اسی کمپیوٹر پر ہوتا ہے۔
+Recent projects	حالیہ پراجیکٹس
+Open	کھولیں
+Open-source licences	اوپن سورس لائسنس
+Projects	پراجیکٹس
+New video	نئی ویڈیو
+No projects yet	ابھی کوئی پراجیکٹ نہیں
+OK	ٹھیک ہے
+Save your video project?	ویڈیو پروجیکٹ محفوظ کریں؟
+Save	محفوظ کریں
+Don't save	محفوظ نہ کریں
+Cancel	منسوخ کریں
+Restore	واپس لائیں
+Ask later	بعد میں پوچھیں
+Settings	ترتیبات
+Language	زبان
+Appearance	شکل و صورت
+Theme	تھیم
+System follows the light or dark setting of your computer.	سسٹم آپ کے کمپیوٹر کی روشن یا گہری ترتیب پر چلتا ہے۔
+Animations	اینیمیشن
+System follows the "reduce motion" setting of your computer.	سسٹم آپ کے کمپیوٹر کی "حرکت کم کریں" ترتیب پر چلتا ہے۔
+Show the mascot	میسکوٹ دکھائیں
+Cutto the fox, in the opening animation and while the app works.	لومڑی کٹو، ابتدائی اینیمیشن میں اور جب ایپ کام کرے۔
+Video engine	ویڈیو انجن
+AI models	AI ماڈلز
+About	تعارف
+Help texts that are not translated yet are shown in English.	جن ہدایات کا ترجمہ ابھی نہیں ہوا وہ انگریزی میں ہیں۔
+Checking...	جانچ جاری ہے...
+Remove	ہٹائیں
+Try again	ایک بار اور کوشش کریں
+Delete	حذف کریں
+Download	ڈاؤن لوڈ کریں
+Edit a sound	آواز میں ترمیم
+Convert many	کئی تبدیل کریں
+Save as...	اس طرح محفوظ کریں...
+Start here (I)	یہاں سے شروع (I)
+End here (O)	یہاں ختم (O)
+Sound	آواز
+Volume	آواز کی سطح
+Fade in	آہستہ شروع
+Fade out	آہستہ ختم
+Even out loudness	آواز برابر کریں
+Save as	اس طرح محفوظ کریں
+About {0}	تعارف: {0}
+Save as {0}...	اس طرح محفوظ کریں: {0}...
+Your original file is never changed.	آپ کی اصل فائل کبھی نہیں بدلی جاتی۔
+Format	فارمیٹ
+Quality	معیار
+Open a sound file to edit	ترمیم کے لیے آواز کی فائل کھولیں
+Files: {0}	فائلیں: {0}
+Add files...	فائلیں شامل کریں...
+Clear	صاف کریں
+Save to	یہاں محفوظ کریں
+Change...	بدلیں...
+Open folder	فولڈر کھولیں
+Stop	روکیں
+Waiting	انتظار
+Converting...	تبدیل ہو رہا ہے...
+Remove {0}	ہٹائیں: {0}
+Open a document to start	شروع کرنے کے لیے دستاویز کھولیں
+Page {0} of {1}	صفحہ {0} از {1}
+Add pages...	صفحات شامل کریں...
+Picture...	تصویر...
+APPROVED	منظور شدہ
+Stamp	مہر
+Page {0}	صفحہ {0}
+Zoom	زوم
+Text	ٹیکسٹ
+Bold	موٹا
+Plain	سادہ
+Book	کتاب
+Typewriter	ٹائپ رائٹر
+Note	نوٹ
+Highlight	نمایاں کریں
+Underline	نیچے لکیر
+Strike out	درمیان سے کاٹیں
+Draw	ڈرا کریں
+Picture	تصویر
+Move up	اوپر لے جائیں
+Move down	نیچے لے جائیں
+Delete page	صفحہ حذف کریں
+Duplicate	نقل بنائیں
+Whole document	پوری دستاویز
+Page numbers	صفحہ نمبر
+Watermark	واٹر مارک
+Draw your signature	دستخط بنائیں
+Add	شامل کریں
+Split	دو حصے کریں
+Pictures	تصویریں
+Choose where to save...	محفوظ کرنے کی جگہ چنیں...
+This document has a password	اس فائل پر پاس ورڈ ہے
+Password	پاس ورڈ
+This password is not right.	یہ پاس ورڈ درست نہیں۔
+Open this link?	یہ لنک کھولیں؟
+Open link	لنک کھولیں
+Heading	سرخی
+Italic	ترچھا
+List	فہرست
+AI runs on this computer. Your photo is never uploaded.	AI اسی کمپیوٹر پر چلتا ہے۔ آپ کی تصویر کبھی اپ لوڈ نہیں ہوتی۔
+Remove background	پس منظر ہٹائیں
+Upscale	AI سے بڑا کریں
+{0}× bigger	{0}× بڑا
+Ready	استعمال کے لیے تیار
+What should change?	کیا بدلنا ہے؟
+Make a plan	منصوبہ بنائیں
+Steps	قدم
+Takes about {0} seconds on this computer	اس کمپیوٹر پر تقریباً {0} سیکنڈ لگیں گے
+Takes about {0} minutes on this computer	اس کمپیوٹر پر تقریباً {0} منٹ لگیں گے
+Needs a one-time download of {0}	ایک بار {0} ڈاؤن لوڈ کرنا ہوگا
+Run	چلائیں
+One-time download	ایک ڈاؤن لوڈ
+Download and run	ڈاؤن لوڈ کر کے چلائیں
+What should be removed?	کیا ہٹانا ہے؟
+What should get the new colour?	کس کا رنگ بدلنا ہے؟
+Which colour?	کون سا رنگ؟
+I did not understand that. Try other words, or add steps yourself.	سمجھ نہیں آیا۔ دوسرے الفاظ آزمائیں یا خود قدم شامل کریں۔
+For example: car	مثلاً: گاڑی
+See-through	شفاف
+Done	ہو گیا
+Not found in this photo	اس فوٹو میں نہیں ملا
+Already large: details made crisper	پہلے سے بڑی ہے: تفصیلات واضح کی گئیں
+Earlier	پہلے
+Later	بعد میں
+Remove step	قدم ہٹائیں
+New background	نیا پس منظر
+New colour	نیا رنگ
+Add a step	قدم شامل کریں
+Light and colour	روشنی اور رنگ
+Curves	کروز
+Reset {0}	ری سیٹ کریں: {0}
+Filters	فلٹرز
+Strength	طاقت
+None	کوئی نہیں
+Filter {0}	فلٹر: {0}
+Hold to see the original colours	اصل کے لیے دبائے رکھیں
+Original	اصل
+Hold to compare	موازنے کے لیے دبائے رکھیں
+Convert photos	تصاویر تبدیل کریں
+Add photos...	تصویر شامل کریں...
+Add folder...	فولڈر شامل کریں...
+Clear list	فہرست صاف کریں
+Quality {0}	معیار: {0}
+Size	سائز
+Keep size	سائز برقرار رکھیں
+Keep camera details	کیمرے کی تفصیلات رکھیں
+Keep location (GPS)	مقام رکھیں (GPS)
+Add photos first	پہلے تصاویر شامل کریں
+Layers	تہیں
+Add picture	تصویر لگائیں
+Delete {0}	حذف کریں: {0}
+Turn	گھمائیں
+Centre	درمیان
+Straighten	سیدھا کریں
+Left	بائیں
+Right	دائیں
+Colour	رنگ
+Outline	خاکہ
+Outline thickness	بیرونی لکیر کی موٹائی
+Shadow	سایہ
+Shadow softness	سائے کی نرمی
+Font: {0}	فونٹ: {0}
+Search fonts	فونٹ تلاش کریں
+Edit photo	تصویر میں ترمیم
+Undo (Ctrl+Z)	واپس کریں (Ctrl+Z)
+Redo (Ctrl+Y)	دوبارہ کریں (Ctrl+Y)
+Open a photo to start	شروع کرنے کے لیے تصویر کھولیں
+unsaved changes	غیر محفوظ تبدیلیاں
+Rotate and flip	گھمائیں اور پلٹیں
+Rotate left (Ctrl+Shift+R)	بائیں گھمائیں (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	دائیں گھمائیں (Ctrl+R)
+Straighten angle	سیدھا کریں
+Resize	سائز بدلیں
+Original size	اصل
+Quality: {0}	معیار: {0}
+Discard changes?	تبدیلیاں رد کریں؟
+Close EditorCut?	EditorCut بند کریں؟
+Your changes to this document are not saved.	اس دستاویز کی تبدیلیاں محفوظ نہیں ہیں۔
+Your edits to this photo are not saved.	اس تصویر کی تبدیلیاں محفوظ نہیں ہیں۔
+Discard	تبدیلیاں چھوڑ دیں
+Keep editing	ایڈٹنگ جاری رکھیں
+Clips	کلپس
+Music	موسیقی
+Export	ایکسپورٹ
+Add videos and photos to start	شروع کرنے کے لیے ویڈیوز یا تصویریں شامل کریں
+Previous cut	پچھلا کٹ
+Pause (Space)	روکیں (Space)
+Play (Space)	چلائیں (Space)
+Next cut	اگلا کٹ
+Split (S)	دو حصے کریں (S)
+Transition: {0}	ٹرانزیشن: {0}
+Add a transition	ٹرانزیشن
+Video shape	ویڈیو کی شکل
+no sound	آواز نہیں
+Sound {0}%	آواز: {0}%
+Mute	خاموش کریں
+Delete clip	کلپ حذف کریں
+Transition	ٹرانزیشن
+From {0} into {1}	{0} سے {1}
+None (cut)	کوئی نہیں (سیدھا کٹ)
+Remove all	سب ہٹائیں
+{0} to {1}	{0} سے {1}
+Top	اوپر
+Middle	درمیان
+Bottom	نیچے
+Delete text	ٹیکسٹ حذف کریں
+Delete music	موسیقی حذف کریں
+Export...	ایکسپورٹ...
+Export stopped. Nothing was saved.	ایکسپورٹ رک گیا۔ کچھ محفوظ نہیں ہوا۔
+About {0} s left	تقریباً {0} سیکنڈ باقی
+About {0} min left	تقریباً {0} منٹ باقی
+Home	ہوم
+Documents	دستاویزات
+Convert	بدلیں
+Adjust	درستی
+Select	چنیں
+Rectangle	مستطیل
+Oval	بیضوی
+Line	لکیر
+Arrow	تیر
+Crop, rotate, resize, filters, curves, text and picture layers.	کاٹیں، گھمائیں، سائز بدلیں، فلٹر، کرو، متن اور تصویر کی تہیں۔
+Create video	ویڈیو بنائیں
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	کلپس اور تصاویر، متن، موسیقی، ٹرانزیشن۔ 4K تک MP4 ایکسپورٹ۔
+Edit audio	آڈیو ایڈٹ کریں
+Trim, fade, even out loudness, and convert many sound files at once	کاٹیں، فیڈ کریں، آواز برابر کریں اور کئی آواز کی فائلیں ایک ساتھ تبدیل کریں
+Edit documents	دستاویزات میں ترمیم
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF، متن اور Word: لکھیں، نمایاں کریں، دستخط کریں، فارم بھریں، صفحات ترتیب دیں۔
+AI tools	AI ٹولز
+Remove background, upscale - in the photo editor's AI tab, on your computer	پس منظر ہٹائیں، بڑا کریں - فوٹو ایڈیٹر کے AI ٹیب میں، آپ کے کمپیوٹر پر
+Change the format and size of many photos at once	کئی تصاویر کا فارمیٹ اور سائز ایک ساتھ بدلیں
+Brightness	چمک
+Contrast	کنٹراسٹ
+Highlights	روشن حصے
+Shadows	سائے
+Saturation	رنگ کی گہرائی
+Fade	دھیرے بدلنا
+Vignette	سیاہ کنارے
+Vivid	شوخ
+Warm	گرم
+Cool	ٹھنڈا
+Sunset	غروب آفتاب
+Ocean	سمندر
+Forest	جنگل
+Teal and orange	فیروزی اور نارنجی
+Matte	میٹ
+Retro	ریٹرو
+Pastel	ہلکے رنگ
+Dramatic	ڈرامائی
+Cinema	سنیما
+Night	رات
+Noir	نوآر
+Sepia	سیپیا
+Red	سرخ
+Green	سبز
+Blue	نیلا
+Free	آزاد
+Standard	عام
+High	زیادہ
+Through black	سیاہ میں دھندلانا
+Through white	سفید میں دھندلانا
+Wipe	صاف ہونا
+Circle	دائرہ
+Repair	ٹھیک کریں
+Unblur	دھندلاہٹ ہٹائیں
+Remove rain	بارش ہٹائیں
+Add colour	رنگ بھریں
+People	لوگ
+Best quality	بہترین معیار
+Fast	تیز
+Remove blur	دھندلاہٹ ہٹائیں
+Change colour	رنگ بدلیں
+Blur	دھندلا
+Blur background	پس منظر دھندلا کریں
+Brighter	زیادہ روشن
+Darker	زیادہ گہرا
+More contrast	زیادہ کنٹراسٹ
+Less contrast	کم کنٹراسٹ
+Stronger colours	تیز رنگ
+Softer colours	ہلکے رنگ
+Warmer	زیادہ گرم
+Cooler	زیادہ ٹھنڈا
+Black and white	بلیک اینڈ وائٹ
+Sharpen	تیز کریں
+Cut out	الگ کریں
+Turn right	دائیں گھمائیں
+Turn left	بائیں گھمائیں
+Mirror	آئینے کی طرح پلٹیں
+Crop to a square	چوکور کاٹیں
+Enlarge	بڑا کریں
+White	سفید
+Black	سیاہ
+Yellow	پیلا
+Orange	نارنجی
+Pink	گلابی
+Purple	جامنی
+Brown	بھورا
+Grey	سرمئی
+on the left	بائیں طرف
+on the right	دائیں طرف
+in the background	پیچھے
+On	آن
+Off	آف
+{0} is damaged.	{0} خراب ہے۔
+Light	روشن
+Dark	گہرا

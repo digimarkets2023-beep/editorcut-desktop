@@ -1,0 +1,402 @@
+# EditorCut Desktop - bn: English <tab> translation. A missing line stays English.
+Open sound file	শব্দ ফাইল খুলুন
+Open document	নথি খুলুন
+File	ফাইল
+New video project	নতুন ভিডিও প্রকল্প
+Open video project...	প্রকল্প খুলুন...
+Save video project	প্রকল্প সংরক্ষণ করুন
+Save video project as...	ভিডিও প্রকল্প অন্য নামে সংরক্ষণ করুন...
+Open photo...	ছবি খুলুন...
+Save photo as...	ছবি অন্য নামে সংরক্ষণ করুন...
+Open document...	নথি খুলুন...
+Save document as...	নথি অন্য নামে সংরক্ষণ করুন...
+Convert photos...	ছবি রূপান্তর করুন...
+Exit	বেরিয়ে যান
+Edit	সম্পাদনা করুন
+Undo	ফিরিয়ে নিন
+Redo	আবার করুন
+Video	ভিডিও
+Add videos and photos...	ভিডিও ও ছবি যোগ করুন...
+Pause	বিরতি
+Play	চালান
+Split at playhead	প্লেহেডে ভাগ করুন
+Duplicate clip	কপি বানান
+Delete selected	নির্বাচিত মুছুন
+Go to start	শুরুতে যান
+Go to end	শেষে যান
+Add text	টেক্সট যোগ করুন
+Add music or sound...	সঙ্গীত বা শব্দ যোগ করুন...
+Export video...	ভিডিও এক্সপোর্ট করুন...
+Audio	অডিও
+Open sound file...	শব্দ ফাইল খুলুন...
+Save sound as...	শব্দ সেভ করুন...
+Convert many sound files...	অনেক শব্দ ফাইল রূপান্তর করুন...
+Photo	ছবি
+Done cropping	ক্রপ শেষ
+Crop	কেটে ছোট করুন
+Rotate right	ডানে ঘোরান
+Rotate left	বামে ঘোরান
+Flip left to right	বাম থেকে ডানে উল্টান
+Flip top to bottom	উপর থেকে নিচে উল্টান
+Undo all edits	সব পরিবর্তন বাতিল করুন
+Add pages	পৃষ্ঠা যোগ করুন
+Save as PDF	পিডিএফ হিসাবে সংরক্ষণ করুন
+Opening {0}...	খোলা হচ্ছে: {0}...
+Saved {0}	{0} সংরক্ষিত
+Stopped.	থামানো হয়েছে।
+Opening {0}	খোলা হচ্ছে: {0}
+New text	নতুন লেখা
+Saving {0}	সেভ হচ্ছে: {0}
+Downloading AI models	AI মডেল ডাউনলোড হচ্ছে
+Editing your photo	আপনার ফটো সম্পাদনা হচ্ছে
+Step {0} of {1}	ধাপ {0} / {1}
+Not enough memory for this. Try a smaller photo.	মেমরি যথেষ্ট নয়। ছোট ছবি দিয়ে চেষ্টা করুন।
+Done.	হয়ে গেছে।
+Can't open this file.	এই ফাইল খোলা যাচ্ছে না।
+Removing the background	ব্যাকগ্রাউন্ড সরানো হচ্ছে
+Saving {0}...	সেভ হচ্ছে: {0}...
+Add videos and photos	ভিডিও ও ছবি যোগ করুন
+Add music or sound	সঙ্গীত বা শব্দ যোগ করুন
+"{0}" already exists. Replace it?	"{0}" আগে থেকেই আছে। প্রতিস্থাপন করবেন?
+Replace file?	ফাইল প্রতিস্থাপন করবেন?
+Export video	ভিডিও এক্সপোর্ট করুন
+Save sound as	শব্দ সেভ করুন
+Open video project	প্রকল্প খুলুন
+Choose photos	ফটো বাছুন
+Open photo	ছবি খুলুন
+Save photo as {0}	ছবি অন্য নামে সংরক্ষণ করুন: {0}
+Choose	বাছুন
+What do you want to make?	আপনি কী বানাতে চান?
+Free and offline. No account. Your files stay on your computer.	বিনামূল্যে ও অফলাইন। কোনো অ্যাকাউন্ট নেই। আপনার ফাইল আপনার কম্পিউটারেই থাকে।
+Tell the AI what you want	AI-কে বলুন আপনি কী চান
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	ছবিতে কী বদলাতে হবে বলুন। অ্যাপ ধাপগুলো সাজায়, আপনি সেগুলো বদলাতে পারেন, আর সবকিছু এই কম্পিউটারেই চলে।
+Recent projects	সাম্প্রতিক প্রজেক্ট
+Open	খুলুন
+Open-source licences	ওপেন সোর্স লাইসেন্স
+Projects	প্রজেক্ট
+Open project...	প্রকল্প খুলুন...
+New video	নতুন ভিডিও
+No projects yet	এখনো কোনো প্রজেক্ট নেই
+OK	ঠিক আছে
+Save your video project?	ভিডিও প্রকল্প সংরক্ষণ করবেন?
+Save	সংরক্ষণ করুন
+Don't save	সংরক্ষণ করবেন না
+Cancel	বাতিল করুন
+Restore	পুনরুদ্ধার করুন
+Ask later	পরে জিজ্ঞাসা করুন
+Settings	সেটিংস
+Language	ভাষা
+Appearance	চেহারা
+Theme	থিম
+System follows the light or dark setting of your computer.	সিস্টেম আপনার কম্পিউটারের হালকা বা গাঢ় সেটিং মেনে চলে।
+Animations	অ্যানিমেশন
+System follows the "reduce motion" setting of your computer.	সিস্টেম আপনার কম্পিউটারের "নড়াচড়া কমান" সেটিং মেনে চলে।
+Show the mascot	ম্যাসকট দেখান
+Cutto the fox, in the opening animation and while the app works.	শিয়াল কাটো, শুরুর অ্যানিমেশনে এবং অ্যাপ কাজ করার সময়।
+Video engine	ভিডিও ইঞ্জিন
+AI models	AI মডেল
+About	সম্পর্কে
+System	সিস্টেম
+Help texts that are not translated yet are shown in English.	যেসব সহায়তা লেখা এখনো অনূদিত নয়, সেগুলো ইংরেজিতে দেখায়।
+Checking...	পরীক্ষা চলছে...
+Remove	মুছে ফেলুন
+Try again	আবার চেষ্টা করুন
+Built in	অন্তর্নির্মিত
+Delete	মুছুন
+Download	ডাউনলোড করুন
+Edit a sound	শব্দ সম্পাদনা
+Convert many	অনেক রূপান্তর
+Save as...	যেভাবে সেভ করবেন...
+Start here (I)	এখানে শুরু (I)
+End here (O)	এখানে শেষ (O)
+Sound	শব্দ
+Volume	ভলিউম
+Fade in	ফেড ইন
+Fade out	ফেড আউট
+Even out loudness	শব্দের মাত্রা সমান করুন
+Save as	যেভাবে সেভ করবেন
+About {0}	সম্পর্কে: {0}
+Save as {0}...	যেভাবে সেভ করবেন: {0}...
+Your original file is never changed.	আপনার মূল ফাইল কখনো বদলানো হয় না।
+Format	ফরম্যাট
+Quality	কোয়ালিটি
+Sample rate	স্যাম্পলিং রেট
+Open a sound file to edit	সম্পাদনার জন্য একটি শব্দ ফাইল খুলুন
+Files: {0}	ফাইল: {0}
+Add files...	ফাইল যোগ করুন...
+Clear	পরিষ্কার
+Save to	যেখানে সংরক্ষণ হবে
+Change...	বদলান...
+Open folder	ফোল্ডার খুলুন
+Stop	থামান
+Waiting	অপেক্ষমাণ
+Converting...	রূপান্তর হচ্ছে...
+Remove {0}	মুছে ফেলুন: {0}
+Open a document to start	শুরু করতে একটি নথি খুলুন
+Page {0} of {1}	পৃষ্ঠা {0} / {1}
+Add pages...	পৃষ্ঠা যোগ করুন...
+Save as PDF...	পিডিএফ হিসাবে সংরক্ষণ করুন...
+Picture...	ছবি...
+Signature...	স্বাক্ষর...
+APPROVED	অনুমোদিত
+Stamp	স্ট্যাম্প
+Page {0}	পাতা {0}
+Zoom	জুম
+Text	পাঠ্য
+Thickness	পুরুত্ব
+Bold	বোল্ড
+Plain	সাধারণ
+Book	বই
+Typewriter	টাইপরাইটার
+Note	নোট
+Highlight	হাইলাইট করুন
+Underline	আন্ডারলাইন
+Strike out	কেটে দিন
+Draw	আঁকা
+Signature	স্বাক্ষর
+Picture	ছবি
+Form field	ফর্ম ক্ষেত্র
+Move up	উপরে সরান
+Move down	নিচে সরান
+Delete page	পাতা মুছুন
+Duplicate	কপি বানান
+Whole document	পুরো নথি
+Page numbers	পৃষ্ঠা নম্বর
+Watermark	জলছাপ
+Draw your signature	সই আঁকুন
+Add	যোগ করুন
+Split	ভাগ করুন
+Pictures	ছবি
+Password (optional)	পাসওয়ার্ড (ঐচ্ছিক)
+Choose where to save...	কোথায় সংরক্ষণ হবে বাছুন...
+This document has a password	এই ফাইলে পাসওয়ার্ড আছে
+Password	পাসওয়ার্ড
+This password is not right.	পাসওয়ার্ড ঠিক নয়।
+Open this link?	এই লিংক খুলবেন?
+Open link	লিংক খুলুন
+Heading	শিরোনাম
+Italic	ইটালিক
+List	তালিকা
+AI runs on this computer. Your photo is never uploaded.	AI এই কম্পিউটারেই চলে। আপনার ছবি কখনো আপলোড হয় না।
+Remove background	ব্যাকগ্রাউন্ড রিমুভার
+Upscale	AI দিয়ে বড় করুন
+{0}× bigger	{0}× বড়
+Ready	তৈরি
+What should change?	কী বদলাতে হবে?
+Make a plan	পরিকল্পনা করুন
+Steps	ধাপ
+Takes about {0} seconds on this computer	এই কম্পিউটারে প্রায় {0} সেকেন্ড লাগবে
+Takes about {0} minutes on this computer	এই কম্পিউটারে প্রায় {0} মিনিট লাগবে
+Needs a one-time download of {0}	একবার {0} ডাউনলোড লাগবে
+Run	চালান
+One-time download	একবারের ডাউনলোড
+Download and run	ডাউনলোড করে চালান
+What should be removed?	কী সরাতে হবে?
+What should get the new colour?	কীসের রং বদলাতে হবে?
+Which colour?	কোন রং?
+I did not understand that. Try other words, or add steps yourself.	বুঝতে পারিনি। অন্য শব্দ চেষ্টা করুন বা নিজে ধাপ যোগ করুন।
+For example: car	উদাহরণ: গাড়ি
+See-through	স্বচ্ছ
+Done	হয়ে গেছে
+Not found in this photo	এই ফটোতে পাওয়া যায়নি
+Already large: details made crisper	আগে থেকেই বড়: খুঁটিনাটি আরও স্পষ্ট করা হয়েছে
+Earlier	আগে
+Later	পরে
+Remove step	ধাপ সরান
+New background	নতুন ব্যাকগ্রাউন্ড
+New colour	নতুন রং
+Add a step	ধাপ যোগ করুন
+Light and colour	আলো ও রং
+Curves	টোন কার্ভস
+Reset {0}	রিসেট: {0}
+Reset all curves	কার্ভ রিসেট করুন
+Filters	ফিল্টার
+Strength	শক্তি
+None	কোনোটিই নয়
+Filter {0}	ফিল্টার: {0}
+Hold to see the original colours	আসল দেখতে ধরে রাখুন
+Original	আসল
+Hold to compare	তুলনা করতে ধরে রাখুন
+Convert photos	ছবি রূপান্তর করুন
+Add photos...	ছবি যোগ করুন...
+Add folder...	ফোল্ডার যোগ করুন...
+Clear list	তালিকা খালি করুন
+Quality {0}	কোয়ালিটি: {0}
+Size	আকার
+Keep size	আকার একই রাখুন
+Keep camera details	ক্যামেরার তথ্য রাখুন
+Keep location (GPS)	অবস্থান রাখুন (GPS)
+Add photos first	আগে ছবি যোগ করুন
+Layers	স্তর
+Add picture	ছবি যোগ করুন
+Hide {0}	লুকান: {0}
+Show {0}	দেখান: {0}
+Delete {0}	মুছুন: {0}
+Turn	ঘোরান
+Opacity	অস্বচ্ছতা
+Centre	মাঝে
+Straighten	সোজা করুন
+Left	বাম
+Right	ডান
+Colour	রং
+Text colour	পাঠ্যের রঙ
+Outline	রূপরেখা
+Outline colour	রূপরেখার রঙ
+Outline thickness	আউটলাইনের পুরুত্ব
+Shadow	ছায়া
+Shadow softness	ছায়ার কোমলতা
+Font: {0}	হরফ: {0}
+Search fonts	ফন্ট খুঁজুন
+Edit photo	ছবি সম্পাদনা
+Undo (Ctrl+Z)	ফিরিয়ে নিন (Ctrl+Z)
+Redo (Ctrl+Y)	আবার করুন (Ctrl+Y)
+Open a photo to start	শুরু করতে একটি ছবি খুলুন
+unsaved changes	অসংরক্ষিত পরিবর্তন
+Rotate and flip	ঘোরান ও উল্টান
+Rotate left (Ctrl+Shift+R)	বামে ঘোরান (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	ডানে ঘোরান (Ctrl+R)
+Straighten angle	সোজা করুন
+Resize	আকার বদলান
+Width	প্রস্থ
+Height	উচ্চতা
+Original size	আসল
+Quality: {0}	কোয়ালিটি: {0}
+Discard changes?	পরিবর্তন বাদ দেবেন?
+Close EditorCut?	EditorCut বন্ধ করবেন?
+Your changes to this document are not saved.	এই নথির পরিবর্তন সংরক্ষিত হয়নি।
+Your edits to this photo are not saved.	এই ছবির পরিবর্তন সংরক্ষিত হয়নি।
+Discard	বাতিল করুন
+Keep editing	এডিট চালিয়ে যান
+Clips	ক্লিপ
+Music	মিউজিক
+Export	রপ্তানি
+Add videos and photos to start	শুরু করতে ভিডিও বা ছবি যোগ করুন
+Previous cut	আগের কাট
+Pause (Space)	বিরতি (Space)
+Play (Space)	চালান (Space)
+Next cut	পরের কাট
+Split (S)	ভাগ করুন (S)
+Transition: {0}	উত্তরণ: {0}
+Add a transition	উত্তরণ
+Video shape	ভিডিওর আকৃতি
+no sound	শব্দ নেই
+Sound {0}%	শব্দ: {0}%
+Mute	শব্দ বন্ধ
+Delete clip	ক্লিপ মুছুন
+Transition	উত্তরণ
+From {0} into {1}	{0} থেকে {1}
+None (cut)	কোনোটি নয় (কাট)
+Length	দৈর্ঘ্য
+Remove all	সব সরান
+{0} to {1}	{0} থেকে {1}
+Top	উপরে
+Middle	মাঝে
+Bottom	নিচে
+Delete text	লেখা মুছুন
+Delete music	সঙ্গীত মুছুন
+Export...	রপ্তানি...
+Export stopped. Nothing was saved.	এক্সপোর্ট থামানো হয়েছে। কিছুই সংরক্ষিত হয়নি।
+About {0} s left	আর প্রায় {0} সেকেন্ড
+About {0} min left	আর প্রায় {0} মিনিট
+Home	হোম
+Documents	নথি
+Convert	রূপান্তর করুন
+Adjust	অ্যাডজাস্ট
+Select	বাছাই করুন
+Rectangle	আয়তক্ষেত্র
+Oval	ওভাল
+Line	লাইন
+Arrow	তীর
+Crop, rotate, resize, filters, curves, text and picture layers.	ক্রপ, ঘোরানো, আকার বদল, ফিল্টার, কার্ভ, লেখা ও ছবির স্তর।
+Create video	ভিডিও তৈরি করুন
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	ক্লিপ ও ছবি, লেখা, সঙ্গীত, ট্রানজিশন। 4K পর্যন্ত MP4 এক্সপোর্ট।
+Edit audio	অডিও এডিট করুন
+Trim, fade, even out loudness, and convert many sound files at once	কাটুন, ফেড করুন, শব্দের মাত্রা সমান করুন এবং একসঙ্গে অনেক শব্দ ফাইল রূপান্তর করুন
+Edit documents	নথি সম্পাদনা
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, লেখা ও Word: লিখুন, হাইলাইট করুন, স্বাক্ষর করুন, ফর্ম পূরণ করুন, পৃষ্ঠা সাজান।
+AI tools	এআই টুলস
+Remove background, upscale - in the photo editor's AI tab, on your computer	পটভূমি সরান, বড় করুন - ছবি সম্পাদকের AI ট্যাবে, আপনার কম্পিউটারে
+Change the format and size of many photos at once	একসঙ্গে অনেক ছবির ফরম্যাট ও আকার বদলান
+Exposure	প্রকাশ
+Brightness	উজ্জ্বলতা
+Contrast	বৈপরীত্য
+Highlights	হাইলাইট
+Shadows	ছায়া
+Saturation	স্যাচুরেশন
+Vibrance	ভাইব্রেন্স
+Temperature	তাপমাত্রা
+Tint	আভা
+Fade	ফেড
+Vignette	ভিগনেট
+Vivid	উজ্জ্বল
+Warm	উষ্ণ
+Cool	কুল
+Sunset	সূর্যাস্ত
+Ocean	মহাসাগর
+Forest	বন
+Teal and orange	টিল ও কমলা
+Matte	ম্যাট
+Retro	রেট্রো
+Pastel	প্যাস্টেল
+Chrome	ক্রোম
+Dramatic	নাটকীয়
+Cinema	সিনেমা
+Night	রাত
+Noir	নোয়ার
+Sepia	সেপিয়া
+Red	লাল
+Green	সবুজ
+Blue	নীল
+Free	মুক্ত
+Standard	স্ট্যান্ডার্ড
+High	বেশি
+Auto	অটো
+Through black	কালোর মধ্য দিয়ে ফেড
+Through white	সাদার মধ্য দিয়ে ফেড
+Wipe	ওয়াইপ
+Slide	স্লাইড
+Circle	বৃত্ত
+Repair	ঠিক করুন
+Unblur	ঝাপসা ভাব সরান
+Remove rain	বৃষ্টি সরান
+Add colour	রঙ যোগ করুন
+Fill	ভরাট
+People	মানুষ
+Best quality	শ্রেষ্ঠ মানের
+Fast	দ্রুত
+Remove blur	ঝাপসা ভাব সরান
+Change colour	রং বদলান
+Blur	ঝাপসা
+Blur background	ব্যাকগ্রাউন্ড ঝাপসা করুন
+Brighter	আরও উজ্জ্বল
+Darker	আরও গাঢ়
+More contrast	বেশি কনট্রাস্ট
+Less contrast	কম কনট্রাস্ট
+Stronger colours	আরও জোরালো রং
+Softer colours	আরও নরম রং
+Warmer	আরও উষ্ণ
+Cooler	আরও শীতল
+Black and white	কালো এবং সাদা
+Sharpen	ধারালো
+Cut out	কেটে নিন
+Turn right	ডানে ঘোরান
+Turn left	বাঁয়ে ঘোরান
+Mirror	আয়না
+Crop to a square	বর্গাকারে কাটুন
+Enlarge	বড় করুন
+White	সাদা
+Black	কালো
+Yellow	হলুদ
+Orange	কমলা
+Pink	গোলাপী
+Purple	বেগুনি
+Brown	বাদামি
+Grey	ধূসর
+on the left	বাঁ দিকে
+on the right	ডান দিকে
+in the background	পেছনে
+On	চালু
+Off	বন্ধ
+{0} is damaged.	{0} ক্ষতিগ্রস্ত।
+Light	হালকা
+Dark	গাঢ়

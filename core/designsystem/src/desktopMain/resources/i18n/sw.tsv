@@ -1,0 +1,364 @@
+# EditorCut Desktop - sw: English <tab> translation. A missing line stays English.
+Open sound file	Fungua faili la sauti
+Open document	Fungua hati
+New video project	Mradi mpya wa video
+Save video project as...	Hifadhi mradi wa video kama...
+Open photo...	Fungua picha...
+Save photo as...	Hifadhi picha kama...
+Open document...	Fungua hati...
+Save document as...	Hifadhi hati kama...
+Convert photos...	Badilisha picha...
+Exit	Toka
+Edit	Hariri
+Undo	Tendua
+Redo	Fanya tena
+Add videos and photos...	Ongeza video na picha...
+Pause	Sitisha
+Play	Cheza
+Split at playhead	Gawanya kwenye kichwa cha kucheza
+Duplicate clip	Rudufu
+Delete selected	Futa iliyochaguliwa
+Go to start	Nenda mwanzo
+Go to end	Nenda mwisho
+Add text	Ongeza maandishi
+Add music or sound...	Ongeza muziki au sauti...
+Export video...	Hamisha video...
+Audio	Sauti
+Open sound file...	Fungua faili la sauti...
+Save sound as...	Hifadhi sauti...
+Convert many sound files...	Badilisha faili nyingi za sauti...
+Photo	Picha
+Done cropping	Kupunguza kumekamilika
+Crop	Punguza
+Rotate right	Zungusha kulia
+Rotate left	Zungusha kushoto
+Flip left to right	Geuza kushoto kwenda kulia
+Flip top to bottom	Geuza juu kwenda chini
+Undo all edits	Tendua mabadiliko yote
+Add pages	Ongeza kurasa
+Saved {0}	Imehifadhiwa: {0}
+Stopped.	Imesimamishwa.
+New text	Maandishi mapya
+Saving {0}	Inahifadhi: {0}
+Downloading AI models	Inapakua miundo ya AI
+Editing your photo	Inahariri picha yako
+Step {0} of {1}	Hatua {0} kati ya {1}
+Not enough memory for this. Try a smaller photo.	Kumbukumbu haitoshi. Jaribu picha ndogo zaidi.
+Done.	Nimemaliza.
+Can't open this file.	Faili hili haliwezi kufunguliwa.
+Removing the background	Inaondoa mandharinyuma
+Saving {0}...	Inahifadhi: {0}...
+Add videos and photos	Ongeza video na picha
+Add music or sound	Ongeza muziki au sauti
+"{0}" already exists. Replace it?	"{0}" tayari ipo. Uibadilishe?
+Replace file?	Ubadilishe faili?
+Export video	Hamisha video
+Save sound as	Hifadhi sauti
+Choose photos	Chagua picha
+Open photo	Fungua picha
+Save photo as {0}	Hifadhi picha kama: {0}
+Choose	Chagua
+What do you want to make?	Unataka kutengeneza nini?
+Free and offline. No account. Your files stay on your computer.	Bure na nje ya mtandao. Hakuna akaunti. Faili zako zinabaki kwenye kompyuta yako.
+Tell the AI what you want	Iambie AI unachotaka
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Sema nini kibadilike kwenye picha. Programu hupanga hatua, unaweza kuzibadilisha, na kila kitu hufanyika kwenye kompyuta hii.
+Recent projects	Miradi ya karibuni
+Open	Fungua
+Open-source licences	Leseni za programu huria
+Projects	Miradi
+New video	Video mpya
+No projects yet	Bado hakuna miradi
+OK	Sawa
+Save your video project?	Uhifadhi mradi wako wa video?
+Save	Hifadhi
+Don't save	Usihifadhi
+Cancel	Ghairi
+Restore	Rejesha
+Ask later	Uliza baadaye
+Settings	Mipangilio
+Language	Lugha
+Appearance	Mwonekano
+Theme	Mandhari
+System follows the light or dark setting of your computer.	Mfumo hufuata mpangilio wa angavu au giza wa kompyuta yako.
+Animations	Uhuishaji
+System follows the "reduce motion" setting of your computer.	Mfumo hufuata mpangilio wa "punguza mwendo" wa kompyuta yako.
+Show the mascot	Onyesha kikaragosi
+Cutto the fox, in the opening animation and while the app works.	Cutto mbweha, kwenye uhuishaji wa kufungua na programu inapofanya kazi.
+Video engine	Injini ya video
+AI models	Modeli za AI
+About	Kuhusu
+Help texts that are not translated yet are shown in English.	Maelezo ya msaada ambayo hayajatafsiriwa huonyeshwa kwa Kiingereza.
+Checking...	Inakagua...
+Remove	Ondoa
+Try again	Jaribu mara nyingine
+Delete	Futa
+Download	Pakua
+Edit a sound	Hariri sauti
+Convert many	Badilisha nyingi
+Save as...	Hifadhi kama...
+Start here (I)	Anza hapa (I)
+End here (O)	Maliza hapa (O)
+Sound	Sauti
+Volume	Kiwango cha sauti
+Fade in	Kuingia polepole
+Fade out	Kutoka polepole
+Even out loudness	Sawazisha sauti
+Save as	Hifadhi kama
+About {0}	Kuhusu: {0}
+Save as {0}...	Hifadhi kama: {0}...
+Your original file is never changed.	Faili lako asili halibadilishwi kamwe.
+Format	Muundo
+Quality	Ubora
+Open a sound file to edit	Fungua faili la sauti ili kuhariri
+Files: {0}	Faili: {0}
+Add files...	Ongeza faili...
+Clear	Futa maandishi
+Save to	Hifadhi kwenye
+Change...	Badilisha...
+Open folder	Fungua folda
+Stop	Simamisha
+Waiting	Inasubiri
+Converting...	Inabadilisha...
+Remove {0}	Ondoa: {0}
+Open a document to start	Fungua hati ili kuanza
+Page {0} of {1}	Ukurasa {0} kati ya {1}
+Add pages...	Ongeza kurasa...
+Picture...	Picha...
+APPROVED	IMEIDHINISHWA
+Stamp	Muhuri
+Page {0}	Ukurasa {0}
+Zoom	Kuza
+Text	Maandishi
+Bold	Nene
+Plain	Kawaida
+Book	Kitabu
+Typewriter	Taipureta
+Note	Dokezo
+Highlight	Angazia
+Underline	Pigia mstari
+Strike out	Kata kwa mstari
+Draw	Chora
+Picture	Picha
+Move up	Sogeza juu
+Move down	Sogeza chini
+Delete page	Futa ukurasa
+Duplicate	Rudufu
+Whole document	Hati nzima
+Page numbers	Nambari za kurasa
+Watermark	Alama ya maji
+Draw your signature	Chora sahihi
+Add	Ongeza
+Split	Gawanya
+Pictures	Picha
+Choose where to save...	Chagua mahali pa kuhifadhi...
+This document has a password	Faili hili lina nenosiri
+Password	Nenosiri
+This password is not right.	Nenosiri hilo si sahihi.
+Open this link?	Ufungue kiungo hiki?
+Open link	Fungua kiungo
+Heading	Kichwa
+Italic	Mlazo
+List	Orodha
+AI runs on this computer. Your photo is never uploaded.	AI hufanya kazi kwenye kompyuta hii. Picha yako haipakiwi kamwe.
+Remove background	Ondoa mandharinyuma
+Upscale	Kuza kwa AI
+{0}× bigger	Kubwa mara {0}
+Ready	Tayari kutumika
+What should change?	Nini kibadilike?
+Make a plan	Tengeneza mpango
+Steps	Hatua
+Takes about {0} seconds on this computer	Huchukua takriban sekunde {0} kwenye kompyuta hii
+Takes about {0} minutes on this computer	Huchukua takriban dakika {0} kwenye kompyuta hii
+Needs a one-time download of {0}	Inahitaji upakuaji wa mara moja wa {0}
+Run	Endesha
+One-time download	Kipakuliwa kimoja
+Download and run	Pakua na uendeshe
+What should be removed?	Nini kiondolewe?
+What should get the new colour?	Nini kipewe rangi mpya?
+Which colour?	Rangi gani?
+I did not understand that. Try other words, or add steps yourself.	Sikuelewa. Jaribu maneno mengine, au ongeza hatua mwenyewe.
+For example: car	Kwa mfano: gari
+See-through	Inayoonyesha nyuma
+Done	Nimemaliza
+Not found in this photo	Haikupatikana kwenye picha hii
+Already large: details made crisper	Tayari ni kubwa: maelezo yamenolewa
+Earlier	Mapema
+Later	Baadaye
+Remove step	Ondoa hatua
+New background	Mandharinyuma mapya
+New colour	Rangi mpya
+Add a step	Ongeza hatua
+Light and colour	Mwanga na rangi
+Curves	Mikunjo
+Reset {0}	Weka upya: {0}
+Filters	Vichujio
+Strength	Nguvu
+None	Hakuna
+Filter {0}	Kichujio: {0}
+Hold to see the original colours	Shikilia kwa ya awali
+Original	Halisi
+Hold to compare	Shikilia kulinganisha
+Convert photos	Badilisha picha
+Add photos...	Ongeza picha...
+Add folder...	Ongeza folda...
+Clear list	Futa orodha
+Quality {0}	Ubora: {0}
+Size	Ukubwa
+Keep size	Weka ukubwa uleule
+Keep camera details	Hifadhi maelezo ya kamera
+Keep location (GPS)	Hifadhi mahali (GPS)
+Add photos first	Ongeza picha kwanza
+Layers	Tabaka
+Add picture	Ongeza picha
+Delete {0}	Futa: {0}
+Turn	Zungusha
+Centre	Katikati
+Straighten	Nyoosha
+Left	Kushoto
+Right	Kulia
+Colour	Rangi
+Outline	Muhtasari wa nje
+Outline thickness	Unene wa muhtasari
+Shadow	Kivuli
+Shadow softness	Ulaini wa kivuli
+Font: {0}	Fonti: {0}
+Search fonts	Tafuta fonti
+Edit photo	Hariri picha
+Undo (Ctrl+Z)	Tendua (Ctrl+Z)
+Redo (Ctrl+Y)	Fanya tena (Ctrl+Y)
+Open a photo to start	Fungua picha ili kuanza
+unsaved changes	mabadiliko ambayo hayajahifadhiwa
+Rotate and flip	Zungusha na geuza
+Rotate left (Ctrl+Shift+R)	Zungusha kushoto (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Zungusha kulia (Ctrl+R)
+Straighten angle	Nyoosha
+Resize	Badilisha ukubwa
+Original size	Halisi
+Quality: {0}	Ubora: {0}
+Discard changes?	Utupe mabadiliko?
+Close EditorCut?	Ufunge EditorCut?
+Your changes to this document are not saved.	Mabadiliko ya hati hii hayajahifadhiwa.
+Your edits to this photo are not saved.	Mabadiliko ya picha hii hayajahifadhiwa.
+Discard	Tupa mabadiliko
+Keep editing	Endelea kuhariri
+Clips	Klipu
+Music	Muziki
+Export	Hamisha
+Add videos and photos to start	Ongeza video au picha ili kuanza
+Previous cut	Mkato uliotangulia
+Pause (Space)	Sitisha (Space)
+Play (Space)	Cheza (Space)
+Next cut	Mkato unaofuata
+Split (S)	Gawanya (S)
+Transition: {0}	Mpito: {0}
+Add a transition	Mpito
+Video shape	Umbo la video
+no sound	hakuna sauti
+Sound {0}%	Sauti: {0}%
+Mute	Zima sauti
+Delete clip	Futa klipu
+Transition	Mpito
+From {0} into {1}	{0} hadi {1}
+None (cut)	Hakuna (mkato wa moja kwa moja)
+Remove all	Ondoa zote
+{0} to {1}	{0} hadi {1}
+Top	Juu
+Middle	Katikati
+Bottom	Chini
+Delete text	Futa maandishi
+Delete music	Futa muziki
+Export...	Hamisha...
+Export stopped. Nothing was saved.	Kuhamisha kumesimamishwa. Hakuna kilichohifadhiwa.
+About {0} s left	zimebaki kama sek {0}
+About {0} min left	zimebaki kama dak {0}
+Home	Mwanzo
+Documents	Hati
+Convert	Badilisha faili
+Adjust	Rekebisha
+Select	Chagua
+Rectangle	Mstatili
+Oval	Duaradufu
+Line	Mstari
+Arrow	Mshale
+Crop, rotate, resize, filters, curves, text and picture layers.	Punguza, zungusha, badilisha ukubwa, vichujio, mikunjo, tabaka za maandishi na picha.
+Create video	Tengeneza video
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Klipu na picha, maandishi, muziki, mipito. Hamisha MP4 hadi 4K.
+Edit audio	Hariri sauti
+Trim, fade, even out loudness, and convert many sound files at once	Punguza, fifisha, sawazisha sauti na ubadilishe faili nyingi za sauti kwa pamoja
+Edit documents	Hariri hati
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, maandishi na Word: andika, angazia, tia sahihi, jaza fomu, panga kurasa.
+AI tools	Zana za AI
+Remove background, upscale - in the photo editor's AI tab, on your computer	Ondoa mandharinyuma, kuza - kwenye kichupo cha AI cha kihariri picha, kwenye kompyuta yako
+Change the format and size of many photos at once	Badilisha muundo na ukubwa wa picha nyingi kwa pamoja
+Brightness	Mwangaza
+Contrast	Utofautishaji
+Highlights	Sehemu angavu
+Shadows	Vivuli
+Saturation	Ukolezo wa rangi
+Fade	Yeyuka polepole
+Vignette	Pembe za giza
+Vivid	Rangi kali
+Warm	Joto
+Cool	Baridi
+Sunset	Machweo
+Ocean	Bahari
+Forest	Msitu
+Teal and orange	Samawati na chungwa
+Matte	Isiyong'aa
+Pastel	Rangi laini
+Dramatic	Kuigiza
+Cinema	Sinema
+Night	Usiku
+Red	Nyekundu
+Green	Kijani
+Blue	Bluu
+Free	Huru
+Standard	Kawaida
+High	Juu
+Through black	Fifia hadi nyeusi
+Through white	Fifia hadi nyeupe
+Wipe	Pangusa
+Circle	Mduara
+Repair	Rekebisha
+Unblur	Ondoa ukungu
+Remove rain	Ondoa mvua
+Add colour	Ongeza rangi
+People	Watu
+Best quality	Ubora wa juu kabisa
+Fast	Haraka
+Remove blur	Ondoa ukungu
+Change colour	Badilisha rangi
+Blur	Ukungu
+Blur background	Tia ukungu mandharinyuma
+Brighter	Angavu zaidi
+Darker	Giza zaidi
+More contrast	Utofauti zaidi
+Less contrast	Utofauti kidogo
+Stronger colours	Rangi kali zaidi
+Softer colours	Rangi laini zaidi
+Warmer	Joto zaidi
+Cooler	Baridi zaidi
+Black and white	Nyeusi na nyeupe
+Sharpen	Noa picha
+Cut out	Kata nje
+Turn right	Zungusha kulia
+Turn left	Zungusha kushoto
+Mirror	Geuza kama kioo
+Crop to a square	Kata mraba
+Enlarge	Kuza
+White	Nyeupe
+Black	Nyeusi
+Yellow	Njano
+Orange	Chungwa
+Pink	Waridi
+Purple	Zambarau
+Brown	Kahawia
+Grey	Kijivu
+on the left	kushoto
+on the right	kulia
+in the background	nyuma
+On	Imewashwa
+Off	Imezimwa
+{0} is damaged.	{0} imeharibika.
+Light	Angavu
+Dark	Giza

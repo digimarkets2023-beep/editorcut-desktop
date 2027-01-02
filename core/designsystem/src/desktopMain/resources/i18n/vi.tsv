@@ -1,0 +1,400 @@
+# EditorCut Desktop - vi: English <tab> translation. A missing line stays English.
+Open sound file	Mở tệp âm thanh
+Open document	Mở tài liệu
+File	Tài liệu
+New video project	Dự án video mới
+Open video project...	Dự án mở...
+Save video project	Lưu dự án
+Save video project as...	Lưu dự án video thành...
+Open photo...	Mở ảnh...
+Save photo as...	Lưu ảnh thành...
+Open document...	Mở tài liệu...
+Save document as...	Lưu tài liệu thành...
+Convert photos...	Chuyển đổi ảnh...
+Exit	Thoát
+Edit	Chỉnh sửa
+Undo	Hoàn tác
+Redo	Làm lại
+Add videos and photos...	Thêm video và ảnh...
+Pause	Tạm dừng
+Play	Phát
+Split at playhead	Tách tại đầu phát
+Duplicate clip	Nhân đôi
+Delete selected	Xóa mục đã chọn
+Go to start	Về đầu
+Go to end	Đến cuối
+Add text	Thêm chữ
+Add music or sound...	Thêm nhạc hoặc âm thanh...
+Export video...	Xuất video...
+Audio	Âm thanh
+Open sound file...	Mở tệp âm thanh...
+Save sound as...	Lưu âm thanh...
+Convert many sound files...	Chuyển đổi nhiều tệp âm thanh...
+Photo	Ảnh
+Done cropping	Cắt xong
+Crop	Cắt
+Rotate right	Xoay phải
+Rotate left	Xoay trái
+Flip left to right	Lật trái sang phải
+Flip top to bottom	Lật trên xuống dưới
+Undo all edits	Hoàn tác mọi chỉnh sửa
+Add pages	Thêm trang
+Save as PDF	Lưu dưới dạng PDF
+Opening {0}...	Khai mạc: {0}...
+Saved {0}	Đã lưu {0}
+Stopped.	Đã dừng.
+Opening {0}	Khai mạc: {0}
+New text	Văn bản mới
+Saving {0}	Đang lưu: {0}
+Downloading AI models	Đang tải mô hình AI
+Editing your photo	Đang chỉnh sửa ảnh của bạn
+Step {0} of {1}	Bước {0} / {1}
+Not enough memory for this. Try a smaller photo.	Không đủ bộ nhớ. Hãy thử ảnh nhỏ hơn.
+Done.	Xong.
+Can't open this file.	Không thể mở tệp này.
+Removing the background	Đang xóa nền
+Saving {0}...	Đang lưu: {0}...
+Add videos and photos	Thêm video và ảnh
+Add music or sound	Thêm nhạc hoặc âm thanh
+"{0}" already exists. Replace it?	"{0}" đã tồn tại. Thay thế?
+Replace file?	Thay thế tệp?
+Export video	Xuất video
+Save sound as	Lưu âm thanh
+Open video project	Dự án mở
+Choose photos	Chọn ảnh
+Open photo	Mở ảnh
+Save photo as {0}	Lưu ảnh thành: {0}
+Choose	Chọn
+What do you want to make?	Bạn muốn làm gì?
+Free and offline. No account. Your files stay on your computer.	Miễn phí và ngoại tuyến. Không cần tài khoản. Tệp của bạn ở lại trên máy tính.
+Tell the AI what you want	Nói với AI điều bạn muốn
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Hãy nói điều cần thay đổi trong ảnh. Ứng dụng lập các bước, bạn có thể sửa, và mọi thứ chạy trên máy tính này.
+Recent projects	Dự án gần đây
+Open	Mở
+Open-source licences	Giấy phép mã nguồn mở
+Projects	Dự án
+Open project...	Dự án mở...
+New video	Video mới
+No projects yet	Chưa có dự án
+OK	Ok
+Save your video project?	Lưu dự án video?
+Save	Lưu
+Don't save	Không lưu
+Cancel	Hủy
+Restore	Khôi phục
+Ask later	Hỏi sau
+Settings	Thiết đặt
+Language	Ngôn ngữ
+Appearance	Vẻ bề ngoài
+Theme	Giao diện
+System follows the light or dark setting of your computer.	Hệ thống theo cài đặt sáng hoặc tối của máy tính.
+Animations	Hiệu ứng động
+System follows the "reduce motion" setting of your computer.	Hệ thống theo cài đặt "giảm chuyển động" của máy tính.
+Show the mascot	Hiện linh vật
+Cutto the fox, in the opening animation and while the app works.	Cáo Cutto, trong hoạt ảnh mở đầu và khi ứng dụng làm việc.
+Video engine	Bộ máy video
+AI models	Mô hình AI
+About	Giới thiệu
+System	Hệ thống
+Help texts that are not translated yet are shown in English.	Phần trợ giúp chưa dịch sẽ hiện bằng tiếng Anh.
+Checking...	Đang kiểm tra...
+Remove	Loại bỏ
+Try again	Thử lại
+Built in	Tích hợp sẵn
+Delete	Xóa
+Download	Tải xuống
+Edit a sound	Sửa một âm thanh
+Convert many	Chuyển đổi nhiều
+Save as...	Lưu thành...
+Start here (I)	Bắt đầu ở đây (I)
+End here (O)	Kết thúc ở đây (O)
+Sound	Âm thanh
+Volume	Âm lượng
+Fade in	To dần
+Fade out	Nhỏ dần
+Even out loudness	Cân bằng âm lượng
+Save as	Lưu thành
+About {0}	Giới thiệu: {0}
+Save as {0}...	Lưu thành: {0}...
+Your original file is never changed.	Tệp gốc của bạn không bao giờ bị thay đổi.
+Format	Định dạng
+Quality	Chất lượng
+Sample rate	Tốc độ lấy mẫu
+Open a sound file to edit	Mở một tệp âm thanh để chỉnh sửa
+Files: {0}	Tệp: {0}
+Add files...	Thêm tệp...
+Clear	Xóa
+Save to	Lưu vào
+Change...	Thay đổi...
+Open folder	Mở thư mục
+Stop	Dừng
+Waiting	Đang chờ
+Converting...	Đang chuyển đổi...
+Remove {0}	Loại bỏ: {0}
+Open a document to start	Mở một tài liệu để bắt đầu
+Page {0} of {1}	Trang {0} trên {1}
+Add pages...	Thêm trang...
+Save as PDF...	Lưu dưới dạng PDF...
+Picture...	Hình ảnh...
+Signature...	Chữ ký...
+APPROVED	ĐÃ DUYỆT
+Stamp	Con tem
+Page {0}	Trang {0}
+Zoom	Phóng
+Text	Văn bản
+Thickness	độ dày
+Bold	Đậm
+Plain	Đơn giản
+Book	Kiểu sách
+Typewriter	Máy đánh chữ
+Note	Ghi chú
+Highlight	Làm nổi bật
+Underline	Gạch chân
+Strike out	Gạch ngang
+Draw	Vẽ
+Signature	Chữ ký
+Picture	Hình ảnh
+Form field	Trường biểu mẫu
+Move up	Chuyển lên
+Move down	Chuyển xuống
+Delete page	Xóa trang
+Duplicate	Nhân đôi
+Whole document	Toàn bộ tài liệu
+Page numbers	Số trang
+Watermark	Hình mờ
+Draw your signature	Vẽ chữ ký
+Add	Thêm
+Split	Tách
+Pictures	Ảnh
+Password (optional)	Mật khẩu (tùy chọn)
+Choose where to save...	Chọn nơi lưu...
+This document has a password	Tệp này có mật khẩu
+Password	Mật khẩu
+This password is not right.	Mật khẩu không đúng.
+Open this link?	Mở liên kết này?
+Open link	Mở liên kết
+Heading	Tiêu đề
+Italic	Nghiêng
+List	Danh sách
+AI runs on this computer. Your photo is never uploaded.	AI chạy trên máy tính này. Ảnh của bạn không bao giờ bị tải lên.
+Remove background	Xóa nền
+Upscale	Phóng to bằng AI
+{0}× bigger	Lớn hơn {0}×
+Ready	Sẵn sàng
+What should change?	Cần thay đổi gì?
+Make a plan	Lập kế hoạch
+Steps	Các bước
+Takes about {0} seconds on this computer	Mất khoảng {0} giây trên máy tính này
+Takes about {0} minutes on this computer	Mất khoảng {0} phút trên máy tính này
+Needs a one-time download of {0}	Cần tải xuống một lần {0}
+Run	Chạy
+One-time download	Một lần tải
+Download and run	Tải xuống và chạy
+What should be removed?	Cần xóa gì?
+What should get the new colour?	Vật nào cần đổi sang màu mới?
+Which colour?	Màu nào?
+I did not understand that. Try other words, or add steps yourself.	Tôi chưa hiểu. Hãy thử từ khác hoặc tự thêm các bước.
+For example: car	Ví dụ: ô tô
+See-through	Trong suốt
+Done	Xong
+Not found in this photo	Không tìm thấy trong ảnh này
+Already large: details made crisper	Đã lớn sẵn: chi tiết được làm nét hơn
+Earlier	Sớm hơn
+Later	Muộn hơn
+Remove step	Bỏ bước
+New background	Nền mới
+New colour	Màu mới
+Add a step	Thêm bước
+Light and colour	Ánh sáng và màu sắc
+Curves	Đường cong giai điệu
+Reset {0}	Đặt lại: {0}
+Reset all curves	Đặt lại đường cong
+Filters	Bộ lọc
+Strength	Cường độ
+None	Không có
+Filter {0}	Bộ lọc: {0}
+Hold to see the original colours	Giữ để xem ảnh gốc
+Original	Bản gốc
+Hold to compare	Giữ để so sánh
+Convert photos	Chuyển đổi ảnh
+Add photos...	Thêm ảnh...
+Add folder...	Thêm thư mục...
+Clear list	Xóa danh sách
+Quality {0}	Chất lượng: {0}
+Size	Kích thước
+Keep size	Giữ kích thước
+Keep camera details	Giữ thông tin máy ảnh
+Keep location (GPS)	Giữ vị trí (GPS)
+Add photos first	Hãy thêm ảnh trước
+Layers	Lớp
+Add picture	Thêm hình
+Hide {0}	Trốn: {0}
+Show {0}	Trình diễn: {0}
+Delete {0}	Xóa: {0}
+Turn	Xoay
+Opacity	Độ trong suốt
+Centre	Giữa
+Straighten	Làm thẳng
+Left	Trái
+Right	Phải
+Colour	Màu
+Text colour	Màu văn bản
+Outline	Viền
+Outline colour	Màu phác thảo
+Outline thickness	Độ dày đường viền
+Shadow	Bóng
+Shadow softness	Độ mềm của bóng
+Font: {0}	Phông chữ: {0}
+Search fonts	Tìm phông chữ
+Edit photo	Chỉnh sửa ảnh
+Undo (Ctrl+Z)	Hoàn tác (Ctrl+Z)
+Redo (Ctrl+Y)	Làm lại (Ctrl+Y)
+Open a photo to start	Mở một ảnh để bắt đầu
+unsaved changes	thay đổi chưa lưu
+Rotate and flip	Xoay và lật
+Rotate left (Ctrl+Shift+R)	Xoay trái (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Xoay phải (Ctrl+R)
+Straighten angle	Làm thẳng
+Resize	Đổi kích thước
+Width	Chiều rộng
+Height	Chiều cao
+Original size	Bản gốc
+Quality: {0}	Chất lượng: {0}
+Discard changes?	Bỏ các thay đổi?
+Close EditorCut?	Đóng EditorCut?
+Your changes to this document are not saved.	Thay đổi của tài liệu này chưa được lưu.
+Your edits to this photo are not saved.	Chỉnh sửa của ảnh này chưa được lưu.
+Discard	Bỏ
+Keep editing	Tiếp tục sửa
+Clips	Clip
+Music	Nhạc
+Export	Xuất khẩu
+Add videos and photos to start	Thêm video hoặc ảnh để bắt đầu
+Previous cut	Vết cắt trước
+Pause (Space)	Tạm dừng (Space)
+Play (Space)	Phát (Space)
+Next cut	Vết cắt sau
+Split (S)	Tách (S)
+Transition: {0}	Chuyển tiếp: {0}
+Add a transition	Chuyển tiếp
+Video shape	Khung hình video
+no sound	không có tiếng
+Sound {0}%	Âm thanh: {0}%
+Mute	Tắt tiếng
+Delete clip	Xóa clip
+Transition	Chuyển tiếp
+From {0} into {1}	{0} đến {1}
+None (cut)	Không (cắt thẳng)
+Length	Chiều dài
+Remove all	Xóa tất cả
+{0} to {1}	{0} đến {1}
+Top	Trên
+Middle	Giữa
+Bottom	Dưới
+Delete text	Xóa chữ
+Delete music	Xóa nhạc
+Export...	Xuất khẩu...
+Export stopped. Nothing was saved.	Đã dừng xuất. Chưa lưu gì.
+About {0} s left	còn khoảng {0} giây
+About {0} min left	còn khoảng {0} phút
+Home	Trang chủ
+Documents	Tài liệu
+Convert	Chuyển đổi
+Adjust	Điều chỉnh
+Select	Chọn
+Rectangle	Hình chữ nhật
+Oval	Hình bầu dục
+Line	Dòng
+Arrow	Mũi tên
+Crop, rotate, resize, filters, curves, text and picture layers.	Cắt, xoay, đổi kích thước, bộ lọc, đường cong, lớp chữ và hình.
+Create video	Tạo video
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Clip và ảnh, chữ, nhạc, chuyển cảnh. Xuất MP4 đến 4K.
+Edit audio	Sửa âm thanh
+Trim, fade, even out loudness, and convert many sound files at once	Cắt, làm mờ dần, cân bằng âm lượng và chuyển đổi nhiều tệp âm thanh cùng lúc
+Edit documents	Chỉnh sửa tài liệu
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, văn bản và Word: viết, tô sáng, ký tên, điền biểu mẫu, sắp xếp trang.
+AI tools	Công cụ AI
+Remove background, upscale - in the photo editor's AI tab, on your computer	Xóa nền, phóng to - trong thẻ AI của trình sửa ảnh, trên máy tính của bạn
+Change the format and size of many photos at once	Đổi định dạng và kích thước nhiều ảnh cùng lúc
+Exposure	Tiếp xúc
+Brightness	Độ sáng
+Contrast	Độ tương phản
+Highlights	Tô sáng
+Shadows	Đổ bóng
+Saturation	Độ bão hòa
+Vibrance	Rung động
+Temperature	Nhiệt độ
+Tint	Pha màu
+Fade	Mờ dần
+Vignette	Họa tiết
+Vivid	Rực rỡ
+Warm	Ấm
+Cool	Lạnh
+Sunset	Hoàng hôn
+Ocean	Đại dương
+Forest	Rừng
+Teal and orange	Xanh ngọc & cam
+Matte	Mờ lì
+Retro	Hoài cổ
+Pastel	Phấn màu
+Dramatic	Kịch tính
+Cinema	Rạp phim
+Night	Đêm
+Noir	Phim đen
+Sepia	Màu nâu đỏ
+Red	Đỏ
+Green	Lục
+Blue	Lam
+Free	Tự do
+Standard	Tiêu chuẩn
+High	Cao
+Auto	Tự động
+Through black	Mờ sang đen
+Through white	Mờ sang trắng
+Wipe	Quét
+Slide	Trượt
+Circle	Hình tròn
+Repair	Sửa chữa
+Unblur	Xóa mờ nhòe
+Remove rain	Xóa mưa
+Add colour	Thêm màu
+Fill	Lấp đầy
+People	Người
+Best quality	chất lượng tốt nhất
+Fast	Nhanh
+Remove blur	Xóa mờ nhòe
+Change colour	Đổi màu
+Blur	Làm mờ
+Blur background	Làm mờ nền
+Brighter	Sáng hơn
+Darker	Tối hơn
+More contrast	Tăng tương phản
+Less contrast	Giảm tương phản
+Stronger colours	Màu đậm hơn
+Softer colours	Màu dịu hơn
+Warmer	Ấm hơn
+Cooler	Lạnh hơn
+Black and white	Đen và Trắng
+Sharpen	Làm sắc nét
+Cut out	Tách hình
+Turn right	Xoay phải
+Turn left	Xoay trái
+Mirror	Gương
+Crop to a square	Cắt hình vuông
+Enlarge	Phóng to
+White	Trắng
+Black	Đen
+Yellow	Màu vàng
+Orange	Cam
+Pink	Hồng
+Purple	Màu tím
+Brown	Nâu
+Grey	Xám
+on the left	bên trái
+on the right	bên phải
+in the background	ở phía sau
+On	Bật
+Off	Tắt
+{0} is damaged.	{0} bị hỏng.
+Light	Sáng
+Dark	Tối

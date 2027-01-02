@@ -1,0 +1,402 @@
+# EditorCut Desktop - fa: English <tab> translation. A missing line stays English.
+Open sound file	باز کردن فایل صوتی
+Open document	باز کردن سند
+File	فایل
+New video project	پروژه ویدیوی جدید
+Open video project...	پروژه را باز کنید...
+Save video project	ذخیره پروژه
+Save video project as...	ذخیره پروژه ویدیو با نام...
+Open photo...	باز کردن عکس...
+Save photo as...	ذخیره عکس با نام...
+Open document...	باز کردن سند...
+Save document as...	ذخیره سند با نام...
+Convert photos...	تبدیل عکس‌ها...
+Exit	خروج
+Edit	ویرایش
+Undo	برگرداندن کار
+Redo	انجام دوباره
+Video	ویدیو
+Add videos and photos...	افزودن ویدیو و عکس...
+Pause	مکث
+Play	پخش
+Split at playhead	تقسیم در محل پخش
+Duplicate clip	تکثیر
+Delete selected	حذف انتخاب‌شده
+Go to start	رفتن به ابتدا
+Go to end	رفتن به انتها
+Add text	افزودن متن
+Add music or sound...	افزودن موسیقی یا صدا...
+Export video...	خروجی گرفتن ویدیو...
+Audio	صوتی
+Open sound file...	باز کردن فایل صوتی...
+Save sound as...	ذخیرهٔ صدا...
+Convert many sound files...	تبدیل چندین فایل صوتی...
+Photo	عکس
+Done cropping	برش تمام شد
+Crop	برش
+Rotate right	چرخش به راست
+Rotate left	چرخش به چپ
+Flip left to right	قرینه افقی
+Flip top to bottom	قرینه عمودی
+Undo all edits	واگرد همه ویرایش‌ها
+Add pages	افزودن صفحه
+Save as PDF	ذخیره به صورت pdf
+Opening {0}...	باز شدن: {0}...
+Saved {0}	{0} ذخیره شد
+Stopped.	متوقف شد.
+Opening {0}	باز شدن: {0}
+New text	متن جدید
+Saving {0}	در حال ذخیره: {0}
+Downloading AI models	در حال بارگیری مدل‌های هوش مصنوعی
+Editing your photo	در حال ویرایش عکس شما
+Step {0} of {1}	مرحله {0} از {1}
+Not enough memory for this. Try a smaller photo.	حافظه کافی نیست. عکس کوچک‌تری را امتحان کنید.
+Done.	انجام شد.
+Can't open this file.	این فایل باز نمی‌شود.
+Removing the background	در حال حذف پس‌زمینه
+Saving {0}...	در حال ذخیره: {0}...
+Add videos and photos	افزودن ویدیو و عکس
+Add music or sound	افزودن موسیقی یا صدا
+"{0}" already exists. Replace it?	"{0}" از قبل وجود دارد. جایگزین شود؟
+Replace file?	فایل جایگزین شود؟
+Export video	خروجی گرفتن ویدیو
+Save sound as	ذخیرهٔ صدا
+Open video project	پروژه را باز کنید
+Choose photos	انتخاب عکس
+Open photo	باز کردن عکس
+Save photo as {0}	ذخیره عکس با نام: {0}
+Choose	انتخاب
+What do you want to make?	می‌خواهید چه بسازید؟
+Free and offline. No account. Your files stay on your computer.	رایگان و آفلاین. بدون حساب. فایل‌های شما روی رایانه‌تان می‌مانند.
+Tell the AI what you want	به هوش مصنوعی بگویید چه می‌خواهید
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	بگویید چه چیزی در عکس تغییر کند. برنامه مرحله‌ها را می‌چیند، می‌توانید آن‌ها را تغییر دهید و همه‌چیز روی همین رایانه انجام می‌شود.
+Recent projects	پروژه‌های اخیر
+Open	باز کردن
+Open-source licences	مجوزهای متن‌باز
+Projects	پروژه‌ها
+Open project...	پروژه را باز کنید...
+New video	ویدیوی جدید
+No projects yet	هنوز پروژه‌ای نیست
+OK	تأیید
+Save your video project?	پروژه ویدیو ذخیره شود؟
+Save	ذخیره
+Don't save	ذخیره نکن
+Cancel	رد کردن
+Restore	بازیابی
+Ask later	بعداً بپرس
+Settings	تنظیمات
+Language	زبان
+Appearance	ظاهر
+Theme	پوسته
+System follows the light or dark setting of your computer.	گزینه سیستم از تنظیم روشن یا تیره رایانه پیروی می‌کند.
+Animations	پویانمایی‌ها
+System follows the "reduce motion" setting of your computer.	گزینه سیستم از تنظیم «کاهش حرکت» رایانه پیروی می‌کند.
+Show the mascot	نمایش نماد برنامه
+Cutto the fox, in the opening animation and while the app works.	کاتو روباه، در پویانمایی آغازین و هنگام کار برنامه.
+Video engine	موتور ویدیو
+AI models	مدل‌های هوش مصنوعی
+About	درباره
+System	سیستم
+Help texts that are not translated yet are shown in English.	متن‌های راهنمای ترجمه‌نشده به انگلیسی نشان داده می‌شوند.
+Checking...	در حال بررسی...
+Remove	پاک کردن
+Try again	دوباره تلاش کنید
+Built in	ساخته شده در
+Delete	پاک کردن
+Download	بارگیری
+Edit a sound	ویرایش یک صدا
+Convert many	تبدیل چندتایی
+Save as...	ذخیره به‌صورت...
+Start here (I)	شروع از اینجا (I)
+End here (O)	پایان در اینجا (O)
+Sound	صدا
+Volume	بلندی صدا
+Fade in	بلندشدن تدریجی
+Fade out	کم‌شدن تدریجی
+Even out loudness	یکسان‌سازی بلندی صدا
+Save as	ذخیره به‌صورت
+About {0}	درباره: {0}
+Save as {0}...	ذخیره به‌صورت: {0}...
+Your original file is never changed.	فایل اصلی شما هرگز تغییر نمی‌کند.
+Format	قالب
+Quality	کیفیت
+Sample rate	نرخ نمونه برداری
+Open a sound file to edit	یک فایل صوتی برای ویرایش باز کنید
+Files: {0}	فایل‌ها: {0}
+Add files...	افزودن فایل...
+Clear	پاک کردن
+Save to	ذخیره در
+Change...	تغییر...
+Open folder	باز کردن پوشه
+Stop	توقف
+Waiting	در انتظار
+Converting...	در حال تبدیل...
+Remove {0}	پاک کردن: {0}
+Open a document to start	برای شروع یک سند باز کنید
+Page {0} of {1}	صفحهٔ {0} از {1}
+Add pages...	افزودن صفحه...
+Save as PDF...	ذخیره به صورت pdf...
+Picture...	تصویر...
+Signature...	امضا...
+APPROVED	تأیید شد
+Stamp	تمبر
+Page {0}	صفحهٔ {0}
+Zoom	بزرگنمایی ضربه بزنید؛
+Text	متن
+Thickness	ضخامت
+Bold	پررنگ
+Plain	ساده
+Book	کتابی
+Typewriter	ماشین تحریر
+Note	یادداشت
+Highlight	برجسته‌کردن
+Underline	زیرخط‌دار
+Strike out	خط زدن
+Draw	نقاشی
+Signature	امضا
+Picture	تصویر
+Form field	فیلدهای فرم
+Move up	بردن به بالا
+Move down	بردن به پایین
+Delete page	حذف صفحه
+Duplicate	تکثیر
+Whole document	کل سند
+Page numbers	شماره صفحه
+Watermark	واترمارک
+Draw your signature	کشیدن امضا
+Add	افزودن
+Split	تقسیم
+Pictures	تصویر
+Password (optional)	رمز عبور (اختیاری)
+Choose where to save...	انتخاب محل ذخیره...
+This document has a password	این فایل رمز عبور دارد
+Password	رمز عبور
+This password is not right.	این رمز درست نیست.
+Open this link?	این پیوند باز شود؟
+Open link	باز کردن پیوند
+Heading	عنوان
+Italic	کج
+List	فهرست
+AI runs on this computer. Your photo is never uploaded.	هوش مصنوعی روی همین رایانه کار می‌کند. عکس شما هرگز بارگذاری نمی‌شود.
+Remove background	برداشتن پس‌زمینه
+Upscale	بزرگ‌نمایی با هوش مصنوعی
+{0}× bigger	{0}× بزرگ‌تر
+Ready	آمادهٔ استفاده
+What should change?	چه چیزی عوض شود؟
+Make a plan	ساختن برنامه
+Steps	گام‌ها
+Takes about {0} seconds on this computer	روی این رایانه حدود {0} ثانیه طول می‌کشد
+Takes about {0} minutes on this computer	روی این رایانه حدود {0} دقیقه طول می‌کشد
+Needs a one-time download of {0}	یک بار بارگیری {0} لازم است
+Run	اجرا
+One-time download	یک دانلود
+Download and run	بارگیری و اجرا
+What should be removed?	چه چیزی حذف شود؟
+What should get the new colour?	چه چیزی رنگ جدید بگیرد؟
+Which colour?	چه رنگی؟
+I did not understand that. Try other words, or add steps yourself.	متوجه نشدم. واژه‌های دیگری امتحان کنید یا خودتان گام اضافه کنید.
+For example: car	مثلاً: ماشین
+See-through	شفاف
+Done	انجام شد
+Not found in this photo	در این عکس پیدا نشد
+Already large: details made crisper	از قبل بزرگ است: جزئیات واضح‌تر شد
+Earlier	زودتر
+Later	دیرتر
+Remove step	حذف گام
+New background	پس‌زمینهٔ جدید
+New colour	رنگ جدید
+Add a step	افزودن گام
+Light and colour	نور و رنگ
+Curves	منحنی های تن
+Reset {0}	بازنشانی: {0}
+Reset all curves	بازنشانی منحنی ها
+Filters	پالایه
+Strength	قدرت
+None	هیچ کدام
+Filter {0}	فیلتر: {0}
+Hold to see the original colours	برای دیدن اصل نگه دارید
+Original	اصلی
+Hold to compare	برای مقایسه نگه دارید
+Convert photos	تبدیل عکس‌ها
+Add photos...	افزودن عکس...
+Add folder...	افزودن پوشه...
+Clear list	پاک کردن فهرست
+Quality {0}	کیفیت: {0}
+Size	اندازه
+Keep size	حفظ اندازه
+Keep camera details	نگه داشتن اطلاعات دوربین
+Keep location (GPS)	نگه داشتن مکان (GPS)
+Add photos first	اول عکس اضافه کنید
+Layers	لایه‌ها
+Add picture	افزودن تصویر
+Hide {0}	پنهان کردن: {0}
+Show {0}	نمایش دهید: {0}
+Delete {0}	پاک کردن: {0}
+Turn	چرخاندن
+Opacity	شفافیت
+Centre	وسط
+Straighten	صاف‌کردن
+Left	چپ
+Right	راست
+Colour	رنگ
+Text colour	رنگ متن
+Outline	دورخط
+Outline colour	رنگ طرح کلی
+Outline thickness	ضخامت خط دور
+Shadow	سایه
+Shadow softness	نرمی سایه
+Font: {0}	قلم: {0}
+Search fonts	جستجوی قلم
+Edit photo	ویرایش عکس
+Undo (Ctrl+Z)	برگرداندن کار (Ctrl+Z)
+Redo (Ctrl+Y)	انجام دوباره (Ctrl+Y)
+Open a photo to start	برای شروع یک عکس باز کنید
+unsaved changes	تغییرات ذخیره‌نشده
+Rotate and flip	چرخش و قرینه
+Rotate left (Ctrl+Shift+R)	چرخش به چپ (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	چرخش به راست (Ctrl+R)
+Straighten angle	صاف‌کردن
+Resize	تغییر اندازه
+Width	عرض
+Height	ارتفاع
+Original size	اصلی
+Quality: {0}	کیفیت: {0}
+Discard changes?	تغییرات کنار گذاشته شوند؟
+Close EditorCut?	EditorCut بسته شود؟
+Your changes to this document are not saved.	تغییرات این سند ذخیره نشده‌اند.
+Your edits to this photo are not saved.	ویرایش‌های این عکس ذخیره نشده‌اند.
+Discard	دور انداختن
+Keep editing	ادامهٔ ویرایش
+Clips	کلیپ‌ها
+Music	موسیقی
+Export	صادرات
+Add videos and photos to start	برای شروع ویدیو یا عکس اضافه کنید
+Previous cut	برش قبلی
+Pause (Space)	مکث (Space)
+Play (Space)	پخش (Space)
+Next cut	برش بعدی
+Split (S)	تقسیم (S)
+Transition: {0}	انتقال: {0}
+Add a transition	انتقال
+Video shape	شکل ویدیو
+no sound	بدون صدا
+Sound {0}%	صدا: {0}%
+Mute	بی‌صدا
+Delete clip	حذف کلیپ
+Transition	انتقال
+From {0} into {1}	{0} تا {1}
+None (cut)	هیچ (برش مستقیم)
+Length	طول
+Remove all	حذف همه
+{0} to {1}	{0} تا {1}
+Top	بالا
+Middle	وسط
+Bottom	پایین
+Delete text	حذف متن
+Delete music	حذف موسیقی
+Export...	صادرات...
+Export stopped. Nothing was saved.	خروجی متوقف شد. چیزی ذخیره نشد.
+About {0} s left	حدود {0} ثانیه مانده
+About {0} min left	حدود {0} دقیقه مانده
+Home	خانه
+Documents	سندها
+Convert	تبدیل
+Adjust	تنظیم
+Select	انتخاب
+Rectangle	مستطیل
+Oval	بیضی
+Line	خط
+Arrow	پیکان
+Crop, rotate, resize, filters, curves, text and picture layers.	برش، چرخش، تغییر اندازه، فیلترها، منحنی‌ها، لایه‌های متن و تصویر.
+Create video	ساخت ویدیو
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	کلیپ و عکس، متن، موسیقی، گذار. خروجی MP4 تا 4K.
+Edit audio	ویرایش صدا
+Trim, fade, even out loudness, and convert many sound files at once	برش، محو، یکسان‌سازی بلندی صدا و تبدیل چندین فایل صوتی با هم
+Edit documents	ویرایش اسناد
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF، متن و Word: نوشتن، برجسته‌سازی، امضا، پر کردن فرم، چیدن صفحه‌ها.
+AI tools	ابزارهای هوش مصنوعی
+Remove background, upscale - in the photo editor's AI tab, on your computer	حذف پس‌زمینه، بزرگ‌نمایی - در زبانه هوش مصنوعی ویرایشگر عکس، روی رایانه شما
+Change the format and size of many photos at once	تغییر قالب و اندازه چندین عکس با هم
+Exposure	نوردهی
+Brightness	روشنایی
+Contrast	تضاد
+Highlights	هایلایت‌ها
+Shadows	سایه‌ها
+Saturation	اشباع
+Vibrance	سرزندگی
+Temperature	دما
+Tint	ته‌رنگ
+Fade	محو
+Vignette	وینیت
+Vivid	زنده
+Warm	گرم
+Cool	خنک
+Sunset	غروب
+Ocean	اقیانوس
+Forest	جنگل
+Teal and orange	فیروزه‌ای و نارنجی
+Matte	مات
+Retro	رترو
+Pastel	پاستل
+Chrome	کروم
+Dramatic	دراماتیک
+Cinema	سینما
+Night	شب
+Noir	نوآر
+Sepia	سپیا
+Red	قرمز
+Green	سبز
+Blue	آبی
+Free	آزاد
+Standard	استاندارد
+High	بالا
+Auto	خودکار
+Through black	محو به سیاه
+Through white	محو به سفید
+Wipe	پاک‌شدن
+Slide	لغزش
+Circle	دایره
+Repair	ترمیم
+Unblur	رفع تاری
+Remove rain	حذف باران
+Add colour	افزودن رنگ
+Fill	پر کردن
+People	افراد
+Best quality	بهترین کیفیت
+Fast	سریع
+Remove blur	رفع تاری
+Change colour	تغییر رنگ
+Blur	محو
+Blur background	تار کردن پس‌زمینه
+Brighter	روشن‌تر
+Darker	تیره‌تر
+More contrast	کنتراست بیشتر
+Less contrast	کنتراست کمتر
+Stronger colours	رنگ‌های تندتر
+Softer colours	رنگ‌های ملایم‌تر
+Warmer	گرم‌تر
+Cooler	سردتر
+Black and white	سیاه و سفید
+Sharpen	تیز کردن
+Cut out	جداسازی
+Turn right	چرخش به راست
+Turn left	چرخش به چپ
+Mirror	آینه
+Crop to a square	برش مربعی
+Enlarge	بزرگ کردن
+White	سفید
+Black	سیاه
+Yellow	زرد
+Orange	نارنجی
+Pink	صورتی
+Purple	بنفش
+Brown	قهوه‌ای
+Grey	خاکستری
+on the left	در سمت چپ
+on the right	در سمت راست
+in the background	در پس‌زمینه
+On	روشن
+Off	خاموش
+{0} is damaged.	{0} خراب است.
+Light	روشن
+Dark	تیره

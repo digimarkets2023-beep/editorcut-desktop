@@ -1,5 +1,9 @@
 package app.editorcut.desktop.ui
 
+import app.editorcut.desktop.core.designsystem.i18n.Tr
+import app.editorcut.desktop.core.designsystem.i18n.tr
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import app.editorcut.desktop.settings.MotionMode
 import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
 import app.editorcut.desktop.core.designsystem.mascot.TaskBar
@@ -61,12 +65,15 @@ fun SettingsScreen(
     Column(
         Modifier.fillMaxHeight().verticalScroll(rememberScrollState()).padding(40.dp).widthIn(max = 720.dp)
     ) {
-        Text("Settings", style = MaterialTheme.typography.headlineLarge)
+        Text(tr("Settings"), style = MaterialTheme.typography.headlineLarge)
         Spacer(Modifier.height(24.dp))
 
-        Section("Appearance") {
-            Text("Theme", style = MaterialTheme.typography.titleMedium)
-            Body("System follows the light or dark setting of your computer.")
+        Section(if (Tr.language == "en") "Language" else tr("Language") + " (Language)") { LanguagePicker(settings.language) { onSettingsChange(settings.copy(language = it)) } }
+
+        Spacer(Modifier.height(16.dp))
+        Section(tr("Appearance")) {
+            Text(tr("Theme"), style = MaterialTheme.typography.titleMedium)
+            Body(tr("System follows the light or dark setting of your computer."))
             Spacer(Modifier.height(8.dp))
             SingleChoiceSegmentedButtonRow {
                 ThemeMode.entries.forEachIndexed { i, mode ->
@@ -74,12 +81,12 @@ fun SettingsScreen(
                         selected = settings.themeMode == mode,
                         onClick = { onSettingsChange(settings.copy(themeMode = mode)) },
                         shape = SegmentedButtonDefaults.itemShape(i, ThemeMode.entries.size)
-                    ) { Text(mode.label) }
+                    ) { Text(tr(mode.label)) }
                 }
             }
             Spacer(Modifier.height(20.dp))
-            Text("Animations", style = MaterialTheme.typography.titleMedium)
-            Body("System follows the \"reduce motion\" setting of your computer.")
+            Text(tr("Animations"), style = MaterialTheme.typography.titleMedium)
+            Body(tr("System follows the \"reduce motion\" setting of your computer."))
             Spacer(Modifier.height(8.dp))
             SingleChoiceSegmentedButtonRow {
                 MotionMode.entries.forEachIndexed { i, mode ->
@@ -87,14 +94,14 @@ fun SettingsScreen(
                         selected = settings.motion == mode,
                         onClick = { onSettingsChange(settings.copy(motion = mode)) },
                         shape = SegmentedButtonDefaults.itemShape(i, MotionMode.entries.size)
-                    ) { Text(mode.label) }
+                    ) { Text(tr(mode.label)) }
                 }
             }
             Spacer(Modifier.height(12.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TaskMascot(CuttoMood.Celebrating, 64.dp, Modifier.padding(end = 12.dp))
                 Box(Modifier.weight(1f)) {
-                    app.editorcut.desktop.ui.photo.SwitchRow("Show the mascot", "Cutto the fox, in the opening animation and while the app works.", settings.mascot) {
+                    app.editorcut.desktop.ui.photo.SwitchRow(tr("Show the mascot"), tr("Cutto the fox, in the opening animation and while the app works."), settings.mascot) {
                         onSettingsChange(settings.copy(mascot = it))
                     }
                 }
@@ -102,23 +109,45 @@ fun SettingsScreen(
         }
 
         Spacer(Modifier.height(16.dp))
-        Section("Video engine") { VideoEngine(engine) }
+        Section(tr("Video engine")) { VideoEngine(engine) }
 
         if (photo?.ai != null) {
             Spacer(Modifier.height(16.dp))
-            Section("AI models") { AiModelsSettings(photo) }
+            Section(tr("AI models")) { AiModelsSettings(photo) }
         }
 
         Spacer(Modifier.height(16.dp))
-        Section("About") {
+        Section(tr("About")) {
             Text("EditorCut Desktop $APP_VERSION", style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(4.dp))
             Body("Copyright 2026 Sarthak Agiwal")
-            Body("Free and open source under the Apache License 2.0.")
-            Body("No account, no ads, no tracking. Your files never leave your computer.")
+            Body(tr("Free and open source under the Apache License 2.0."))
+            Body(tr("No account, no ads, no tracking. Your files never leave your computer."))
             Spacer(Modifier.height(16.dp))
-            OutlinedButton(onClick = { licences = true }) { Text("Open-source licences") }
+            OutlinedButton(onClick = { licences = true }) { Text(tr("Open-source licences")) }
         }
+    }
+}
+
+/** Every language in its own writing, so it can be found again in any language. */
+@Composable
+private fun LanguagePicker(code: String, onPick: (String) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    fun name(c: String) = Tr.languages.firstOrNull { it.first == c }?.second
+    Box {
+        OutlinedButton(onClick = { open = true }) { Text(name(code) ?: tr("System")) }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            (listOf("") + Tr.languages.map { it.first }).forEach { c ->
+                DropdownMenuItem(
+                    text = { Text(name(c) ?: tr("System"), color = if (c == code) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface) },
+                    onClick = { open = false; onPick(c) }
+                )
+            }
+        }
+    }
+    if (Tr.language != "en") {
+        Spacer(Modifier.height(8.dp))
+        Body(tr("Help texts that are not translated yet are shown in English."))
     }
 }
 
@@ -142,66 +171,65 @@ private fun Body(text: String) {
 private fun VideoEngine(engine: EngineUi) {
     Text("FFmpeg", style = MaterialTheme.typography.titleMedium)
     when (val f = engine.ffmpeg) {
-        null -> Body("Checking...")
+        null -> Body(tr("Checking..."))
         is FfmpegStatus.Ready -> {
-            Body("FFmpeg ${f.build.version} is ready. It is an LGPL build with network access turned off.")
-            Body("Exact source code and build script (LGPL): $SOURCE_URL")
+            Body(tr("FFmpeg {0} is ready. It is an LGPL build with network access turned off.", f.build.version))
+            Body(tr("Exact source code and build script (LGPL): {0}", SOURCE_URL))
             engine.onOpenFfmpegFolder?.let { open ->
                 TextButton(onClick = open, contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
-                    Text("Show FFmpeg licence files")
+                    Text(tr("Show FFmpeg licence files"))
                 }
             }
         }
-        FfmpegStatus.Missing -> Body("FFmpeg is missing, so video and audio tools will not work. Please reinstall the app.")
-        is FfmpegStatus.Rejected -> Body("The FFmpeg next to the app was refused (${f.reason}). Please reinstall the app.")
+        FfmpegStatus.Missing -> Body(tr("FFmpeg is missing, so video and audio tools will not work. Please reinstall the app."))
+        is FfmpegStatus.Rejected -> Body(tr("The FFmpeg next to the app was refused ({0}). Please reinstall the app.", f.reason))
     }
 
     Spacer(Modifier.height(20.dp))
-    Text("H.264 backup encoder (OpenH264)", style = MaterialTheme.typography.titleMedium)
-    Body("Only needed if your computer has no built-in H.264 video encoder. It is downloaded directly " +
-        "from Cisco (about 0.5 MB) and checked before use. No other data is sent.")
+    Text(tr("H.264 backup encoder (OpenH264)"), style = MaterialTheme.typography.titleMedium)
+    Body(tr("Only needed if your computer has no built-in H.264 video encoder. It is downloaded directly from Cisco (about 0.5 MB) and checked before use. No other data is sent."))
     Body(OpenH264Release.NOTICE)
     val uri = LocalUriHandler.current
     TextButton(
         onClick = { runCatching { uri.openUri(OpenH264Release.LICENSE_URL) } },
         contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
-    ) { Text("Cisco's licence for this download") }
+    ) { Text(tr("Cisco's licence for this download")) }
     Spacer(Modifier.height(4.dp))
     when (val s = engine.openH264) {
-        OpenH264State.Checking -> Body("Checking...")
-        OpenH264State.Unsupported -> Body("Not available for this computer.")
-        OpenH264State.NotInstalled -> Button(onClick = engine.onDownloadOpenH264) { Text("Download from Cisco") }
+        OpenH264State.Checking -> Body(tr("Checking..."))
+        OpenH264State.Unsupported -> Body(tr("Not available for this computer."))
+        OpenH264State.NotInstalled -> Button(onClick = engine.onDownloadOpenH264) { Text(tr("Download from Cisco")) }
         is OpenH264State.Downloading -> Column {
-            Body("Downloading... ${(s.progress * 100).toInt()} %")
+            Body(tr("Downloading... {0} %", (s.progress * 100).toInt()))
             Spacer(Modifier.height(6.dp))
             TaskBar(s.progress, Modifier.widthIn(max = 320.dp))
         }
         is OpenH264State.Installed -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Body("Installed (version ${s.version}).")
-            OutlinedButton(onClick = engine.onRemoveOpenH264) { Text("Remove") }
+            Body(tr("Installed (version {0}).", s.version))
+            OutlinedButton(onClick = engine.onRemoveOpenH264) { Text(tr("Remove")) }
         }
         is OpenH264State.Failed -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Body(s.message)
-            Button(onClick = engine.onDownloadOpenH264) { Text("Try again") }
+            Button(onClick = engine.onDownloadOpenH264) { Text(tr("Try again")) }
         }
     }
 }
 
 @Composable
 private fun AiModelsSettings(c: app.editorcut.desktop.photo.PhotoEditorController) {
-    Body("AI tools run on this computer; photos are never uploaded. Extra models are downloaded only when you ask, from GitHub or Hugging Face, and checked (SHA-256) before use.")
+    Body(tr("AI tools run on this computer; photos are never uploaded. Extra models are downloaded only when you ask, from GitHub or Hugging Face, and checked (SHA-256) before use."))
     Spacer(Modifier.height(8.dp))
     app.editorcut.desktop.core.ai.AiModels.all.forEach { m ->
         androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("${m.title} - ${when (m.task) { app.editorcut.desktop.core.ai.AiTask.Upscale -> "upscale"; app.editorcut.desktop.core.ai.AiTask.RemoveBackground -> "remove background"; else -> "tell the AI what you want" }}", style = MaterialTheme.typography.bodyMedium)
+                Text("${tr(m.title)} - ${when (m.task) { app.editorcut.desktop.core.ai.AiTask.Upscale -> tr("Upscale"); app.editorcut.desktop.core.ai.AiTask.RemoveBackground -> tr("Remove background"); else -> tr("Tell the AI what you want") }}", style = MaterialTheme.typography.bodyMedium)
                 Text("${app.editorcut.desktop.core.ai.ModelStore.mb(m.size)} - ${m.licence} - ${m.credit}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             when {
-                m.bundled -> Text("Built in", style = MaterialTheme.typography.labelLarge)
+                m.bundled -> Text(tr("Built in"), style = MaterialTheme.typography.labelLarge)
                 m.id in c.downloads -> Text("${((c.downloads[m.id] ?: 0f) * 100).toInt()}%", style = MaterialTheme.typography.labelLarge)
-                m.id in c.readyModels -> app.editorcut.desktop.core.designsystem.TextButton(onClick = { c.deleteModel(m) }, enabled = c.aiTask == null) { Text("Delete") }
-                else -> app.editorcut.desktop.core.designsystem.TextButton(onClick = { c.downloadModel(m) }) { Text("Download") }
+                m.id in c.readyModels -> app.editorcut.desktop.core.designsystem.TextButton(onClick = { c.deleteModel(m) }, enabled = c.aiTask == null) { Text(tr("Delete")) }
+                else -> app.editorcut.desktop.core.designsystem.TextButton(onClick = { c.downloadModel(m) }) { Text(tr("Download")) }
             }
         }
     }

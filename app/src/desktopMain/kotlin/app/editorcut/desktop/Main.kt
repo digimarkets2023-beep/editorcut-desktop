@@ -192,7 +192,7 @@ fun main(given: Array<String>) {
             }
             fun showAudio(tab: Int, action: () -> Unit = {}) { nav.value = Destination.Audio; audioTab.value = tab; action() }
             fun openSound() {
-                val f = FileDialogs.openAudio(frame, startDir = audio.file?.absoluteFile?.parentFile, title = "Open sound file", multiple = false).firstOrNull() ?: return
+                val f = FileDialogs.openAudio(frame, startDir = audio.file?.absoluteFile?.parentFile, title = tr("Open sound file"), multiple = false).firstOrNull() ?: return
                 showAudio(0) { audio.open(f) }
             }
             fun saveSound() {
@@ -211,26 +211,26 @@ fun main(given: Array<String>) {
                 if (isMac) KeyShortcut(k, meta = true, shift = shift) else KeyShortcut(k, ctrl = true, shift = shift)
             val has = photo.photo != null
             if (opened) MenuBar {
-                Menu("File", mnemonic = 'F') {
+                Menu(tr("File"), mnemonic = 'F') {
                     // Ctrl+O and Ctrl+S act on the editor that is showing.
                     val onVideo = nav.value == Destination.Video || nav.value == Destination.Projects
                     val free = projects.work == null
-                    Item("New video project", shortcut = key(Key.N), enabled = free, onClick = { projects.new { nav.value = Destination.Video } })
-                    Item("Open video project...", shortcut = if (onVideo) key(Key.O) else null, enabled = free, onClick = ::openProject)
-                    Item("Save video project", shortcut = if (onVideo) key(Key.S) else null, enabled = free && projects.unsaved, onClick = { projects.save() })
-                    Item("Save video project as...", enabled = free && video.hasClips, onClick = { projects.saveAs() })
-                    Item("Save a copy with all media...", enabled = free && video.hasClips, onClick = projects::savePacked)
+                    Item(tr("New video project"), shortcut = key(Key.N), enabled = free, onClick = { projects.new { nav.value = Destination.Video } })
+                    Item(tr("Open video project..."), shortcut = if (onVideo) key(Key.O) else null, enabled = free, onClick = ::openProject)
+                    Item(tr("Save video project"), shortcut = if (onVideo) key(Key.S) else null, enabled = free && projects.unsaved, onClick = { projects.save() })
+                    Item(tr("Save video project as..."), enabled = free && video.hasClips, onClick = { projects.saveAs() })
+                    Item(tr("Save a copy with all media..."), enabled = free && video.hasClips, onClick = projects::savePacked)
                     Separator()
                     val onDocument = nav.value == Destination.Documents
-                    Item("Open photo...", shortcut = if (onVideo || onDocument) null else key(Key.O), onClick = ::openPhoto)
-                    Item("Save photo as...", shortcut = if (onVideo || onDocument) null else key(Key.S), enabled = has, onClick = { showPhoto { photo.saveDialogOpen = true } })
-                    Item("Open document...", shortcut = if (onDocument) key(Key.O) else null, onClick = ::openDocument)
-                    Item("Save document as...", shortcut = if (onDocument) key(Key.S) else null, enabled = documents.doc != null && !documents.busy, onClick = { nav.value = Destination.Documents; if (documents.doc?.kind == DocKind.Pdf) documents.saveDialogOpen = true else saveDocumentText() })
-                    Item("Convert photos...", onClick = { nav.value = Destination.Convert })
+                    Item(tr("Open photo..."), shortcut = if (onVideo || onDocument) null else key(Key.O), onClick = ::openPhoto)
+                    Item(tr("Save photo as..."), shortcut = if (onVideo || onDocument) null else key(Key.S), enabled = has, onClick = { showPhoto { photo.saveDialogOpen = true } })
+                    Item(tr("Open document..."), shortcut = if (onDocument) key(Key.O) else null, onClick = ::openDocument)
+                    Item(tr("Save document as..."), shortcut = if (onDocument) key(Key.S) else null, enabled = documents.doc != null && !documents.busy, onClick = { nav.value = Destination.Documents; if (documents.doc?.kind == DocKind.Pdf) documents.saveDialogOpen = true else saveDocumentText() })
+                    Item(tr("Convert photos..."), onClick = { nav.value = Destination.Convert })
                     Separator()
-                    Item("Exit", onClick = ::askToQuit)
+                    Item(tr("Exit"), onClick = ::askToQuit)
                 }
-                Menu("Edit", mnemonic = 'E') {
+                Menu(tr("Edit"), mnemonic = 'E') {
                     // Undo and redo act on the editor that is showing.
                     val onVideo = nav.value == Destination.Video
                     val onAudio = nav.value == Destination.Audio
@@ -239,47 +239,47 @@ fun main(given: Array<String>) {
                     val canRedo = when { onDocument -> documents.canRedo; onVideo -> video.canRedo && !video.locked; onAudio -> audio.canRedo; else -> photo.canRedo }
                     fun undo() = when { onDocument -> documents.undo(); onVideo -> video.undo(); onAudio -> audio.undo(); else -> showPhoto(photo::undo) }
                     fun redo() = when { onDocument -> documents.redo(); onVideo -> video.redo(); onAudio -> audio.redo(); else -> showPhoto(photo::redo) }
-                    Item("Undo", shortcut = key(Key.Z), enabled = canUndo, onClick = ::undo)
-                    Item("Redo", shortcut = key(Key.Y), enabled = canRedo, onClick = ::redo)
-                    Item("Redo", shortcut = key(Key.Z, shift = true), enabled = canRedo, onClick = ::redo)
+                    Item(tr("Undo"), shortcut = key(Key.Z), enabled = canUndo, onClick = ::undo)
+                    Item(tr("Redo"), shortcut = key(Key.Y), enabled = canRedo, onClick = ::redo)
+                    Item(tr("Redo"), shortcut = key(Key.Z, shift = true), enabled = canRedo, onClick = ::redo)
                 }
-                Menu("Video", mnemonic = 'V') {
+                Menu(tr("Video"), mnemonic = 'V') {
                     fun showVideo(action: () -> Unit) { nav.value = Destination.Video; action() }
                     val hasClips = video.hasClips && !video.locked
-                    Item("Add videos and photos...", shortcut = key(Key.I), enabled = video.ffmpeg != null && !video.locked, onClick = { showVideo(::importVideo) })
-                    Item(if (video.playing) "Pause" else "Play", enabled = hasClips, onClick = { showVideo(video::togglePlay) })
-                    Item("Split at playhead", shortcut = key(Key.B), enabled = hasClips, onClick = { showVideo(video::split) })
-                    Item("Duplicate clip", enabled = hasClips && video.selected != null, onClick = { showVideo(video::duplicateSelected) })
-                    Item("Delete selected", enabled = hasClips && (video.selected != null || video.transitionFor != null), onClick = { showVideo(video::deleteSelected) })
+                    Item(tr("Add videos and photos..."), shortcut = key(Key.I), enabled = video.ffmpeg != null && !video.locked, onClick = { showVideo(::importVideo) })
+                    Item(if (video.playing) tr("Pause") else tr("Play"), enabled = hasClips, onClick = { showVideo(video::togglePlay) })
+                    Item(tr("Split at playhead"), shortcut = key(Key.B), enabled = hasClips, onClick = { showVideo(video::split) })
+                    Item(tr("Duplicate clip"), enabled = hasClips && video.selected != null, onClick = { showVideo(video::duplicateSelected) })
+                    Item(tr("Delete selected"), enabled = hasClips && (video.selected != null || video.transitionFor != null), onClick = { showVideo(video::deleteSelected) })
                     Separator()
-                    Item("Go to start", enabled = hasClips, onClick = { showVideo(video::jumpToStart) })
-                    Item("Go to end", enabled = hasClips, onClick = { showVideo(video::jumpToEnd) })
+                    Item(tr("Go to start"), enabled = hasClips, onClick = { showVideo(video::jumpToStart) })
+                    Item(tr("Go to end"), enabled = hasClips, onClick = { showVideo(video::jumpToEnd) })
                     Separator()
-                    Item("Add text", enabled = hasClips, onClick = { showVideo(video::addText) })
-                    Item("Add music or sound...", shortcut = key(Key.M), enabled = hasClips && video.ffmpeg != null, onClick = { showVideo(::importMusic) })
-                    Item("Export video...", shortcut = key(Key.E), enabled = hasClips && video.ffmpeg != null && !video.exporting, onClick = { showVideo(::exportVideo) })
+                    Item(tr("Add text"), enabled = hasClips, onClick = { showVideo(video::addText) })
+                    Item(tr("Add music or sound..."), shortcut = key(Key.M), enabled = hasClips && video.ffmpeg != null, onClick = { showVideo(::importMusic) })
+                    Item(tr("Export video..."), shortcut = key(Key.E), enabled = hasClips && video.ffmpeg != null && !video.exporting, onClick = { showVideo(::exportVideo) })
                 }
-                Menu("Audio", mnemonic = 'A') {
-                    Item("Open sound file...", shortcut = key(Key.O, shift = true), enabled = audio.ffmpeg != null, onClick = ::openSound)
-                    Item("Save sound as...", shortcut = key(Key.S, shift = true), enabled = audio.hasFile && !audio.saving, onClick = { showAudio(0, ::saveSound) })
-                    Item(if (audio.playing) "Pause" else "Play", enabled = audio.hasFile, onClick = { showAudio(0, audio::togglePlay) })
+                Menu(tr("Audio"), mnemonic = 'A') {
+                    Item(tr("Open sound file..."), shortcut = key(Key.O, shift = true), enabled = audio.ffmpeg != null, onClick = ::openSound)
+                    Item(tr("Save sound as..."), shortcut = key(Key.S, shift = true), enabled = audio.hasFile && !audio.saving, onClick = { showAudio(0, ::saveSound) })
+                    Item(if (audio.playing) tr("Pause") else tr("Play"), enabled = audio.hasFile, onClick = { showAudio(0, audio::togglePlay) })
                     Separator()
-                    Item("Convert many sound files...", onClick = { showAudio(1) })
+                    Item(tr("Convert many sound files..."), onClick = { showAudio(1) })
                 }
-                Menu("Photo", mnemonic = 'P') {
-                    Item(if (photo.cropMode) "Done cropping" else "Crop", shortcut = key(Key.K), enabled = has, onClick = { showPhoto(photo::toggleCrop) })
-                    Item("Rotate right", shortcut = key(Key.R), enabled = has, onClick = { showPhoto { photo.commit(photo.edits.rotateRight()) } })
-                    Item("Rotate left", shortcut = key(Key.R, shift = true), enabled = has, onClick = { showPhoto { photo.commit(photo.edits.rotateLeft()) } })
-                    Item("Flip left to right", enabled = has, onClick = { showPhoto { photo.commit(photo.edits.flipHorizontally()) } })
-                    Item("Flip top to bottom", enabled = has, onClick = { showPhoto { photo.commit(photo.edits.flipVertically()) } })
+                Menu(tr("Photo"), mnemonic = 'P') {
+                    Item(if (photo.cropMode) tr("Done cropping") else tr("Crop"), shortcut = key(Key.K), enabled = has, onClick = { showPhoto(photo::toggleCrop) })
+                    Item(tr("Rotate right"), shortcut = key(Key.R), enabled = has, onClick = { showPhoto { photo.commit(photo.edits.rotateRight()) } })
+                    Item(tr("Rotate left"), shortcut = key(Key.R, shift = true), enabled = has, onClick = { showPhoto { photo.commit(photo.edits.rotateLeft()) } })
+                    Item(tr("Flip left to right"), enabled = has, onClick = { showPhoto { photo.commit(photo.edits.flipHorizontally()) } })
+                    Item(tr("Flip top to bottom"), enabled = has, onClick = { showPhoto { photo.commit(photo.edits.flipVertically()) } })
                     Separator()
-                    Item("Add text", shortcut = key(Key.T), enabled = has, onClick = { showPhoto(photo::addText) })
-                    Item("Add picture layer...", enabled = has, onClick = {
+                    Item(tr("Add text"), shortcut = key(Key.T), enabled = has, onClick = { showPhoto(photo::addText) })
+                    Item(tr("Add picture layer..."), enabled = has, onClick = {
                         showPhoto { FileDialogs.openPhotos(frame, multiple = false, startDir = photo.file?.parentFile).firstOrNull()?.let(photo::addImageLayer) }
                     })
-                    Item("Delete selected layer", enabled = has && photo.selectedLayer != null, onClick = { photo.selectedLayer?.let(photo::removeLayer) })
+                    Item(tr("Delete selected layer"), enabled = has && photo.selectedLayer != null, onClick = { photo.selectedLayer?.let(photo::removeLayer) })
                     Separator()
-                    Item("Undo all edits", enabled = has && !photo.edits.isIdentity, onClick = { showPhoto(photo::resetAll) })
+                    Item(tr("Undo all edits"), enabled = has && !photo.edits.isIdentity, onClick = { showPhoto(photo::resetAll) })
                 }
             }
             // "Reduce motion" may be changed while the app is open: ask again when the window comes back to the front.
@@ -298,10 +298,10 @@ fun main(given: Array<String>) {
                             else { convert.cancel(); quit() }
                         }, onKeep = { confirmExit = false },
                         text = when {
-                            video.exporting -> "A video is being exported. Closing stops it and no video file is made."
-                            audio.saving -> "A sound file is being saved. Closing stops it and nothing is saved."
-                            audio.batchRunning -> "Sound files are still being converted. Closing stops it (files already done are kept)."
-                            convert.running -> "Photos are still being converted. Closing stops it (photos already done are kept)."
+                            video.exporting -> tr("A video is being exported. Closing stops it and no video file is made.")
+                            audio.saving -> tr("A sound file is being saved. Closing stops it and nothing is saved.")
+                            audio.batchRunning -> tr("Sound files are still being converted. Closing stops it (files already done are kept).")
+                            convert.running -> tr("Photos are still being converted. Closing stops it (photos already done are kept).")
                             else -> null
                         }
                     )
@@ -325,11 +325,11 @@ fun main(given: Array<String>) {
                             exportText = { FileDialogs.saveDocument(frame, documents.suggested("pdf"), tr("Save as PDF"))?.let(documents::exportText) }
                         ),
                         openProject = ::openProject,
-                        findMissing = { FileDialogs.chooseFolder(frame, "Look for the missing files in", projects.file?.parentFile)?.let(projects::findMissing) },
+                        findMissing = { FileDialogs.chooseFolder(frame, tr("Look for the missing files in"), projects.file?.parentFile)?.let(projects::findMissing) },
                         openSound = ::openSound,
                         saveSound = ::saveSound,
-                        addSoundBatch = { audio.addBatch(FileDialogs.openAudio(frame, startDir = audio.batch.lastOrNull()?.file?.absoluteFile?.parentFile, title = "Add sound files")) },
-                        chooseSoundBatchOutput = { FileDialogs.chooseFolder(frame, "Save converted sound files to", audio.batchOutput?.parentFile)?.let(audio::chooseBatchOutput) },
+                        addSoundBatch = { audio.addBatch(FileDialogs.openAudio(frame, startDir = audio.batch.lastOrNull()?.file?.absoluteFile?.parentFile, title = tr("Add sound files"))) },
+                        chooseSoundBatchOutput = { FileDialogs.chooseFolder(frame, tr("Save converted sound files to"), audio.batchOutput?.parentFile)?.let(audio::chooseBatchOutput) },
                         importVideo = ::importVideo,
                         importMusic = ::importMusic,
                         exportVideo = ::exportVideo,
@@ -338,8 +338,8 @@ fun main(given: Array<String>) {
                             FileDialogs.savePhoto(frame, photo.suggestedSaveFile(options.format), options.format)?.let { photo.save(it, options) }
                         },
                         addConvertFiles = { convert.addFiles(FileDialogs.openPhotos(frame, multiple = true, startDir = convert.inputs.lastOrNull()?.parentFile)) },
-                        addConvertFolder = { FileDialogs.chooseFolder(frame, "Choose a folder of photos", convert.inputs.lastOrNull()?.parentFile)?.let(convert::addFolder) },
-                        chooseConvertOutput = { FileDialogs.chooseFolder(frame, "Save converted photos to", convert.outputDir?.parentFile)?.let(convert::chooseOutput) },
+                        addConvertFolder = { FileDialogs.chooseFolder(frame, tr("Choose a folder of photos"), convert.inputs.lastOrNull()?.parentFile)?.let(convert::addFolder) },
+                        chooseConvertOutput = { FileDialogs.chooseFolder(frame, tr("Save converted photos to"), convert.outputDir?.parentFile)?.let(convert::chooseOutput) },
                         addPhotoLayer = {
                             FileDialogs.openPhotos(frame, multiple = false, startDir = photo.file?.parentFile).firstOrNull()?.let(photo::addImageLayer)
                         },

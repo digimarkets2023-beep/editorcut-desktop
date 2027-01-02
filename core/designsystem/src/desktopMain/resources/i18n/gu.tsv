@@ -1,0 +1,368 @@
+# EditorCut Desktop - gu: English <tab> translation. A missing line stays English.
+Open sound file	ધ્વનિ ફાઇલ ખોલો
+Open document	દસ્તાવેજ ખોલો
+New video project	નવો વિડિયો પ્રોજેક્ટ
+Save video project as...	વિડિયો પ્રોજેક્ટ આ નામે સાચવો...
+Open photo...	ફોટો ખોલો...
+Save photo as...	ફોટો આ નામે સાચવો...
+Open document...	દસ્તાવેજ ખોલો...
+Save document as...	દસ્તાવેજ આ નામે સાચવો...
+Convert photos...	ફોટા રૂપાંતરિત કરો...
+Exit	બહાર નીકળો
+Edit	ફેરફાર કરો
+Undo	પાછું લો
+Redo	ફરી કરો
+Video	વિડિયો
+Add videos and photos...	વિડિયો અને ફોટા ઉમેરો...
+Pause	થોભાવો
+Play	વગાડો
+Split at playhead	પ્લેહેડ પર વિભાજિત કરો
+Duplicate clip	નકલ કરો
+Delete selected	પસંદ કરેલું કાઢી નાખો
+Go to start	શરૂઆતમાં જાઓ
+Go to end	અંતમાં જાઓ
+Add text	ટેક્સ્ટ ઉમેરો
+Add music or sound...	સંગીત અથવા ધ્વનિ ઉમેરો...
+Export video...	વિડિયો એક્સપોર્ટ કરો...
+Audio	ઑડિયો
+Open sound file...	ધ્વનિ ફાઇલ ખોલો...
+Save sound as...	અવાજ સાચવો...
+Convert many sound files...	ઘણી ધ્વનિ ફાઇલો રૂપાંતરિત કરો...
+Photo	ફોટો
+Done cropping	ક્રોપ પૂર્ણ
+Crop	ક્રોપ કરો
+Rotate right	જમણે ફેરવો
+Rotate left	ડાબે ફેરવો
+Flip left to right	ડાબેથી જમણે ઊલટાવો
+Flip top to bottom	ઉપરથી નીચે ઊલટાવો
+Undo all edits	બધા ફેરફાર પાછા લો
+Add pages	પાનાં ઉમેરો
+Saved {0}	{0} સાચવ્યું
+Stopped.	રોકાયું.
+New text	નવું લખાણ
+Saving {0}	સાચવી રહ્યા છીએ: {0}
+Downloading AI models	AI મૉડલ ડાઉનલોડ થાય છે
+Editing your photo	તમારો ફોટો બદલાઈ રહ્યો છે
+Step {0} of {1}	પગલું {0} / {1}
+Not enough memory for this. Try a smaller photo.	મેમરી પૂરતી નથી. નાનો ફોટો અજમાવો.
+Done.	થઈ ગયું.
+Can't open this file.	આ ફાઇલ ખોલી શકાતી નથી.
+Removing the background	બેકગ્રાઉન્ડ કાઢી રહ્યા છીએ
+Saving {0}...	સાચવી રહ્યા છીએ: {0}...
+Add videos and photos	વિડિયો અને ફોટા ઉમેરો
+Add music or sound	સંગીત અથવા ધ્વનિ ઉમેરો
+"{0}" already exists. Replace it?	"{0}" પહેલેથી છે. બદલવી છે?
+Replace file?	ફાઇલ બદલવી છે?
+Export video	વિડિયો એક્સપોર્ટ કરો
+Save sound as	અવાજ સાચવો
+Choose photos	ફોટો પસંદ કરો
+Open photo	ફોટો ખોલો
+Save photo as {0}	ફોટો આ નામે સાચવો: {0}
+Choose	પસંદ કરો
+What do you want to make?	તમે શું બનાવવા માંગો છો?
+Free and offline. No account. Your files stay on your computer.	મફત અને ઑફલાઇન. કોઈ ખાતું નહીં. તમારી ફાઇલો તમારા કમ્પ્યુટર પર જ રહે છે.
+Tell the AI what you want	AI ને કહો કે તમને શું જોઈએ છે
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	ફોટામાં શું બદલવું તે કહો. ઍપ પગલાં ગોઠવે છે, તમે તેને બદલી શકો છો, અને બધું આ કમ્પ્યુટર પર જ ચાલે છે.
+Recent projects	તાજેતરના પ્રોજેક્ટ
+Open	ખોલો
+Open-source licences	ઓપન સોર્સ લાઇસન્સ
+Projects	પ્રોજેક્ટ
+New video	નવો વિડિયો
+No projects yet	હજી કોઈ પ્રોજેક્ટ નથી
+OK	ઓકે
+Save your video project?	વિડિયો પ્રોજેક્ટ સાચવવો છે?
+Save	સેવ કરો
+Don't save	સાચવશો નહીં
+Cancel	રદ કરો
+Restore	પાછું લાવો
+Ask later	પછી પૂછો
+Settings	સેટિંગ્સ
+Language	ભાષા
+Appearance	દેખાવ
+Theme	થીમ
+System follows the light or dark setting of your computer.	સિસ્ટમ તમારા કમ્પ્યુટરની આછી કે ઘેરી સેટિંગ પ્રમાણે ચાલે છે.
+Animations	એનિમેશન
+System follows the "reduce motion" setting of your computer.	સિસ્ટમ તમારા કમ્પ્યુટરની "હલનચલન ઘટાડો" સેટિંગ પ્રમાણે ચાલે છે.
+Show the mascot	મેસ્કોટ બતાવો
+Cutto the fox, in the opening animation and while the app works.	શિયાળ કટ્ટો, શરૂઆતના એનિમેશનમાં અને ઍપ કામ કરે ત્યારે.
+Video engine	વિડિયો એન્જિન
+AI models	AI મોડેલ
+About	વિશે
+Help texts that are not translated yet are shown in English.	જે મદદ લખાણનો હજી અનુવાદ નથી તે અંગ્રેજીમાં દેખાય છે.
+Checking...	તપાસ ચાલુ છે...
+Remove	કાઢો
+Try again	ફરી એક વાર અજમાવો
+Delete	ડિલીટ કરો
+Download	ડાઉનલોડ કરો
+Edit a sound	ધ્વનિ સંપાદિત કરો
+Convert many	ઘણી રૂપાંતરિત કરો
+Save as...	આ રીતે સાચવો...
+Start here (I)	અહીંથી શરૂ (I)
+End here (O)	અહીં પૂરું (O)
+Sound	અવાજ
+Volume	અવાજનું સ્તર
+Fade in	ધીમે શરૂ
+Fade out	ધીમે અંત
+Even out loudness	અવાજ સમાન કરો
+Save as	આ રીતે સાચવો
+About {0}	વિશે: {0}
+Save as {0}...	આ રીતે સાચવો: {0}...
+Your original file is never changed.	તમારી મૂળ ફાઇલ ક્યારેય બદલાતી નથી.
+Format	ફોર્મેટ
+Quality	ગુણવત્તા
+Open a sound file to edit	સંપાદન માટે ધ્વનિ ફાઇલ ખોલો
+Files: {0}	ફાઇલો: {0}
+Add files...	ફાઇલો ઉમેરો...
+Clear	સાફ કરો
+Save to	અહીં સાચવો
+Change...	બદલો...
+Open folder	ફોલ્ડર ખોલો
+Stop	રોકો
+Waiting	રાહમાં
+Converting...	રૂપાંતર થાય છે...
+Remove {0}	કાઢો: {0}
+Open a document to start	શરૂ કરવા દસ્તાવેજ ખોલો
+Page {0} of {1}	પાનું {0} / {1}
+Add pages...	પાનાં ઉમેરો...
+Picture...	ચિત્ર...
+APPROVED	મંજૂર
+Stamp	સિક્કો
+Page {0}	પાનું {0}
+Zoom	ઝૂમ
+Text	ટેક્સ્ટ
+Bold	જાડું
+Plain	સાદું
+Book	પુસ્તક
+Typewriter	ટાઇપરાઇટર
+Note	નોંધ
+Highlight	હાઇલાઇટ
+Underline	નીચે લીટી
+Strike out	વચ્ચેથી છેકો
+Draw	દોરો
+Picture	ચિત્ર
+Move up	ઉપર ખસેડો
+Move down	નીચે ખસેડો
+Delete page	પાનું કાઢી નાખો
+Duplicate	નકલ કરો
+Whole document	આખો દસ્તાવેજ
+Page numbers	પાના નંબર
+Watermark	વૉટરમાર્ક
+Draw your signature	સહી દોરો
+Add	ઉમેરો
+Split	ભાગ પાડો
+Pictures	ચિત્રો
+Choose where to save...	ક્યાં સાચવવું તે પસંદ કરો...
+This document has a password	આ ફાઇલને પાસવર્ડ છે
+Password	પાસવર્ડ
+This password is not right.	તે પાસવર્ડ સાચો નથી.
+Open this link?	આ લિંક ખોલવી છે?
+Open link	લિંક ખોલો
+Heading	મથાળું
+Italic	ત્રાંસું
+List	યાદી
+AI runs on this computer. Your photo is never uploaded.	AI આ કમ્પ્યુટર પર ચાલે છે. તમારો ફોટો ક્યારેય અપલોડ થતો નથી.
+Remove background	બેકગ્રાઉન્ડ કાઢો
+Upscale	AI થી મોટું કરો
+{0}× bigger	{0}× મોટું
+Ready	વાપરવા તૈયાર
+What should change?	શું બદલવું છે?
+Make a plan	યોજના બનાવો
+Steps	પગલાં
+Takes about {0} seconds on this computer	આ કમ્પ્યુટર પર લગભગ {0} સેકન્ડ લાગશે
+Takes about {0} minutes on this computer	આ કમ્પ્યુટર પર લગભગ {0} મિનિટ લાગશે
+Needs a one-time download of {0}	એક વાર {0} ડાઉનલોડ જરૂરી
+Run	ચલાવો
+One-time download	એક ડાઉનલોડ
+Download and run	ડાઉનલોડ કરીને ચલાવો
+What should be removed?	શું દૂર કરવું છે?
+What should get the new colour?	શેને નવો રંગ આપવો છે?
+Which colour?	કયો રંગ?
+I did not understand that. Try other words, or add steps yourself.	તે સમજાયું નહીં. બીજા શબ્દો અજમાવો અથવા જાતે પગલાં ઉમેરો.
+For example: car	દા.ત.: કાર
+See-through	પારદર્શક
+Done	થઈ ગયું
+Not found in this photo	આ ફોટામાં મળ્યું નહીં
+Already large: details made crisper	પહેલેથી મોટો છે: વિગતો સ્પષ્ટ કરી
+Earlier	વહેલાં
+Later	પછી
+Remove step	પગલું દૂર કરો
+New background	નવી પૃષ્ઠભૂમિ
+New colour	નવો રંગ
+Add a step	પગલું ઉમેરો
+Light and colour	પ્રકાશ અને રંગ
+Curves	કર્વ
+Reset {0}	રીસેટ કરો: {0}
+Filters	ફિલ્ટર
+Strength	અસર
+None	કંઈ નહીં
+Filter {0}	ફિલ્ટર: {0}
+Hold to see the original colours	મૂળ માટે દબાવી રાખો
+Original	મૂળ
+Hold to compare	સરખામણી માટે દબાવી રાખો
+Convert photos	ફોટા રૂપાંતરિત કરો
+Add photos...	ફોટો ઉમેરો...
+Add folder...	ફોલ્ડર ઉમેરો...
+Clear list	યાદી સાફ કરો
+Quality {0}	ગુણવત્તા: {0}
+Size	માપ
+Keep size	કદ એ જ રાખો
+Keep camera details	કૅમેરાની વિગતો રાખો
+Keep location (GPS)	સ્થાન રાખો (GPS)
+Add photos first	પહેલા ફોટા ઉમેરો
+Layers	સ્તરો
+Add picture	ચિત્ર ઉમેરો
+Delete {0}	ડિલીટ કરો: {0}
+Turn	ફેરવો
+Centre	મધ્યમાં
+Straighten	સીધું કરો
+Left	ડાબે
+Right	જમણે
+Colour	રંગ
+Outline	રૂપરેખા
+Outline thickness	બહારની રેખાની જાડાઈ
+Shadow	પડછાયો
+Shadow softness	પડછાયાની નરમાશ
+Font: {0}	ફૉન્ટ: {0}
+Search fonts	ફોન્ટ શોધો
+Edit photo	ફોટો સંપાદિત કરો
+Undo (Ctrl+Z)	પાછું લો (Ctrl+Z)
+Redo (Ctrl+Y)	ફરી કરો (Ctrl+Y)
+Open a photo to start	શરૂ કરવા ફોટો ખોલો
+unsaved changes	ન સાચવેલા ફેરફાર
+Rotate and flip	ફેરવો અને ઊલટાવો
+Rotate left (Ctrl+Shift+R)	ડાબે ફેરવો (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	જમણે ફેરવો (Ctrl+R)
+Straighten angle	સીધું કરો
+Resize	માપ બદલો
+Original size	મૂળ
+Quality: {0}	ગુણવત્તા: {0}
+Discard changes?	ફેરફાર છોડી દેવા છે?
+Close EditorCut?	EditorCut બંધ કરવું છે?
+Your changes to this document are not saved.	આ દસ્તાવેજના ફેરફાર સાચવ્યા નથી.
+Your edits to this photo are not saved.	આ ફોટાના ફેરફાર સાચવ્યા નથી.
+Discard	ફેરફાર છોડી દો
+Keep editing	એડિટ ચાલુ રાખો
+Clips	ક્લિપ
+Music	સંગીત
+Export	એક્સપોર્ટ
+Add videos and photos to start	શરૂ કરવા વિડિયો કે ફોટો ઉમેરો
+Previous cut	પાછલો કટ
+Pause (Space)	થોભાવો (Space)
+Play (Space)	વગાડો (Space)
+Next cut	આગલો કટ
+Split (S)	ભાગ પાડો (S)
+Transition: {0}	ટ્રાન્ઝિશન: {0}
+Add a transition	ટ્રાન્ઝિશન
+Video shape	વિડિયોનો આકાર
+no sound	અવાજ નથી
+Sound {0}%	અવાજ: {0}%
+Mute	મ્યૂટ
+Delete clip	ક્લિપ કાઢી નાખો
+Transition	ટ્રાન્ઝિશન
+From {0} into {1}	{0} થી {1}
+None (cut)	કંઈ નહીં (સીધો કટ)
+Remove all	બધું દૂર કરો
+{0} to {1}	{0} થી {1}
+Top	ઉપર
+Middle	મધ્યમાં
+Bottom	નીચે
+Delete text	લખાણ કાઢી નાખો
+Delete music	સંગીત કાઢી નાખો
+Export...	એક્સપોર્ટ...
+Export stopped. Nothing was saved.	એક્સપોર્ટ રોકાયું. કંઈ સાચવ્યું નથી.
+About {0} s left	આશરે {0} સેકન્ડ બાકી
+About {0} min left	આશરે {0} મિનિટ બાકી
+Home	હોમ
+Documents	દસ્તાવેજો
+Convert	ફાઇલ બદલો
+Adjust	ગોઠવો
+Select	પસંદ કરો
+Rectangle	લંબચોરસ
+Oval	અંડાકાર
+Line	રેખા
+Arrow	તીર
+Crop, rotate, resize, filters, curves, text and picture layers.	ક્રોપ, ફેરવવું, કદ બદલવું, ફિલ્ટર, કર્વ, લખાણ અને ચિત્રના સ્તરો.
+Create video	વિડિયો બનાવો
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	ક્લિપ અને ફોટા, લખાણ, સંગીત, ટ્રાન્ઝિશન. 4K સુધી MP4 એક્સપોર્ટ.
+Edit audio	ઑડિયો એડિટ કરો
+Trim, fade, even out loudness, and convert many sound files at once	કાપો, ફેડ કરો, અવાજ સમાન કરો અને ઘણી ધ્વનિ ફાઇલો એકસાથે રૂપાંતરિત કરો
+Edit documents	દસ્તાવેજ સંપાદિત કરો
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, લખાણ અને Word: લખો, હાઇલાઇટ કરો, સહી કરો, ફોર્મ ભરો, પાનાં ગોઠવો.
+AI tools	AI ટૂલ્સ
+Remove background, upscale - in the photo editor's AI tab, on your computer	પૃષ્ઠભૂમિ દૂર કરો, મોટું કરો - ફોટો એડિટરના AI ટૅબમાં, તમારા કમ્પ્યુટર પર
+Change the format and size of many photos at once	ઘણા ફોટાનું ફોર્મેટ અને કદ એકસાથે બદલો
+Brightness	તેજ
+Contrast	કોન્ટ્રાસ્ટ
+Highlights	તેજસ્વી ભાગ
+Shadows	પડછાયા
+Saturation	રંગની ઘનતા
+Fade	ધીમે બદલાવું
+Vignette	ઘેરી કિનારી
+Vivid	તેજીલું
+Warm	ગરમ
+Cool	ઠંડું
+Sunset	સૂર્યાસ્ત
+Ocean	મહાસાગર
+Forest	જંગલ
+Teal and orange	મોરપીંછ અને નારંગી
+Matte	મેટ
+Retro	રેટ્રો
+Pastel	પેસ્ટલ
+Dramatic	નાટકીય
+Cinema	સિનેમા
+Night	રાત
+Noir	નોઆર
+Sepia	સેપિયા
+Red	લાલ
+Green	લીલો
+Blue	વાદળી
+Free	મુક્ત
+Standard	સામાન્ય
+High	ઊંચી
+Through black	કાળામાં ઝાંખું
+Through white	સફેદમાં ઝાંખું
+Wipe	લૂછવું
+Circle	વર્તુળ
+Repair	સુધારો
+Unblur	ઝાંખપ દૂર કરો
+Remove rain	વરસાદ દૂર કરો
+Add colour	રંગ ભરો
+People	લોકો
+Best quality	શ્રેષ્ઠ ગુણવત્તા
+Fast	ઝડપી
+Remove blur	ઝાંખપ દૂર કરો
+Change colour	રંગ બદલો
+Blur	ધૂંધળું
+Blur background	પૃષ્ઠભૂમિ ઝાંખી કરો
+Brighter	વધુ ચમકતું
+Darker	વધુ ઘેરું
+More contrast	વધુ કોન્ટ્રાસ્ટ
+Less contrast	ઓછો કોન્ટ્રાસ્ટ
+Stronger colours	વધુ ઘાટા રંગો
+Softer colours	વધુ હળવા રંગો
+Warmer	વધુ ગરમ
+Cooler	વધુ ઠંડું
+Black and white	શ્વેત-શ્યામ
+Sharpen	શાર્પ કરો
+Cut out	અલગ કાપો
+Turn right	જમણે ફેરવો
+Turn left	ડાબે ફેરવો
+Mirror	અરીસા જેમ ઊલટાવો
+Crop to a square	ચોરસ કાપો
+Enlarge	મોટું કરો
+White	સફેદ
+Black	કાળો
+Yellow	પીળો
+Orange	નારંગી
+Pink	ગુલાબી
+Purple	જાંબલી
+Brown	કથ્થઈ
+Grey	રાખોડી
+on the left	ડાબી બાજુ
+on the right	જમણી બાજુ
+in the background	પાછળ
+On	ચાલુ
+Off	બંધ
+{0} is damaged.	{0} બગડેલી છે.
+Light	આછું
+Dark	ઘેરું

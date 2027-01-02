@@ -1,0 +1,402 @@
+# EditorCut Desktop - he: English <tab> translation. A missing line stays English.
+Open sound file	פתיחת קובץ שמע
+Open document	פתיחת מסמך
+File	קוֹבֶץ
+New video project	פרויקט וידאו חדש
+Open video project...	פרויקט פתוח...
+Save video project	שמור פרויקט
+Save video project as...	שמירת פרויקט הווידאו בשם...
+Open photo...	פתיחת תמונה...
+Save photo as...	שמירת התמונה בשם...
+Open document...	פתיחת מסמך...
+Save document as...	שמירת המסמך בשם...
+Convert photos...	המרת תמונות...
+Exit	יציאה
+Edit	ערוך
+Undo	ביטול פעולה
+Redo	ביצוע חוזר
+Video	וידאו
+Add videos and photos...	הוספת סרטונים ותמונות...
+Pause	השהיה
+Play	השמעה
+Split at playhead	פיצול בנקודת הניגון
+Duplicate clip	שכפול
+Delete selected	מחיקת הנבחר
+Go to start	להתחלה
+Go to end	לסוף
+Add text	הוספת טקסט
+Add music or sound...	הוספת מוזיקה או צליל...
+Export video...	ייצוא וידאו...
+Audio	שֶׁמַע
+Open sound file...	פתיחת קובץ שמע...
+Save sound as...	שמירת הצליל...
+Convert many sound files...	המרת קובצי שמע רבים...
+Photo	תמונה
+Done cropping	החיתוך הושלם
+Crop	חיתוך
+Rotate right	סיבוב ימינה
+Rotate left	סיבוב שמאלה
+Flip left to right	היפוך אופקי
+Flip top to bottom	היפוך אנכי
+Undo all edits	ביטול כל השינויים
+Add pages	הוספת עמודים
+Save as PDF	שמור כ-PDF
+Opening {0}...	פתיחה: {0}...
+Saved {0}	{0} נשמר
+Stopped.	נעצר.
+Opening {0}	פתיחה: {0}
+New text	טקסט חדש
+Saving {0}	מתבצעת שמירה: {0}
+Downloading AI models	מודלים של בינה מלאכותית יורדים
+Editing your photo	התמונה שלך בעריכה
+Step {0} of {1}	שלב {0} מתוך {1}
+Not enough memory for this. Try a smaller photo.	אין מספיק זיכרון. נסו תמונה קטנה יותר.
+Done.	סיום.
+Can't open this file.	אי אפשר לפתוח את הקובץ הזה.
+Removing the background	הרקע מוסר
+Saving {0}...	מתבצעת שמירה: {0}...
+Add videos and photos	הוספת סרטונים ותמונות
+Add music or sound	הוספת מוזיקה או צליל
+"{0}" already exists. Replace it?	"{0}" כבר קיים. להחליף?
+Replace file?	להחליף את הקובץ?
+Export video	ייצוא וידאו
+Save sound as	שמירת הצליל
+Open video project	פרויקט פתוח
+Choose photos	בחירת תמונה
+Open photo	פתיחת תמונה
+Save photo as {0}	שמירת התמונה בשם: {0}
+Choose	בחירה
+What do you want to make?	מה תרצו ליצור?
+Free and offline. No account. Your files stay on your computer.	חינם ולא מקוון. בלי חשבון. הקבצים נשארים במחשב שלך.
+Tell the AI what you want	ספרו ל-AI מה אתם רוצים
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	אמרו מה לשנות בתמונה. האפליקציה מתכננת את השלבים, אפשר לשנות אותם, והכול רץ במחשב הזה.
+Recent projects	פרויקטים אחרונים
+Open	פתיחה
+Open-source licences	רישיונות קוד פתוח
+Projects	פרויקטים
+Open project...	פרויקט פתוח...
+New video	וידאו חדש
+No projects yet	עדיין אין פרויקטים
+OK	בסדר
+Save your video project?	לשמור את פרויקט הווידאו?
+Save	שמור
+Don't save	לא לשמור
+Cancel	ביטול
+Restore	שחזור
+Ask later	לשאול אחר כך
+Settings	הגדרות
+Language	שפה
+Appearance	הוֹפָעָה
+Theme	ערכת נושא
+System follows the light or dark setting of your computer.	מערכת: לפי ההגדרה הבהירה או הכהה של המחשב.
+Animations	הנפשות
+System follows the "reduce motion" setting of your computer.	מערכת: לפי ההגדרה "הפחתת תנועה" של המחשב.
+Show the mascot	הצגת הקמע
+Cutto the fox, in the opening animation and while the app works.	קאטו השועל, בהנפשת הפתיחה ובזמן שהאפליקציה עובדת.
+Video engine	מנוע וידאו
+AI models	מודלי AI
+About	מידע על האפליקציה
+System	מערכת
+Help texts that are not translated yet are shown in English.	טקסטי עזרה שעוד לא תורגמו מוצגים באנגלית.
+Checking...	בבדיקה...
+Remove	הסר
+Try again	נסה שוב
+Built in	מובנה
+Delete	מחק
+Download	הורד
+Edit a sound	עריכת צליל
+Convert many	המרת רבים
+Save as...	שמירה בתור...
+Start here (I)	להתחיל כאן (I)
+End here (O)	לסיים כאן (O)
+Sound	שמע
+Volume	עוצמת קול
+Fade in	התגברות
+Fade out	דעיכה
+Even out loudness	איזון עוצמת הקול
+Save as	שמירה בתור
+About {0}	מידע על האפליקציה: {0}
+Save as {0}...	שמירה בתור: {0}...
+Your original file is never changed.	הקובץ המקורי לעולם לא משתנה.
+Format	פורמט
+Quality	איכות
+Sample rate	קצב דגימה
+Open a sound file to edit	פתחו קובץ שמע לעריכה
+Files: {0}	קבצים: {0}
+Add files...	הוספת קבצים...
+Clear	נקה
+Save to	שמירה אל
+Change...	שינוי...
+Open folder	פתיחת התיקייה
+Stop	עצירה
+Waiting	בהמתנה
+Converting...	בהמרה...
+Remove {0}	הסר: {0}
+Open a document to start	פתחו מסמך כדי להתחיל
+Page {0} of {1}	דף {0} מתוך {1}
+Add pages...	הוספת עמודים...
+Save as PDF...	שמור כ-PDF...
+Picture...	תמונה...
+Signature...	חֲתִימָה...
+APPROVED	מאושר
+Stamp	חוֹתֶמֶת
+Page {0}	עמוד {0}
+Zoom	זום
+Text	טקסט
+Thickness	עוֹבִי
+Bold	מודגש
+Plain	רגיל
+Book	ספר
+Typewriter	מכונת כתיבה
+Note	הערה
+Highlight	הבלטה
+Underline	קו תחתון
+Strike out	קו חוצה
+Draw	צייר
+Signature	חֲתִימָה
+Picture	תמונה
+Form field	שדות טופס
+Move up	הזזה למעלה
+Move down	הזזה למטה
+Delete page	מחיקת העמוד
+Duplicate	שכפול
+Whole document	כל המסמך
+Page numbers	מספרי עמודים
+Watermark	סימן מים
+Draw your signature	ציור חתימה
+Add	הוסף
+Split	פיצול
+Pictures	תמונות
+Password (optional)	סיסמא (אופציונלי)
+Choose where to save...	בחרו היכן לשמור...
+This document has a password	לקובץ הזה יש סיסמה
+Password	סיסמה
+This password is not right.	הסיסמה לא נכונה.
+Open this link?	לפתוח את הקישור הזה?
+Open link	פתיחת הקישור
+Heading	כותרת
+Italic	נטוי
+List	רשימה
+AI runs on this computer. Your photo is never uploaded.	ה-AI רץ במחשב הזה. התמונה שלך לעולם לא מועלית.
+Remove background	מסיר הרקע
+Upscale	הגדלה עם AI
+{0}× bigger	גדול פי {0}
+Ready	מוכן לשימוש
+What should change?	מה לשנות?
+Make a plan	יצירת תוכנית
+Steps	שלבים
+Takes about {0} seconds on this computer	ייקח בערך {0} שניות במחשב הזה
+Takes about {0} minutes on this computer	ייקח בערך {0} דקות במחשב הזה
+Needs a one-time download of {0}	נדרשת הורדה חד-פעמית של {0}
+Run	הפעלה
+One-time download	הורדה אחת
+Download and run	הורדה והפעלה
+What should be removed?	מה להסיר?
+What should get the new colour?	מה יקבל את הצבע החדש?
+Which colour?	איזה צבע?
+I did not understand that. Try other words, or add steps yourself.	לא הבנתי. אפשר לנסות מילים אחרות או להוסיף שלבים לבד.
+For example: car	למשל: מכונית
+See-through	שקוף
+Done	סיום
+Not found in this photo	לא נמצא בתמונה הזו
+Already large: details made crisper	התמונה כבר גדולה: הפרטים חודדו
+Earlier	מוקדם יותר
+Later	מאוחר יותר
+Remove step	הסרת שלב
+New background	רקע חדש
+New colour	צבע חדש
+Add a step	הוספת שלב
+Light and colour	אור וצבע
+Curves	עקומות טון
+Reset {0}	איפוס: {0}
+Reset all curves	אפס עקומות
+Filters	סינון
+Strength	כוח
+None	ללא
+Filter {0}	סינון: {0}
+Hold to see the original colours	לחיצה ארוכה למקור
+Original	מקורי
+Hold to compare	לחיצה ארוכה להשוואה
+Convert photos	המרת תמונות
+Add photos...	הוספת תמונה...
+Add folder...	הוספת תיקייה...
+Clear list	ניקוי הרשימה
+Quality {0}	איכות: {0}
+Size	גודל
+Keep size	שמירה על הגודל
+Keep camera details	שמירת פרטי המצלמה
+Keep location (GPS)	שמירת המיקום (GPS)
+Add photos first	הוסיפו קודם תמונות
+Layers	שכבות
+Add picture	הוספת תמונה לשכבות
+Hide {0}	לְהַסתִיר: {0}
+Show {0}	לְהַצִיג: {0}
+Delete {0}	מחק: {0}
+Turn	סיבוב
+Opacity	אטימות
+Centre	מרכז
+Straighten	יישור
+Left	שמאל
+Right	ימין
+Colour	צבע
+Text colour	צבע טקסט
+Outline	קו מתאר
+Outline colour	צבע מתאר
+Outline thickness	עובי המסגרת
+Shadow	צל
+Shadow softness	רכות הצל
+Font: {0}	גופן: {0}
+Search fonts	חיפוש גופנים
+Edit photo	עריכת תמונה
+Undo (Ctrl+Z)	ביטול פעולה (Ctrl+Z)
+Redo (Ctrl+Y)	ביצוע חוזר (Ctrl+Y)
+Open a photo to start	פתחו תמונה כדי להתחיל
+unsaved changes	שינויים שלא נשמרו
+Rotate and flip	סיבוב והיפוך
+Rotate left (Ctrl+Shift+R)	סיבוב שמאלה (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	סיבוב ימינה (Ctrl+R)
+Straighten angle	יישור
+Resize	שינוי גודל
+Width	רוֹחַב
+Height	גוֹבַה
+Original size	מקורי
+Quality: {0}	איכות: {0}
+Discard changes?	לבטל את השינויים?
+Close EditorCut?	לסגור את EditorCut?
+Your changes to this document are not saved.	השינויים במסמך הזה לא נשמרו.
+Your edits to this photo are not saved.	השינויים בתמונה הזו לא נשמרו.
+Discard	ביטול השינויים
+Keep editing	המשך עריכה
+Clips	קליפים
+Music	מוזיקה
+Export	ייצוא
+Add videos and photos to start	כדי להתחיל יש להוסיף סרטונים או תמונות
+Previous cut	החיתוך הקודם
+Pause (Space)	השהיה (Space)
+Play (Space)	השמעה (Space)
+Next cut	החיתוך הבא
+Split (S)	פיצול (S)
+Transition: {0}	מעבר: {0}
+Add a transition	מעבר
+Video shape	צורת הווידאו
+no sound	ללא צליל
+Sound {0}%	שמע: {0}%
+Mute	השתקה
+Delete clip	מחיקת הקליפ
+Transition	מעבר
+From {0} into {1}	{0} עד {1}
+None (cut)	ללא (חיתוך ישר)
+Length	מֶשֶׁך
+Remove all	הסרת הכול
+{0} to {1}	{0} עד {1}
+Top	למעלה
+Middle	אמצע
+Bottom	למטה
+Delete text	מחיקת הטקסט
+Delete music	מחיקת המוזיקה
+Export...	ייצוא...
+Export stopped. Nothing was saved.	הייצוא נעצר. שום דבר לא נשמר.
+About {0} s left	נותרו כ-{0} שנ׳
+About {0} min left	נותרו כ-{0} דק׳
+Home	בית
+Documents	מסמכים
+Convert	המרה
+Adjust	התאמה
+Select	בחירה
+Rectangle	מלבן
+Oval	סגלגל
+Line	קו
+Arrow	חץ
+Crop, rotate, resize, filters, curves, text and picture layers.	חיתוך, סיבוב, שינוי גודל, מסננים, עקומות, שכבות טקסט ותמונה.
+Create video	יצירת וידאו
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	קליפים ותמונות, טקסט, מוזיקה, מעברים. ייצוא MP4 עד 4K.
+Edit audio	עריכת אודיו
+Trim, fade, even out loudness, and convert many sound files at once	קיצוץ, עמעום, איזון עוצמה והמרת קובצי שמע רבים בבת אחת
+Edit documents	עריכת מסמכים
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, טקסט ו-Word: כתיבה, הדגשה, חתימה, מילוי טפסים, סידור עמודים.
+AI tools	כלי AI
+Remove background, upscale - in the photo editor's AI tab, on your computer	הסרת רקע, הגדלה - בלשונית ה-AI של עורך התמונות, במחשב שלך
+Change the format and size of many photos at once	שינוי הפורמט והגודל של תמונות רבות בבת אחת
+Exposure	חשיפה
+Brightness	בהירות
+Contrast	ניגודיות
+Highlights	עיקרי הדברים
+Shadows	הצללות
+Saturation	רוויה
+Vibrance	חיוניות
+Temperature	טמפרטורה
+Tint	לצבוע
+Fade	התמזגות
+Vignette	וינייט
+Vivid	חי
+Warm	נעים
+Cool	מגניב
+Sunset	שְׁקִיעַת הַשֶׁמֶשׁ
+Ocean	יָם
+Forest	יַעַר
+Teal and orange	טורקיז וכתום
+Matte	מט
+Retro	רטרו
+Pastel	פסטל
+Chrome	כרום
+Dramatic	דרמטי
+Cinema	קולנוע
+Night	לילה
+Noir	נואר
+Sepia	חום כהה
+Red	אדום
+Green	ירוק
+Blue	כחול
+Free	חופשי
+Standard	תֶקֶן
+High	גבוהה
+Auto	אוטומטי
+Through black	דרך שחור
+Through white	דרך לבן
+Wipe	ניגוב
+Slide	שקופית
+Circle	עיגול
+Repair	תיקון
+Unblur	הסרת טשטוש
+Remove rain	הסרת גשם
+Add colour	הוסף צבע
+Fill	למלא
+People	אנשים
+Best quality	האיכות הטובה ביותר
+Fast	מהיר
+Remove blur	הסרת טשטוש
+Change colour	שינוי צבע
+Blur	טישטוש
+Blur background	טשטוש הרקע
+Brighter	בהיר יותר
+Darker	כהה יותר
+More contrast	יותר ניגודיות
+Less contrast	פחות ניגודיות
+Stronger colours	צבעים חזקים יותר
+Softer colours	צבעים רכים יותר
+Warmer	חם יותר
+Cooler	קר יותר
+Black and white	שחור ולבן
+Sharpen	חידוד
+Cut out	גזירה
+Turn right	סיבוב ימינה
+Turn left	סיבוב שמאלה
+Mirror	מראה
+Crop to a square	חיתוך לריבוע
+Enlarge	הגדלה
+White	לָבָן
+Black	שחור
+Yellow	צהוב
+Orange	כתום
+Pink	וָרוֹד
+Purple	סָגוֹל
+Brown	חום
+Grey	אָפוֹר
+on the left	משמאל
+on the right	מימין
+in the background	ברקע
+On	פועל
+Off	כבוי
+{0} is damaged.	{0} פגום.
+Light	בהיר
+Dark	כהה

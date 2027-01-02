@@ -1,5 +1,6 @@
 package app.editorcut.desktop.ui.photo
 
+import app.editorcut.desktop.core.designsystem.i18n.tr
 import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
 import app.editorcut.desktop.core.designsystem.mascot.TaskOverlay
 import app.editorcut.desktop.core.designsystem.mascot.TaskBar
@@ -48,42 +49,42 @@ import app.editorcut.desktop.ui.EcIcons
 @Composable
 internal fun AiPanel(c: PhotoEditorController) {
     if (c.ai == null) {
-        Text("AI tools are not available in this build.", style = MaterialTheme.typography.bodyMedium)
+        Text(tr("AI tools are not available in this build."), style = MaterialTheme.typography.bodyMedium)
         return
     }
     Text(
-        "AI runs on this computer. Your photo is never uploaded.",
+        tr("AI runs on this computer. Your photo is never uploaded."),
         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
     )
     c.aiPlan?.let { AiPlanPanel(c, it) }
     Spacer(Modifier.height(8.dp))
     var bgModel by remember { mutableStateOf(AiModels.U2NETP.id) }
-    Section("Remove background", EcIcons.Photo)
+    Section(tr("Remove background"), EcIcons.Photo)
     ModelChoices(c, AiTask.RemoveBackground, bgModel) { bgModel = it }
     val bg = AiModels.byId(bgModel) ?: AiModels.U2NETP
-    RunOrDownload(c, bg, "Remove background") { c.removeBackground(bg) }
+    RunOrDownload(c, bg, tr("Remove background")) { c.removeBackground(bg) }
 
     Spacer(Modifier.height(8.dp))
     var upModel by remember { mutableStateOf("esrgan-fast") }
     var times by remember { mutableStateOf(2) }
-    Section("Upscale", EcIcons.Resize)
+    Section(tr("Upscale"), EcIcons.Resize)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(2, 4).forEach { t ->
-            FilterChip(selected = times == t, onClick = { times = t }, label = { Text("$t× bigger") })
+            FilterChip(selected = times == t, onClick = { times = t }, label = { Text(tr("{0}× bigger", t)) })
         }
     }
     ModelChoices(c, AiTask.Upscale, upModel, only = { it.scale >= times }) { upModel = it }
     val up = AiModels.byId(upModel)?.takeIf { it.scale >= times } ?: AiModels.byId("esrgan-fast")!!
     val size = c.upscaledSize(times)
     Text(
-        if (size == null) "Too big to make $times× bigger. Make the photo smaller first (Crop tab > Resize)."
-        else "Result: ${size.width} × ${size.height} px",
+        if (size == null) tr("Too big to make {0}× bigger. Make the photo smaller first (Crop tab > Resize).", times)
+        else tr("Result: {0} × {1} px", size.width, size.height),
         style = MaterialTheme.typography.bodySmall,
         color = if (size == null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
     )
-    RunOrDownload(c, up, "Upscale", enabled = size != null) { c.upscale(up, times) }
+    RunOrDownload(c, up, tr("Upscale"), enabled = size != null) { c.upscale(up, times) }
     Text(
-        "Upscaling works in small pieces and can take a few minutes for big photos. You can stop it at any time.",
+        tr("Upscaling works in small pieces and can take a few minutes for big photos. You can stop it at any time."),
         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
     )
 }
@@ -95,19 +96,19 @@ private fun ModelChoices(c: PhotoEditorController, task: AiTask, selected: Strin
             val on = m.id == selected
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { onSelect(m.id) }
-                    .semantics { contentDescription = "${m.title} model"; this.selected = on }
+                    .semantics { contentDescription = tr("AI model: {0}", tr(m.title)); this.selected = on }
                     .padding(end = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 RadioButton(selected = on, onClick = { onSelect(m.id) })
                 Column(Modifier.weight(1f)) {
-                    Text(m.title, style = MaterialTheme.typography.bodyMedium)
-                    Text(m.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(tr(m.title), style = MaterialTheme.typography.bodyMedium)
+                    Text(tr(m.description), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Text(
                     when {
-                        m.bundled -> "Built in"
-                        m.id in c.readyModels -> "Ready"
+                        m.bundled -> tr("Built in")
+                        m.id in c.readyModels -> tr("Ready")
                         else -> ModelStore.mb(m.size)
                     },
                     style = MaterialTheme.typography.labelMedium,
@@ -124,16 +125,16 @@ private fun RunOrDownload(c: PhotoEditorController, m: AiModel, action: String, 
     when {
         progress != null -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             TaskMascot(CuttoMood.Downloading, 96.dp, Modifier.align(Alignment.CenterHorizontally))
-            Text("Downloading ${m.title}... ${(progress * 100).toInt()}%", style = MaterialTheme.typography.bodyMedium)
+            Text(tr("Downloading {0}... {1}%", tr(m.title), (progress * 100).toInt()), style = MaterialTheme.typography.bodyMedium)
             TaskBar(progress)
             timeLeft(progress)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-            TextButton(onClick = { c.cancelDownload(m) }) { Text("Stop download") }
+            TextButton(onClick = { c.cancelDownload(m) }) { Text(tr("Stop download")) }
         }
         m.bundled || m.id in c.readyModels -> Button(onClick = onRun, enabled = enabled && c.aiTask == null, modifier = Modifier.fillMaxWidth()) { Text(action) }
         else -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            OutlinedButton(onClick = { c.downloadModel(m) }, modifier = Modifier.fillMaxWidth()) { Text("Download ${m.title} (${ModelStore.mb(m.size)})") }
+            OutlinedButton(onClick = { c.downloadModel(m) }, modifier = Modifier.fillMaxWidth()) { Text(tr("Download {0} ({1})", tr(m.title), ModelStore.mb(m.size))) }
             Text(
-                "Downloaded once and checked before use. ${m.licence} licence.",
+                tr("Downloaded once and checked before use. {0} licence.", m.licence),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }

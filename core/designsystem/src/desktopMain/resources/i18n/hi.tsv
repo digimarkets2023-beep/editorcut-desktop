@@ -1,0 +1,402 @@
+# EditorCut Desktop - hi: English <tab> translation. A missing line stays English.
+Open sound file	ध्वनि फ़ाइल खोलें
+Open document	दस्तावेज़ खोलें
+File	फ़ाइल
+New video project	नया वीडियो प्रोजेक्ट
+Open video project...	ओपन प्रोजेक्ट...
+Save video project	प्रोजेक्ट सहेजें
+Save video project as...	वीडियो प्रोजेक्ट को इस रूप में सहेजें...
+Open photo...	फ़ोटो खोलें...
+Save photo as...	फ़ोटो को इस रूप में सहेजें...
+Open document...	दस्तावेज़ खोलें...
+Save document as...	दस्तावेज़ को इस रूप में सहेजें...
+Convert photos...	फ़ोटो बदलें...
+Exit	बाहर निकलें
+Edit	संपादित करें
+Undo	पूर्ववत करें
+Redo	फिर से करें
+Video	वीडियो
+Add videos and photos...	वीडियो और फ़ोटो जोड़ें...
+Pause	रोकें
+Play	चलाएँ
+Split at playhead	प्लेहेड पर बाँटें
+Duplicate clip	कॉपी बनाएँ
+Delete selected	चुना हुआ हटाएँ
+Go to start	शुरुआत पर जाएँ
+Go to end	अंत पर जाएँ
+Add text	टेक्स्ट जोड़ें
+Add music or sound...	संगीत या ध्वनि जोड़ें...
+Export video...	वीडियो एक्सपोर्ट करें...
+Audio	ऑडियो
+Open sound file...	ध्वनि फ़ाइल खोलें...
+Save sound as...	आवाज़ सेव करें...
+Convert many sound files...	कई ध्वनि फ़ाइलें बदलें...
+Photo	फ़ोटो
+Done cropping	क्रॉप पूरा
+Crop	क्रॉप
+Rotate right	दाएँ घुमाएँ
+Rotate left	बाएँ घुमाएँ
+Flip left to right	बाएँ से दाएँ पलटें
+Flip top to bottom	ऊपर से नीचे पलटें
+Undo all edits	सभी बदलाव वापस लें
+Add pages	पेज जोड़ें
+Save as PDF	PDF के रूप में सहेजें
+Opening {0}...	प्रारंभिक: {0}...
+Saved {0}	{0} सहेजा गया
+Stopped.	रोका गया।
+Opening {0}	प्रारंभिक: {0}
+New text	नया टेक्स्ट
+Saving {0}	सेव हो रहा है: {0}
+Downloading AI models	AI मॉडल डाउनलोड हो रहे हैं
+Editing your photo	आपकी फ़ोटो बदली जा रही है
+Step {0} of {1}	चरण {0} / {1}
+Not enough memory for this. Try a smaller photo.	मेमोरी कम है। छोटी फ़ोटो आज़माएँ।
+Done.	हो गया।
+Can't open this file.	यह फ़ाइल नहीं खुल सकती।
+Removing the background	बैकग्राउंड हटाया जा रहा है
+Saving {0}...	सेव हो रहा है: {0}...
+Add videos and photos	वीडियो और फ़ोटो जोड़ें
+Add music or sound	संगीत या ध्वनि जोड़ें
+"{0}" already exists. Replace it?	"{0}" पहले से मौजूद है। बदलें?
+Replace file?	फ़ाइल बदलें?
+Export video	वीडियो एक्सपोर्ट करें
+Save sound as	आवाज़ सेव करें
+Open video project	ओपन प्रोजेक्ट
+Choose photos	फ़ोटो चुनें
+Open photo	फ़ोटो खोलें
+Save photo as {0}	फ़ोटो को इस रूप में सहेजें: {0}
+Choose	चुनें
+What do you want to make?	आप क्या बनाना चाहते हैं?
+Free and offline. No account. Your files stay on your computer.	मुफ़्त और ऑफ़लाइन। कोई खाता नहीं। आपकी फ़ाइलें आपके कंप्यूटर पर ही रहती हैं।
+Tell the AI what you want	AI को बताएँ कि आप क्या चाहते हैं
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	बताएँ कि फ़ोटो में क्या बदलना है। ऐप चरण बनाता है, आप उन्हें बदल सकते हैं, और सब कुछ इसी कंप्यूटर पर होता है।
+Recent projects	हाल के प्रोजेक्ट
+Open	खोलें
+Open-source licences	ओपन-सोर्स लाइसेंस
+Projects	प्रोजेक्ट
+Open project...	ओपन प्रोजेक्ट...
+New video	नया वीडियो
+No projects yet	अभी तक कोई प्रोजेक्ट नहीं
+OK	ठीक है
+Save your video project?	वीडियो प्रोजेक्ट सहेजें?
+Save	सहेजें
+Don't save	न सहेजें
+Cancel	रद्द करें
+Restore	पुनर्स्थापना
+Ask later	बाद में पूछें
+Settings	सेटिंग्स
+Language	भाषा
+Appearance	रूप-रंग
+Theme	थीम
+System follows the light or dark setting of your computer.	सिस्टम आपके कंप्यूटर की हल्की या गहरी सेटिंग के अनुसार चलता है।
+Animations	एनिमेशन
+System follows the "reduce motion" setting of your computer.	सिस्टम आपके कंप्यूटर की "गति कम करें" सेटिंग के अनुसार चलता है।
+Show the mascot	मैस्कॉट दिखाएँ
+Cutto the fox, in the opening animation and while the app works.	लोमड़ी कट्टो, शुरुआती एनिमेशन में और ऐप के काम करते समय।
+Video engine	वीडियो इंजन
+AI models	AI मॉडल
+About	इसके बारे में
+System	सिस्टम
+Help texts that are not translated yet are shown in English.	जिन सहायता पाठों का अभी अनुवाद नहीं हुआ, वे अंग्रेज़ी में दिखते हैं।
+Checking...	जाँच हो रही है...
+Remove	हटाएं
+Try again	पुनः प्रयास करें
+Built in	में निर्मित
+Delete	मिटाएं
+Download	डाउनलोड
+Edit a sound	ध्वनि संपादित करें
+Convert many	कई बदलें
+Save as...	इस रूप में सेव करें...
+Start here (I)	यहाँ से शुरू (I)
+End here (O)	यहाँ खत्म (O)
+Sound	आवाज़
+Volume	वॉल्यूम
+Fade in	फ़ेड इन
+Fade out	फ़ेड आउट
+Even out loudness	आवाज़ बराबर करें
+Save as	इस रूप में सेव करें
+About {0}	इसके बारे में: {0}
+Save as {0}...	इस रूप में सेव करें: {0}...
+Your original file is never changed.	आपकी मूल फ़ाइल कभी नहीं बदली जाती।
+Format	फ़ॉर्मैट
+Quality	क्वालिटी
+Sample rate	नमूना दर
+Open a sound file to edit	संपादन के लिए ध्वनि फ़ाइल खोलें
+Files: {0}	फ़ाइलें: {0}
+Add files...	फ़ाइलें जोड़ें...
+Clear	साफ करें
+Save to	यहाँ सहेजें
+Change...	बदलें...
+Open folder	फ़ोल्डर खोलें
+Stop	रोकें
+Waiting	प्रतीक्षा में
+Converting...	बदला जा रहा है...
+Remove {0}	हटाएं: {0}
+Open a document to start	शुरू करने के लिए दस्तावेज़ खोलें
+Page {0} of {1}	पेज {0} / {1}
+Add pages...	पेज जोड़ें...
+Save as PDF...	PDF के रूप में सहेजें...
+Picture...	तस्वीर...
+Signature...	हस्ताक्षर...
+APPROVED	स्वीकृत
+Stamp	टिकट
+Page {0}	पन्ना {0}
+Zoom	ज़ूम
+Text	पाठ
+Thickness	मोटाई
+Bold	बोल्ड
+Plain	सादा
+Book	किताब
+Typewriter	टाइपराइटर
+Note	नोट
+Highlight	हाइलाइट करें
+Underline	अंडरलाइन
+Strike out	बीच से काटें
+Draw	चित्र बनाएं
+Signature	हस्ताक्षर
+Picture	तस्वीर
+Form field	प्रपत्र फ़ील्ड
+Move up	ऊपर ले जाएँ
+Move down	नीचे ले जाएँ
+Delete page	पन्ना मिटाएँ
+Duplicate	कॉपी बनाएँ
+Whole document	पूरा दस्तावेज़
+Page numbers	पेज नंबर
+Watermark	वॉटरमार्क
+Draw your signature	साइन बनाएँ
+Add	जोड़ें
+Split	बाँटें
+Pictures	तस्वीरें
+Password (optional)	पासवर्ड (वैकल्पिक)
+Choose where to save...	सहेजने की जगह चुनें...
+This document has a password	इस फ़ाइल पर पासवर्ड है
+Password	पासवर्ड
+This password is not right.	यह पासवर्ड सही नहीं है।
+Open this link?	यह लिंक खोलें?
+Open link	लिंक खोलें
+Heading	शीर्षक
+Italic	इटैलिक
+List	सूची
+AI runs on this computer. Your photo is never uploaded.	AI इसी कंप्यूटर पर चलता है। आपकी फ़ोटो कभी अपलोड नहीं होती।
+Remove background	पृष्ठभूमि हटानेवाला
+Upscale	AI से बड़ा करें
+{0}× bigger	{0}× बड़ा
+Ready	तैयार
+What should change?	क्या बदलना है?
+Make a plan	प्लान बनाएँ
+Steps	कदम
+Takes about {0} seconds on this computer	इस कंप्यूटर पर लगभग {0} सेकंड लगेंगे
+Takes about {0} minutes on this computer	इस कंप्यूटर पर लगभग {0} मिनट लगेंगे
+Needs a one-time download of {0}	एक बार {0} डाउनलोड करना होगा
+Run	चलाएँ
+One-time download	एक बार का डाउनलोड
+Download and run	डाउनलोड करके चलाएँ
+What should be removed?	क्या हटाना है?
+What should get the new colour?	किसका रंग बदलना है?
+Which colour?	कौन सा रंग?
+I did not understand that. Try other words, or add steps yourself.	यह समझ नहीं आया। दूसरे शब्द आज़माएँ या खुद कदम जोड़ें।
+For example: car	उदाहरण: कार
+See-through	पारदर्शी
+Done	हो गया
+Not found in this photo	इस फ़ोटो में नहीं मिला
+Already large: details made crisper	पहले से बड़ी है: बारीकियाँ साफ़ की गईं
+Earlier	पहले
+Later	बाद में
+Remove step	कदम हटाएँ
+New background	नया बैकग्राउंड
+New colour	नया रंग
+Add a step	कदम जोड़ें
+Light and colour	रोशनी और रंग
+Curves	स्वर वक्र
+Reset {0}	रीसेट: {0}
+Reset all curves	वक्र रीसेट करें
+Filters	फिल्टर
+Strength	ताकत
+None	कोई नहीं
+Filter {0}	फ़िल्टर: {0}
+Hold to see the original colours	मूल फ़ोटो देखने के लिए दबाकर रखें
+Original	मूल
+Hold to compare	तुलना के लिए दबाए रखें
+Convert photos	फ़ोटो बदलें
+Add photos...	फ़ोटो जोड़ें...
+Add folder...	फ़ोल्डर जोड़ें...
+Clear list	सूची साफ़ करें
+Quality {0}	क्वालिटी: {0}
+Size	आकार
+Keep size	आकार वही रखें
+Keep camera details	कैमरे की जानकारी रखें
+Keep location (GPS)	स्थान रखें (GPS)
+Add photos first	पहले फ़ोटो जोड़ें
+Layers	परतें
+Add picture	तस्वीर जोड़ें
+Hide {0}	छिपाना: {0}
+Show {0}	दिखाओ: {0}
+Delete {0}	मिटाएं: {0}
+Turn	घुमाएँ
+Opacity	अपारदर्शिता
+Centre	बीच
+Straighten	सीधा करें
+Left	बाएँ
+Right	दाएँ
+Colour	रंग
+Text colour	पाठ का रंग
+Outline	रूपरेखा
+Outline colour	रूपरेखा रंग
+Outline thickness	आउटलाइन की मोटाई
+Shadow	छाया
+Shadow softness	छाया की नरमी
+Font: {0}	फॉन्ट: {0}
+Search fonts	फ़ॉन्ट खोजें
+Edit photo	फ़ोटो संपादित करें
+Undo (Ctrl+Z)	पूर्ववत करें (Ctrl+Z)
+Redo (Ctrl+Y)	फिर से करें (Ctrl+Y)
+Open a photo to start	शुरू करने के लिए फ़ोटो खोलें
+unsaved changes	बिना सहेजे बदलाव
+Rotate and flip	घुमाएँ और पलटें
+Rotate left (Ctrl+Shift+R)	बाएँ घुमाएँ (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	दाएँ घुमाएँ (Ctrl+R)
+Straighten angle	सीधा करें
+Resize	साइज़ बदलें
+Width	चौड़ाई
+Height	ऊंचाई
+Original size	मूल
+Quality: {0}	क्वालिटी: {0}
+Discard changes?	बदलाव छोड़ें?
+Close EditorCut?	EditorCut बंद करें?
+Your changes to this document are not saved.	इस दस्तावेज़ के बदलाव सहेजे नहीं गए हैं।
+Your edits to this photo are not saved.	इस फ़ोटो के बदलाव सहेजे नहीं गए हैं।
+Discard	छोड़ दें
+Keep editing	एडिट जारी रखें
+Clips	क्लिप
+Music	संगीत
+Export	निर्यात
+Add videos and photos to start	शुरू करने के लिए वीडियो या फ़ोटो जोड़ें
+Previous cut	पिछला कट
+Pause (Space)	रोकें (Space)
+Play (Space)	चलाएँ (Space)
+Next cut	अगला कट
+Split (S)	बाँटें (S)
+Transition: {0}	संक्रमण: {0}
+Add a transition	संक्रमण
+Video shape	वीडियो का आकार
+no sound	ध्वनि नहीं
+Sound {0}%	आवाज़: {0}%
+Mute	म्यूट
+Delete clip	क्लिप हटाएँ
+Transition	संक्रमण
+From {0} into {1}	{0} से {1} तक
+None (cut)	कोई नहीं (कट)
+Length	लंबाई
+Remove all	सभी हटाएँ
+{0} to {1}	{0} से {1} तक
+Top	ऊपर
+Middle	बीच
+Bottom	नीचे
+Delete text	टेक्स्ट मिटाएँ
+Delete music	संगीत हटाएँ
+Export...	निर्यात...
+Export stopped. Nothing was saved.	एक्सपोर्ट रोका गया। कुछ भी सहेजा नहीं गया।
+About {0} s left	करीब {0} सेकंड बाकी
+About {0} min left	करीब {0} मिनट बाकी
+Home	होम
+Documents	दस्तावेज़
+Convert	बदलें
+Adjust	एडजस्ट
+Select	चुनें
+Rectangle	आयत
+Oval	अंडाकार
+Line	रेखा
+Arrow	तीर
+Crop, rotate, resize, filters, curves, text and picture layers.	क्रॉप, घुमाना, आकार बदलना, फ़िल्टर, कर्व, टेक्स्ट और चित्र की परतें।
+Create video	वीडियो बनाएँ
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	क्लिप और फ़ोटो, टेक्स्ट, संगीत, ट्रांज़िशन। 4K तक MP4 एक्सपोर्ट।
+Edit audio	ऑडियो एडिट करें
+Trim, fade, even out loudness, and convert many sound files at once	काटें, फ़ेड करें, आवाज़ बराबर करें और कई ध्वनि फ़ाइलें एक साथ बदलें
+Edit documents	दस्तावेज़ संपादित करें
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, टेक्स्ट और Word: लिखें, हाइलाइट करें, हस्ताक्षर करें, फ़ॉर्म भरें, पेज सजाएँ।
+AI tools	एआई उपकरण
+Remove background, upscale - in the photo editor's AI tab, on your computer	बैकग्राउंड हटाएँ, बड़ा करें - फ़ोटो एडिटर के AI टैब में, आपके कंप्यूटर पर
+Change the format and size of many photos at once	कई फ़ोटो का फ़ॉर्मैट और आकार एक साथ बदलें
+Exposure	एक्सपोज़र
+Brightness	चमक
+Contrast	वैषम्य
+Highlights	हाइलाइट
+Shadows	छायाएं
+Saturation	संतृप्ति
+Vibrance	जीवंतता
+Temperature	तापमान
+Tint	टिंट
+Fade	फ़ेड
+Vignette	विनेट
+Vivid	चटकीला
+Warm	गर्म
+Cool	कूल
+Sunset	सूर्यास्त
+Ocean	महासागर
+Forest	जंगल
+Teal and orange	टील और नारंगी
+Matte	मैट
+Retro	रेट्रो
+Pastel	पेस्टल
+Chrome	क्रोम
+Dramatic	नाटकीय
+Cinema	सिनेमा
+Night	रात
+Noir	नोयर
+Sepia	सीपिया
+Red	लाल
+Green	हरा
+Blue	नीला
+Free	मुक्त
+Standard	मानक
+High	ज़्यादा
+Auto	ऑटो
+Through black	काले से फ़ेड
+Through white	सफ़ेद से फ़ेड
+Wipe	वाइप
+Slide	स्लाइड
+Circle	गोला
+Repair	ठीक करें
+Unblur	धुंधलापन हटाएँ
+Remove rain	बारिश हटाएँ
+Add colour	रंग जोड़ें
+Fill	भरें
+People	लोग
+Best quality	अच्छी गुणवत्ता
+Fast	तेज
+Remove blur	धुंधलापन हटाएँ
+Change colour	रंग बदलें
+Blur	ब्लर
+Blur background	बैकग्राउंड धुंधला करें
+Brighter	ज़्यादा चमकदार
+Darker	ज़्यादा गहरा
+More contrast	ज़्यादा कंट्रास्ट
+Less contrast	कम कंट्रास्ट
+Stronger colours	तेज़ रंग
+Softer colours	हल्के रंग
+Warmer	ज़्यादा गर्म
+Cooler	ज़्यादा ठंडा
+Black and white	काला और सफेद
+Sharpen	पैना करें
+Cut out	काटकर अलग करें
+Turn right	दाएँ घुमाएँ
+Turn left	बाएँ घुमाएँ
+Mirror	दर्पण
+Crop to a square	चौकोर काटें
+Enlarge	बड़ा करें
+White	सफ़ेद
+Black	काला
+Yellow	पीला
+Orange	नारंगी
+Pink	गुलाबी
+Purple	बैंगनी
+Brown	भूरा
+Grey	स्लेटी
+on the left	बाईं ओर
+on the right	दाईं ओर
+in the background	पीछे
+On	चालू
+Off	बंद
+{0} is damaged.	{0} ख़राब है।
+Light	हल्का
+Dark	गहरा

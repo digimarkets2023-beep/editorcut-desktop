@@ -1,0 +1,397 @@
+# EditorCut Desktop - tr: English <tab> translation. A missing line stays English.
+Open sound file	Ses dosyası aç
+Open document	Belge aç
+File	Dosya
+New video project	Yeni video projesi
+Open video project...	Projeyi aç...
+Save video project	Projeyi kaydet
+Save video project as...	Video projesini farklı kaydet...
+Open photo...	Fotoğraf aç...
+Save photo as...	Fotoğrafı farklı kaydet...
+Open document...	Belge aç...
+Save document as...	Belgeyi farklı kaydet...
+Convert photos...	Fotoğrafları dönüştür...
+Exit	Çıkış
+Edit	Düzenle
+Undo	Geri al
+Redo	Yinele
+Add videos and photos...	Video ve fotoğraf ekle...
+Pause	Duraklat
+Play	Çal
+Split at playhead	Oynatma yerinde böl
+Duplicate clip	Çoğalt
+Delete selected	Seçileni sil
+Go to start	Başa git
+Go to end	Sona git
+Add text	Metin ekle
+Add music or sound...	Müzik veya ses ekle...
+Export video...	Videoyu dışa aktar...
+Audio	Ses
+Open sound file...	Ses dosyası aç...
+Save sound as...	Sesi kaydet...
+Convert many sound files...	Birçok ses dosyasını dönüştür...
+Photo	Fotoğraf
+Done cropping	Kırpma tamam
+Crop	Kırp
+Rotate right	Sağa döndür
+Rotate left	Sola döndür
+Flip left to right	Soldan sağa çevir
+Flip top to bottom	Yukarıdan aşağıya çevir
+Undo all edits	Tüm düzenlemeleri geri al
+Add pages	Sayfa ekle
+Save as PDF	PDF Olarak Kaydet
+Opening {0}...	Açma: {0}...
+Saved {0}	{0} kaydedildi
+Stopped.	Durduruldu.
+Opening {0}	Açma: {0}
+New text	Yeni metin
+Saving {0}	Kaydediliyor: {0}
+Downloading AI models	Yapay zekâ modelleri indiriliyor
+Editing your photo	Fotoğrafınız düzenleniyor
+Step {0} of {1}	Adım {0} / {1}
+Not enough memory for this. Try a smaller photo.	Bellek yetersiz. Daha küçük bir fotoğraf dene.
+Done.	Bitti.
+Can't open this file.	Bu dosya açılamıyor.
+Removing the background	Arka plan kaldırılıyor
+Saving {0}...	Kaydediliyor: {0}...
+Add videos and photos	Video ve fotoğraf ekle
+Add music or sound	Müzik veya ses ekle
+"{0}" already exists. Replace it?	"{0}" zaten var. Değiştirilsin mi?
+Replace file?	Dosya değiştirilsin mi?
+Export video	Videoyu dışa aktar
+Save sound as	Sesi kaydet
+Open video project	Projeyi aç
+Choose photos	Fotoğraf seç
+Open photo	Fotoğraf aç
+Save photo as {0}	Fotoğrafı farklı kaydet: {0}
+Choose	Seç
+What do you want to make?	Ne yapmak istersin?
+Free and offline. No account. Your files stay on your computer.	Ücretsiz ve çevrimdışı. Hesap yok. Dosyaların bilgisayarında kalır.
+Tell the AI what you want	Yapay zekâya ne istediğini söyle
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Bir fotoğrafta neyin değişeceğini söyle. Uygulama adımları planlar, sen değiştirebilirsin ve her şey bu bilgisayarda çalışır.
+Recent projects	Son projeler
+Open	Aç
+Open-source licences	Açık kaynak lisansları
+Projects	Projeler
+Open project...	Projeyi aç...
+New video	Yeni video
+No projects yet	Henüz proje yok
+OK	TAMAM
+Save your video project?	Video projesi kaydedilsin mi?
+Save	Kaydet
+Don't save	Kaydetme
+Cancel	İptal
+Restore	Geri Yükle
+Ask later	Sonra sor
+Settings	Ayarlar
+Language	Dil
+Appearance	Dış görünüş
+Theme	Tema
+System follows the light or dark setting of your computer.	Sistem, bilgisayarının açık veya koyu ayarını izler.
+Animations	Animasyonlar
+System follows the "reduce motion" setting of your computer.	Sistem, bilgisayarının "hareketi azalt" ayarını izler.
+Show the mascot	Maskotu göster
+Cutto the fox, in the opening animation and while the app works.	Tilki Cutto, açılış animasyonunda ve uygulama çalışırken.
+Video engine	Video motoru
+AI models	YZ modelleri
+About	Hakkında
+System	Sistem
+Help texts that are not translated yet are shown in English.	Henüz çevrilmemiş yardım metinleri İngilizce gösterilir.
+Checking...	Denetleniyor...
+Remove	Kaldır
+Try again	Tekrar dene
+Built in	Dahili
+Delete	Sil
+Download	İndir
+Edit a sound	Ses düzenle
+Convert many	Çoklu dönüştür
+Save as...	Şu olarak kaydet...
+Start here (I)	Burada başla (I)
+End here (O)	Burada bitir (O)
+Sound	Ses
+Volume	Ses düzeyi
+Fade in	Açılış
+Fade out	Kapanış
+Even out loudness	Ses düzeyini eşitle
+Save as	Şu olarak kaydet
+About {0}	Hakkında: {0}
+Save as {0}...	Şu olarak kaydet: {0}...
+Your original file is never changed.	Özgün dosyan hiç değiştirilmez.
+Format	Biçim
+Quality	Kalite
+Sample rate	Örnekleme Oranı
+Open a sound file to edit	Düzenlemek için bir ses dosyası aç
+Files: {0}	Dosyalar: {0}
+Add files...	Dosya ekle...
+Clear	Temizle
+Save to	Kaydetme yeri
+Change...	Değiştir...
+Open folder	Klasörü aç
+Stop	Durdur
+Waiting	Bekliyor
+Converting...	Dönüştürülüyor...
+Remove {0}	Kaldır: {0}
+Open a document to start	Başlamak için bir belge aç
+Page {0} of {1}	Sayfa {0} / {1}
+Add pages...	Sayfa ekle...
+Save as PDF...	PDF Olarak Kaydet...
+Picture...	Resim...
+Signature...	İmza...
+APPROVED	ONAYLANDI
+Stamp	Damga
+Page {0}	Sayfa {0}
+Zoom	Yakınlaştır
+Text	Metin
+Thickness	Kalınlık
+Bold	Kalın
+Plain	Sade
+Book	Kitap
+Typewriter	Daktilo
+Note	Not
+Highlight	Vurgula
+Underline	Altı çizili
+Strike out	Üstünü çiz
+Draw	Çiz
+Signature	İmza
+Picture	Resim
+Form field	Form Alanları
+Move up	Yukarı taşı
+Move down	Aşağı taşı
+Delete page	Sayfayı sil
+Duplicate	Çoğalt
+Whole document	Tüm belge
+Page numbers	Sayfa Numaraları
+Watermark	Filigran
+Draw your signature	İmza çiz
+Add	Ekle
+Split	Böl
+Pictures	Resimler
+Password (optional)	Şifre (isteğe bağlı)
+Choose where to save...	Nereye kaydedileceğini seç...
+This document has a password	Bu dosyanın parolası var
+Password	Parola
+This password is not right.	Bu parola doğru değil.
+Open this link?	Bu bağlantı açılsın mı?
+Open link	Bağlantıyı aç
+Heading	Başlık
+Italic	İtalik
+List	Liste
+AI runs on this computer. Your photo is never uploaded.	Yapay zekâ bu bilgisayarda çalışır. Fotoğrafın asla yüklenmez.
+Remove background	Arka Plan Temizleyici
+Upscale	Yapay zekâyla büyüt
+{0}× bigger	{0}× daha büyük
+Ready	Hazır
+What should change?	Ne değişsin?
+Make a plan	Plan yap
+Steps	Adımlar
+Takes about {0} seconds on this computer	Bu bilgisayarda yaklaşık {0} saniye sürer
+Takes about {0} minutes on this computer	Bu bilgisayarda yaklaşık {0} dakika sürer
+Needs a one-time download of {0}	Bir kerelik {0} indirme gerekir
+Run	Çalıştır
+One-time download	Tek indirme
+Download and run	İndir ve çalıştır
+What should be removed?	Ne kaldırılsın?
+What should get the new colour?	Neye yeni renk verilsin?
+Which colour?	Hangi renk?
+I did not understand that. Try other words, or add steps yourself.	Bunu anlamadım. Başka kelimeler deneyin veya adımları kendiniz ekleyin.
+For example: car	Örneğin: araba
+See-through	Saydam
+Done	Bitti
+Not found in this photo	Bu fotoğrafta bulunamadı
+Already large: details made crisper	Zaten büyük: ayrıntılar keskinleştirildi
+Earlier	Daha önce
+Later	Daha sonra
+Remove step	Adımı kaldır
+New background	Yeni arka plan
+New colour	Yeni renk
+Add a step	Adım ekle
+Light and colour	Işık ve renk
+Curves	Ton Eğrileri
+Reset {0}	Sıfırla: {0}
+Reset all curves	Eğrileri Sıfırla
+Filters	Filtre
+Strength	Güç
+None	Hiçbiri
+Filter {0}	Filtre: {0}
+Hold to see the original colours	Orijinali görmek için basılı tut
+Original	Orijinal
+Hold to compare	Karşılaştırmak için basılı tut
+Convert photos	Fotoğrafları dönüştür
+Add photos...	Fotoğraf ekle...
+Add folder...	Klasör ekle...
+Clear list	Listeyi temizle
+Quality {0}	Kalite: {0}
+Size	Boyut
+Keep size	Boyutu koru
+Keep camera details	Kamera bilgilerini koru
+Keep location (GPS)	Konumu koru (GPS)
+Add photos first	Önce fotoğraf ekle
+Layers	Katmanlar
+Add picture	Resim ekle
+Hide {0}	Gizle: {0}
+Show {0}	Göster: {0}
+Delete {0}	Sil: {0}
+Turn	Döndür
+Opacity	Opaklık
+Centre	Orta
+Straighten	Düzelt
+Left	Sol
+Right	Sağ
+Colour	Renk
+Text colour	Metin Rengi
+Outline	Dış çizgi
+Outline colour	Dış Çizgi Rengi
+Outline thickness	Dış çizgi kalınlığı
+Shadow	Gölge
+Shadow softness	Gölge yumuşaklığı
+Font: {0}	Yazı Tipi: {0}
+Search fonts	Yazı tipi ara
+Edit photo	Fotoğraf düzenle
+Undo (Ctrl+Z)	Geri al (Ctrl+Z)
+Redo (Ctrl+Y)	Yinele (Ctrl+Y)
+Open a photo to start	Başlamak için bir fotoğraf aç
+unsaved changes	kaydedilmemiş değişiklikler
+Rotate and flip	Döndür ve çevir
+Rotate left (Ctrl+Shift+R)	Sola döndür (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Sağa döndür (Ctrl+R)
+Straighten angle	Düzelt
+Resize	Yeniden boyutlandır
+Width	Genişlik
+Height	Yükseklik
+Original size	Orijinal
+Quality: {0}	Kalite: {0}
+Discard changes?	Değişiklikler silinsin mi?
+Close EditorCut?	EditorCut kapatılsın mı?
+Your changes to this document are not saved.	Bu belgedeki değişiklikler kaydedilmedi.
+Your edits to this photo are not saved.	Bu fotoğraftaki düzenlemeler kaydedilmedi.
+Discard	Vazgeç
+Keep editing	Düzenlemeye devam et
+Clips	Klipler
+Music	Müzik
+Export	Dışa Aktar
+Add videos and photos to start	Başlamak için video ya da fotoğraf ekle
+Previous cut	Önceki kesim
+Pause (Space)	Duraklat (Space)
+Play (Space)	Çal (Space)
+Next cut	Sonraki kesim
+Split (S)	Böl (S)
+Transition: {0}	Geçiş: {0}
+Add a transition	Geçiş
+Video shape	Video şekli
+no sound	ses yok
+Sound {0}%	Ses: {0}%
+Mute	Sessize al
+Delete clip	Klibi sil
+Transition	Geçiş
+From {0} into {1}	{0} - {1}
+None (cut)	Yok (kesme)
+Length	Uzunluk
+Remove all	Tümünü kaldır
+{0} to {1}	{0} - {1}
+Top	Üst
+Middle	Orta
+Bottom	Alt
+Delete text	Metni sil
+Delete music	Müziği sil
+Export...	Dışa Aktar...
+Export stopped. Nothing was saved.	Dışa aktarma durduruldu. Hiçbir şey kaydedilmedi.
+About {0} s left	yaklaşık {0} sn kaldı
+About {0} min left	yaklaşık {0} dk kaldı
+Home	Ana Sayfa
+Documents	Belgeler
+Convert	Dönüştür
+Adjust	Ayarla
+Select	Seç
+Rectangle	Dikdörtgen
+Line	Çizgi
+Arrow	Ok
+Crop, rotate, resize, filters, curves, text and picture layers.	Kırpma, döndürme, boyutlandırma, filtreler, eğriler, metin ve resim katmanları.
+Create video	Video oluştur
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Klipler ve fotoğraflar, metin, müzik, geçişler. 4K'ya kadar MP4.
+Edit audio	Ses düzenle
+Trim, fade, even out loudness, and convert many sound files at once	Kes, yumuşat, ses düzeyini eşitle ve birçok ses dosyasını birden dönüştür
+Edit documents	Belge düzenle
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, metin ve Word: yaz, vurgula, imzala, form doldur, sayfaları düzenle.
+AI tools	AI Araçları
+Remove background, upscale - in the photo editor's AI tab, on your computer	Arka planı kaldır, büyüt - fotoğraf düzenleyicinin YZ sekmesinde, bilgisayarında
+Change the format and size of many photos at once	Birçok fotoğrafın biçimini ve boyutunu birden değiştir
+Exposure	Pozlama
+Brightness	Parlaklık
+Contrast	Kontrast
+Highlights	Açık Tonlar
+Shadows	Gölgeler
+Saturation	Doygunluk
+Vibrance	Canlılık
+Temperature	Sıcaklık
+Tint	Renk tonu
+Fade	Solma
+Vignette	Vinyet
+Vivid	Canlı
+Warm	Sıcak
+Cool	Soğuk
+Sunset	Gün batımı
+Ocean	Okyanus
+Forest	Orman
+Teal and orange	Turkuaz ve turuncu
+Matte	Mat
+Chrome	Krom
+Dramatic	Dramatik
+Cinema	Sinema
+Night	Gece
+Sepia	Sepya
+Red	Kırmızı
+Green	Yeşil
+Blue	Mavi
+Free	Serbest
+Standard	Standart
+High	Yüksek
+Auto	Otomatik
+Through black	Siyahtan solma
+Through white	Beyazdan solma
+Wipe	Silme
+Slide	Kaydır
+Circle	Daire
+Repair	Onar
+Unblur	Bulanıklığı gider
+Remove rain	Yağmuru kaldır
+Add colour	Renk Ekle
+Fill	Doldur
+People	İnsanlar
+Best quality	En iyi kalite
+Fast	Hızlı
+Remove blur	Bulanıklığı gider
+Change colour	Rengi değiştir
+Blur	Bulanıklaştır
+Blur background	Arka planı bulanıklaştır
+Brighter	Daha parlak
+Darker	Daha koyu
+More contrast	Daha çok kontrast
+Less contrast	Daha az kontrast
+Stronger colours	Daha güçlü renkler
+Softer colours	Daha yumuşak renkler
+Warmer	Daha sıcak
+Cooler	Daha soğuk
+Black and white	Siyah Beyaz
+Sharpen	Keskinleştir
+Cut out	Kes çıkar
+Turn right	Sağa döndür
+Turn left	Sola döndür
+Mirror	Ayna
+Crop to a square	Kare kırp
+Enlarge	Büyüt
+White	Beyaz
+Black	Siyah
+Yellow	Sarı
+Orange	Turuncu
+Pink	Pembe
+Purple	Mor
+Brown	Kahverengi
+Grey	Gri
+on the left	solda
+on the right	sağda
+in the background	arka planda
+On	Açık
+Off	Kapalı
+{0} is damaged.	{0} bozuk.
+Light	Açık
+Dark	Koyu

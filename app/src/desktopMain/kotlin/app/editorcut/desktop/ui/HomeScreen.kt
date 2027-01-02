@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -60,10 +61,10 @@ fun HomeScreen(
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(40.dp)
     ) {
-        Text("What do you want to make?", style = MaterialTheme.typography.headlineLarge)
+        Text(tr("What do you want to make?"), style = MaterialTheme.typography.headlineLarge)
         Spacer(Modifier.height(8.dp))
         Text(
-            "Free and offline. No account. Your files stay on your computer.",
+            tr("Free and offline. No account. Your files stay on your computer."),
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -91,7 +92,7 @@ fun HomeScreen(
         }
         if (recent.isNotEmpty()) {
             Spacer(Modifier.height(32.dp))
-            Text("Recent projects", style = MaterialTheme.typography.titleLarge)
+            Text(tr("Recent projects"), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(12.dp))
             Column(Modifier.widthIn(max = 872.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 recent.take(4).forEachIndexed { i, r -> RecentRow(r, onClick = { onOpenRecent(r) }, onRemove = null, modifier = Modifier.flyIn(tools.size + i)) }
@@ -118,13 +119,13 @@ private fun ToolCardContent(tool: Tool) {
                 Icon(tool.icon, contentDescription = null, modifier = Modifier.padding(12.dp).size(28.dp))
             }
             Spacer(Modifier.height(16.dp))
-            Text(tool.title, style = MaterialTheme.typography.titleLarge)
+            Text(tr(tool.title), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(4.dp))
             Text(
-                tool.summary,
+                tr(tool.summary),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.widthIn(max = 240.dp).height(60.dp)
+                modifier = Modifier.widthIn(max = 240.dp).heightIn(min = 60.dp)
             )
             Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -134,7 +135,7 @@ private fun ToolCardContent(tool: Tool) {
                     shape = MaterialTheme.shapes.small
                 ) {
                     Text(
-                        tool.comingIn?.let { "Coming - $it" } ?: "Open",
+                        tool.comingIn?.let { tr("Coming - {0}", it) } ?: tr("Open"),
                         style = MaterialTheme.typography.labelMedium,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )

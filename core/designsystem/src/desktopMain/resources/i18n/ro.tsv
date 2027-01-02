@@ -1,0 +1,380 @@
+# EditorCut Desktop - ro: English <tab> translation. A missing line stays English.
+Open sound file	Deschide fișier audio
+Open document	Deschide document
+File	Fişier
+New video project	Proiect video nou
+Open video project...	Proiect deschis...
+Save video project	Salvați proiectul
+Save video project as...	Salvează proiectul video ca...
+Open photo...	Deschide o poză...
+Save photo as...	Salvează fotografia ca...
+Open document...	Deschide document...
+Save document as...	Salvează documentul ca...
+Convert photos...	Convertește fotografii...
+Exit	Ieșire
+Edit	Editare
+Undo	Anulează pasul
+Redo	Refă
+Add videos and photos...	Adaugă videoclipuri și fotografii...
+Pause	Pauză
+Play	Redă
+Split at playhead	Împarte la cursorul de redare
+Duplicate clip	Dublează
+Delete selected	Șterge selecția
+Go to start	Mergi la început
+Go to end	Mergi la sfârșit
+Add text	Adaugă text
+Add music or sound...	Adaugă muzică sau sunet...
+Export video...	Exportă video...
+Open sound file...	Deschide fișier audio...
+Save sound as...	Salvează sunetul...
+Convert many sound files...	Convertește multe fișiere audio...
+Photo	Fotografie
+Done cropping	Decupare gata
+Crop	Decupare
+Rotate right	Rotește la dreapta
+Rotate left	Rotește la stânga
+Flip left to right	Răstoarnă de la stânga la dreapta
+Flip top to bottom	Răstoarnă de sus în jos
+Undo all edits	Anulează toate modificările
+Add pages	Adaugă pagini
+Save as PDF	Salvați ca PDF
+Opening {0}...	Deschidere: {0}...
+Saved {0}	Salvat: {0}
+Stopped.	Oprit.
+Opening {0}	Deschidere: {0}
+New text	Text nou
+Saving {0}	Se salvează: {0}
+Downloading AI models	Se descarcă modelele AI
+Editing your photo	Se editează fotografia ta
+Step {0} of {1}	Pasul {0} din {1}
+Not enough memory for this. Try a smaller photo.	Memorie insuficientă. Încearcă o fotografie mai mică.
+Done.	Gata.
+Can't open this file.	Acest fișier nu poate fi deschis.
+Removing the background	Se elimină fundalul
+Saving {0}...	Se salvează: {0}...
+Add videos and photos	Adaugă videoclipuri și fotografii
+Add music or sound	Adaugă muzică sau sunet
+"{0}" already exists. Replace it?	"{0}" există deja. Îl înlocuiești?
+Replace file?	Înlocuiești fișierul?
+Export video	Exportă video
+Save sound as	Salvează sunetul
+Open video project	Proiect deschis
+Choose photos	Alege o fotografie
+Open photo	Deschide o poză
+Save photo as {0}	Salvează fotografia ca: {0}
+Choose	Alege
+What do you want to make?	Ce vrei să creezi?
+Free and offline. No account. Your files stay on your computer.	Gratuit și offline. Fără cont. Fișierele rămân pe computerul tău.
+Tell the AI what you want	Spune-i AI-ului ce vrei
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Spune ce să se schimbe într-o fotografie. Aplicația planifică pașii, îi poți modifica, iar totul rulează pe acest computer.
+Recent projects	Proiecte recente
+Open	Deschide
+Open-source licences	Licențe open source
+Projects	Proiecte
+Open project...	Proiect deschis...
+New video	Video nou
+No projects yet	Niciun proiect încă
+OK	Ok
+Save your video project?	Salvezi proiectul video?
+Save	Salvează
+Don't save	Nu salva
+Cancel	Anulare
+Restore	Restaurare
+Ask later	Întreabă mai târziu
+Settings	Setări
+Language	Limbă
+Appearance	Aspect
+Theme	Temă
+System follows the light or dark setting of your computer.	Sistem urmează setarea luminoasă sau întunecată a computerului.
+Animations	Animații
+System follows the "reduce motion" setting of your computer.	Sistem urmează setarea „reducere mișcare” a computerului.
+Show the mascot	Arată mascota
+Cutto the fox, in the opening animation and while the app works.	Vulpea Cutto, în animația de început și cât lucrează aplicația.
+Video engine	Motor video
+AI models	Modele AI
+About	Despre
+System	Sistem
+Help texts that are not translated yet are shown in English.	Textele de ajutor netraduse încă apar în engleză.
+Checking...	Se verifică...
+Remove	Elimină
+Try again	Încearcă din nou
+Built in	Încorporat
+Delete	Ștergeți
+Download	Descarca
+Edit a sound	Editează un sunet
+Convert many	Convertește multe
+Save as...	Salvează ca...
+Start here (I)	Începe aici (I)
+End here (O)	Se termină aici (O)
+Sound	Sunet
+Volume	Volum
+Fade in	Intrare treptată
+Fade out	Ieșire treptată
+Even out loudness	Uniformizează volumul
+Save as	Salvează ca
+About {0}	Despre: {0}
+Save as {0}...	Salvează ca: {0}...
+Your original file is never changed.	Fișierul original nu este modificat niciodată.
+Quality	Calitate
+Sample rate	Rata de eșantionare
+Open a sound file to edit	Deschide un fișier audio pentru editare
+Files: {0}	Fișiere: {0}
+Add files...	Adaugă fișiere...
+Clear	Curăță
+Save to	Salvează în
+Change...	Schimbă...
+Open folder	Deschide dosarul
+Stop	Oprește
+Waiting	În așteptare
+Converting...	Se convertește...
+Remove {0}	Elimină: {0}
+Open a document to start	Deschide un document pentru a începe
+Page {0} of {1}	Pagina {0} din {1}
+Add pages...	Adaugă pagini...
+Save as PDF...	Salvați ca PDF...
+Picture...	Imagine...
+Signature...	Semnătura...
+APPROVED	APROBAT
+Stamp	Ştampila
+Page {0}	Pagina {0}
+Thickness	Grosime
+Bold	Aldin
+Plain	Simplu
+Book	Carte
+Typewriter	Mașină de scris
+Note	Notă
+Highlight	Evidențiază
+Underline	Subliniat
+Strike out	Taie textul
+Draw	Desenare
+Signature	Semnătura
+Picture	Imagine
+Form field	Câmpuri de formular
+Move up	Mută în sus
+Move down	Mută în jos
+Delete page	Șterge pagina
+Duplicate	Dublează
+Whole document	Tot documentul
+Page numbers	Numerele paginilor
+Watermark	Filigran
+Draw your signature	Desenează o semnătură
+Add	Adăugare
+Split	Împarte
+Pictures	Imagini
+Password (optional)	Parolă (opțional)
+Choose where to save...	Alege unde salvezi...
+This document has a password	Acest fișier are parolă
+Password	Parolă
+This password is not right.	Parola nu este corectă.
+Open this link?	Deschizi acest link?
+Open link	Deschide linkul
+Heading	Titlu
+Italic	Cursiv
+List	Listă
+AI runs on this computer. Your photo is never uploaded.	AI rulează pe acest computer. Fotografia ta nu este încărcată niciodată.
+Remove background	Eliminarea fundalului
+Upscale	Mărește cu AI
+{0}× bigger	De {0}× mai mare
+Ready	Gata de folosit
+What should change?	Ce să se schimbe?
+Make a plan	Fă un plan
+Steps	Pași
+Takes about {0} seconds on this computer	Durează circa {0} secunde pe acest computer
+Takes about {0} minutes on this computer	Durează circa {0} minute pe acest computer
+Needs a one-time download of {0}	Necesită o descărcare unică de {0}
+Run	Pornește
+One-time download	O descărcare
+Download and run	Descarcă și pornește
+What should be removed?	Ce să fie eliminat?
+What should get the new colour?	Ce să primească noua culoare?
+Which colour?	Ce culoare?
+I did not understand that. Try other words, or add steps yourself.	Nu am înțeles. Încearcă alte cuvinte sau adaugă tu pași.
+For example: car	De exemplu: mașină
+See-through	Transparent
+Done	Gata
+Not found in this photo	Nu s-a găsit în această fotografie
+Already large: details made crisper	Deja mare: detalii mai clare
+Earlier	Mai devreme
+Later	Mai târziu
+Remove step	Elimină pasul
+New background	Fundal nou
+New colour	Culoare nouă
+Add a step	Adaugă un pas
+Light and colour	Lumină și culoare
+Curves	Curbe de ton
+Reset {0}	Resetare: {0}
+Reset all curves	Resetează curbele
+Filters	Filtru
+Strength	Putere
+None	Nici unul
+Filter {0}	Filtru: {0}
+Hold to see the original colours	Ține apăsat pentru original
+Hold to compare	Ține apăsat pentru comparație
+Convert photos	Convertește fotografii
+Add photos...	Adaugă o poză...
+Add folder...	Adaugă dosar...
+Clear list	Golește lista
+Quality {0}	Calitate: {0}
+Size	mărimea
+Keep size	Păstrează dimensiunea
+Keep camera details	Păstrează datele camerei
+Keep location (GPS)	Păstrează locația (GPS)
+Add photos first	Adaugă mai întâi fotografii
+Layers	Straturi
+Add picture	Adaugă imagine
+Hide {0}	Ascunde: {0}
+Show {0}	Spectacol: {0}
+Delete {0}	Ștergeți: {0}
+Turn	Rotește
+Opacity	Opacitate
+Centre	Centru
+Straighten	Îndreaptă
+Left	Stânga
+Right	Dreapta
+Colour	Culoare
+Text colour	Culoarea textului
+Outline	Contur
+Outline colour	Culoarea conturului
+Outline thickness	Grosimea conturului
+Shadow	Umbră
+Shadow softness	Moliciunea umbrei
+Search fonts	Caută fonturi
+Edit photo	Editează fotografia
+Undo (Ctrl+Z)	Anulează pasul (Ctrl+Z)
+Redo (Ctrl+Y)	Refă (Ctrl+Y)
+Open a photo to start	Deschide o fotografie pentru a începe
+unsaved changes	modificări nesalvate
+Rotate and flip	Rotire și răsturnare
+Rotate left (Ctrl+Shift+R)	Rotește la stânga (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Rotește la dreapta (Ctrl+R)
+Straighten angle	Îndreaptă
+Resize	Redimensionează
+Width	Lăţime
+Height	Înălţime
+Original size	Original
+Quality: {0}	Calitate: {0}
+Discard changes?	Renunți la modificări?
+Close EditorCut?	Închizi EditorCut?
+Your changes to this document are not saved.	Modificările acestui document nu sunt salvate.
+Your edits to this photo are not saved.	Modificările acestei fotografii nu sunt salvate.
+Discard	Renunță la modificări
+Keep editing	Continuă editarea
+Clips	Clipuri
+Music	Muzică
+Add videos and photos to start	Adaugă videoclipuri sau poze pentru a începe
+Previous cut	Tăietura anterioară
+Pause (Space)	Pauză (Space)
+Play (Space)	Redă (Space)
+Next cut	Tăietura următoare
+Split (S)	Împarte (S)
+Transition: {0}	Tranziție: {0}
+Add a transition	Tranziție
+Video shape	Forma videoclipului
+no sound	fără sunet
+Sound {0}%	Sunet: {0}%
+Mute	Fără sunet
+Delete clip	Șterge clipul
+Transition	Tranziție
+From {0} into {1}	{0} - {1}
+None (cut)	Niciuna (tăietură directă)
+Length	Lungime
+Remove all	Elimină tot
+{0} to {1}	{0} - {1}
+Top	Sus
+Middle	Mijloc
+Bottom	Jos
+Delete text	Șterge textul
+Delete music	Șterge muzica
+Export stopped. Nothing was saved.	Export oprit. Nu s-a salvat nimic.
+About {0} s left	încă aproximativ {0} s
+About {0} min left	încă aproximativ {0} min
+Home	Acasă
+Documents	Documente
+Convert	Convertit
+Adjust	Ajustează
+Select	Selectează
+Rectangle	Dreptunghi
+Line	Linia
+Arrow	Săgeată
+Crop, rotate, resize, filters, curves, text and picture layers.	Decupare, rotire, redimensionare, filtre, curbe, straturi de text și imagine.
+Create video	Creează video
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Clipuri și fotografii, text, muzică, tranziții. Export MP4 până la 4K.
+Edit audio	Editează audio
+Trim, fade, even out loudness, and convert many sound files at once	Taie, estompează, uniformizează volumul și convertește multe fișiere audio deodată
+Edit documents	Editează documente
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, text și Word: scrie, evidențiază, semnează, completează formulare, aranjează pagini.
+AI tools	Instrumente AI
+Remove background, upscale - in the photo editor's AI tab, on your computer	Elimină fundalul, mărește - în fila AI a editorului foto, pe computerul tău
+Change the format and size of many photos at once	Schimbă formatul și dimensiunea multor fotografii deodată
+Exposure	Expunere
+Brightness	Luminozitate
+Highlights	Repere
+Shadows	Umbre
+Saturation	Saturare
+Vibrance	Vibranță
+Temperature	Temperatură
+Tint	Tentă
+Fade	Topire
+Vignette	Vinietă
+Vivid	Viu
+Warm	Cald
+Cool	Misto
+Sunset	Apus de soare
+Forest	Pădure
+Teal and orange	Turcoaz și portocaliu
+Matte	Mat
+Night	Noapte
+Red	Roșu
+Green	Verde
+Blue	Albastru
+Free	Liber
+High	Mare
+Through black	Trecere la negru
+Through white	Trecere la alb
+Wipe	Ștergere
+Circle	Cerc
+Repair	Repară
+Unblur	Elimină neclaritatea
+Remove rain	Elimină ploaia
+Add colour	Adăugați culoare
+Fill	Umplere
+People	Persoane
+Best quality	Cea mai bună calitate
+Fast	Rapid
+Remove blur	Elimină neclaritatea
+Change colour	Schimbă culoarea
+Blur	Estompare
+Blur background	Estompează fundalul
+Brighter	Mai luminos
+Darker	Mai întunecat
+More contrast	Mai mult contrast
+Less contrast	Mai puțin contrast
+Stronger colours	Culori mai puternice
+Softer colours	Culori mai blânde
+Warmer	Mai cald
+Cooler	Mai rece
+Black and white	Alb-negru
+Sharpen	Ascuțire
+Cut out	Decupaj
+Turn right	Rotește la dreapta
+Turn left	Rotește la stânga
+Mirror	Oglindă
+Crop to a square	Decupează pătrat
+Enlarge	Mărește
+White	Alb
+Black	Negru
+Yellow	Galben
+Orange	Portocaliu
+Pink	Roz
+Purple	Violet
+Brown	Maro
+Grey	Gri
+on the left	în stânga
+on the right	în dreapta
+in the background	în fundal
+On	Pornit
+Off	Oprit
+{0} is damaged.	{0} este deteriorat.
+Light	Luminos
+Dark	Întunecat

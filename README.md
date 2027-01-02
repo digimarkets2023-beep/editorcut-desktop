@@ -4,7 +4,7 @@ A free, open-source photo, video and audio editor for **Windows, macOS and Linux
 
 - **Offline.** Everything runs on your computer, AI included.
 - **No account, no ads, no tracking.** Your files never leave your computer.
-- **Same look as the EditorCut Android app**, and (from version 0.2) send files and projects
+- **Same look as the EditorCut Android app**, and (planned for a later version) send files and projects
   between your phone and computer over your home Wi-Fi.
 
 **[Download the latest release](https://github.com/digimarkets2023-beep/editorcut-desktop/releases/latest)** (Windows, macOS, Linux)

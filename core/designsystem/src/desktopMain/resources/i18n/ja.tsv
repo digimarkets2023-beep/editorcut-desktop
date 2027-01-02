@@ -1,0 +1,401 @@
+# EditorCut Desktop - ja: English <tab> translation. A missing line stays English.
+Open sound file	音声ファイルを開く
+Open document	文書を開く
+File	ファイル
+New video project	新しい動画プロジェクト
+Open video project...	プロジェクトを開く...
+Save video project	プロジェクトの保存
+Save video project as...	動画プロジェクトに名前を付けて保存...
+Open photo...	写真を開く...
+Save photo as...	写真に名前を付けて保存...
+Open document...	文書を開く...
+Save document as...	文書に名前を付けて保存...
+Convert photos...	写真を変換...
+Exit	終了
+Edit	編集
+Undo	元に戻す
+Redo	やり直す
+Video	動画
+Add videos and photos...	動画と写真を追加...
+Pause	一時停止
+Play	再生
+Split at playhead	再生位置で分割
+Duplicate clip	複製
+Delete selected	選択項目を削除
+Go to start	先頭へ
+Go to end	末尾へ
+Add text	テキストを追加
+Add music or sound...	音楽や音声を追加...
+Export video...	動画を書き出す...
+Audio	オーディオ
+Open sound file...	音声ファイルを開く...
+Save sound as...	音声を保存...
+Convert many sound files...	多数の音声ファイルを変換...
+Photo	写真
+Done cropping	切り抜き完了
+Crop	切り抜き
+Rotate right	右に回転
+Rotate left	左に回転
+Flip left to right	左右反転
+Flip top to bottom	上下反転
+Undo all edits	すべての編集を取り消す
+Add pages	ページを追加
+Save as PDF	PDFとして保存
+Opening {0}...	オープニング: {0}...
+Saved {0}	{0} を保存しました
+Stopped.	停止しました。
+Opening {0}	オープニング: {0}
+New text	新しいテキスト
+Saving {0}	保存しています: {0}
+Downloading AI models	AIモデルをダウンロード中
+Editing your photo	写真を編集しています
+Step {0} of {1}	ステップ {0} / {1}
+Not enough memory for this. Try a smaller photo.	メモリが足りません。小さい写真で試してください。
+Done.	完了。
+Can't open this file.	このファイルを開けません。
+Removing the background	背景を削除しています
+Saving {0}...	保存しています: {0}...
+Add videos and photos	動画と写真を追加
+Add music or sound	音楽や音声を追加
+"{0}" already exists. Replace it?	"{0}" はすでにあります。置き換えますか？
+Replace file?	ファイルを置き換えますか？
+Export video	動画を書き出す
+Save sound as	音声を保存
+Open video project	プロジェクトを開く
+Choose photos	写真を選ぶ
+Open photo	写真を開く
+Save photo as {0}	写真に名前を付けて保存: {0}
+Choose	選択
+What do you want to make?	何を作りますか？
+Free and offline. No account. Your files stay on your computer.	無料でオフライン。アカウント不要。ファイルはパソコンの中だけにあります。
+Tell the AI what you want	AIにしたいことを伝える
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	写真をどう変えたいか入力してください。アプリが手順を考え、あなたが変更でき、すべてこのパソコンで動きます。
+Recent projects	最近のプロジェクト
+Open	開く
+Open-source licences	オープンソースライセンス
+Projects	プロジェクト
+Open project...	プロジェクトを開く...
+New video	新しい動画
+No projects yet	まだプロジェクトはありません
+Save your video project?	動画プロジェクトを保存しますか？
+Save	保存
+Don't save	保存しない
+Cancel	キャンセル
+Restore	復元
+Ask later	後で確認
+Settings	設定
+Language	言語
+Appearance	外観
+Theme	テーマ
+System follows the light or dark setting of your computer.	「システム」はパソコンのライト/ダーク設定に従います。
+Animations	アニメーション
+System follows the "reduce motion" setting of your computer.	「システム」はパソコンの「視差効果を減らす」設定に従います。
+Show the mascot	マスコットを表示
+Cutto the fox, in the opening animation and while the app works.	キツネのカット。起動時のアニメーションと作業中に登場します。
+Video engine	動画エンジン
+AI models	AIモデル
+About	このアプリについて
+System	システム
+Help texts that are not translated yet are shown in English.	まだ翻訳されていない説明は英語で表示されます。
+Checking...	確認中...
+Remove	削除
+Try again	再試行
+Built in	ビルトイン
+Delete	削除
+Download	ダウンロード
+Edit a sound	音声を編集
+Convert many	まとめて変換
+Save as...	保存形式...
+Start here (I)	ここから開始 (I)
+End here (O)	ここで終了 (O)
+Sound	サウンド
+Volume	音量
+Fade in	フェードイン
+Fade out	フェードアウト
+Even out loudness	音量をそろえる
+Save as	保存形式
+About {0}	このアプリについて: {0}
+Save as {0}...	保存形式: {0}...
+Your original file is never changed.	元のファイルは変更されません。
+Format	形式
+Quality	画質
+Sample rate	サンプリングレート
+Open a sound file to edit	編集する音声ファイルを開いてください
+Files: {0}	ファイル: {0}
+Add files...	ファイルを追加...
+Clear	クリア
+Save to	保存先
+Change...	変更...
+Open folder	フォルダーを開く
+Stop	停止
+Waiting	待機中
+Converting...	変換中...
+Remove {0}	削除: {0}
+Open a document to start	文書を開いて始めましょう
+Page {0} of {1}	{0} / {1} ページ
+Add pages...	ページを追加...
+Save as PDF...	PDFとして保存...
+Picture...	画像...
+Signature...	サイン...
+APPROVED	承認済み
+Stamp	スタンプ
+Page {0}	ページ {0}
+Zoom	ズーム
+Text	テキスト
+Thickness	厚さ
+Bold	太字
+Plain	標準
+Book	本
+Typewriter	タイプライター
+Note	メモ
+Highlight	目立たせる
+Underline	下線
+Strike out	取り消し線
+Draw	描画
+Signature	サイン
+Picture	画像
+Form field	フォームフィールド
+Move up	上へ移動
+Move down	下へ移動
+Delete page	ページを削除
+Duplicate	複製
+Whole document	文書全体
+Page numbers	ページ番号
+Watermark	透かし
+Draw your signature	署名を描く
+Add	追加
+Split	分割
+Pictures	画像
+Password (optional)	パスワード (オプション)
+Choose where to save...	保存先を選ぶ...
+This document has a password	このファイルにはパスワードがあります
+Password	パスワード
+This password is not right.	パスワードが違います。
+Open this link?	このリンクを開きますか？
+Open link	リンクを開く
+Heading	見出し
+Italic	斜体
+List	リスト
+AI runs on this computer. Your photo is never uploaded.	AIはこのパソコンで動きます。写真がアップロードされることはありません。
+Remove background	背景除去
+Upscale	AIで拡大
+{0}× bigger	{0}倍に拡大
+Ready	準備完了
+What should change?	何を変えますか？
+Make a plan	プランを作る
+Steps	手順
+Takes about {0} seconds on this computer	このパソコンで約{0}秒かかります
+Takes about {0} minutes on this computer	このパソコンで約{0}分かかります
+Needs a one-time download of {0}	一度だけ{0}のダウンロードが必要です
+Run	実行
+One-time download	1回だけのダウンロード
+Download and run	ダウンロードして実行
+What should be removed?	何を消しますか？
+What should get the new colour?	何の色を変えますか？
+Which colour?	どの色ですか？
+I did not understand that. Try other words, or add steps yourself.	わかりませんでした。別の言葉を試すか、自分で手順を追加してください。
+For example: car	例：車
+See-through	透明
+Done	完了
+Not found in this photo	この写真には見つかりませんでした
+Already large: details made crisper	すでに大きい写真です。細部をくっきりさせました
+Earlier	前へ
+Later	後へ
+Remove step	手順を削除
+New background	新しい背景
+New colour	新しい色
+Add a step	手順を追加
+Light and colour	明るさと色
+Curves	トーンカーブ
+Reset {0}	リセット: {0}
+Reset all curves	カーブをリセット
+Filters	フィルター
+Strength	強度
+None	なし
+Filter {0}	フィルター: {0}
+Hold to see the original colours	長押しで元の写真を表示
+Original	オリジナル
+Hold to compare	長押しで比較
+Convert photos	写真を変換
+Add photos...	写真を追加...
+Add folder...	フォルダーを追加...
+Clear list	リストを消去
+Quality {0}	画質: {0}
+Size	サイズ
+Keep size	サイズを維持
+Keep camera details	カメラ情報を残す
+Keep location (GPS)	位置情報を残す (GPS)
+Add photos first	先に写真を追加してください
+Layers	レイヤー
+Add picture	画像を追加
+Hide {0}	非表示: {0}
+Show {0}	表示: {0}
+Delete {0}	削除: {0}
+Turn	回転
+Opacity	不透明度
+Centre	中央
+Straighten	傾き補正
+Left	左
+Right	右
+Colour	色
+Text colour	テキストの色
+Outline	輪郭
+Outline colour	アウトラインの色
+Outline thickness	枠線の太さ
+Shadow	影
+Shadow softness	影のやわらかさ
+Font: {0}	フォント: {0}
+Search fonts	フォントを検索
+Edit photo	写真を編集
+Undo (Ctrl+Z)	元に戻す (Ctrl+Z)
+Redo (Ctrl+Y)	やり直す (Ctrl+Y)
+Open a photo to start	写真を開いて始めましょう
+unsaved changes	未保存の変更
+Rotate and flip	回転と反転
+Rotate left (Ctrl+Shift+R)	左に回転 (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	右に回転 (Ctrl+R)
+Straighten angle	傾き補正
+Resize	サイズ変更
+Width	幅
+Height	身長
+Original size	オリジナル
+Quality: {0}	画質: {0}
+Discard changes?	変更を破棄しますか？
+Close EditorCut?	EditorCutを閉じますか？
+Your changes to this document are not saved.	この文書の変更は保存されていません。
+Your edits to this photo are not saved.	この写真の編集は保存されていません。
+Discard	破棄
+Keep editing	編集を続ける
+Clips	クリップ
+Music	音楽
+Export	エクスポート
+Add videos and photos to start	動画か写真を追加して始めましょう
+Previous cut	前のカット
+Pause (Space)	一時停止 (Space)
+Play (Space)	再生 (Space)
+Next cut	次のカット
+Split (S)	分割 (S)
+Transition: {0}	トランジション: {0}
+Add a transition	トランジション
+Video shape	動画の形
+no sound	音声なし
+Sound {0}%	サウンド: {0}%
+Mute	ミュート
+Delete clip	クリップを削除
+Transition	トランジション
+From {0} into {1}	{0} から {1} まで
+None (cut)	なし（カット）
+Length	長さ
+Remove all	すべて削除
+{0} to {1}	{0} から {1} まで
+Top	上
+Middle	中央
+Bottom	下
+Delete text	テキストを削除
+Delete music	音楽を削除
+Export...	エクスポート...
+Export stopped. Nothing was saved.	書き出しを停止しました。何も保存されていません。
+About {0} s left	残り約{0}秒
+About {0} min left	残り約{0}分
+Home	ホーム
+Documents	書類
+Convert	変換
+Adjust	調整
+Select	選択
+Rectangle	四角形
+Oval	楕円
+Line	線
+Arrow	矢印
+Crop, rotate, resize, filters, curves, text and picture layers.	切り抜き、回転、サイズ変更、フィルター、カーブ、文字と画像のレイヤー。
+Create video	動画を作成
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	クリップと写真、文字、音楽、トランジション。最大4KのMP4書き出し。
+Edit audio	オーディオを編集
+Trim, fade, even out loudness, and convert many sound files at once	トリミング、フェード、音量の均一化、多数の音声ファイルの一括変換
+Edit documents	文書を編集
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF、テキスト、Word：書き込み、ハイライト、署名、フォーム入力、ページ整理。
+AI tools	AIツール
+Remove background, upscale - in the photo editor's AI tab, on your computer	背景の削除、高画質化 - 写真エディターのAIタブで、あなたのパソコン上で
+Change the format and size of many photos at once	多数の写真の形式とサイズを一括変更
+Exposure	露出
+Brightness	明るさ
+Contrast	コントラスト
+Highlights	ハイライト
+Shadows	シャドウ
+Saturation	彩度
+Vibrance	バイブランス
+Temperature	色温度
+Tint	色合い
+Fade	フェード
+Vignette	ビネット
+Vivid	ビビッド
+Warm	暖色
+Cool	寒色
+Sunset	日没
+Ocean	海
+Forest	森
+Teal and orange	ティール＆オレンジ
+Matte	マット
+Retro	レトロ
+Pastel	パステル
+Chrome	クロム
+Dramatic	ドラマチック
+Cinema	シネマ
+Night	ナイト
+Noir	ノワール
+Sepia	セピア
+Red	赤
+Green	緑
+Blue	青
+Free	自由
+Standard	標準
+High	高
+Auto	自動
+Through black	黒でフェード
+Through white	白でフェード
+Wipe	ワイプ
+Slide	スライド
+Circle	円
+Repair	修復
+Unblur	ぼけを取る
+Remove rain	雨を消す
+Add colour	色を追加
+Fill	塗りつぶし
+People	人物
+Best quality	最高の品質
+Fast	高速
+Remove blur	ぼけを取る
+Change colour	色を変える
+Blur	ぼかし
+Blur background	背景をぼかす
+Brighter	明るく
+Darker	暗く
+More contrast	コントラストを強く
+Less contrast	コントラストを弱く
+Stronger colours	色を鮮やかに
+Softer colours	色をやわらかく
+Warmer	暖かく
+Cooler	涼しく
+Black and white	白黒
+Sharpen	シャープ
+Cut out	切り抜く
+Turn right	右に回転
+Turn left	左に回転
+Mirror	ミラー
+Crop to a square	正方形に切り抜く
+Enlarge	拡大
+White	白
+Black	黒
+Yellow	イエロー
+Orange	オレンジ
+Pink	ピンク
+Purple	紫
+Brown	茶色
+Grey	グレー
+on the left	左側
+on the right	右側
+in the background	背景
+On	オン
+Off	オフ
+{0} is damaged.	{0} は壊れています。
+Light	ライト
+Dark	ダーク

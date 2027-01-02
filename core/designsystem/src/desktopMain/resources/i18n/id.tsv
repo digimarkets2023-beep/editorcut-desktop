@@ -1,0 +1,392 @@
+# EditorCut Desktop - id: English <tab> translation. A missing line stays English.
+Open sound file	Buka file suara
+Open document	Buka dokumen
+File	Mengajukan
+New video project	Proyek video baru
+Open video project...	Buka proyek...
+Save video project	Simpan proyek
+Save video project as...	Simpan proyek video sebagai...
+Open photo...	Buka foto...
+Save photo as...	Simpan foto sebagai...
+Open document...	Buka dokumen...
+Save document as...	Simpan dokumen sebagai...
+Convert photos...	Konversi foto...
+Exit	Keluar
+Edit	Ubah
+Undo	Urungkan
+Redo	Ulangi
+Add videos and photos...	Tambah video dan foto...
+Pause	Jeda
+Play	Putar
+Split at playhead	Bagi di posisi putar
+Duplicate clip	Duplikat
+Delete selected	Hapus yang dipilih
+Go to start	Ke awal
+Go to end	Ke akhir
+Add text	Tambah teks
+Add music or sound...	Tambah musik atau suara...
+Export video...	Ekspor video...
+Open sound file...	Buka file suara...
+Save sound as...	Simpan suara...
+Convert many sound files...	Konversi banyak file suara...
+Photo	Foto
+Done cropping	Selesai memotong
+Crop	Pangkas
+Rotate right	Putar ke kanan
+Rotate left	Putar ke kiri
+Flip left to right	Balik kiri ke kanan
+Flip top to bottom	Balik atas ke bawah
+Undo all edits	Urungkan semua perubahan
+Add pages	Tambah halaman
+Save as PDF	Simpan Sebagai Pdf
+Opening {0}...	Pembukaan: {0}...
+Saved {0}	{0} disimpan
+Stopped.	Dihentikan.
+Opening {0}	Pembukaan: {0}
+New text	Teks baru
+Saving {0}	Menyimpan: {0}
+Downloading AI models	Mengunduh model AI
+Editing your photo	Mengedit foto Anda
+Step {0} of {1}	Langkah {0} dari {1}
+Not enough memory for this. Try a smaller photo.	Memori tidak cukup. Coba foto yang lebih kecil.
+Done.	Selesai.
+Can't open this file.	File ini tidak dapat dibuka.
+Removing the background	Menghapus latar
+Saving {0}...	Menyimpan: {0}...
+Add videos and photos	Tambah video dan foto
+Add music or sound	Tambah musik atau suara
+"{0}" already exists. Replace it?	"{0}" sudah ada. Ganti?
+Replace file?	Ganti file?
+Export video	Ekspor video
+Save sound as	Simpan suara
+Open video project	Buka proyek
+Choose photos	Pilih foto
+Open photo	Buka foto
+Save photo as {0}	Simpan foto sebagai: {0}
+Choose	Pilih
+What do you want to make?	Apa yang ingin Anda buat?
+Free and offline. No account. Your files stay on your computer.	Gratis dan offline. Tanpa akun. File Anda tetap di komputer Anda.
+Tell the AI what you want	Beri tahu AI apa yang Anda mau
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Katakan apa yang harus diubah pada foto. Aplikasi merencanakan langkahnya, Anda bisa mengubahnya, dan semuanya berjalan di komputer ini.
+Recent projects	Proyek terbaru
+Open	Buka
+Open-source licences	Lisensi sumber terbuka
+Projects	Proyek
+Open project...	Buka proyek...
+New video	Video baru
+No projects yet	Belum ada proyek
+Save your video project?	Simpan proyek video Anda?
+Save	Simpan
+Don't save	Jangan simpan
+Cancel	Batal
+Restore	Memulihkan
+Ask later	Tanya nanti
+Settings	Pengaturan
+Language	Bahasa
+Appearance	Penampilan
+Theme	Tema
+System follows the light or dark setting of your computer.	Sistem mengikuti setelan terang atau gelap komputer Anda.
+Animations	Animasi
+System follows the "reduce motion" setting of your computer.	Sistem mengikuti setelan "kurangi gerakan" komputer Anda.
+Show the mascot	Tampilkan maskot
+Cutto the fox, in the opening animation and while the app works.	Cutto si rubah, di animasi pembuka dan saat aplikasi bekerja.
+Video engine	Mesin video
+AI models	Model AI
+About	Tentang
+System	Sistem
+Help texts that are not translated yet are shown in English.	Teks bantuan yang belum diterjemahkan tampil dalam bahasa Inggris.
+Checking...	Memeriksa...
+Remove	Menghapus
+Try again	Coba Lagi
+Built in	Bawaan
+Delete	Menghapus
+Download	Unduh
+Edit a sound	Edit suara
+Convert many	Konversi banyak
+Save as...	Simpan sebagai...
+Start here (I)	Mulai di sini (I)
+End here (O)	Selesai di sini (O)
+Sound	Suara
+Fade in	Pudar masuk
+Fade out	Pudar keluar
+Even out loudness	Ratakan volume
+Save as	Simpan sebagai
+About {0}	Tentang: {0}
+Save as {0}...	Simpan sebagai: {0}...
+Your original file is never changed.	File asli Anda tidak pernah diubah.
+Quality	Kualitas
+Sample rate	Tingkat Pengambilan Sampel
+Open a sound file to edit	Buka file suara untuk diedit
+Files: {0}	File: {0}
+Add files...	Tambah file...
+Clear	Bersihkan
+Save to	Simpan ke
+Change...	Ubah...
+Open folder	Buka folder
+Stop	Berhenti
+Waiting	Menunggu
+Converting...	Mengonversi...
+Remove {0}	Menghapus: {0}
+Open a document to start	Buka dokumen untuk mulai
+Page {0} of {1}	Halaman {0} dari {1}
+Add pages...	Tambah halaman...
+Save as PDF...	Simpan Sebagai Pdf...
+Picture...	Gambar...
+Signature...	Tanda tangan...
+APPROVED	DISETUJUI
+Stamp	Perangko
+Page {0}	Halaman {0}
+Zoom	Perbesar
+Text	Teks
+Thickness	Ketebalan
+Bold	Tebal
+Plain	Polos
+Book	Buku
+Typewriter	Mesin tik
+Note	Catatan
+Highlight	Sorot
+Underline	Garis bawah
+Strike out	Coret
+Draw	Menggambar
+Signature	Tanda tangan
+Picture	Gambar
+Form field	Bidang Formulir
+Move up	Pindah ke atas
+Move down	Pindah ke bawah
+Delete page	Hapus halaman
+Duplicate	Duplikat
+Whole document	Seluruh dokumen
+Page numbers	Nomor Halaman
+Watermark	Tanda air
+Draw your signature	Gambar tanda tangan
+Add	Menambahkan
+Split	Pisah
+Pictures	Gambar
+Password (optional)	Kata sandi (opsional)
+Choose where to save...	Pilih tempat menyimpan...
+This document has a password	File ini memiliki kata sandi
+Password	Kata sandi
+This password is not right.	Kata sandi itu salah.
+Open this link?	Buka tautan ini?
+Open link	Buka tautan
+Heading	Judul
+Italic	Miring
+List	Daftar
+AI runs on this computer. Your photo is never uploaded.	AI berjalan di komputer ini. Foto Anda tidak pernah diunggah.
+Remove background	Penghapus latar belakang
+Upscale	Perbesar dengan AI
+{0}× bigger	{0}× lebih besar
+Ready	Siap
+What should change?	Apa yang harus diubah?
+Make a plan	Buat rencana
+Steps	Langkah
+Takes about {0} seconds on this computer	Perlu sekitar {0} detik di komputer ini
+Takes about {0} minutes on this computer	Perlu sekitar {0} menit di komputer ini
+Needs a one-time download of {0}	Perlu unduhan satu kali sebesar {0}
+Run	Jalankan
+One-time download	Unduhan sekali saja
+Download and run	Unduh dan jalankan
+What should be removed?	Apa yang harus dihapus?
+What should get the new colour?	Apa yang diberi warna baru?
+Which colour?	Warna apa?
+I did not understand that. Try other words, or add steps yourself.	Saya tidak mengerti. Coba kata lain, atau tambah langkah sendiri.
+For example: car	Contoh: mobil
+See-through	Tembus pandang
+Done	Selesai
+Not found in this photo	Tidak ditemukan di foto ini
+Already large: details made crisper	Sudah besar: detail dipertajam
+Earlier	Lebih awal
+Later	Lebih akhir
+Remove step	Hapus langkah
+New background	Latar baru
+New colour	Warna baru
+Add a step	Tambah langkah
+Light and colour	Cahaya dan warna
+Curves	Kurva Nada
+Reset {0}	Atur ulang: {0}
+Reset all curves	Atur Ulang Kurva
+Filters	Saring
+Strength	Kekuatan
+None	Tidak ada
+Filter {0}	Filter: {0}
+Hold to see the original colours	Tahan untuk melihat aslinya
+Original	Asli
+Hold to compare	Tahan untuk membandingkan
+Convert photos	Konversi foto
+Add photos...	Tambah foto...
+Add folder...	Tambah folder...
+Clear list	Kosongkan daftar
+Quality {0}	Kualitas: {0}
+Size	Ukuran
+Keep size	Pertahankan ukuran
+Keep camera details	Simpan detail kamera
+Keep location (GPS)	Simpan lokasi (GPS)
+Add photos first	Tambahkan foto dulu
+Layers	Lapisan
+Add picture	Tambah gambar
+Hide {0}	Bersembunyi: {0}
+Show {0}	Menunjukkan: {0}
+Delete {0}	Menghapus: {0}
+Turn	Putar
+Opacity	Kegelapan
+Centre	Tengah
+Straighten	Luruskan
+Left	Kiri
+Right	Kanan
+Colour	Warna
+Text colour	Warna teks
+Outline	Garis luar
+Outline colour	Warna Garis Besar
+Outline thickness	Tebal garis tepi
+Shadow	Bayangan
+Shadow softness	Kelembutan bayangan
+Font: {0}	huruf: {0}
+Search fonts	Cari font
+Edit photo	Edit foto
+Undo (Ctrl+Z)	Urungkan (Ctrl+Z)
+Redo (Ctrl+Y)	Ulangi (Ctrl+Y)
+Open a photo to start	Buka foto untuk mulai
+unsaved changes	perubahan belum disimpan
+Rotate and flip	Putar dan balik
+Rotate left (Ctrl+Shift+R)	Putar ke kiri (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Putar ke kanan (Ctrl+R)
+Straighten angle	Luruskan
+Resize	Ubah ukuran
+Width	Lebar
+Height	Tinggi
+Original size	Asli
+Quality: {0}	Kualitas: {0}
+Discard changes?	Buang perubahan?
+Close EditorCut?	Tutup EditorCut?
+Your changes to this document are not saved.	Perubahan pada dokumen ini belum disimpan.
+Your edits to this photo are not saved.	Perubahan pada foto ini belum disimpan.
+Discard	Buang
+Keep editing	Lanjut mengedit
+Clips	Klip
+Music	Musik
+Export	Ekspor
+Add videos and photos to start	Tambah video atau foto untuk mulai
+Previous cut	Potongan sebelumnya
+Pause (Space)	Jeda (Space)
+Play (Space)	Putar (Space)
+Next cut	Potongan berikutnya
+Split (S)	Pisah (S)
+Transition: {0}	Transisi: {0}
+Add a transition	Transisi
+Video shape	Bentuk video
+no sound	tanpa suara
+Sound {0}%	Suara: {0}%
+Mute	Bisukan
+Delete clip	Hapus klip
+Transition	Transisi
+From {0} into {1}	{0} sampai {1}
+None (cut)	Tidak ada (potong)
+Length	Panjang
+Remove all	Hapus semua
+{0} to {1}	{0} sampai {1}
+Top	Atas
+Middle	Tengah
+Bottom	Bawah
+Delete text	Hapus teks
+Delete music	Hapus musik
+Export...	Ekspor...
+Export stopped. Nothing was saved.	Ekspor dihentikan. Tidak ada yang disimpan.
+About {0} s left	sekitar {0} dtk lagi
+About {0} min left	sekitar {0} mnt lagi
+Home	Beranda
+Documents	Dokumen
+Convert	Konversi
+Adjust	Sesuaikan
+Select	Pilih
+Rectangle	Persegi panjang
+Oval	Bulat telur
+Line	Garis
+Arrow	Anak panah
+Crop, rotate, resize, filters, curves, text and picture layers.	Potong, putar, ubah ukuran, filter, kurva, lapisan teks dan gambar.
+Create video	Buat video
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Klip dan foto, teks, musik, transisi. Ekspor MP4 hingga 4K.
+Trim, fade, even out loudness, and convert many sound files at once	Pangkas, pudarkan, ratakan volume, dan konversi banyak file suara sekaligus
+Edit documents	Edit dokumen
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, teks, dan Word: tulis, sorot, tanda tangani, isi formulir, atur halaman.
+AI tools	Alat AI
+Remove background, upscale - in the photo editor's AI tab, on your computer	Hapus latar belakang, perbesar - di tab AI editor foto, di komputer Anda
+Change the format and size of many photos at once	Ubah format dan ukuran banyak foto sekaligus
+Exposure	Paparan
+Brightness	Kecerahan
+Contrast	Kontras
+Highlights	Highlight
+Shadows	Bayangan
+Saturation	Kejenuhan
+Vibrance	Getaran
+Temperature	Suhu
+Tint	Warna
+Fade	Pudar
+Vignette	Skema
+Vivid	Hidup
+Warm	Hangat
+Cool	Dingin
+Sunset	Matahari terbenam
+Ocean	Laut
+Forest	Hutan
+Teal and orange	Teal & oranye
+Chrome	krom
+Dramatic	Dramatis
+Cinema	Sinema
+Night	Malam
+Sepia	Warna coklat tua
+Red	Merah
+Green	Hijau
+Blue	Biru
+Free	Bebas
+Standard	Standar
+High	Tinggi
+Auto	Mobil
+Through black	Pudar lewat hitam
+Through white	Pudar lewat putih
+Wipe	Sapuan
+Slide	Menggeser
+Circle	Lingkaran
+Repair	Perbaiki
+Unblur	Hapus kabur
+Remove rain	Hapus hujan
+Add colour	Tambahkan Warna
+Fill	Mengisi
+People	Orang
+Best quality	Kualitas terbaik
+Fast	Cepat
+Remove blur	Hapus kabur
+Change colour	Ubah warna
+Blur	Mengaburkan
+Blur background	Buramkan latar
+Brighter	Lebih terang
+Darker	Lebih gelap
+More contrast	Kontras lebih tinggi
+Less contrast	Kontras lebih rendah
+Stronger colours	Warna lebih kuat
+Softer colours	Warna lebih lembut
+Warmer	Lebih hangat
+Cooler	Lebih sejuk
+Black and white	Hitam dan putih
+Sharpen	Mengasah
+Cut out	Potong keluar
+Turn right	Putar ke kanan
+Turn left	Putar ke kiri
+Mirror	Cermin
+Crop to a square	Potong persegi
+Enlarge	Perbesar
+White	Putih
+Black	Hitam
+Yellow	Kuning
+Orange	Oranye
+Pink	Berwarna merah muda
+Purple	Ungu
+Brown	Cokelat
+Grey	Abu-abu
+on the left	di kiri
+on the right	di kanan
+in the background	di latar belakang
+On	Aktif
+Off	Nonaktif
+{0} is damaged.	{0} rusak.
+Light	Terang
+Dark	Gelap

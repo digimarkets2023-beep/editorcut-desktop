@@ -1,0 +1,368 @@
+# EditorCut Desktop - ml: English <tab> translation. A missing line stays English.
+Open sound file	ശബ്ദ ഫയൽ തുറക്കുക
+Open document	പ്രമാണം തുറക്കുക
+New video project	പുതിയ വീഡിയോ പ്രോജക്റ്റ്
+Save video project as...	വീഡിയോ പ്രോജക്റ്റ് ഇങ്ങനെ സംരക്ഷിക്കുക...
+Open photo...	ഫോട്ടോ തുറക്കുക...
+Save photo as...	ഫോട്ടോ ഇങ്ങനെ സംരക്ഷിക്കുക...
+Open document...	പ്രമാണം തുറക്കുക...
+Save document as...	പ്രമാണം ഇങ്ങനെ സംരക്ഷിക്കുക...
+Convert photos...	ഫോട്ടോകൾ മാറ്റുക...
+Exit	പുറത്തുകടക്കുക
+Edit	എഡിറ്റ് ചെയ്യുക
+Undo	പഴയപടിയാക്കുക
+Redo	വീണ്ടും ചെയ്യുക
+Video	വീഡിയോ
+Add videos and photos...	വീഡിയോകളും ഫോട്ടോകളും ചേർക്കുക...
+Pause	താൽക്കാലികമായി നിർത്തുക
+Play	പ്ലേ
+Split at playhead	പ്ലേഹെഡിൽ വിഭജിക്കുക
+Duplicate clip	പകർപ്പ്
+Delete selected	തിരഞ്ഞെടുത്തത് ഇല്ലാതാക്കുക
+Go to start	തുടക്കത്തിലേക്ക്
+Go to end	അവസാനത്തിലേക്ക്
+Add text	ടെക്സ്റ്റ് ചേർക്കുക
+Add music or sound...	സംഗീതമോ ശബ്ദമോ ചേർക്കുക...
+Export video...	വീഡിയോ എക്സ്പോർട്ട് ചെയ്യുക...
+Audio	ഓഡിയോ
+Open sound file...	ശബ്ദ ഫയൽ തുറക്കുക...
+Save sound as...	ശബ്ദം സേവ് ചെയ്യുക...
+Convert many sound files...	ധാരാളം ശബ്ദ ഫയലുകൾ മാറ്റുക...
+Photo	ഫോട്ടോ
+Done cropping	ക്രോപ്പ് കഴിഞ്ഞു
+Crop	ക്രോപ്പ് ചെയ്യുക
+Rotate right	വലത്തേക്ക് തിരിക്കുക
+Rotate left	ഇടത്തേക്ക് തിരിക്കുക
+Flip left to right	ഇടത്തുനിന്ന് വലത്തേക്ക് മറിക്കുക
+Flip top to bottom	മുകളിൽനിന്ന് താഴേക്ക് മറിക്കുക
+Undo all edits	എല്ലാ മാറ്റങ്ങളും പഴയപടിയാക്കുക
+Add pages	പേജുകൾ ചേർക്കുക
+Saved {0}	{0} സംരക്ഷിച്ചു
+Stopped.	നിർത്തി.
+New text	പുതിയ ടെക്സ്റ്റ്
+Saving {0}	സേവ് ചെയ്യുന്നു: {0}
+Downloading AI models	AI മോഡലുകൾ ഡൗൺലോഡ് ചെയ്യുന്നു
+Editing your photo	നിങ്ങളുടെ ഫോട്ടോ തിരുത്തുന്നു
+Step {0} of {1}	ഘട്ടം {0} / {1}
+Not enough memory for this. Try a smaller photo.	മെമ്മറി പോരാ. ചെറിയ ഫോട്ടോ പരീക്ഷിക്കുക.
+Done.	കഴിഞ്ഞു.
+Can't open this file.	ഈ ഫയൽ തുറക്കാനാകുന്നില്ല.
+Removing the background	പശ്ചാത്തലം നീക്കുന്നു
+Saving {0}...	സേവ് ചെയ്യുന്നു: {0}...
+Add videos and photos	വീഡിയോകളും ഫോട്ടോകളും ചേർക്കുക
+Add music or sound	സംഗീതമോ ശബ്ദമോ ചേർക്കുക
+"{0}" already exists. Replace it?	"{0}" ഇതിനകം ഉണ്ട്. മാറ്റിസ്ഥാപിക്കണോ?
+Replace file?	ഫയൽ മാറ്റിസ്ഥാപിക്കണോ?
+Export video	വീഡിയോ എക്സ്പോർട്ട് ചെയ്യുക
+Save sound as	ശബ്ദം സേവ് ചെയ്യുക
+Choose photos	ഫോട്ടോ തിരഞ്ഞെടുക്കുക
+Open photo	ഫോട്ടോ തുറക്കുക
+Save photo as {0}	ഫോട്ടോ ഇങ്ങനെ സംരക്ഷിക്കുക: {0}
+Choose	തിരഞ്ഞെടുക്കുക
+What do you want to make?	നിങ്ങൾക്ക് എന്താണ് ഉണ്ടാക്കേണ്ടത്?
+Free and offline. No account. Your files stay on your computer.	സൗജന്യം, ഓഫ്‌ലൈൻ. അക്കൗണ്ട് വേണ്ട. നിങ്ങളുടെ ഫയലുകൾ നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ തന്നെ.
+Tell the AI what you want	നിങ്ങൾക്ക് വേണ്ടത് AI-യോട് പറയുക
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	ഫോട്ടോയിൽ എന്ത് മാറണമെന്ന് പറയുക. ആപ്പ് ഘട്ടങ്ങൾ ഒരുക്കും, നിങ്ങൾക്ക് അവ മാറ്റാം, എല്ലാം ഈ കമ്പ്യൂട്ടറിൽ തന്നെ നടക്കും.
+Recent projects	സമീപകാല പ്രോജക്റ്റുകൾ
+Open	തുറക്കുക
+Open-source licences	ഓപ്പൺ സോഴ്സ് ലൈസൻസുകൾ
+Projects	പ്രോജക്റ്റുകൾ
+New video	പുതിയ വീഡിയോ
+No projects yet	പ്രോജക്റ്റുകൾ ഇതുവരെ ഇല്ല
+OK	ശരി
+Save your video project?	വീഡിയോ പ്രോജക്റ്റ് സംരക്ഷിക്കണോ?
+Save	സേവ് ചെയ്യുക
+Don't save	സംരക്ഷിക്കേണ്ട
+Cancel	റദ്ദാക്കുക
+Restore	തിരികെ കൊണ്ടുവരിക
+Ask later	പിന്നീട് ചോദിക്കുക
+Settings	ക്രമീകരണം
+Language	ഭാഷ
+Appearance	രൂപം
+Theme	തീം
+System follows the light or dark setting of your computer.	സിസ്റ്റം നിങ്ങളുടെ കമ്പ്യൂട്ടറിന്റെ ഇളം അല്ലെങ്കിൽ ഇരുണ്ട ക്രമീകരണം പിന്തുടരുന്നു.
+Animations	ആനിമേഷനുകൾ
+System follows the "reduce motion" setting of your computer.	സിസ്റ്റം നിങ്ങളുടെ കമ്പ്യൂട്ടറിന്റെ "ചലനം കുറയ്ക്കുക" ക്രമീകരണം പിന്തുടരുന്നു.
+Show the mascot	മാസ്കോട്ട് കാണിക്കുക
+Cutto the fox, in the opening animation and while the app works.	കട്ടോ കുറുക്കൻ, തുടക്ക ആനിമേഷനിലും ആപ്പ് പ്രവർത്തിക്കുമ്പോഴും.
+Video engine	വീഡിയോ എഞ്ചിൻ
+AI models	AI മോഡലുകൾ
+About	വിവരം
+Help texts that are not translated yet are shown in English.	ഇനിയും വിവർത്തനം ചെയ്യാത്ത സഹായ വാചകങ്ങൾ ഇംഗ്ലീഷിൽ കാണിക്കും.
+Checking...	പരിശോധിക്കുന്നു...
+Remove	നീക്കുക
+Try again	ഒരിക്കൽ കൂടി ശ്രമിക്കുക
+Delete	ഇല്ലാതാക്കുക
+Download	ഡൗൺലോഡ് ചെയ്യുക
+Edit a sound	ശബ്ദം എഡിറ്റ് ചെയ്യുക
+Convert many	ധാരാളം മാറ്റുക
+Save as...	ഇങ്ങനെ സേവ് ചെയ്യുക...
+Start here (I)	ഇവിടെ തുടങ്ങുക (I)
+End here (O)	ഇവിടെ തീരുക (O)
+Sound	ശബ്ദം
+Volume	ശബ്ദനില
+Fade in	പതുക്കെ തുടക്കം
+Fade out	പതുക്കെ അവസാനം
+Even out loudness	ശബ്ദനില സമമാക്കുക
+Save as	ഇങ്ങനെ സേവ് ചെയ്യുക
+About {0}	വിവരം: {0}
+Save as {0}...	ഇങ്ങനെ സേവ് ചെയ്യുക: {0}...
+Your original file is never changed.	നിങ്ങളുടെ യഥാർത്ഥ ഫയൽ ഒരിക്കലും മാറില്ല.
+Format	ഫോർമാറ്റ്
+Quality	ഗുണനിലവാരം
+Open a sound file to edit	എഡിറ്റ് ചെയ്യാൻ ഒരു ശബ്ദ ഫയൽ തുറക്കുക
+Files: {0}	ഫയലുകൾ: {0}
+Add files...	ഫയലുകൾ ചേർക്കുക...
+Clear	മായ്ച്ചുകളയുക
+Save to	ഇവിടെ സംരക്ഷിക്കുക
+Change...	മാറ്റുക...
+Open folder	ഫോൾഡർ തുറക്കുക
+Stop	നിർത്തുക
+Waiting	കാത്തിരിക്കുന്നു
+Converting...	മാറ്റുന്നു...
+Remove {0}	നീക്കുക: {0}
+Open a document to start	തുടങ്ങാൻ ഒരു പ്രമാണം തുറക്കുക
+Page {0} of {1}	പേജ് {0} / {1}
+Add pages...	പേജുകൾ ചേർക്കുക...
+Picture...	ചിത്രം...
+APPROVED	അംഗീകരിച്ചു
+Stamp	മുദ്ര
+Page {0}	പേജ് {0}
+Zoom	സൂം
+Text	ടെക്സ്റ്റ്
+Bold	കട്ടിയുള്ളത്
+Plain	ലളിതം
+Book	പുസ്തകം
+Typewriter	ടൈപ്പ്റൈറ്റർ
+Note	കുറിപ്പ്
+Highlight	എടുത്തുകാണിക്കുക
+Underline	അടിവര
+Strike out	നടുവിൽ വെട്ടുക
+Draw	വരയ്ക്കുക
+Picture	ചിത്രം
+Move up	മുകളിലേക്ക് നീക്കുക
+Move down	താഴേക്ക് നീക്കുക
+Delete page	പേജ് ഇല്ലാതാക്കുക
+Duplicate	പകർപ്പ്
+Whole document	മുഴുവൻ പ്രമാണം
+Page numbers	പേജ് നമ്പറുകൾ
+Watermark	വാട്ടർമാർക്ക്
+Draw your signature	ഒപ്പ് വരയ്ക്കുക
+Add	ചേർക്കുക
+Split	രണ്ടാക്കുക
+Pictures	ചിത്രങ്ങൾ
+Choose where to save...	എവിടെ സംരക്ഷിക്കണമെന്ന് തിരഞ്ഞെടുക്കുക...
+This document has a password	ഈ ഫയലിന് പാസ്‌വേഡ് ഉണ്ട്
+Password	പാസ്‌വേഡ്
+This password is not right.	ആ പാസ്‌വേഡ് ശരിയല്ല.
+Open this link?	ഈ ലിങ്ക് തുറക്കണോ?
+Open link	ലിങ്ക് തുറക്കുക
+Heading	തലക്കെട്ട്
+Italic	ചെരിഞ്ഞത്
+List	പട്ടിക
+AI runs on this computer. Your photo is never uploaded.	AI ഈ കമ്പ്യൂട്ടറിൽ പ്രവർത്തിക്കുന്നു. നിങ്ങളുടെ ഫോട്ടോ ഒരിക്കലും അപ്‌ലോഡ് ചെയ്യില്ല.
+Remove background	പശ്ചാത്തലം നീക്കുക
+Upscale	AI ഉപയോഗിച്ച് വലുതാക്കുക
+{0}× bigger	{0}× വലുത്
+Ready	ഉപയോഗിക്കാൻ തയ്യാർ
+What should change?	എന്താണ് മാറേണ്ടത്?
+Make a plan	പ്ലാൻ ഉണ്ടാക്കുക
+Steps	ഘട്ടങ്ങൾ
+Takes about {0} seconds on this computer	ഈ കമ്പ്യൂട്ടറിൽ ഏകദേശം {0} സെക്കൻഡ് എടുക്കും
+Takes about {0} minutes on this computer	ഈ കമ്പ്യൂട്ടറിൽ ഏകദേശം {0} മിനിറ്റ് എടുക്കും
+Needs a one-time download of {0}	ഒറ്റത്തവണ {0} ഡൗൺലോഡ് വേണം
+Run	പ്രവർത്തിപ്പിക്കുക
+One-time download	ഒരു ഡൗൺലോഡ്
+Download and run	ഡൗൺലോഡ് ചെയ്ത് പ്രവർത്തിപ്പിക്കുക
+What should be removed?	എന്താണ് നീക്കേണ്ടത്?
+What should get the new colour?	എന്തിനാണ് പുതിയ നിറം വേണ്ടത്?
+Which colour?	ഏത് നിറം?
+I did not understand that. Try other words, or add steps yourself.	അത് മനസ്സിലായില്ല. മറ്റു വാക്കുകൾ നോക്കുക, അല്ലെങ്കിൽ സ്വയം ഘട്ടങ്ങൾ ചേർക്കുക.
+For example: car	ഉദാ: കാർ
+See-through	സുതാര്യം
+Done	കഴിഞ്ഞു
+Not found in this photo	ഈ ഫോട്ടോയിൽ കണ്ടില്ല
+Already large: details made crisper	ഇതിനകം വലുതാണ്: വിശദാംശങ്ങൾ വ്യക്തമാക്കി
+Earlier	നേരത്തെ
+Later	പിന്നീട്
+Remove step	ഘട്ടം നീക്കുക
+New background	പുതിയ പശ്ചാത്തലം
+New colour	പുതിയ നിറം
+Add a step	ഘട്ടം ചേർക്കുക
+Light and colour	വെളിച്ചവും നിറവും
+Curves	കർവുകൾ
+Reset {0}	റീസെറ്റ് ചെയ്യുക: {0}
+Filters	ഫിൽട്ടറുകൾ
+Strength	ശക്തി
+None	ഒന്നുമില്ല
+Filter {0}	ഫിൽട്ടർ: {0}
+Hold to see the original colours	ഒറിജിനലിന് അമർത്തിപ്പിടിക്കുക
+Original	ഒറിജിനൽ
+Hold to compare	താരതമ്യത്തിന് അമർത്തിപ്പിടിക്കുക
+Convert photos	ഫോട്ടോകൾ മാറ്റുക
+Add photos...	ഫോട്ടോ ചേർക്കുക...
+Add folder...	ഫോൾഡർ ചേർക്കുക...
+Clear list	പട്ടിക മായ്ക്കുക
+Quality {0}	ഗുണനിലവാരം: {0}
+Size	വലുപ്പം
+Keep size	വലുപ്പം നിലനിർത്തുക
+Keep camera details	ക്യാമറ വിവരങ്ങൾ സൂക്ഷിക്കുക
+Keep location (GPS)	സ്ഥലം സൂക്ഷിക്കുക (GPS)
+Add photos first	ആദ്യം ഫോട്ടോകൾ ചേർക്കുക
+Layers	ലെയറുകൾ
+Add picture	ചിത്രം ചേർക്കുക
+Delete {0}	ഇല്ലാതാക്കുക: {0}
+Turn	തിരിക്കുക
+Centre	നടുവിൽ
+Straighten	നേരെയാക്കുക
+Left	ഇടത്
+Right	വലത്
+Colour	നിറം
+Outline	പുറംവര
+Outline thickness	പുറംവരയുടെ കനം
+Shadow	നിഴൽ
+Shadow softness	നിഴലിന്റെ മൃദുത്വം
+Font: {0}	ഫോണ്ട്: {0}
+Search fonts	ഫോണ്ടുകൾ തിരയുക
+Edit photo	ഫോട്ടോ എഡിറ്റ് ചെയ്യുക
+Undo (Ctrl+Z)	പഴയപടിയാക്കുക (Ctrl+Z)
+Redo (Ctrl+Y)	വീണ്ടും ചെയ്യുക (Ctrl+Y)
+Open a photo to start	തുടങ്ങാൻ ഒരു ഫോട്ടോ തുറക്കുക
+unsaved changes	സംരക്ഷിക്കാത്ത മാറ്റങ്ങൾ
+Rotate and flip	തിരിക്കുക, മറിക്കുക
+Rotate left (Ctrl+Shift+R)	ഇടത്തേക്ക് തിരിക്കുക (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	വലത്തേക്ക് തിരിക്കുക (Ctrl+R)
+Straighten angle	നേരെയാക്കുക
+Resize	വലുപ്പം മാറ്റുക
+Original size	ഒറിജിനൽ
+Quality: {0}	ഗുണനിലവാരം: {0}
+Discard changes?	മാറ്റങ്ങൾ ഉപേക്ഷിക്കണോ?
+Close EditorCut?	EditorCut അടയ്ക്കണോ?
+Your changes to this document are not saved.	ഈ പ്രമാണത്തിലെ മാറ്റങ്ങൾ സംരക്ഷിച്ചിട്ടില്ല.
+Your edits to this photo are not saved.	ഈ ഫോട്ടോയിലെ മാറ്റങ്ങൾ സംരക്ഷിച്ചിട്ടില്ല.
+Discard	മാറ്റങ്ങൾ ഉപേക്ഷിക്കുക
+Keep editing	എഡിറ്റിംഗ് തുടരുക
+Clips	ക്ലിപ്പുകൾ
+Music	സംഗീതം
+Export	എക്സ്പോർട്ട്
+Add videos and photos to start	തുടങ്ങാൻ വീഡിയോയോ ഫോട്ടോയോ ചേർക്കുക
+Previous cut	മുമ്പത്തെ കട്ട്
+Pause (Space)	താൽക്കാലികമായി നിർത്തുക (Space)
+Play (Space)	പ്ലേ (Space)
+Next cut	അടുത്ത കട്ട്
+Split (S)	രണ്ടാക്കുക (S)
+Transition: {0}	ട്രാൻസിഷൻ: {0}
+Add a transition	ട്രാൻസിഷൻ
+Video shape	വീഡിയോയുടെ ആകൃതി
+no sound	ശബ്ദമില്ല
+Sound {0}%	ശബ്ദം: {0}%
+Mute	നിശബ്ദം
+Delete clip	ക്ലിപ്പ് ഇല്ലാതാക്കുക
+Transition	ട്രാൻസിഷൻ
+From {0} into {1}	{0} മുതൽ {1}
+None (cut)	ഒന്നുമില്ല (നേരിട്ടുള്ള കട്ട്)
+Remove all	എല്ലാം നീക്കുക
+{0} to {1}	{0} മുതൽ {1}
+Top	മുകളിൽ
+Middle	നടുവിൽ
+Bottom	താഴെ
+Delete text	എഴുത്ത് ഇല്ലാതാക്കുക
+Delete music	സംഗീതം ഇല്ലാതാക്കുക
+Export...	എക്സ്പോർട്ട്...
+Export stopped. Nothing was saved.	എക്സ്പോർട്ട് നിർത്തി. ഒന്നും സംരക്ഷിച്ചില്ല.
+About {0} s left	ഏകദേശം {0} സെക്കൻഡ് ബാക്കി
+About {0} min left	ഏകദേശം {0} മിനിറ്റ് ബാക്കി
+Home	ഹോം
+Documents	രേഖകൾ
+Convert	ഫയൽ മാറ്റുക
+Adjust	ക്രമീകരിക്കുക
+Select	തിരഞ്ഞെടുക്കുക
+Rectangle	ദീർഘചതുരം
+Oval	ഓവൽ
+Line	വര
+Arrow	അമ്പ്
+Crop, rotate, resize, filters, curves, text and picture layers.	ക്രോപ്പ്, തിരിക്കൽ, വലുപ്പം, ഫിൽട്ടറുകൾ, കർവുകൾ, എഴുത്തിന്റെയും ചിത്രത്തിന്റെയും ലെയറുകൾ.
+Create video	വീഡിയോ ഉണ്ടാക്കുക
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	ക്ലിപ്പുകളും ഫോട്ടോകളും, എഴുത്ത്, സംഗീതം, ട്രാൻസിഷൻ. 4K വരെ MP4 എക്സ്പോർട്ട്.
+Edit audio	ഓഡിയോ എഡിറ്റ് ചെയ്യുക
+Trim, fade, even out loudness, and convert many sound files at once	മുറിക്കുക, ഫേഡ് ചെയ്യുക, ശബ്ദനില സമമാക്കുക, ധാരാളം ശബ്ദ ഫയലുകൾ ഒരുമിച്ച് മാറ്റുക
+Edit documents	പ്രമാണങ്ങൾ എഡിറ്റ് ചെയ്യുക
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, എഴുത്ത്, Word: എഴുതുക, ഹൈലൈറ്റ് ചെയ്യുക, ഒപ്പിടുക, ഫോം പൂരിപ്പിക്കുക, പേജുകൾ ക്രമീകരിക്കുക.
+AI tools	AI ഉപകരണങ്ങൾ
+Remove background, upscale - in the photo editor's AI tab, on your computer	പശ്ചാത്തലം നീക്കുക, വലുതാക്കുക - ഫോട്ടോ എഡിറ്ററിലെ AI ടാബിൽ, നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ
+Change the format and size of many photos at once	ധാരാളം ഫോട്ടോകളുടെ ഫോർമാറ്റും വലുപ്പവും ഒരുമിച്ച് മാറ്റുക
+Brightness	തെളിച്ചം
+Contrast	കോൺട്രാസ്റ്റ്
+Highlights	തെളിഞ്ഞ ഭാഗങ്ങൾ
+Shadows	നിഴലുകൾ
+Saturation	നിറത്തിന്റെ കടുപ്പം
+Fade	മങ്ങി മാറുക
+Vignette	ഇരുണ്ട അരിക്
+Vivid	ഉജ്ജ്വലം
+Warm	ഊഷ്മളം
+Cool	തണുപ്പ്
+Sunset	അസ്തമയം
+Ocean	സമുദ്രം
+Forest	കാട്
+Teal and orange	നീലപ്പച്ചയും ഓറഞ്ചും
+Matte	മാറ്റ്
+Retro	റെട്രോ
+Pastel	പാസ്റ്റൽ
+Dramatic	നാടകീയം
+Cinema	സിനിമ
+Night	രാത്രി
+Noir	നോയർ
+Sepia	സെപിയ
+Red	ചുവപ്പ്
+Green	പച്ച
+Blue	നീല
+Free	സ്വതന്ത്രം
+Standard	സാധാരണ
+High	കൂടിയത്
+Through black	കറുപ്പിലേക്ക് മങ്ങുക
+Through white	വെളുപ്പിലേക്ക് മങ്ങുക
+Wipe	തുടയ്ക്കുക
+Circle	വൃത്തം
+Repair	നന്നാക്കുക
+Unblur	മങ്ങൽ നീക്കുക
+Remove rain	മഴ നീക്കുക
+Add colour	നിറം ചേർക്കുക
+People	ആളുകൾ
+Best quality	മികച്ച ഗുണനിലവാരം
+Fast	വേഗം
+Remove blur	മങ്ങൽ നീക്കുക
+Change colour	നിറം മാറ്റുക
+Blur	മങ്ങൽ
+Blur background	പശ്ചാത്തലം മങ്ങിക്കുക
+Brighter	കൂടുതൽ വെളിച്ചം
+Darker	കൂടുതൽ ഇരുട്ട്
+More contrast	കൂടുതൽ കോൺട്രാസ്റ്റ്
+Less contrast	കുറഞ്ഞ കോൺട്രാസ്റ്റ്
+Stronger colours	കടുത്ത നിറങ്ങൾ
+Softer colours	മൃദുവായ നിറങ്ങൾ
+Warmer	കൂടുതൽ ചൂടുള്ള നിറം
+Cooler	കൂടുതൽ തണുത്ത നിറം
+Black and white	കറുപ്പും വെളുപ്പും
+Sharpen	മൂർച്ച കൂട്ടുക
+Cut out	വേർതിരിക്കുക
+Turn right	വലത്തേക്ക് തിരിക്കുക
+Turn left	ഇടത്തേക്ക് തിരിക്കുക
+Mirror	കണ്ണാടി പോലെ മറിക്കുക
+Crop to a square	ചതുരമായി മുറിക്കുക
+Enlarge	വലുതാക്കുക
+White	വെളുപ്പ്
+Black	കറുപ്പ്
+Yellow	മഞ്ഞ
+Orange	ഓറഞ്ച്
+Pink	പിങ്ക്
+Purple	പർപ്പിൾ
+Brown	തവിട്ട്
+Grey	ചാരനിറം
+on the left	ഇടതുവശത്ത്
+on the right	വലതുവശത്ത്
+in the background	പിന്നിൽ
+On	ഓൺ
+Off	ഓഫ്
+{0} is damaged.	{0} കേടായി.
+Light	ഇളം
+Dark	ഇരുണ്ട

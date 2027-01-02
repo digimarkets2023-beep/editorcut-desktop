@@ -1,0 +1,397 @@
+# EditorCut Desktop - sr: English <tab> translation. A missing line stays English.
+Open sound file	Отвори звучну датотеку
+Open document	Отвори документ
+File	Филе
+New video project	Нови видео пројекат
+Open video project...	Отворени пројекат...
+Save video project	Сачувај пројекат
+Save video project as...	Сачувај видео пројекат као...
+Open photo...	Otvori fotografiju...
+Save photo as...	Сачувај фотографију као...
+Open document...	Отвори документ...
+Save document as...	Сачувај документ као...
+Convert photos...	Конвертуј фотографије...
+Exit	Изађи
+Edit	Уредити
+Undo	Opozovi
+Redo	Ponovi
+Video	Video-fajl
+Add videos and photos...	Додај видео снимке и фотографије...
+Pause	Пауза
+Play	Pusti
+Split at playhead	Подели на месту репродукције
+Duplicate clip	Dupliraj
+Delete selected	Обриши изабрано
+Go to start	На почетак
+Go to end	На крај
+Add text	Dodaj tekst
+Add music or sound...	Додај музику или звук...
+Export video...	Извези видео...
+Audio	Аудио
+Open sound file...	Отвори звучну датотеку...
+Save sound as...	Sačuvaj zvuk...
+Convert many sound files...	Конвертуј много звучних датотека...
+Photo	Фотографија
+Done cropping	Исецање готово
+Crop	Urod
+Rotate right	Ротирај удесно
+Rotate left	Ротирај улево
+Flip left to right	Обрни слева надесно
+Flip top to bottom	Обрни одозго надоле
+Undo all edits	Опозови све измене
+Add pages	Додај странице
+Save as PDF	Сачувај као ПДФ
+Opening {0}...	Отварање: {0}...
+Saved {0}	Сачувано: {0}
+Stopped.	Заустављено.
+Opening {0}	Отварање: {0}
+New text	Novi tekst
+Saving {0}	Čuvanje: {0}
+Downloading AI models	Preuzimanje AI modela
+Editing your photo	Uređujemo vašu fotografiju
+Step {0} of {1}	Корак {0} од {1}
+Not enough memory for this. Try a smaller photo.	Нема довољно меморије. Пробајте мању фотографију.
+Done.	Gotovo.
+Can't open this file.	Ова датотека не може да се отвори.
+Removing the background	Uklanjanje pozadine
+Saving {0}...	Čuvanje: {0}...
+Add videos and photos	Додај видео снимке и фотографије
+Add music or sound	Додај музику или звук
+"{0}" already exists. Replace it?	"{0}" већ постоји. Заменити?
+Replace file?	Заменити датотеку?
+Export video	Извези видео
+Save sound as	Sačuvaj zvuk
+Open video project	Отворени пројекат
+Choose photos	Izaberi fotografiju
+Open photo	Otvori fotografiju
+Save photo as {0}	Сачувај фотографију као: {0}
+Choose	Изабери
+What do you want to make?	Шта желите да направите?
+Free and offline. No account. Your files stay on your computer.	Бесплатно и без интернета. Без налога. Ваше датотеке остају на рачунару.
+Tell the AI what you want	Реците вештачкој интелигенцији шта желите
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Реците шта треба променити на фотографији. Апликација планира кораке, можете их изменити, а све се ради на овом рачунару.
+Recent projects	Nedavni projekti
+Open	Otvori
+Open-source licences	Licence otvorenog koda
+Projects	Projekti
+Open project...	Отворени пројекат...
+New video	Нови видео
+No projects yet	Još nema projekata
+OK	Ok
+Save your video project?	Сачувати видео пројекат?
+Save	Spremati
+Don't save	Не чувај
+Cancel	Ukidati
+Restore	Ресторе
+Ask later	Питај касније
+Settings	Setting
+Language	Језик
+Appearance	Изглед
+Theme	Тема
+System follows the light or dark setting of your computer.	Систем прати светло или тамно подешавање рачунара.
+Animations	Анимације
+System follows the "reduce motion" setting of your computer.	Систем прати подешавање „смањи покрете“ на рачунару.
+Show the mascot	Prikaži maskotu
+Cutto the fox, in the opening animation and while the app works.	Лисац Като у уводној анимацији и док апликација ради.
+Video engine	Видео мотор
+AI models	ВИ модели
+About	O aplikaciji
+System	Sustav
+Help texts that are not translated yet are shown in English.	Још непреведени текстови помоћи приказани су на енглеском.
+Checking...	Провера...
+Remove	Brisati
+Try again	Покушајте поново
+Built in	Уграђени
+Delete	Избриши
+Download	Преузимање
+Edit a sound	Уреди звук
+Convert many	Конвертуј више
+Save as...	Sačuvaj kao...
+Start here (I)	Počni ovde (I)
+End here (O)	Završi ovde (O)
+Sound	Ton
+Volume	Jačina zvuka
+Fade in	Pojačavanje na početku
+Fade out	Stišavanje na kraju
+Even out loudness	Изједначи јачину звука
+Save as	Sačuvaj kao
+About {0}	O aplikaciji: {0}
+Save as {0}...	Sačuvaj kao: {0}...
+Your original file is never changed.	Оригинална датотека се никада не мења.
+Format	Формат
+Quality	Kvalitet
+Sample rate	Стопа узорковања
+Open a sound file to edit	Отворите звучну датотеку за уређивање
+Files: {0}	Fajlovi: {0}
+Add files...	Додај датотеке...
+Clear	Čist
+Save to	Сачувај у
+Change...	Промени...
+Open folder	Отвори фасциклу
+Stop	Zaustavi
+Waiting	Чека
+Converting...	Конвертовање...
+Remove {0}	Brisati: {0}
+Open a document to start	Отворите документ за почетак
+Page {0} of {1}	Stranica {0} od {1}
+Add pages...	Додај странице...
+Save as PDF...	Сачувај као ПДФ...
+Picture...	Slika...
+Signature...	Потпис...
+APPROVED	ODOBRENO
+Stamp	Печат
+Page {0}	Stranica {0}
+Zoom	Зоом
+Text	Текст
+Thickness	Дебљина
+Bold	Podebljano
+Plain	Obično
+Book	Knjiga
+Typewriter	Pisaća mašina
+Note	Beleška
+Highlight	Istakni
+Underline	Podvučeno
+Strike out	Precrtaj
+Draw	Драв
+Signature	Потпис
+Picture	Slika
+Form field	Форм Фиелдс
+Move up	Pomeri gore
+Move down	Pomeri dole
+Delete page	Izbriši stranicu
+Duplicate	Dupliraj
+Whole document	Цео документ
+Page numbers	Бројеви страница
+Watermark	Водени жиг
+Draw your signature	Nacrtaj potpis
+Add	Dodati
+Split	Podeli na dva
+Pictures	Slike
+Password (optional)	Лозинка (опционо)
+Choose where to save...	Изаберите где да сачувате...
+This document has a password	Ova datoteka ima lozinku
+Password	Лозинка
+This password is not right.	Lozinka nije tačna.
+Open this link?	Отворити ову везу?
+Open link	Отвори везу
+Heading	Наслов
+Italic	Kurziv
+List	Листа
+AI runs on this computer. Your photo is never uploaded.	ВИ ради на овом рачунару. Ваша фотографија се никада не шаље.
+Remove background	Уклањање позадине
+Upscale	Увећај помоћу ВИ
+{0}× bigger	{0}× веће
+Ready	Spremno za korišćenje
+What should change?	Šta da se promeni?
+Make a plan	Napravi plan
+Steps	Koraci
+Takes about {0} seconds on this computer	Траје око {0} секунди на овом рачунару
+Takes about {0} minutes on this computer	Траје око {0} минута на овом рачунару
+Needs a one-time download of {0}	Potrebno je jednokratno preuzimanje: {0}
+Run	Pokreni
+One-time download	Jedno preuzimanje
+Download and run	Preuzmi i pokreni
+What should be removed?	Šta da se ukloni?
+What should get the new colour?	Šta da dobije novu boju?
+Which colour?	Koja boja?
+I did not understand that. Try other words, or add steps yourself.	Nismo razumeli. Probajte druge reči ili sami dodajte korake.
+For example: car	Na primer: auto
+See-through	Providno
+Done	Gotovo
+Not found in this photo	Nije pronađeno na ovoj fotografiji
+Already large: details made crisper	Već je velika: detalji su izoštreni
+Earlier	Ranije
+Later	Kasnije
+Remove step	Ukloni korak
+New background	Nova pozadina
+New colour	Nova boja
+Add a step	Dodaj korak
+Light and colour	Светло и боја
+Curves	Тоне Цурвес
+Reset {0}	Reset: {0}
+Reset all curves	Ресетујте криве
+Filters	Филтер
+Strength	Снага
+None	Ниједан
+Filter {0}	Filtriraj: {0}
+Hold to see the original colours	Zadržite za original
+Hold to compare	Zadržite za poređenje
+Convert photos	Конвертуј фотографије
+Add photos...	Dodaj fotografiju...
+Add folder...	Додај фасциклу...
+Clear list	Обриши листу
+Quality {0}	Kvalitet: {0}
+Size	Величина
+Keep size	Задржи величину
+Keep camera details	Задржи податке камере
+Keep location (GPS)	Задржи локацију (GPS)
+Add photos first	Прво додајте фотографије
+Layers	Слојеви
+Add picture	Dodaj sliku
+Hide {0}	Сакриј се: {0}
+Show {0}	Схов: {0}
+Delete {0}	Избриши: {0}
+Turn	Okreni
+Opacity	Непрозирност
+Centre	Центар
+Straighten	Ispravi
+Left	Лево
+Right	Десно
+Colour	Color
+Text colour	Боја текста
+Outline	Контура
+Outline colour	Боја контуре
+Outline thickness	Debljina konture
+Shadow	Senka
+Shadow softness	Mekoća senke
+Font: {0}	Фонт: {0}
+Search fonts	Тражи фонтове
+Edit photo	Уреди фотографију
+Undo (Ctrl+Z)	Opozovi (Ctrl+Z)
+Redo (Ctrl+Y)	Ponovi (Ctrl+Y)
+Open a photo to start	Отворите фотографију за почетак
+unsaved changes	несачуване измене
+Rotate and flip	Ротирање и обртање
+Rotate left (Ctrl+Shift+R)	Ротирај улево (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Ротирај удесно (Ctrl+R)
+Straighten angle	Ispravi
+Resize	Promeni veličinu
+Width	Ширина
+Height	Висина
+Original size	Original
+Quality: {0}	Kvalitet: {0}
+Discard changes?	Одбацити измене?
+Close EditorCut?	Затворити EditorCut?
+Your changes to this document are not saved.	Измене овог документа нису сачуване.
+Your edits to this photo are not saved.	Измене ове фотографије нису сачуване.
+Discard	Odbaci izmene
+Keep editing	Nastavi uređivanje
+Clips	Клипови
+Music	Muzika
+Export	Извоз
+Add videos and photos to start	Dodajte snimke ili fotografije za početak
+Previous cut	Претходни рез
+Pause (Space)	Пауза (Space)
+Play (Space)	Pusti (Space)
+Next cut	Следећи рез
+Split (S)	Podeli na dva (S)
+Transition: {0}	Прелаз: {0}
+Add a transition	Прелаз
+Video shape	Облик видеа
+no sound	без звука
+Sound {0}%	Ton: {0}%
+Mute	Utišaj
+Delete clip	Обриши клип
+Transition	Прелаз
+From {0} into {1}	{0} do {1}
+None (cut)	Bez (ravan rez)
+Length	Дужина
+Remove all	Уклони све
+{0} to {1}	{0} do {1}
+Top	Горе
+Middle	Средина
+Bottom	Доле
+Delete text	Izbriši tekst
+Delete music	Обриши музику
+Export...	Извоз...
+Export stopped. Nothing was saved.	Извоз је заустављен. Ништа није сачувано.
+About {0} s left	još oko {0} s
+About {0} min left	još oko {0} min
+Home	Početna
+Documents	Dokumenti
+Convert	Цонверт
+Adjust	Prilagodi
+Select	Izaberi
+Rectangle	Pravougaonik
+Oval	Овал
+Line	Линија
+Arrow	Стрелац
+Crop, rotate, resize, filters, curves, text and picture layers.	Исецање, ротирање, величина, филтери, криве, слојеви текста и слика.
+Create video	Направи видео
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Клипови и фотографије, текст, музика, прелази. Извоз MP4 до 4K.
+Edit audio	Uredi zvuk
+Trim, fade, even out loudness, and convert many sound files at once	Исецање, утишавање, изједначавање јачине и конверзија много звучних датотека одједном
+Edit documents	Уреди документе
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, текст и Word: пишите, означавајте, потписујте, попуњавајте обрасце, ређајте странице.
+AI tools	АИ Тоолс
+Remove background, upscale - in the photo editor's AI tab, on your computer	Уклони позадину, увећај - на картици ВИ у уређивачу фотографија, на вашем рачунару
+Change the format and size of many photos at once	Промени формат и величину много фотографија одједном
+Exposure	Изложеност
+Brightness	Осветљеност
+Contrast	Контраст
+Highlights	Хигхлигхтс
+Shadows	Сенке
+Saturation	Засићење
+Vibrance	Вибранце
+Temperature	Температура
+Tint	Нијанса
+Fade	Pretapanje
+Vignette	Вињета
+Vivid	Živo
+Warm	Топло
+Cool	Хладан
+Sunset	Залазак сунца
+Ocean	Оцеан
+Forest	Форест
+Teal and orange	Tirkizno i narandžasto
+Matte	Mat
+Pastel	Пастел
+Chrome	Цхроме
+Dramatic	Dramatično
+Cinema	Bioskop
+Night	Noć
+Sepia	Сепиа
+Blue	Modrina
+Free	Слободно
+Standard	Стандард
+High	Visok
+Auto	Ауто
+Through black	Kroz crno
+Through white	Kroz belo
+Wipe	Brisanje prelazom
+Slide	Тобоган
+Circle	Krug
+Repair	Popravi
+Unblur	Ukloni zamućenje
+Remove rain	Ukloni kišu
+Add colour	Додај боју
+Fill	Филл
+People	Ljudi
+Best quality	Најбољи квалитет
+Fast	Фаст
+Remove blur	Ukloni zamućenje
+Change colour	Promeni boju
+Blur	Блур
+Blur background	Zamuti pozadinu
+Brighter	Svetlije
+Darker	Tamnije
+More contrast	Više kontrasta
+Less contrast	Manje kontrasta
+Stronger colours	Jače boje
+Softer colours	Blaže boje
+Warmer	Toplije
+Cooler	Hladnije
+Black and white	Црно и бело
+Sharpen	Схарпен
+Cut out	Isecanje objekta
+Turn right	Rotiraj udesno
+Turn left	Rotiraj ulevo
+Mirror	Огледало
+Crop to a square	Iseci u kvadrat
+Enlarge	Povećaj
+White	Бела
+Black	Crna
+Yellow	Жута
+Orange	Narandžasta
+Pink	Пинк
+Purple	Љубичаста
+Brown	Braon
+Grey	Греи
+on the left	levo
+on the right	desno
+in the background	u pozadini
+On	Укључено
+Off	Искључено
+{0} is damaged.	Датотека {0} је оштећена.
+Light	Светла
+Dark	Тамна

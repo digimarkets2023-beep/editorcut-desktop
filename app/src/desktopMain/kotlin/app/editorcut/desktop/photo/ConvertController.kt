@@ -1,5 +1,7 @@
 package app.editorcut.desktop.photo
 
+import app.editorcut.desktop.core.designsystem.i18n.trMessage
+import app.editorcut.desktop.core.designsystem.i18n.tr
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -58,8 +60,8 @@ class ConvertController(private val scope: CoroutineScope, private val converter
         val room = BatchConverter.MAX_FILES - inputs.size
         inputs.addAll(fresh.take(room)) // one batch: one screen update
         message = buildList {
-            if (skipped > 0) add("$skipped file(s) skipped: not a photo format")
-            if (fresh.size > room) add("Only ${BatchConverter.MAX_FILES} photos at a time")
+            if (skipped > 0) add(tr("{0} file(s) skipped: not a photo format", skipped))
+            if (fresh.size > room) add(tr("Only {0} photos at a time", BatchConverter.MAX_FILES))
         }.joinToString(". ").ifEmpty { null }
         defaultOutput()
     }
@@ -77,12 +79,12 @@ class ConvertController(private val scope: CoroutineScope, private val converter
                 }
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
-                message = "Can't read the folder ${dir.name}."
+                message = tr("Can't read the folder {0}.", dir.name)
                 return@launch
             } finally {
                 scanning = false
             }
-            if (found.isEmpty()) message = "No photos found in ${dir.name}."
+            if (found.isEmpty()) message = tr("No photos found in {0}.", dir.name)
             else add(found.map { it.absoluteFile }, 0)
         }
     }
@@ -107,7 +109,7 @@ class ConvertController(private val scope: CoroutineScope, private val converter
         if (running || inputs.isEmpty()) return
         // The automatic "converted" folder must be a real folder, not a link planted to send files elsewhere.
         if (!outputChosen && out.exists() && !isPlainFolder(out)) {
-            message = "The folder \"${out.name}\" is a link. Choose where to save with Change..."
+            message = tr("The folder \"{0}\" is a link. Choose where to save with Change...", out.name)
             return
         }
         val list = inputs.toList()
@@ -123,14 +125,14 @@ class ConvertController(private val scope: CoroutineScope, private val converter
                 }
                 onFinished(out)
             } catch (e: PhotoException) {
-                message = e.message
+                message = trMessage(e.message)
             } catch (e: kotlinx.coroutines.CancellationException) {
-                message = "Stopped. Photos already converted are kept."
+                message = tr("Stopped. Photos already converted are kept.")
                 throw e
             } catch (e: Exception) {
-                message = "Converting stopped: ${e.message ?: e.javaClass.simpleName}"
+                message = tr("Converting stopped: {0}", e.message ?: e.javaClass.simpleName)
             } catch (e: OutOfMemoryError) {
-                message = "Converting stopped: not enough memory."
+                message = tr("Converting stopped: not enough memory.")
             } finally {
                 running = false
             }

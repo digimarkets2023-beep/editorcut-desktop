@@ -1,5 +1,6 @@
 package app.editorcut.desktop.ui.photo
 
+import app.editorcut.desktop.core.designsystem.i18n.tr
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
@@ -57,12 +58,12 @@ import kotlin.math.roundToInt
 /** Light and colour sliders. Click a value to reset that slider. */
 @Composable
 internal fun AdjustPanel(c: PhotoEditorController) {
-    Section("Light and colour", EcIcons.Straighten)
+    Section(tr("Light and colour"), EcIcons.Straighten)
     Adjustments.fields.forEach { f ->
         val v = f.get(c.edits.adjust)
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(f.label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                Text(tr(f.label), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                 TextButton(onClick = { c.commit(c.edits.copy(adjust = f.set(c.edits.adjust, 0f))) }, enabled = v != 0f) {
                     Text((v * 100).roundToInt().let { if (it > 0) "+$it" else "$it" }, style = MaterialTheme.typography.labelLarge)
                 }
@@ -72,11 +73,11 @@ internal fun AdjustPanel(c: PhotoEditorController) {
                 onValueChange = { c.preview(c.edits.copy(adjust = f.set(c.edits.adjust, (it * 100).roundToInt() / 100f))) },
                 onValueChangeFinished = { c.commit() },
                 valueRange = -1f..1f,
-                modifier = Modifier.semantics { contentDescription = f.label }
+                modifier = Modifier.semantics { contentDescription = tr(f.label) }
             )
         }
     }
-    TextButton(onClick = { c.commit(c.edits.copy(adjust = Adjustments.NONE)) }, enabled = !c.edits.adjust.isIdentity) { Text("Reset light and colour") }
+    TextButton(onClick = { c.commit(c.edits.copy(adjust = Adjustments.NONE)) }, enabled = !c.edits.adjust.isIdentity) { Text(tr("Reset light and colour")) }
 }
 
 /** Tone curves with the picture's brightness spread behind them. */
@@ -85,14 +86,14 @@ internal fun AdjustPanel(c: PhotoEditorController) {
 internal fun CurvesPanel(c: PhotoEditorController) {
     var channel by remember { mutableStateOf(CurveChannel.Rgb) }
     var selected by remember(channel) { mutableStateOf<Int?>(null) }
-    Section("Curves", EcIcons.Straighten)
+    Section(tr("Curves"), EcIcons.Straighten)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         CurveChannel.entries.forEach { ch ->
-            FilterChip(selected = channel == ch, onClick = { channel = ch }, label = { Text(ch.label) })
+            FilterChip(selected = channel == ch, onClick = { channel = ch }, label = { Text(tr(ch.label)) })
         }
     }
     Text(
-        "Click the line to add a point, drag points to change the tones. Up to ${Curves.MAX_POINTS} points.",
+        tr("Click the line to add a point, drag points to change the tones. Up to {0} points.", Curves.MAX_POINTS),
         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
     )
     CurveEditor(c, channel, selected, onSelect = { selected = it })
@@ -105,12 +106,12 @@ internal fun CurvesPanel(c: PhotoEditorController) {
                 selected = null
             },
             enabled = selected.let { it != null && it > 0 && it < points.size - 1 }
-        ) { Text("Remove point") }
+        ) { Text(tr("Remove point")) }
         TextButton(onClick = { c.commit(c.edits.copy(curves = c.edits.curves.with(channel, Curves.LINE))); selected = null }, enabled = !Curves.isLine(points)) {
-            Text("Reset ${channel.label}")
+            Text(tr("Reset {0}", tr(channel.label)))
         }
     }
-    TextButton(onClick = { c.commit(c.edits.copy(curves = Curves())) }, enabled = !c.edits.curves.isIdentity) { Text("Reset all curves") }
+    TextButton(onClick = { c.commit(c.edits.copy(curves = Curves())) }, enabled = !c.edits.curves.isIdentity) { Text(tr("Reset all curves")) }
 }
 
 /** Smallest distance between two neighbouring curve points. */
@@ -133,7 +134,7 @@ private fun CurveEditor(c: PhotoEditorController, channel: CurveChannel, selecte
         Modifier.fillMaxWidth().aspectRatio(1f)
             .clip(RoundedCornerShape(8.dp))
             .border(1.dp, grid, RoundedCornerShape(8.dp))
-            .semantics { contentDescription = "${channel.label} tone curve" }
+            .semantics { contentDescription = tr("Tone curve: {0}", tr(channel.label)) }
             .pointerInput(channel) {
                 awaitEachGesture {
                     val down = awaitFirstDown()
@@ -211,11 +212,11 @@ private fun CurveEditor(c: PhotoEditorController, channel: CurveChannel, selecte
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun FiltersPanel(c: PhotoEditorController) {
-    Section("Filters", EcIcons.Photo)
+    Section(tr("Filters"), EcIcons.Photo)
     val current = c.edits.look
     if (current != null) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Strength", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+            Text(tr("Strength"), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
             Text("${(c.edits.lookStrength * 100).roundToInt()}%", style = MaterialTheme.typography.labelLarge)
         }
         Slider(
@@ -223,13 +224,13 @@ internal fun FiltersPanel(c: PhotoEditorController) {
             onValueChange = { c.preview(c.edits.copy(lookStrength = (it * 100).roundToInt() / 100f)) },
             onValueChangeFinished = { c.commit() },
             valueRange = 0f..1f,
-            modifier = Modifier.semantics { contentDescription = "Filter strength" }
+            modifier = Modifier.semantics { contentDescription = tr("Filter strength") }
         )
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        LookTile("None", c.lookThumbs[""], current == null) { c.commit(c.edits.copy(look = null, lookStrength = 1f)) }
+        LookTile(tr("None"), c.lookThumbs[""], current == null) { c.commit(c.edits.copy(look = null, lookStrength = 1f)) }
         Looks.all.forEach { look ->
-            LookTile(look.name, c.lookThumbs[look.id], current == look.id) {
+            LookTile(tr(look.name), c.lookThumbs[look.id], current == look.id) {
                 c.commit(c.edits.copy(look = look.id, lookStrength = if (current == look.id) c.edits.lookStrength else 1f))
             }
         }
@@ -240,7 +241,7 @@ internal fun FiltersPanel(c: PhotoEditorController) {
 private fun LookTile(name: String, thumb: androidx.compose.ui.graphics.ImageBitmap?, selected: Boolean, onClick: () -> Unit) {
     val shape = RoundedCornerShape(10.dp)
     Column(
-        Modifier.width(88.dp).clip(shape).clickable(onClick = onClick).semantics { contentDescription = "Filter $name"; this.selected = selected },
+        Modifier.width(88.dp).clip(shape).clickable(onClick = onClick).semantics { contentDescription = tr("Filter {0}", name); this.selected = selected },
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(
@@ -267,7 +268,7 @@ internal fun CompareButton(c: PhotoEditorController) {
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { c.showOriginal(false) } }
     OutlinedButton(
         onClick = {},
-        modifier = Modifier.semantics { contentDescription = "Hold to see the original colours" }.pointerInput(Unit) {
+        modifier = Modifier.semantics { contentDescription = tr("Hold to see the original colours") }.pointerInput(Unit) {
             awaitEachGesture {
                 awaitFirstDown(requireUnconsumed = false)
                 c.showOriginal(true)
@@ -278,5 +279,5 @@ internal fun CompareButton(c: PhotoEditorController) {
                 }
             }
         }
-    ) { Text(if (c.compare) "Original" else "Hold to compare") }
+    ) { Text(if (c.compare) tr("Original") else tr("Hold to compare")) }
 }

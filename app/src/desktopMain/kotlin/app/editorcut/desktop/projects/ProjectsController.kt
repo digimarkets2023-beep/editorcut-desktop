@@ -1,5 +1,7 @@
 package app.editorcut.desktop.projects
 
+import app.editorcut.desktop.core.designsystem.i18n.trMessage
+import app.editorcut.desktop.core.designsystem.i18n.tr
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -93,9 +95,9 @@ class ProjectsController(
 
     /** Runs [action] now, or after the user decided what happens to unsaved changes. */
     fun guarded(action: () -> Unit) {
-        if (work != null) { message = "Wait until the current work is finished."; return }
-        if (pending != null) { message = "Answer the open question first."; return }
-        if (video.exporting) { message = "Wait until the video is exported, or stop it first."; return }
+        if (work != null) { message = tr("Wait until the current work is finished."); return }
+        if (pending != null) { message = tr("Answer the open question first."); return }
+        if (video.exporting) { message = tr("Wait until the video is exported, or stop it first."); return }
         // Files still being added are changes too.
         if (unsaved || video.busy != null) pending = action else action()
     }
@@ -133,14 +135,14 @@ class ProjectsController(
 
     fun open(f: File, onOpened: () -> Unit = {}) = guarded {
         video.cancelImport()
-        run("Opening ${f.name}") {
+        run(tr("Opening {0}", f.name)) {
             val o = ProjectFiles.open(f, mediaDir) { p -> progress(p) }
             // A packed copy stays as it is: saving asks for a new place.
             val packed = o.unpackedTo != null
             show(o.project, if (packed) null else f.absoluteFile, f.nameWithoutExtension, o.project, o.missing.toSet())
             suggestedDir = f.absoluteFile.parentFile
             recent = store.addRecent(f, o.project)
-            if (packed) message = "The media was unpacked to the folder \"${o.unpackedTo!!.name}\"."
+            if (packed) message = tr("The media was unpacked to the folder \"{0}\".", o.unpackedTo!!.name)
             onOpened
         }
     }
@@ -152,7 +154,7 @@ class ProjectsController(
     private fun suggested(suffix: String = ""): File {
         val first = video.project.clips.firstOrNull()?.let { File(it.path) }
         val dir = file?.parentFile ?: suggestedDir ?: first?.parentFile ?: File(System.getProperty("user.home"))
-        val base = name ?: first?.nameWithoutExtension ?: "My video"
+        val base = name ?: first?.nameWithoutExtension ?: tr("My video")
         val plain = File(dir, "$base$suffix.${ProjectFiles.EXTENSION}")
         // Do not offer to replace a packed copy with a file that has no media in it.
         return if (file == null && plain.exists()) File(dir, "$base$suffix (2).${ProjectFiles.EXTENSION}") else plain
@@ -169,9 +171,9 @@ class ProjectsController(
     }
 
     private fun saveTo(f: File, onSaved: () -> Unit) {
-        if (video.busy != null) { message = BUSY; return }
+        if (video.busy != null) { message = tr(BUSY); return }
         val p = video.project
-        run("Saving ${f.name}") {
+        run(tr("Saving {0}", f.name)) {
             ProjectFiles.save(p, f)
             file = f.absoluteFile
             name = f.nameWithoutExtension
@@ -179,7 +181,7 @@ class ProjectsController(
             autosave?.cancel()
             store.forget()
             recent = store.addRecent(f, p)
-            message = "Saved ${f.name}"
+            message = tr("Saved {0}", f.name)
             onSaved
         }
     }
@@ -187,23 +189,23 @@ class ProjectsController(
     /** A copy with all media inside, for another computer. The open project is not affected. */
     fun savePacked() {
         if (work != null || !video.hasClips) return
-        if (video.busy != null) { message = BUSY; return }
-        missing.firstOrNull()?.let { message = "A file is missing: ${ProjectFiles.fileName(it)}"; return }
+        if (video.busy != null) { message = tr(BUSY); return }
+        missing.firstOrNull()?.let { message = tr("A file is missing: {0}", ProjectFiles.fileName(it)); return }
         val f = chooseSaveFile(suggested(" with media")) ?: return
-        if (f.absoluteFile == file) { message = "Choose a different name: this is the open project."; return }
+        if (f.absoluteFile == file) { message = tr("Choose a different name: this is the open project."); return }
         val p = video.project
-        val install = video.ffmpeg ?: run { message = "The video engine is not ready yet."; return }
-        run("Packing ${f.name}") {
+        val install = video.ffmpeg ?: run { message = tr("The video engine is not ready yet."); return }
+        run(tr("Packing {0}", f.name)) {
             // Only media goes into a copy that is meant to be given away: a project from someone else
             // could name a private file of this computer.
             val probe = MediaProbe(install)
             for (path in (p.clips.map { it.path } + p.music.map { it.path }).distinct()) {
                 if (!Timeline.isSafeLocalPath(path) || !File(path).isFile) throw ProjectException("A file is missing: ${ProjectFiles.fileName(path)}")
                 val info = try { probe.probe(File(path)) } catch (e: CancellationException) { throw e } catch (e: Exception) { null }
-                if (info == null || !(info.hasVideo || info.hasAudio)) throw ProjectException("${ProjectFiles.fileName(path)} is not a video, photo or sound, so no copy was made.")
+                if (info == null || !(info.hasVideo || info.hasAudio)) throw ProjectException(tr("{0} is not a video, photo or sound, so no copy was made.", ProjectFiles.fileName(path)))
             }
             ProjectFiles.pack(p, f) { x -> progress(x) }
-            message = "Saved ${f.name} with all its media"
+            message = tr("Saved {0} with all its media", f.name)
             null
         }
     }
@@ -220,15 +222,15 @@ class ProjectsController(
             try {
                 then = block()
             } catch (e: CancellationException) {
-                message = "Stopped."
+                message = tr("Stopped.")
                 throw e
             } catch (e: ProjectException) {
-                message = e.message
+                message = trMessage(e.message)
             } catch (e: ExportException) {
-                message = e.message
+                message = trMessage(e.message)
             } catch (e: Exception) {
                 // Other errors can name folders: show a fixed text.
-                message = "The project file could not be read or written there."
+                message = tr("The project file could not be read or written there.")
             } finally {
                 work = null
                 job = null
@@ -249,9 +251,9 @@ class ProjectsController(
         val install = video.ffmpeg ?: return
         val wanted = missing
         if (wanted.isEmpty()) return
-        if (video.busy != null) { message = BUSY; return }
-        if (!Timeline.isSafeLocalPath(folder.absolutePath)) { message = "Choose a folder on this computer."; return }
-        run("Looking for ${wanted.size} file${if (wanted.size == 1) "" else "s"}") {
+        if (video.busy != null) { message = tr(BUSY); return }
+        if (!Timeline.isSafeLocalPath(folder.absolutePath)) { message = tr("Choose a folder on this computer."); return }
+        run(tr("Looking for the missing files")) {
             val byName = wanted.groupBy { ProjectFiles.fileName(it).lowercase() }
             val candidates = withContext(Dispatchers.IO) {
                 val ctx = kotlin.coroutines.coroutineContext
@@ -278,9 +280,9 @@ class ProjectsController(
                 // Undo brings the old paths back; they are then still known as missing.
                 if (found.isNotEmpty()) video.commit(p)
                 message = when (found.size) {
-                    0 -> "None of the missing files are in that folder."
-                    wanted.size -> "All missing files were found."
-                    else -> "Found ${found.size} of ${wanted.size} missing files."
+                    0 -> tr("None of the missing files are in that folder.")
+                    wanted.size -> tr("All missing files were found.")
+                    else -> tr("Found {0} of {1} missing files.", found.size, wanted.size)
                 }
             }
             done
@@ -326,15 +328,15 @@ class ProjectsController(
     /** Opens the lost work as unsaved changes of the project it belongs to. */
     fun restoreLost(onOpened: () -> Unit = {}) = guarded {
         val f = lost ?: return@guarded
-        run("Restoring your work") {
+        run(tr("Restoring your work")) {
             val o = ProjectFiles.open(f, mediaDir)
             // If the project was saved again after this copy was made, Save must not replace it.
             val home = o.original?.takeIf { it.isFile && it.lastModified() <= f.lastModified() }
-            show(o.project, home, home?.nameWithoutExtension ?: o.original?.let { it.nameWithoutExtension + " restored" } ?: "Restored video", null, o.missing.toSet())
+            show(o.project, home, home?.nameWithoutExtension ?: o.original?.let { it.nameWithoutExtension + " restored" } ?: tr("Restored video"), null, o.missing.toSet())
             lost = null
             // The old copy goes only once the new one is on the disk.
             if (store.keep(o.project, home)) store.deleteLost(f)
-            message = "Your work is back. Save it to keep it."
+            message = tr("Your work is back. Save it to keep it.")
             onOpened
         }
     }

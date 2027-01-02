@@ -1,0 +1,402 @@
+# EditorCut Desktop - ar: English <tab> translation. A missing line stays English.
+Open sound file	فتح ملف صوتي
+Open document	فتح مستند
+File	ملف
+New video project	مشروع فيديو جديد
+Open video project...	مشروع مفتوح...
+Save video project	حفظ المشروع
+Save video project as...	حفظ مشروع الفيديو باسم...
+Open photo...	فتح صورة...
+Save photo as...	حفظ الصورة باسم...
+Open document...	فتح مستند...
+Save document as...	حفظ المستند باسم...
+Convert photos...	تحويل الصور...
+Exit	خروج
+Edit	حرِّر
+Undo	تراجع
+Redo	إعادة
+Video	فيديو
+Add videos and photos...	إضافة مقاطع فيديو وصور...
+Pause	إيقاف مؤقت
+Play	تشغيل
+Split at playhead	تقسيم عند مؤشر التشغيل
+Duplicate clip	تكرار
+Delete selected	حذف المحدد
+Go to start	إلى البداية
+Go to end	إلى النهاية
+Add text	إضافة نص
+Add music or sound...	إضافة موسيقى أو صوت...
+Export video...	تصدير الفيديو...
+Audio	صوتي
+Open sound file...	فتح ملف صوتي...
+Save sound as...	حفظ الصوت...
+Convert many sound files...	تحويل ملفات صوتية كثيرة...
+Photo	صورة
+Done cropping	انتهى القص
+Crop	اقتصاص
+Rotate right	تدوير لليمين
+Rotate left	تدوير لليسار
+Flip left to right	قلب أفقي
+Flip top to bottom	قلب عمودي
+Undo all edits	التراجع عن كل التعديلات
+Add pages	إضافة صفحات
+Save as PDF	احفظ ك PDF
+Opening {0}...	يفتح: {0}...
+Saved {0}	تم حفظ {0}
+Stopped.	تم الإيقاف.
+Opening {0}	يفتح: {0}
+New text	نص جديد
+Saving {0}	جارٍ الحفظ: {0}
+Downloading AI models	جارٍ تنزيل نماذج الذكاء الاصطناعي
+Editing your photo	جارٍ تعديل صورتك
+Step {0} of {1}	الخطوة {0} من {1}
+Not enough memory for this. Try a smaller photo.	الذاكرة غير كافية. جرّب صورة أصغر.
+Done.	تم.
+Can't open this file.	لا يمكن فتح هذا الملف.
+Removing the background	جارٍ إزالة الخلفية
+Saving {0}...	جارٍ الحفظ: {0}...
+Add videos and photos	إضافة مقاطع فيديو وصور
+Add music or sound	إضافة موسيقى أو صوت
+"{0}" already exists. Replace it?	"{0}" موجود بالفعل. هل تريد استبداله؟
+Replace file?	استبدال الملف؟
+Export video	تصدير الفيديو
+Save sound as	حفظ الصوت
+Open video project	مشروع مفتوح
+Choose photos	اختيار صورة
+Open photo	فتح صورة
+Save photo as {0}	حفظ الصورة باسم: {0}
+Choose	اختيار
+What do you want to make?	ماذا تريد أن تصنع؟
+Free and offline. No account. Your files stay on your computer.	مجاني ويعمل دون إنترنت. بلا حساب. ملفاتك تبقى على حاسوبك.
+Tell the AI what you want	أخبر الذكاء الاصطناعي بما تريد
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	قل ما الذي يجب تغييره في الصورة. يخطط التطبيق الخطوات، ويمكنك تعديلها، وكل شيء يعمل على هذا الحاسوب.
+Recent projects	المشاريع الأخيرة
+Open	فتح
+Open-source licences	تراخيص المصادر المفتوحة
+Projects	المشاريع
+Open project...	مشروع مفتوح...
+New video	فيديو جديد
+No projects yet	لا توجد مشاريع بعد
+OK	حسنًا
+Save your video project?	حفظ مشروع الفيديو؟
+Save	احفظ
+Don't save	عدم الحفظ
+Cancel	ألغِ
+Restore	استعادة
+Ask later	السؤال لاحقًا
+Settings	الاعدادات
+Language	اللغة
+Appearance	مظهر
+Theme	المظهر
+System follows the light or dark setting of your computer.	خيار النظام يتبع إعداد الفاتح أو الداكن في حاسوبك.
+Animations	الحركات
+System follows the "reduce motion" setting of your computer.	خيار النظام يتبع إعداد "تقليل الحركة" في حاسوبك.
+Show the mascot	إظهار التميمة
+Cutto the fox, in the opening animation and while the app works.	الثعلب كاتو، في حركة الافتتاح وأثناء عمل التطبيق.
+Video engine	محرك الفيديو
+AI models	نماذج الذكاء الاصطناعي
+About	حول
+System	النظام
+Help texts that are not translated yet are shown in English.	نصوص المساعدة غير المترجمة بعد تظهر بالإنجليزية.
+Checking...	جارٍ الفحص...
+Remove	أزِل
+Try again	حاول مرة أخرى
+Built in	مدمج
+Delete	احذف
+Download	نزّل
+Edit a sound	تعديل صوت
+Convert many	تحويل الكثير
+Save as...	حفظ بصيغة...
+Start here (I)	البدء هنا (I)
+End here (O)	الانتهاء هنا (O)
+Sound	الصوت
+Volume	مستوى الصوت
+Fade in	ظهور تدريجي
+Fade out	اختفاء تدريجي
+Even out loudness	موازنة مستوى الصوت
+Save as	حفظ بصيغة
+About {0}	حول: {0}
+Save as {0}...	حفظ بصيغة: {0}...
+Your original file is never changed.	ملفك الأصلي لا يتغير أبدًا.
+Format	الصيغة
+Quality	الجودة
+Sample rate	معدل أخذ العينات
+Open a sound file to edit	افتح ملفًا صوتيًا لتعديله
+Files: {0}	الملفات: {0}
+Add files...	إضافة ملفات...
+Clear	امحُ
+Save to	الحفظ في
+Change...	تغيير...
+Open folder	فتح المجلد
+Stop	إيقاف
+Waiting	في الانتظار
+Converting...	جارٍ التحويل...
+Remove {0}	أزِل: {0}
+Open a document to start	افتح مستندًا للبدء
+Page {0} of {1}	الصفحة {0} من {1}
+Add pages...	إضافة صفحات...
+Save as PDF...	احفظ ك PDF...
+Picture...	صورة...
+Signature...	إمضاء...
+APPROVED	معتمد
+Stamp	ختم
+Page {0}	صفحة {0}
+Zoom	تكبير
+Text	النص
+Thickness	سماكة
+Bold	عريض
+Plain	عادي
+Book	كتاب
+Typewriter	آلة كاتبة
+Note	ملاحظة
+Highlight	إبراز
+Underline	تسطير
+Strike out	خط في الوسط
+Draw	الرسم
+Signature	إمضاء
+Picture	صورة
+Form field	حقول النموذج
+Move up	نقل لأعلى
+Move down	نقل لأسفل
+Delete page	حذف الصفحة
+Duplicate	تكرار
+Whole document	المستند كله
+Page numbers	أرقام الصفحات
+Watermark	علامة مائية
+Draw your signature	رسم توقيع
+Add	أضف
+Split	تقسيم
+Pictures	صور
+Password (optional)	كلمة المرور (اختياري)
+Choose where to save...	اختر مكان الحفظ...
+This document has a password	لهذا الملف كلمة مرور
+Password	كلمة المرور
+This password is not right.	كلمة المرور غير صحيحة.
+Open this link?	فتح هذا الرابط؟
+Open link	فتح الرابط
+Heading	عنوان
+Italic	مائل
+List	قائمة
+AI runs on this computer. Your photo is never uploaded.	يعمل الذكاء الاصطناعي على هذا الحاسوب. لا تُرفع صورتك أبدًا.
+Remove background	مزيل الخلفية
+Upscale	تكبير بالذكاء الاصطناعي
+{0}× bigger	أكبر {0}×
+Ready	جاهز
+What should change?	ما الذي يجب تغييره؟
+Make a plan	إنشاء خطة
+Steps	الخطوات
+Takes about {0} seconds on this computer	يستغرق نحو {0} ثانية على هذا الحاسوب
+Takes about {0} minutes on this computer	يستغرق نحو {0} دقيقة على هذا الحاسوب
+Needs a one-time download of {0}	يحتاج إلى تنزيل لمرة واحدة بحجم {0}
+Run	تشغيل
+One-time download	تنزيل لمرة واحدة
+Download and run	تنزيل وتشغيل
+What should be removed?	ما الذي يجب إزالته؟
+What should get the new colour?	ما الذي يجب أن يأخذ اللون الجديد؟
+Which colour?	أي لون؟
+I did not understand that. Try other words, or add steps yourself.	لم أفهم ذلك. جرّب كلمات أخرى أو أضف الخطوات بنفسك.
+For example: car	مثال: سيارة
+See-through	شفاف
+Done	تم
+Not found in this photo	غير موجود في هذه الصورة
+Already large: details made crisper	الصورة كبيرة بالفعل: أصبحت التفاصيل أوضح
+Earlier	أبكر
+Later	لاحقًا
+Remove step	إزالة الخطوة
+New background	خلفية جديدة
+New colour	لون جديد
+Add a step	إضافة خطوة
+Light and colour	الضوء واللون
+Curves	منحنيات النغمة
+Reset {0}	صفّر: {0}
+Reset all curves	صفّر المنحنيات
+Filters	التصفية
+Strength	قوة
+None	لا أحد
+Filter {0}	فلتر: {0}
+Hold to see the original colours	اضغط مطولًا لرؤية الأصل
+Original	الاصلية
+Hold to compare	اضغط مطولًا للمقارنة
+Convert photos	تحويل الصور
+Add photos...	إضافة صور...
+Add folder...	إضافة مجلد...
+Clear list	مسح القائمة
+Quality {0}	الجودة: {0}
+Size	مقاس
+Keep size	الإبقاء على الحجم
+Keep camera details	الاحتفاظ ببيانات الكاميرا
+Keep location (GPS)	الاحتفاظ بالموقع (GPS)
+Add photos first	أضف صورًا أولًا
+Layers	الطبقات
+Add picture	إضافة صورة
+Hide {0}	يخفي: {0}
+Show {0}	يعرض: {0}
+Delete {0}	احذف: {0}
+Turn	تدوير
+Opacity	التعتيم
+Centre	وسط
+Straighten	تقويم
+Left	يسار
+Right	يمين
+Colour	اللون
+Text colour	لون الخط
+Outline	حد خارجي
+Outline colour	لون المخطط التفصيلي
+Outline thickness	سُمك الحد
+Shadow	الظل
+Shadow softness	نعومة الظل
+Font: {0}	الخط: {0}
+Search fonts	البحث عن خطوط
+Edit photo	تعديل صورة
+Undo (Ctrl+Z)	تراجع (Ctrl+Z)
+Redo (Ctrl+Y)	إعادة (Ctrl+Y)
+Open a photo to start	افتح صورة للبدء
+unsaved changes	تغييرات غير محفوظة
+Rotate and flip	تدوير وقلب
+Rotate left (Ctrl+Shift+R)	تدوير لليسار (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	تدوير لليمين (Ctrl+R)
+Straighten angle	تقويم
+Resize	تغيير الحجم
+Width	عرض
+Height	ارتفاع
+Original size	الاصلية
+Quality: {0}	الجودة: {0}
+Discard changes?	تجاهل التغييرات؟
+Close EditorCut?	إغلاق EditorCut؟
+Your changes to this document are not saved.	تغييرات هذا المستند غير محفوظة.
+Your edits to this photo are not saved.	تعديلات هذه الصورة غير محفوظة.
+Discard	تجاهل
+Keep editing	متابعة التعديل
+Clips	المقاطع
+Music	موسيقى
+Export	صدِّر
+Add videos and photos to start	أضف فيديوهات أو صورًا للبدء
+Previous cut	القطع السابق
+Pause (Space)	إيقاف مؤقت (Space)
+Play (Space)	تشغيل (Space)
+Next cut	القطع التالي
+Split (S)	تقسيم (S)
+Transition: {0}	انتقال: {0}
+Add a transition	انتقال
+Video shape	شكل الفيديو
+no sound	بلا صوت
+Sound {0}%	الصوت: {0}%
+Mute	كتم
+Delete clip	حذف المقطع
+Transition	انتقال
+From {0} into {1}	من {0} إلى {1}
+None (cut)	بلا (قطع)
+Length	طول
+Remove all	إزالة الكل
+{0} to {1}	من {0} إلى {1}
+Top	أعلى
+Middle	وسط
+Bottom	أسفل
+Delete text	حذف النص
+Delete music	حذف الموسيقى
+Export...	صدِّر...
+Export stopped. Nothing was saved.	توقف التصدير. لم يُحفظ شيء.
+About {0} s left	متبقٍ نحو {0} ث
+About {0} min left	متبقٍ نحو {0} د
+Home	الرئيسية
+Documents	المستندات
+Convert	تحويل
+Adjust	ضبط
+Select	تحديد
+Rectangle	مستطيل
+Oval	بيضاوي
+Line	خط
+Arrow	سهم
+Crop, rotate, resize, filters, curves, text and picture layers.	قص وتدوير وتغيير الحجم وفلاتر ومنحنيات وطبقات نص وصور.
+Create video	إنشاء فيديو
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	مقاطع وصور ونص وموسيقى وانتقالات. تصدير MP4 حتى 4K.
+Edit audio	تعديل الصوت
+Trim, fade, even out loudness, and convert many sound files at once	قص وتلاشٍ وموازنة مستوى الصوت وتحويل ملفات صوتية كثيرة معًا
+Edit documents	تعديل المستندات
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF ونص وWord: كتابة وتمييز وتوقيع وملء النماذج وترتيب الصفحات.
+AI tools	أدوات الذكاء الاصطناعي
+Remove background, upscale - in the photo editor's AI tab, on your computer	إزالة الخلفية والتكبير - في تبويب الذكاء الاصطناعي بمحرر الصور، على حاسوبك
+Change the format and size of many photos at once	تغيير صيغة وحجم صور كثيرة معًا
+Exposure	التعرض
+Brightness	سطوع
+Contrast	مقابلة
+Highlights	يسلط الضوء
+Shadows	الظلال
+Saturation	التشبع
+Vibrance	حيوية
+Temperature	درجة حرارة
+Tint	لون
+Fade	تلاشٍ
+Vignette	المقالة القصيرة
+Vivid	زاهٍ
+Warm	دافيء
+Cool	رائع
+Sunset	غروب
+Ocean	محيط
+Forest	غابة
+Teal and orange	فيروزي وبرتقالي
+Matte	مطفي
+Retro	ريترو
+Pastel	باستيل
+Chrome	الكروم
+Dramatic	درامي
+Cinema	سينما
+Night	ليل
+Noir	نوار
+Sepia	بني داكن
+Red	أحمر
+Green	أخضر
+Blue	أزرق
+Free	حر
+Standard	معيار
+High	عالية
+Auto	آلي
+Through black	تلاشٍ عبر الأسود
+Through white	تلاشٍ عبر الأبيض
+Wipe	مسح
+Slide	الانزلاق
+Circle	دائرة
+Repair	إصلاح
+Unblur	إزالة الضبابية
+Remove rain	إزالة المطر
+Add colour	أضف اللون
+Fill	يملأ
+People	الأشخاص
+Best quality	أفضل جودة
+Fast	سريع
+Remove blur	إزالة الضبابية
+Change colour	تغيير اللون
+Blur	تمويه
+Blur background	تمويه الخلفية
+Brighter	أفتح
+Darker	أغمق
+More contrast	تباين أكثر
+Less contrast	تباين أقل
+Stronger colours	ألوان أقوى
+Softer colours	ألوان أنعم
+Warmer	أدفأ
+Cooler	أبرد
+Black and white	اسود و ابيض
+Sharpen	شحذ
+Cut out	قصّه
+Turn right	تدوير لليمين
+Turn left	تدوير لليسار
+Mirror	مرآة
+Crop to a square	قص مربع
+Enlarge	تكبير
+White	أبيض
+Black	أسود
+Yellow	أصفر
+Orange	برتقالي
+Pink	لون القرنفل
+Purple	أرجواني
+Brown	بني
+Grey	رمادي
+on the left	على اليسار
+on the right	على اليمين
+in the background	في الخلفية
+On	تشغيل
+Off	إيقاف
+{0} is damaged.	{0} تالف.
+Light	فاتح
+Dark	داكن

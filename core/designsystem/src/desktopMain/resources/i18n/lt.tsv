@@ -1,0 +1,397 @@
+# EditorCut Desktop - lt: English <tab> translation. A missing line stays English.
+Open sound file	Atidaryti garso failą
+Open document	Atidaryti dokumentą
+File	Failas
+New video project	Naujas vaizdo projektas
+Open video project...	Atviras projektas...
+Save video project	Išsaugoti projektą
+Save video project as...	Įrašyti vaizdo projektą kaip...
+Open photo...	Atidaryti nuotrauką...
+Save photo as...	Įrašyti nuotrauką kaip...
+Open document...	Atidaryti dokumentą...
+Save document as...	Įrašyti dokumentą kaip...
+Convert photos...	Konvertuoti nuotraukas...
+Exit	Išeiti
+Edit	Redaguoti
+Undo	Anuliuoti
+Redo	Grąžinti
+Video	Vaizdo įrašas
+Add videos and photos...	Pridėti vaizdo įrašų ir nuotraukų...
+Pause	Pauzė
+Play	Leisti
+Split at playhead	Skaidyti ties grojimo žyma
+Duplicate clip	Dubliuoti
+Delete selected	Ištrinti pažymėtą
+Go to start	Į pradžią
+Go to end	Į pabaigą
+Add text	Pridėti tekstą
+Add music or sound...	Pridėti muzikos ar garso...
+Export video...	Eksportuoti vaizdo įrašą...
+Audio	Garsas
+Open sound file...	Atidaryti garso failą...
+Save sound as...	Įrašyti garsą...
+Convert many sound files...	Konvertuoti daug garso failų...
+Photo	Nuotrauka
+Done cropping	Apkirpimas baigtas
+Crop	Apkirpti
+Rotate right	Pasukti dešinėn
+Rotate left	Pasukti kairėn
+Flip left to right	Apversti iš kairės į dešinę
+Flip top to bottom	Apversti iš viršaus į apačią
+Undo all edits	Atšaukti visus pakeitimus
+Add pages	Pridėti puslapių
+Save as PDF	Išsaugoti kaip pdf
+Opening {0}...	Atidarymas: {0}...
+Saved {0}	Įrašyta: {0}
+Stopped.	Sustabdyta.
+Opening {0}	Atidarymas: {0}
+New text	Naujas tekstas
+Saving {0}	Įrašoma: {0}
+Downloading AI models	Atsisiunčiami DI modeliai
+Editing your photo	Redaguojama jūsų nuotrauka
+Step {0} of {1}	{0} žingsnis iš {1}
+Not enough memory for this. Try a smaller photo.	Nepakanka atminties. Pabandykite mažesnę nuotrauką.
+Done.	Atlikta.
+Can't open this file.	Šio failo atidaryti negalima.
+Removing the background	Šalinamas fonas
+Saving {0}...	Įrašoma: {0}...
+Add videos and photos	Pridėti vaizdo įrašų ir nuotraukų
+Add music or sound	Pridėti muzikos ar garso
+"{0}" already exists. Replace it?	"{0}" jau yra. Pakeisti?
+Replace file?	Pakeisti failą?
+Export video	Eksportuoti vaizdo įrašą
+Save sound as	Įrašyti garsą
+Open video project	Atviras projektas
+Choose photos	Pasirinkti nuotrauką
+Open photo	Atidaryti nuotrauką
+Save photo as {0}	Įrašyti nuotrauką kaip: {0}
+Choose	Pasirinkti
+What do you want to make?	Ką norite sukurti?
+Free and offline. No account. Your files stay on your computer.	Nemokama ir be interneto. Be paskyros. Jūsų failai lieka jūsų kompiuteryje.
+Tell the AI what you want	Pasakykite DI, ko norite
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Pasakykite, ką pakeisti nuotraukoje. Programa suplanuos žingsnius, galėsite juos keisti, o viskas vyksta šiame kompiuteryje.
+Recent projects	Naujausi projektai
+Open	Atidaryti
+Open-source licences	Atvirojo kodo licencijos
+Projects	Projektai
+Open project...	Atviras projektas...
+New video	Naujas vaizdo įrašas
+No projects yet	Projektų dar nėra
+OK	Gerai
+Save your video project?	Įrašyti vaizdo projektą?
+Save	Išsaugoti
+Don't save	Neįrašyti
+Cancel	Atšaukti
+Restore	Atkurti
+Ask later	Klausti vėliau
+Settings	Nustatymai
+Language	Kalba
+Appearance	Išvaizda
+Theme	Tema
+System follows the light or dark setting of your computer.	Sistema atitinka kompiuterio šviesų arba tamsų nustatymą.
+Animations	Animacijos
+System follows the "reduce motion" setting of your computer.	Sistema atitinka kompiuterio nustatymą „mažinti judesį“.
+Show the mascot	Rodyti talismaną
+Cutto the fox, in the opening animation and while the app works.	Lapė Cutto – pradžios animacijoje ir programai dirbant.
+Video engine	Vaizdo variklis
+AI models	DI modeliai
+About	Apie programą
+System	Sistema
+Help texts that are not translated yet are shown in English.	Dar neišversti pagalbos tekstai rodomi angliškai.
+Checking...	Tikrinama...
+Remove	Šalinti
+Try again	Bandykite dar kartą
+Built in	Įmontuotas
+Delete	Ištrinti
+Download	Atsisiųsti
+Edit a sound	Redaguoti garsą
+Convert many	Konvertuoti daug
+Save as...	Įrašyti kaip...
+Start here (I)	Pradėti čia (I)
+End here (O)	Baigti čia (O)
+Sound	Skambesys
+Volume	Garsumas
+Fade in	Garso stiprėjimas
+Fade out	Garso silpimas
+Even out loudness	Suvienodinti garsumą
+Save as	Įrašyti kaip
+About {0}	Apie programą: {0}
+Save as {0}...	Įrašyti kaip: {0}...
+Your original file is never changed.	Pradinis failas niekada nekeičiamas.
+Format	Formatas
+Quality	Kokybė
+Sample rate	Atrankos dažnis
+Open a sound file to edit	Atidarykite garso failą redagavimui
+Files: {0}	Failai: {0}
+Add files...	Pridėti failų...
+Clear	Valyti
+Save to	Įrašyti į
+Change...	Keisti...
+Open folder	Atidaryti aplanką
+Stop	Stabdyti
+Waiting	Laukiama
+Converting...	Konvertuojama...
+Remove {0}	Šalinti: {0}
+Open a document to start	Atidarykite dokumentą ir pradėkite
+Page {0} of {1}	{0} puslapis iš {1}
+Add pages...	Pridėti puslapių...
+Save as PDF...	Išsaugoti kaip pdf...
+Picture...	Paveikslėlis...
+Signature...	Parašas...
+APPROVED	PATVIRTINTA
+Stamp	Antspaudas
+Page {0}	Puslapis {0}
+Zoom	Padidinti
+Text	Tekstas
+Thickness	Storis
+Bold	Pusjuodis
+Plain	Paprastas
+Book	Knyga
+Typewriter	Rašomoji mašinėlė
+Note	Pastaba
+Highlight	Išryškinti
+Underline	Pabrauktas
+Strike out	Perbraukti
+Draw	Lygiosios
+Signature	Parašas
+Picture	Paveikslėlis
+Form field	Formos laukai
+Move up	Perkelti aukštyn
+Move down	Perkelti žemyn
+Delete page	Ištrinti puslapį
+Duplicate	Dubliuoti
+Whole document	Visas dokumentas
+Page numbers	Puslapių numeriai
+Watermark	Vandenženklis
+Draw your signature	Nupiešti parašą
+Add	Pridėti
+Split	Padalyti
+Pictures	Paveikslėliai
+Password (optional)	Slaptažodis (neprivaloma)
+Choose where to save...	Pasirinkite, kur įrašyti...
+This document has a password	Šis failas turi slaptažodį
+Password	Slaptažodis
+This password is not right.	Slaptažodis neteisingas.
+Open this link?	Atidaryti šią nuorodą?
+Open link	Atidaryti nuorodą
+Heading	Antraštė
+Italic	Kursyvas
+List	Sąrašas
+AI runs on this computer. Your photo is never uploaded.	DI veikia šiame kompiuteryje. Jūsų nuotrauka niekada neįkeliama į internetą.
+Remove background	Fono valiklis
+Upscale	Padidinti su DI
+{0}× bigger	{0}× didesnė
+Ready	Paruošta naudoti
+What should change?	Ką pakeisti?
+Make a plan	Sudaryti planą
+Steps	Veiksmai
+Takes about {0} seconds on this computer	Šiame kompiuteryje užtruks apie {0} sek
+Takes about {0} minutes on this computer	Šiame kompiuteryje užtruks apie {0} min
+Needs a one-time download of {0}	Reikia vieną kartą atsisiųsti {0}
+Run	Vykdyti
+One-time download	Vienas atsisiuntimas
+Download and run	Atsisiųsti ir vykdyti
+What should be removed?	Ką pašalinti?
+What should get the new colour?	Kam suteikti naują spalvą?
+Which colour?	Kokia spalva?
+I did not understand that. Try other words, or add steps yourself.	Nesupratau. Pabandykite kitus žodžius arba pridėkite veiksmus patys.
+For example: car	Pavyzdžiui: automobilis
+See-through	Permatomas
+Done	Atlikta
+Not found in this photo	Šioje nuotraukoje nerasta
+Already large: details made crisper	Jau didelė: detalės paryškintos
+Earlier	Anksčiau
+Later	Vėliau
+Remove step	Pašalinti veiksmą
+New background	Naujas fonas
+New colour	Nauja spalva
+Add a step	Pridėti veiksmą
+Light and colour	Šviesa ir spalva
+Curves	Tonų kreivės
+Reset {0}	Nustatyti iš naujo: {0}
+Reset all curves	Iš naujo nustatyti kreives
+Filters	Filtruoti
+Strength	Jėga
+None	Nėra
+Filter {0}	Filtruoti: {0}
+Hold to see the original colours	Palaikykite originalui
+Original	Originalus
+Hold to compare	Palaikykite, kad palygintumėte
+Convert photos	Konvertuoti nuotraukas
+Add photos...	Pridėti nuotrauką...
+Add folder...	Pridėti aplanką...
+Clear list	Išvalyti sąrašą
+Quality {0}	Kokybė: {0}
+Size	Dydis
+Keep size	Išlaikyti dydį
+Keep camera details	Išsaugoti fotoaparato duomenis
+Keep location (GPS)	Išsaugoti vietą (GPS)
+Add photos first	Pirma pridėkite nuotraukų
+Layers	Sluoksniai
+Add picture	Pridėti paveikslėlį
+Hide {0}	Slėpti: {0}
+Show {0}	Rodyti: {0}
+Delete {0}	Ištrinti: {0}
+Turn	Pasukti
+Opacity	Neskaidrumas
+Centre	Centras
+Straighten	Išlyginti
+Left	Kairė
+Right	Dešinė
+Colour	Spalva
+Text colour	Teksto spalva
+Outline	Kontūras
+Outline colour	Kontūro spalva
+Outline thickness	Kontūro storis
+Shadow	Šešėlis
+Shadow softness	Šešėlio minkštumas
+Font: {0}	Šriftas: {0}
+Search fonts	Ieškoti šriftų
+Edit photo	Redaguoti nuotrauką
+Undo (Ctrl+Z)	Anuliuoti (Ctrl+Z)
+Redo (Ctrl+Y)	Grąžinti (Ctrl+Y)
+Open a photo to start	Atidarykite nuotrauką ir pradėkite
+unsaved changes	neįrašyti pakeitimai
+Rotate and flip	Pasukti ir apversti
+Rotate left (Ctrl+Shift+R)	Pasukti kairėn (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Pasukti dešinėn (Ctrl+R)
+Straighten angle	Išlyginti
+Resize	Keisti dydį
+Width	Plotis
+Height	Aukštis
+Original size	Originalus
+Quality: {0}	Kokybė: {0}
+Discard changes?	Atmesti pakeitimus?
+Close EditorCut?	Uždaryti EditorCut?
+Your changes to this document are not saved.	Šio dokumento pakeitimai neįrašyti.
+Your edits to this photo are not saved.	Šios nuotraukos pakeitimai neįrašyti.
+Discard	Atmesti pakeitimus
+Keep editing	Tęsti redagavimą
+Clips	Klipai
+Music	Muzika
+Export	Eksportuoti
+Add videos and photos to start	Pradėkite pridėdami vaizdo įrašų arba nuotraukų
+Previous cut	Ankstesnis kirpimas
+Pause (Space)	Pauzė (Space)
+Play (Space)	Leisti (Space)
+Next cut	Kitas kirpimas
+Split (S)	Padalyti (S)
+Transition: {0}	Perėjimas: {0}
+Add a transition	Perėjimas
+Video shape	Vaizdo forma
+no sound	nėra garso
+Sound {0}%	Skambesys: {0}%
+Mute	Nutildyti
+Delete clip	Ištrinti klipą
+Transition	Perėjimas
+From {0} into {1}	{0} - {1}
+None (cut)	Nėra (tiesus kirpimas)
+Length	Ilgis
+Remove all	Pašalinti viską
+{0} to {1}	{0} - {1}
+Top	Viršuje
+Middle	Viduryje
+Bottom	Apačioje
+Delete text	Ištrinti tekstą
+Delete music	Ištrinti muziką
+Export...	Eksportuoti...
+Export stopped. Nothing was saved.	Eksportas sustabdytas. Niekas neįrašyta.
+About {0} s left	liko apie {0} s
+About {0} min left	liko apie {0} min
+Home	Pradžia
+Documents	Dokumentai
+Convert	Konvertuoti
+Adjust	Koreguoti
+Select	Žymėti
+Rectangle	Stačiakampis
+Oval	Ovalus
+Line	Linija
+Arrow	Rodyklė
+Crop, rotate, resize, filters, curves, text and picture layers.	Apkirpti, pasukti, keisti dydį, filtrai, kreivės, teksto ir paveikslėlių sluoksniai.
+Create video	Kurti vaizdo įrašą
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Klipai ir nuotraukos, tekstas, muzika, perėjimai. MP4 eksportas iki 4K.
+Edit audio	Redaguoti garsą
+Trim, fade, even out loudness, and convert many sound files at once	Apkirpti, slopinti, suvienodinti garsumą ir konvertuoti daug garso failų vienu metu
+Edit documents	Redaguoti dokumentus
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, tekstas ir Word: rašyti, paryškinti, pasirašyti, pildyti formas, tvarkyti puslapius.
+AI tools	AI įrankiai
+Remove background, upscale - in the photo editor's AI tab, on your computer	Pašalinti foną, padidinti - nuotraukų rengyklės DI kortelėje, jūsų kompiuteryje
+Change the format and size of many photos at once	Keisti daugelio nuotraukų formatą ir dydį vienu metu
+Exposure	Poveikis
+Brightness	Ryškumas
+Contrast	Kontrastas
+Highlights	Akcentai
+Shadows	Šešėliai
+Saturation	Sodrumas
+Temperature	Temperatūra
+Tint	Atspalvis
+Fade	Perliejimas
+Vignette	Vinjetė
+Vivid	Ryškus
+Warm	Šiltas
+Cool	Kietas
+Sunset	Saulėlydis
+Ocean	Vandenynas
+Forest	Miškas
+Teal and orange	Žalsvai mėlyna ir oranžinė
+Matte	Matinis
+Pastel	Pastelinė
+Dramatic	Dramatiškas
+Cinema	Kino stilius
+Night	Naktis
+Sepia	Sepija
+Red	Raudona
+Green	Žalia
+Blue	Mėlyna
+Free	Laisvas
+Standard	Standartinis
+High	Aukšta
+Through black	Per juodą
+Through white	Per baltą
+Wipe	Nubraukimas
+Slide	Skaidrė
+Circle	Apskritimas
+Repair	Taisyti
+Unblur	Pašalinti susiliejimą
+Remove rain	Pašalinti lietų
+Add colour	Pridėti spalvą
+Fill	Užpildykite
+People	Žmonės
+Best quality	Geriausia kokybė
+Fast	Greitai
+Remove blur	Pašalinti susiliejimą
+Change colour	Keisti spalvą
+Blur	Suliejimas
+Blur background	Sulieti foną
+Brighter	Šviesiau
+Darker	Tamsiau
+More contrast	Daugiau kontrasto
+Less contrast	Mažiau kontrasto
+Stronger colours	Stipresnės spalvos
+Softer colours	Švelnesnės spalvos
+Warmer	Šilčiau
+Cooler	Vėsiau
+Black and white	Juoda ir balta
+Sharpen	Galąsti
+Cut out	Iškirpti objektą
+Turn right	Pasukti dešinėn
+Turn left	Pasukti kairėn
+Mirror	Veidrodis
+Crop to a square	Apkirpti kvadratu
+Enlarge	Padidinti
+White	Baltas
+Black	Juoda
+Yellow	Geltona
+Orange	Oranžinė
+Pink	Rožinė
+Purple	Violetinė
+Brown	Ruda
+Grey	Pilka
+on the left	kairėje
+on the right	dešinėje
+in the background	fone
+On	Įjungta
+Off	Išjungta
+{0} is damaged.	{0} sugadintas.
+Light	Šviesi
+Dark	Tamsi

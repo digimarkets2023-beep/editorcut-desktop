@@ -1,5 +1,6 @@
 package app.editorcut.desktop.audio
 
+import app.editorcut.desktop.core.designsystem.i18n.trMessage
 import app.editorcut.desktop.core.designsystem.i18n.tr
 import app.editorcut.desktop.core.designsystem.mascot.Cheers
 import androidx.compose.runtime.getValue
@@ -101,13 +102,13 @@ class AudioEditorController(private val scope: CoroutineScope) {
 
     /** Opens [f] (a sound file, or a video for its sound). */
     fun open(f: File) {
-        val t = tools ?: run { message = "The sound engine is not ready yet."; return }
+        val t = tools ?: run { message = tr("The sound engine is not ready yet."); return }
         val install = ffmpeg ?: return
-        if (saving) { message = "Wait until the file is saved."; return }
+        if (saving) { message = tr("Wait until the file is saved."); return }
         pause()
         openJob?.cancel()
         openJob = scope.launch {
-            busy = "Opening ${f.name}..."
+            busy = tr("Opening {0}...", f.name)
             try {
                 val probed = withContext(Dispatchers.IO) {
                     if (!Timeline.isSafeLocalPath(f.absolutePath) || !f.isFile) null
@@ -116,7 +117,7 @@ class AudioEditorController(private val scope: CoroutineScope) {
                 val a = probed?.audio?.firstOrNull()
                 val d = secondsToUs(a?.durationSeconds ?: probed?.durationSeconds ?: 0.0)
                 if (probed == null || a == null || d < SoundEdit.MIN_US) {
-                    message = "${f.name} has no sound this app can read."
+                    message = tr("{0} has no sound this app can read.", f.name)
                     return@launch
                 }
                 val e = SoundEdit(f.absolutePath, d, channels = a.channels.coerceAtLeast(1)).sanitized()
@@ -250,15 +251,15 @@ class AudioEditorController(private val scope: CoroutineScope) {
             try {
                 t.export(e, s, out) { f -> scope.launch { if (saveProgress != null) saveProgress = f } }
                 lastSaved = out
-                message = "Saved ${out.name}"
+                message = tr("Saved {0}", out.name)
                 Cheers.done(tr("Saved {0}", out.name))
             } catch (x: CancellationException) {
-                message = "Saving stopped. Nothing was saved."
+                message = tr("Saving stopped. Nothing was saved.")
                 throw x
             } catch (x: ExportException) {
-                message = x.message ?: "The sound file could not be made."
+                message = x.message?.let { m -> trMessage(m) } ?: tr("The sound file could not be made.")
             } catch (x: Exception) {
-                message = "The sound file could not be saved there. Try another folder."
+                message = tr("The sound file could not be saved there. Try another folder.")
             } finally {
                 saveProgress = null
                 saveJob = null
@@ -277,7 +278,7 @@ class AudioEditorController(private val scope: CoroutineScope) {
         val known = batch.map { it.file.absoluteFile }.toHashSet()
         val fresh = files.filter { Timeline.isSafeLocalPath(it.absolutePath) && it.isFile && known.add(it.absoluteFile) }
         fresh.take((MAX_BATCH - batch.size).coerceAtLeast(0)).forEach { batch += BatchItem(it) }
-        if (fresh.size > 0 && batch.size >= MAX_BATCH) message = "Up to $MAX_BATCH files at a time."
+        if (fresh.size > 0 && batch.size >= MAX_BATCH) message = tr("Up to {0} files at a time.", MAX_BATCH)
         if (!batchOutputChosen) batchOutput = batch.firstOrNull()?.file?.absoluteFile?.parentFile?.let { File(it, "converted") }
     }
 
@@ -287,18 +288,18 @@ class AudioEditorController(private val scope: CoroutineScope) {
 
     fun chooseBatchOutput(dir: File) {
         if (batchRunning) return
-        if (!Timeline.isSafeLocalPath(dir.absolutePath)) { message = "Choose a folder on this computer."; return }
+        if (!Timeline.isSafeLocalPath(dir.absolutePath)) { message = tr("Choose a folder on this computer."); return }
         batchOutput = dir
         batchOutputChosen = true
     }
 
     /** Converts every waiting or failed file with [settings] into [batchOutput]. */
     fun startBatch() {
-        val t = tools ?: run { message = "The sound engine is not ready yet."; return }
+        val t = tools ?: run { message = tr("The sound engine is not ready yet."); return }
         val install = ffmpeg ?: return
-        val out = batchOutput ?: run { message = "Choose where to save the files."; return }
+        val out = batchOutput ?: run { message = tr("Choose where to save the files."); return }
         if (batchRunning || batch.isEmpty()) return
-        if (!Timeline.isSafeLocalPath(out.absolutePath)) { message = "Choose a folder on this computer."; return }
+        if (!Timeline.isSafeLocalPath(out.absolutePath)) { message = tr("Choose a folder on this computer."); return }
         val s = settings.sanitized()
         batchRunning = true
         batchJob = scope.launch {
@@ -306,7 +307,7 @@ class AudioEditorController(private val scope: CoroutineScope) {
             var failed = 0
             try {
                 withContext(Dispatchers.IO) { out.mkdirs() }
-                if (!out.isDirectory) { message = "The folder ${out.name} could not be made."; return@launch }
+                if (!out.isDirectory) { message = tr("The folder {0} could not be made.", out.name); return@launch }
                 for (i in batch.indices) {
                     val item = batch.getOrNull(i) ?: break
                     if (item.status == BatchItem.Status.Done) continue
@@ -316,16 +317,16 @@ class AudioEditorController(private val scope: CoroutineScope) {
                         val a = withContext(Dispatchers.IO) {
                             if (!Timeline.isSafeLocalPath(f.absolutePath)) null else runCatching { MediaProbe(install).probe(f) }.getOrNull()
                         }
-                        val sound = a?.audio?.firstOrNull() ?: throw ExportException("No sound this app can read")
+                        val sound = a?.audio?.firstOrNull() ?: throw ExportException(tr("No sound this app can read"))
                         val d = secondsToUs(sound.durationSeconds ?: a.durationSeconds ?: 0.0)
-                        if (d < SoundEdit.MIN_US) throw ExportException("No sound this app can read")
+                        if (d < SoundEdit.MIN_US) throw ExportException(tr("No sound this app can read"))
                         val e = SoundEdit(f.absolutePath, d, channels = sound.channels.coerceAtLeast(1))
                         // Never replace a file: if one of the chosen name appears meanwhile, take the next name.
                         var saved: File? = null
                         for (attempt in 0 until 3) {
                             val target = withContext(Dispatchers.IO) {
                                 BatchConverter.candidateNames(f.nameWithoutExtension, s.format.extension).map { File(out, it) }.firstOrNull { !it.exists() }
-                            } ?: throw ExportException("Too many files with this name")
+                            } ?: throw ExportException(tr("Too many files with this name"))
                             try {
                                 t.export(e, s, target, replace = false) {}
                                 saved = target
@@ -334,7 +335,7 @@ class AudioEditorController(private val scope: CoroutineScope) {
                                 continue
                             }
                         }
-                        val name = saved?.name ?: throw ExportException("Too many files with this name")
+                        val name = saved?.name ?: throw ExportException(tr("Too many files with this name"))
                         done++
                         item.copy(status = BatchItem.Status.Done, note = name)
                     } catch (x: CancellationException) {
@@ -342,19 +343,19 @@ class AudioEditorController(private val scope: CoroutineScope) {
                         throw x
                     } catch (x: ExportException) {
                         failed++
-                        item.copy(status = BatchItem.Status.Failed, note = x.message ?: "Failed")
+                        item.copy(status = BatchItem.Status.Failed, note = x.message?.let { m -> trMessage(m) } ?: tr("Failed"))
                     } catch (x: Exception) {
                         failed++
-                        item.copy(status = BatchItem.Status.Failed, note = "Could not be saved")
+                        item.copy(status = BatchItem.Status.Failed, note = tr("Could not be saved"))
                     }
                     batch[i] = result
                 }
                 message = when {
-                    failed == 0 -> "Converted $done file${if (done == 1) "" else "s"}."
-                    else -> "Converted $done, $failed could not be converted."
+                    failed == 0 -> tr("Converted files: {0}.", done)
+                    else -> tr("Converted {0}, {1} could not be converted.", done, failed)
                 }
             } catch (x: CancellationException) {
-                message = "Stopped. $done file${if (done == 1) " was" else "s were"} converted."
+                message = tr("Stopped. Converted files: {0}.", done)
                 throw x
             } finally {
                 batchRunning = false

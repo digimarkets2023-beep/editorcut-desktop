@@ -1,0 +1,397 @@
+# EditorCut Desktop - et: English <tab> translation. A missing line stays English.
+Open sound file	Ava helifail
+Open document	Ava dokument
+File	Fail
+New video project	Uus videoprojekt
+Open video project...	Avatud projekt...
+Save video project	Salvesta projekt
+Save video project as...	Salvesta videoprojekt kui...
+Open photo...	Ava foto...
+Save photo as...	Salvesta foto kui...
+Open document...	Ava dokument...
+Save document as...	Salvesta dokument kui...
+Convert photos...	Teisenda fotosid...
+Exit	Välju
+Edit	Muuda
+Undo	Võta tagasi
+Redo	Tee uuesti
+Video	Videofail
+Add videos and photos...	Lisa videoid ja fotosid...
+Pause	Paus
+Play	Esita
+Split at playhead	Poolita esituskohas
+Duplicate clip	Dubleeri
+Delete selected	Kustuta valitud
+Go to start	Mine algusesse
+Go to end	Mine lõppu
+Add text	Lisa tekst
+Add music or sound...	Lisa muusikat või heli...
+Export video...	Ekspordi video...
+Audio	Heli
+Open sound file...	Ava helifail...
+Save sound as...	Salvesta heli...
+Convert many sound files...	Teisenda palju helifaile...
+Photo	Foto
+Done cropping	Kärpimine valmis
+Crop	Kadreeri
+Rotate right	Pööra paremale
+Rotate left	Pööra vasakule
+Flip left to right	Peegelda vasakult paremale
+Flip top to bottom	Peegelda ülevalt alla
+Undo all edits	Võta kõik muudatused tagasi
+Add pages	Lisa lehti
+Save as PDF	Salvesta pdf-ina
+Opening {0}...	Avamine: {0}...
+Saved {0}	{0} salvestatud
+Stopped.	Peatatud.
+Opening {0}	Avamine: {0}
+New text	Uus tekst
+Saving {0}	Salvestamine: {0}
+Downloading AI models	Laadin alla tehisaru mudeleid
+Editing your photo	Muudan sinu fotot
+Step {0} of {1}	Samm {0}/{1}
+Not enough memory for this. Try a smaller photo.	Mälu pole piisavalt. Proovi väiksemat fotot.
+Done.	Valmis.
+Can't open this file.	Seda faili ei saa avada.
+Removing the background	Tausta eemaldamine
+Saving {0}...	Salvestamine: {0}...
+Add videos and photos	Lisa videoid ja fotosid
+Add music or sound	Lisa muusikat või heli
+"{0}" already exists. Replace it?	"{0}" on juba olemas. Kas asendada?
+Replace file?	Kas asendada fail?
+Export video	Ekspordi video
+Save sound as	Salvesta heli
+Open video project	Avatud projekt
+Choose photos	Vali foto
+Open photo	Ava foto
+Save photo as {0}	Salvesta foto kui: {0}
+Choose	Vali
+What do you want to make?	Mida soovid teha?
+Free and offline. No account. Your files stay on your computer.	Tasuta ja võrguta. Kontot pole vaja. Sinu failid jäävad sinu arvutisse.
+Tell the AI what you want	Ütle tehisarule, mida soovid
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Ütle, mida fotol muuta. Rakendus plaanib sammud, sa saad neid muuta ja kõik toimub selles arvutis.
+Recent projects	Viimased projektid
+Open	Ava
+Open-source licences	Avatud lähtekoodi litsentsid
+Projects	Projektid
+Open project...	Avatud projekt...
+New video	Uus video
+No projects yet	Projekte veel pole
+OK	Sobib
+Save your video project?	Kas salvestada videoprojekt?
+Save	Salvesta
+Don't save	Ära salvesta
+Cancel	Katkesta
+Restore	Taasta
+Ask later	Küsi hiljem
+Settings	Seadistused
+Language	Keel
+Appearance	Välimus
+Theme	Kujundus
+System follows the light or dark setting of your computer.	Süsteem järgib arvuti heledat või tumedat seadet.
+Animations	Animatsioonid
+System follows the "reduce motion" setting of your computer.	Süsteem järgib arvuti seadet "vähenda liikumist".
+Show the mascot	Näita maskotti
+Cutto the fox, in the opening animation and while the app works.	Rebane Cutto avaanimatsioonis ja siis, kui rakendus töötab.
+Video engine	Videomootor
+AI models	Tehisaru mudelid
+About	Teave
+System	Süsteemi kujundus
+Help texts that are not translated yet are shown in English.	Veel tõlkimata abitekstid on inglise keeles.
+Checking...	Kontrollimine...
+Remove	Eemalda
+Try again	Proovi uuesti
+Built in	Sisseehitatud
+Delete	Kustuta
+Download	Laadi alla
+Edit a sound	Muuda heli
+Convert many	Teisenda mitu
+Save as...	Salvesta kui...
+Start here (I)	Alusta siit (I)
+End here (O)	Lõpeta siin (O)
+Sound	Kõla
+Volume	Helitugevus
+Fade in	Heli tõus
+Fade out	Heli hääbumine
+Even out loudness	Ühtlusta helitugevus
+Save as	Salvesta kui
+About {0}	Teave: {0}
+Save as {0}...	Salvesta kui: {0}...
+Your original file is never changed.	Sinu algset faili ei muudeta kunagi.
+Format	Vorming
+Quality	Kvaliteet
+Sample rate	Proovivõtusagedus
+Open a sound file to edit	Ava muutmiseks helifail
+Files: {0}	Failid: {0}
+Add files...	Lisa faile...
+Clear	Eemalda
+Save to	Salvesta kausta
+Change...	Muuda...
+Open folder	Ava kaust
+Stop	Peata
+Waiting	Ootel
+Converting...	Teisendamine...
+Remove {0}	Eemalda: {0}
+Open a document to start	Alustamiseks ava dokument
+Page {0} of {1}	Leht {0} / {1}
+Add pages...	Lisa lehti...
+Save as PDF...	Salvesta pdf-ina...
+Picture...	Pilt...
+Signature...	Allkiri...
+APPROVED	KINNITATUD
+Stamp	Tempel
+Page {0}	Lehekülg {0}
+Zoom	Suumi
+Text	Tekst
+Thickness	Paksus
+Bold	Paks
+Plain	Lihtne
+Book	Raamat
+Typewriter	Kirjutusmasin
+Note	Märge
+Highlight	Tõsta esile
+Underline	Allakriipsutatud
+Strike out	Kriipsuta läbi
+Draw	Joonista
+Signature	Allkiri
+Picture	Pilt
+Form field	Vormi väljad
+Move up	Liiguta üles
+Move down	Liiguta alla
+Delete page	Kustuta leht
+Duplicate	Dubleeri
+Whole document	Kogu dokument
+Page numbers	Lehekülje numbrid
+Watermark	Vesimärk
+Draw your signature	Joonista allkiri
+Add	Lisa
+Split	Poolita
+Pictures	Pildid
+Password (optional)	Parool (valikuline)
+Choose where to save...	Vali salvestuskoht...
+This document has a password	Sellel failil on parool
+Password	Parool
+This password is not right.	See parool ei ole õige.
+Open this link?	Kas avada see link?
+Open link	Ava link
+Heading	Pealkiri
+Italic	Kursiiv
+List	Loend
+AI runs on this computer. Your photo is never uploaded.	Tehisaru töötab selles arvutis. Sinu fotot ei laadita kunagi üles.
+Remove background	Tausta eemaldaja
+Upscale	Suurenda tehisaruga
+{0}× bigger	{0}× suurem
+Ready	Kasutamiseks valmis
+What should change?	Mis peaks muutuma?
+Make a plan	Koosta plaan
+Steps	Sammud
+Takes about {0} seconds on this computer	Võtab selles arvutis umbes {0} sekundit
+Takes about {0} minutes on this computer	Võtab selles arvutis umbes {0} minutit
+Needs a one-time download of {0}	Vajab ühekordset allalaadimist: {0}
+Run	Käivita
+One-time download	Üks allalaadimine
+Download and run	Laadi alla ja käivita
+What should be removed?	Mida eemaldada?
+What should get the new colour?	Mis peaks saama uue värvi?
+Which colour?	Mis värv?
+I did not understand that. Try other words, or add steps yourself.	Ma ei saanud aru. Proovi teisi sõnu või lisa samme ise.
+For example: car	Näiteks: auto
+See-through	Läbipaistev
+Done	Valmis
+Not found in this photo	Sellelt fotolt ei leitud
+Already large: details made crisper	Juba suur: detailid tehti teravamaks
+Earlier	Varem
+Later	Hiljem
+Remove step	Eemalda samm
+New background	Uus taust
+New colour	Uus värv
+Add a step	Lisa samm
+Light and colour	Valgus ja värv
+Curves	Toonikõverad
+Reset {0}	Lähtesta: {0}
+Reset all curves	Lähtestage kõverad
+Filters	Filter
+Strength	Tugevus
+None	Mitte ühtegi
+Filter {0}	Filtreeri: {0}
+Hold to see the original colours	Originaali jaoks hoia
+Original	Algne
+Hold to compare	Hoia võrdlemiseks
+Convert photos	Teisenda fotosid
+Add photos...	Lisa foto...
+Add folder...	Lisa kaust...
+Clear list	Tühjenda loend
+Quality {0}	Kvaliteet: {0}
+Size	Suurus
+Keep size	Säilita suurus
+Keep camera details	Säilita kaamera andmed
+Keep location (GPS)	Säilita asukoht (GPS)
+Add photos first	Lisa kõigepealt fotosid
+Layers	Kihid
+Add picture	Lisa pilt
+Hide {0}	Peida: {0}
+Show {0}	Näita: {0}
+Delete {0}	Kustuta: {0}
+Turn	Pööra
+Opacity	Läbipaistmatus
+Centre	Keskel
+Straighten	Sirgenda
+Left	Vasak
+Right	Parem
+Colour	Värv
+Text colour	Teksti värv
+Outline	Kontuur
+Outline colour	Kontuuri värv
+Outline thickness	Kontuuri paksus
+Shadow	Vari
+Shadow softness	Varju pehmus
+Search fonts	Otsi fonte
+Edit photo	Muuda fotot
+Undo (Ctrl+Z)	Võta tagasi (Ctrl+Z)
+Redo (Ctrl+Y)	Tee uuesti (Ctrl+Y)
+Open a photo to start	Alustamiseks ava foto
+unsaved changes	salvestamata muudatused
+Rotate and flip	Pööra ja peegelda
+Rotate left (Ctrl+Shift+R)	Pööra vasakule (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Pööra paremale (Ctrl+R)
+Straighten angle	Sirgenda
+Resize	Muuda suurust
+Width	Laius
+Height	Kõrgus
+Original size	Algne
+Quality: {0}	Kvaliteet: {0}
+Discard changes?	Kas loobuda muudatustest?
+Close EditorCut?	Kas sulgeda EditorCut?
+Your changes to this document are not saved.	Selle dokumendi muudatused pole salvestatud.
+Your edits to this photo are not saved.	Selle foto muudatused pole salvestatud.
+Discard	Loobu muudatustest
+Keep editing	Jätka muutmist
+Clips	Klipid
+Music	Muusika
+Export	Ekspordi
+Add videos and photos to start	Alustamiseks lisa videoid või fotosid
+Previous cut	Eelmine lõige
+Pause (Space)	Paus (Space)
+Play (Space)	Esita (Space)
+Next cut	Järgmine lõige
+Split (S)	Poolita (S)
+Transition: {0}	Üleminek: {0}
+Add a transition	Üleminek
+Video shape	Video kuju
+no sound	heli pole
+Sound {0}%	Kõla: {0}%
+Mute	Vaigista
+Delete clip	Kustuta klipp
+Transition	Üleminek
+From {0} into {1}	{0} kuni {1}
+None (cut)	Puudub (otselõige)
+Length	Pikkus
+Remove all	Eemalda kõik
+{0} to {1}	{0} kuni {1}
+Top	Üleval
+Middle	Keskel
+Bottom	All
+Delete text	Kustuta tekst
+Delete music	Kustuta muusika
+Export...	Ekspordi...
+Export stopped. Nothing was saved.	Eksport peatati. Midagi ei salvestatud.
+About {0} s left	jäänud umbes {0} s
+About {0} min left	jäänud umbes {0} min
+Home	Avaleht
+Documents	Dokumendid
+Convert	Teisenda
+Adjust	Kohanda
+Select	Vali
+Rectangle	Ristkülik
+Oval	Ovaalne
+Line	Liin
+Arrow	Nool
+Crop, rotate, resize, filters, curves, text and picture layers.	Kärbi, pööra, muuda suurust, filtrid, kõverad, teksti- ja pildikihid.
+Create video	Loo video
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Klipid ja fotod, tekst, muusika, üleminekud. MP4 eksport kuni 4K.
+Edit audio	Muuda heli
+Trim, fade, even out loudness, and convert many sound files at once	Kärbi, hajuta, ühtlusta helitugevust ja teisenda palju helifaile korraga
+Edit documents	Muuda dokumente
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, tekst ja Word: kirjuta, tõsta esile, allkirjasta, täida vorme, järjesta lehti.
+AI tools	AI tööriistad
+Remove background, upscale - in the photo editor's AI tab, on your computer	Eemalda taust, suurenda - fotoredaktori tehisaru kaardil, sinu arvutis
+Change the format and size of many photos at once	Muuda paljude fotode vormingut ja suurust korraga
+Exposure	Kokkupuude
+Brightness	Eredus
+Contrast	Kontrastsus
+Highlights	Esiletõstmised
+Shadows	Varjud
+Saturation	Värviküllastus
+Temperature	Temperatuur
+Tint	Toon
+Fade	Sulandumine
+Vignette	Vinjett
+Vivid	Erk
+Warm	Soe
+Cool	Lahe
+Sunset	Päikeseloojang
+Ocean	Ookean
+Forest	Mets
+Teal and orange	Sinakasroheline ja oranž
+Matte	Matt
+Pastel	Pastelne
+Dramatic	Dramaatiline
+Cinema	Kino
+Night	Öö
+Sepia	Seepia
+Red	Punane
+Green	Roheline
+Blue	Sinine
+Free	Vaba
+Standard	Standardne
+High	Kõrge
+Auto	Automaatne
+Through black	Läbi musta
+Through white	Läbi valge
+Wipe	Pühkimine
+Slide	Libistage
+Circle	Ring
+Repair	Paranda
+Unblur	Eemalda hägusus
+Remove rain	Eemalda vihm
+Add colour	Lisa värv
+Fill	Täida
+People	Inimesed
+Best quality	Parim kvaliteet
+Fast	Kiire
+Remove blur	Eemalda hägusus
+Change colour	Muuda värvi
+Blur	Hägusus
+Blur background	Hägusta tausta
+Brighter	Heledam
+Darker	Tumedam
+More contrast	Rohkem kontrasti
+Less contrast	Vähem kontrasti
+Stronger colours	Tugevamad värvid
+Softer colours	Pehmemad värvid
+Warmer	Soojem
+Cooler	Jahedam
+Black and white	Must ja valge
+Sharpen	Teritama
+Cut out	Lõika välja
+Turn right	Pööra paremale
+Turn left	Pööra vasakule
+Mirror	Peegel
+Crop to a square	Kärbi ruuduks
+Enlarge	Suurenda
+White	Valge
+Black	Must
+Yellow	Kollane
+Orange	Oranž
+Pink	Roosa
+Purple	Lilla
+Brown	Pruun
+Grey	Hall
+on the left	vasakul
+on the right	paremal
+in the background	taustal
+On	Sees
+Off	Väljas
+{0} is damaged.	{0} on kahjustatud.
+Light	Hele
+Dark	Tume

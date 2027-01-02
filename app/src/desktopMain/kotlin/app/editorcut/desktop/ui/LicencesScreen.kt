@@ -1,5 +1,6 @@
 package app.editorcut.desktop.ui
 
+import app.editorcut.desktop.core.designsystem.i18n.tr
 import androidx.compose.foundation.VerticalScrollbar
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -52,10 +53,10 @@ fun LicencesScreen(onBack: () -> Unit, resources: File? = LegalParts.resourcesDi
     Column(Modifier.fillMaxSize().padding(start = 40.dp, top = 32.dp, end = 32.dp, bottom = 24.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Open-source licences", style = MaterialTheme.typography.headlineMedium)
-                Text("EditorCut is built with the work of many people. Thank you!", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tr("Open-source licences"), style = MaterialTheme.typography.headlineMedium)
+                Text(tr("EditorCut is built with the work of many people. Thank you!"), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            OutlinedButton(onClick = onBack) { Text("Back to Settings") }
+            OutlinedButton(onClick = onBack) { Text(tr("Back to Settings")) }
         }
         Spacer(Modifier.height(20.dp))
         Row(Modifier.weight(1f)) {
@@ -79,10 +80,10 @@ fun LicencesScreen(onBack: () -> Unit, resources: File? = LegalParts.resourcesDi
             Spacer(Modifier.width(24.dp))
             Column(Modifier.weight(1f)) {
                 Text(part.name, style = MaterialTheme.typography.titleLarge)
-                Text("${part.use}. By ${part.credit}.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(tr("{0}. By {1}.", part.use, part.credit), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (part.files.first().startsWith("ffmpeg/") || part.files.first() == LegalParts.JAVA) {
                     SelectionContainer {
-                        Text("Exact source code: $SOURCE_URL", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(tr("Exact source code: {0}", SOURCE_URL), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
                 if (part.files.size > 1) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -97,7 +98,7 @@ fun LicencesScreen(onBack: () -> Unit, resources: File? = LegalParts.resourcesDi
                     Box(Modifier.fillMaxSize()) {
                         SelectionContainer {
                             LazyColumn(state = state, contentPadding = PaddingValues(16.dp)) {
-                                items(lines ?: listOf("This text is missing here. Please reinstall the app.")) {
+                                items(lines ?: listOf(tr("This text is missing here. Please reinstall the app."))) {
                                     Text(it, style = MaterialTheme.typography.bodySmall)
                                 }
                             }

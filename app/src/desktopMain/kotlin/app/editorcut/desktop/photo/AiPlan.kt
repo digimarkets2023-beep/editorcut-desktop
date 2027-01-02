@@ -16,6 +16,7 @@ import app.editorcut.desktop.core.ai.edit.Step
 import app.editorcut.desktop.core.ai.edit.Tint
 import app.editorcut.desktop.core.designsystem.i18n.Tr
 import app.editorcut.desktop.core.designsystem.i18n.tr
+import app.editorcut.desktop.core.designsystem.i18n.trMessage
 import app.editorcut.desktop.core.designsystem.mascot.Cheers
 import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
 import app.editorcut.desktop.core.photo.Adjustments
@@ -164,7 +165,7 @@ class AiPlan(private val scope: CoroutineScope, private val photo: PhotoEditorCo
             } catch (e: AiCancelledException) {
                 photo.message = tr("Stopped.")
             } catch (e: AiException) {
-                photo.message = e.message
+                photo.message = trMessage(e.message)
             } finally {
                 steps = steps.map { if (it.state == PlannedStep.State.Running) it.copy(state = PlannedStep.State.Waiting) else it }
                 photo.endAi(began)
@@ -210,7 +211,7 @@ class AiPlan(private val scope: CoroutineScope, private val photo: PhotoEditorCo
             } catch (e: Exception) {
                 // One step that fails does not stop the others.
                 mark(id, PlannedStep.State.Failed)
-                photo.message = (e as? AiException)?.message ?: tr("Did not work. Try Run again.")
+                photo.message = (e as? AiException)?.message?.let { m -> trMessage(m) } ?: tr("Did not work. Try Run again.")
             }
             done += own
             began.progress(done / all)

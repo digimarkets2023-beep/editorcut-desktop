@@ -10,3 +10,11 @@ plugins {
 allprojects {
     group = "app.editorcut.desktop"
 }
+
+// A test that hangs ends after 10 minutes instead of holding up a build for hours; on GitHub the log names it.
+subprojects {
+    tasks.withType<Test>().configureEach {
+        timeout.set(java.time.Duration.ofMinutes(10))
+        if (System.getenv("CI") != null) testLogging { events("started", "failed") }
+    }
+}

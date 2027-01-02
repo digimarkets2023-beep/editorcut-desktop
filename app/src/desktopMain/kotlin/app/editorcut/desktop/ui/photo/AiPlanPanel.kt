@@ -112,7 +112,7 @@ internal fun AiPlanPanel(c: PhotoEditorController, p: AiPlan) {
         text = {
             Text(
                 tr("These steps need AI models that are not on this computer yet ({0}). They are downloaded once and then work without internet. Your photo is never uploaded.", ModelStore.mb(p.needs.sumOf { it.size })) +
-                    "\n\n" + p.needs.joinToString("\n") { "${it.title} - ${ModelStore.mb(it.size)} - ${it.licence}" }
+                    "\n\n" + p.needs.joinToString("\n") { "${tr(it.title)} - ${ModelStore.mb(it.size)} - ${it.licence}" }
             )
         },
         confirmButton = { Button(onClick = p::downloadAndRun) { Text(tr("Download and run")) } },

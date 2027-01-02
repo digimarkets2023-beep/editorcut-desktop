@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.editorcut.desktop.core.designsystem.i18n.tr
+import app.editorcut.desktop.core.designsystem.i18n.trMessage
 import app.editorcut.desktop.core.designsystem.mascot.Cheers
 import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
 import app.editorcut.desktop.core.documents.Area
@@ -158,7 +159,7 @@ class DocumentController(private val scope: CoroutineScope, private val root: Fi
                 message = tr("Stopped.")
                 throw e
             } catch (e: Problem) {
-                message = e.message; Cheers.oops(e.message!!)
+                message = trMessage(e.message); Cheers.oops(message!!)
             } catch (_: OutOfMemoryError) {
                 message = tr("Not enough memory for this document.")
             } catch (_: Exception) {

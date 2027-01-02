@@ -20,3 +20,7 @@ fun AppLook(settings: AppSettings, content: @Composable () -> Unit) {
         content = content
     )
 }
+
+/** Time runs from left to right in every language: for timelines. */
+@Composable
+fun LeftToRight(content: @Composable () -> Unit) = CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, content = content)

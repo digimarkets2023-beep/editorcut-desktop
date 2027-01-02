@@ -33,7 +33,9 @@ object EditorCutTypography {
             fontWeight = weight,
             fontSize = size.sp,
             lineHeight = line.sp,
-            letterSpacing = tracking
+            letterSpacing = tracking,
+            // An English sentence inside an Arabic window keeps its own direction (and its full stop at the end).
+            textDirection = androidx.compose.ui.text.style.TextDirection.Content
         )
         return Typography(
             displayLarge = style(56, 62, FontWeight.ExtraBold, (-1.0).sp),

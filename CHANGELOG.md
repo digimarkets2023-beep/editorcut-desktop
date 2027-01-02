@@ -21,6 +21,10 @@ can be undone. It can remove, recolour and blur things, cut out, blur the backgr
 and rain, enlarge, and change light, colours and shape. It understands 47 languages and runs on your computer; larger AI models are
 downloaded once, after you agree.
 
+**48 languages (new):** the app speaks the language of your computer, or the one you choose in Settings > Language; Arabic, Hebrew,
+Persian and Urdu run from right to left. Menus, buttons and messages you see most are translated; longer help and some error
+texts are still in English. Corrections are welcome: `core/designsystem/src/desktopMain/resources/i18n`.
+
 ## 0.1.0 - 2026-12-27
 
 First version of EditorCut Desktop: a free, offline photo, video and audio editor for Windows,

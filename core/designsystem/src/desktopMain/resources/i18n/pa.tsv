@@ -1,0 +1,368 @@
+# EditorCut Desktop - pa: English <tab> translation. A missing line stays English.
+Open sound file	ਧੁਨੀ ਫਾਈਲ ਖੋਲ੍ਹੋ
+Open document	ਦਸਤਾਵੇਜ਼ ਖੋਲ੍ਹੋ
+New video project	ਨਵਾਂ ਵੀਡੀਓ ਪ੍ਰੋਜੈਕਟ
+Save video project as...	ਵੀਡੀਓ ਪ੍ਰੋਜੈਕਟ ਇਸ ਨਾਂ ਨਾਲ ਸੰਭਾਲੋ...
+Open photo...	ਫ਼ੋਟੋ ਖੋਲ੍ਹੋ...
+Save photo as...	ਫੋਟੋ ਇਸ ਨਾਂ ਨਾਲ ਸੰਭਾਲੋ...
+Open document...	ਦਸਤਾਵੇਜ਼ ਖੋਲ੍ਹੋ...
+Save document as...	ਦਸਤਾਵੇਜ਼ ਇਸ ਨਾਂ ਨਾਲ ਸੰਭਾਲੋ...
+Convert photos...	ਫੋਟੋਆਂ ਬਦਲੋ...
+Exit	ਬਾਹਰ ਜਾਓ
+Edit	ਸੋਧੋ
+Undo	ਵਾਪਸ ਲਓ
+Redo	ਮੁੜ ਕਰੋ
+Video	ਵੀਡੀਓ
+Add videos and photos...	ਵੀਡੀਓ ਅਤੇ ਫੋਟੋਆਂ ਜੋੜੋ...
+Pause	ਰੋਕੋ
+Play	ਚਲਾਓ
+Split at playhead	ਪਲੇਹੈੱਡ 'ਤੇ ਵੰਡੋ
+Duplicate clip	ਨਕਲ ਬਣਾਓ
+Delete selected	ਚੁਣਿਆ ਹੋਇਆ ਹਟਾਓ
+Go to start	ਸ਼ੁਰੂ 'ਤੇ ਜਾਓ
+Go to end	ਅੰਤ 'ਤੇ ਜਾਓ
+Add text	ਟੈਕਸਟ ਜੋੜੋ
+Add music or sound...	ਸੰਗੀਤ ਜਾਂ ਧੁਨੀ ਜੋੜੋ...
+Export video...	ਵੀਡੀਓ ਐਕਸਪੋਰਟ ਕਰੋ...
+Audio	ਆਡੀਓ
+Open sound file...	ਧੁਨੀ ਫਾਈਲ ਖੋਲ੍ਹੋ...
+Save sound as...	ਆਵਾਜ਼ ਸੰਭਾਲੋ...
+Convert many sound files...	ਕਈ ਧੁਨੀ ਫਾਈਲਾਂ ਬਦਲੋ...
+Photo	ਫੋਟੋ
+Done cropping	ਕ੍ਰੌਪ ਪੂਰਾ
+Crop	ਕ੍ਰੌਪ ਕਰੋ
+Rotate right	ਸੱਜੇ ਘੁਮਾਓ
+Rotate left	ਖੱਬੇ ਘੁਮਾਓ
+Flip left to right	ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਪਲਟੋ
+Flip top to bottom	ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ ਪਲਟੋ
+Undo all edits	ਸਾਰੀਆਂ ਤਬਦੀਲੀਆਂ ਵਾਪਸ ਲਓ
+Add pages	ਸਫ਼ੇ ਜੋੜੋ
+Saved {0}	{0} ਸੰਭਾਲੀ ਗਈ
+Stopped.	ਰੋਕਿਆ ਗਿਆ।
+New text	ਨਵੀਂ ਲਿਖਤ
+Saving {0}	ਸੰਭਾਲ ਰਿਹਾ ਹੈ: {0}
+Downloading AI models	AI ਮਾਡਲ ਡਾਊਨਲੋਡ ਹੋ ਰਹੇ ਹਨ
+Editing your photo	ਤੁਹਾਡੀ ਫੋਟੋ ਬਦਲੀ ਜਾ ਰਹੀ ਹੈ
+Step {0} of {1}	ਕਦਮ {0} / {1}
+Not enough memory for this. Try a smaller photo.	ਮੈਮੋਰੀ ਕਾਫ਼ੀ ਨਹੀਂ। ਛੋਟੀ ਫੋਟੋ ਅਜ਼ਮਾਓ।
+Done.	ਹੋ ਗਿਆ।
+Can't open this file.	ਇਹ ਫਾਈਲ ਨਹੀਂ ਖੁੱਲ੍ਹ ਸਕਦੀ।
+Removing the background	ਪਿਛੋਕੜ ਹਟਾਇਆ ਜਾ ਰਿਹਾ ਹੈ
+Saving {0}...	ਸੰਭਾਲ ਰਿਹਾ ਹੈ: {0}...
+Add videos and photos	ਵੀਡੀਓ ਅਤੇ ਫੋਟੋਆਂ ਜੋੜੋ
+Add music or sound	ਸੰਗੀਤ ਜਾਂ ਧੁਨੀ ਜੋੜੋ
+"{0}" already exists. Replace it?	"{0}" ਪਹਿਲਾਂ ਹੀ ਹੈ। ਬਦਲਣੀ ਹੈ?
+Replace file?	ਫਾਈਲ ਬਦਲਣੀ ਹੈ?
+Export video	ਵੀਡੀਓ ਐਕਸਪੋਰਟ ਕਰੋ
+Save sound as	ਆਵਾਜ਼ ਸੰਭਾਲੋ
+Choose photos	ਫੋਟੋ ਚੁਣੋ
+Open photo	ਫ਼ੋਟੋ ਖੋਲ੍ਹੋ
+Save photo as {0}	ਫੋਟੋ ਇਸ ਨਾਂ ਨਾਲ ਸੰਭਾਲੋ: {0}
+Choose	ਚੁਣੋ
+What do you want to make?	ਤੁਸੀਂ ਕੀ ਬਣਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?
+Free and offline. No account. Your files stay on your computer.	ਮੁਫ਼ਤ ਅਤੇ ਔਫਲਾਈਨ। ਕੋਈ ਖਾਤਾ ਨਹੀਂ। ਤੁਹਾਡੀਆਂ ਫਾਈਲਾਂ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ 'ਤੇ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ।
+Tell the AI what you want	AI ਨੂੰ ਦੱਸੋ ਤੁਸੀਂ ਕੀ ਚਾਹੁੰਦੇ ਹੋ
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	ਦੱਸੋ ਫੋਟੋ ਵਿੱਚ ਕੀ ਬਦਲਣਾ ਹੈ। ਐਪ ਕਦਮ ਬਣਾਉਂਦੀ ਹੈ, ਤੁਸੀਂ ਉਹ ਬਦਲ ਸਕਦੇ ਹੋ, ਅਤੇ ਸਭ ਕੁਝ ਇਸੇ ਕੰਪਿਊਟਰ 'ਤੇ ਚੱਲਦਾ ਹੈ।
+Recent projects	ਹਾਲੀਆ ਪ੍ਰੋਜੈਕਟ
+Open	ਖੋਲ੍ਹੋ
+Open-source licences	ਓਪਨ ਸੋਰਸ ਲਾਇਸੰਸ
+Projects	ਪ੍ਰੋਜੈਕਟ
+New video	ਨਵਾਂ ਵੀਡੀਓ
+No projects yet	ਹਾਲੇ ਕੋਈ ਪ੍ਰੋਜੈਕਟ ਨਹੀਂ
+OK	ਠੀਕ ਹੈ
+Save your video project?	ਵੀਡੀਓ ਪ੍ਰੋਜੈਕਟ ਸੰਭਾਲਣਾ ਹੈ?
+Save	ਸੇਵ ਕਰੋ
+Don't save	ਨਾ ਸੰਭਾਲੋ
+Cancel	ਰੱਦ ਕਰੋ
+Restore	ਵਾਪਸ ਲਿਆਓ
+Ask later	ਬਾਅਦ ਵਿੱਚ ਪੁੱਛੋ
+Settings	ਸੈਟਿੰਗਾਂ
+Language	ਭਾਸ਼ਾ
+Appearance	ਦਿੱਖ
+Theme	ਥੀਮ
+System follows the light or dark setting of your computer.	ਸਿਸਟਮ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ ਦੀ ਹਲਕੀ ਜਾਂ ਗੂੜ੍ਹੀ ਸੈਟਿੰਗ ਮੁਤਾਬਕ ਚੱਲਦਾ ਹੈ।
+Animations	ਐਨੀਮੇਸ਼ਨ
+System follows the "reduce motion" setting of your computer.	ਸਿਸਟਮ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ ਦੀ "ਹਿਲਜੁਲ ਘਟਾਓ" ਸੈਟਿੰਗ ਮੁਤਾਬਕ ਚੱਲਦਾ ਹੈ।
+Show the mascot	ਮੈਸਕਟ ਦਿਖਾਓ
+Cutto the fox, in the opening animation and while the app works.	ਲੂੰਬੜੀ ਕੱਟੋ, ਸ਼ੁਰੂਆਤੀ ਐਨੀਮੇਸ਼ਨ ਵਿੱਚ ਅਤੇ ਐਪ ਦੇ ਕੰਮ ਕਰਦੇ ਸਮੇਂ।
+Video engine	ਵੀਡੀਓ ਇੰਜਣ
+AI models	AI ਮਾਡਲ
+About	ਬਾਰੇ
+Help texts that are not translated yet are shown in English.	ਜਿਹੜੀਆਂ ਮਦਦ ਲਿਖਤਾਂ ਦਾ ਅਜੇ ਅਨੁਵਾਦ ਨਹੀਂ ਹੋਇਆ ਉਹ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਦਿਸਦੀਆਂ ਹਨ।
+Checking...	ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ...
+Remove	ਹਟਾਓ
+Try again	ਇੱਕ ਵਾਰ ਹੋਰ ਅਜ਼ਮਾਓ
+Delete	ਮਿਟਾਓ
+Download	ਡਾਊਨਲੋਡ ਕਰੋ
+Edit a sound	ਧੁਨੀ ਸੋਧੋ
+Convert many	ਕਈ ਬਦਲੋ
+Save as...	ਇਸ ਤਰ੍ਹਾਂ ਸੰਭਾਲੋ...
+Start here (I)	ਇੱਥੋਂ ਸ਼ੁਰੂ (I)
+End here (O)	ਇੱਥੇ ਅੰਤ (O)
+Sound	ਆਵਾਜ਼
+Volume	ਆਵਾਜ਼ ਦਾ ਪੱਧਰ
+Fade in	ਹੌਲੀ ਸ਼ੁਰੂ
+Fade out	ਹੌਲੀ ਅੰਤ
+Even out loudness	ਆਵਾਜ਼ ਬਰਾਬਰ ਕਰੋ
+Save as	ਇਸ ਤਰ੍ਹਾਂ ਸੰਭਾਲੋ
+About {0}	ਬਾਰੇ: {0}
+Save as {0}...	ਇਸ ਤਰ੍ਹਾਂ ਸੰਭਾਲੋ: {0}...
+Your original file is never changed.	ਤੁਹਾਡੀ ਅਸਲ ਫਾਈਲ ਕਦੇ ਨਹੀਂ ਬਦਲੀ ਜਾਂਦੀ।
+Format	ਫਾਰਮੈਟ
+Quality	ਗੁਣਵੱਤਾ
+Open a sound file to edit	ਸੋਧਣ ਲਈ ਧੁਨੀ ਫਾਈਲ ਖੋਲ੍ਹੋ
+Files: {0}	ਫ਼ਾਈਲਾਂ: {0}
+Add files...	ਫਾਈਲਾਂ ਜੋੜੋ...
+Clear	ਸਾਫ਼ ਕਰੋ
+Save to	ਇੱਥੇ ਸੰਭਾਲੋ
+Change...	ਬਦਲੋ...
+Open folder	ਫੋਲਡਰ ਖੋਲ੍ਹੋ
+Stop	ਰੋਕੋ
+Waiting	ਉਡੀਕ ਵਿੱਚ
+Converting...	ਬਦਲਿਆ ਜਾ ਰਿਹਾ ਹੈ...
+Remove {0}	ਹਟਾਓ: {0}
+Open a document to start	ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਦਸਤਾਵੇਜ਼ ਖੋਲ੍ਹੋ
+Page {0} of {1}	ਪੰਨਾ {0} / {1}
+Add pages...	ਸਫ਼ੇ ਜੋੜੋ...
+Picture...	ਤਸਵੀਰ...
+APPROVED	ਮਨਜ਼ੂਰ
+Stamp	ਮੋਹਰ
+Page {0}	ਪੰਨਾ {0}
+Zoom	ਜ਼ੂਮ
+Text	ਟੈਕਸਟ
+Bold	ਮੋਟਾ
+Plain	ਸਾਦਾ
+Book	ਕਿਤਾਬ
+Typewriter	ਟਾਈਪਰਾਈਟਰ
+Note	ਨੋਟ
+Highlight	ਉਭਾਰੋ
+Underline	ਹੇਠਾਂ ਲਕੀਰ
+Strike out	ਵਿਚਕਾਰੋਂ ਕੱਟੋ
+Draw	ਵਾਹੋ
+Picture	ਤਸਵੀਰ
+Move up	ਉੱਪਰ ਲਿਜਾਓ
+Move down	ਹੇਠਾਂ ਲਿਜਾਓ
+Delete page	ਪੰਨਾ ਮਿਟਾਓ
+Duplicate	ਨਕਲ ਬਣਾਓ
+Whole document	ਪੂਰਾ ਦਸਤਾਵੇਜ਼
+Page numbers	ਪੰਨਾ ਨੰਬਰ
+Watermark	ਵਾਟਰਮਾਰਕ
+Draw your signature	ਦਸਤਖ਼ਤ ਬਣਾਓ
+Add	ਸ਼ਾਮਲ ਕਰੋ
+Split	ਦੋ ਹਿੱਸੇ ਕਰੋ
+Pictures	ਤਸਵੀਰਾਂ
+Choose where to save...	ਸੰਭਾਲਣ ਦੀ ਥਾਂ ਚੁਣੋ...
+This document has a password	ਇਸ ਫਾਈਲ 'ਤੇ ਪਾਸਵਰਡ ਹੈ
+Password	ਪਾਸਵਰਡ
+This password is not right.	ਇਹ ਪਾਸਵਰਡ ਸਹੀ ਨਹੀਂ।
+Open this link?	ਇਹ ਲਿੰਕ ਖੋਲ੍ਹਣਾ ਹੈ?
+Open link	ਲਿੰਕ ਖੋਲ੍ਹੋ
+Heading	ਸਿਰਲੇਖ
+Italic	ਤਿਰਛਾ
+List	ਸੂਚੀ
+AI runs on this computer. Your photo is never uploaded.	AI ਇਸੇ ਕੰਪਿਊਟਰ 'ਤੇ ਚੱਲਦਾ ਹੈ। ਤੁਹਾਡੀ ਫੋਟੋ ਕਦੇ ਅੱਪਲੋਡ ਨਹੀਂ ਹੁੰਦੀ।
+Remove background	ਪਿਛੋਕੜ ਹਟਾਓ
+Upscale	AI ਨਾਲ ਵੱਡਾ ਕਰੋ
+{0}× bigger	{0}× ਵੱਡਾ
+Ready	ਵਰਤਣ ਲਈ ਤਿਆਰ
+What should change?	ਕੀ ਬਦਲਣਾ ਹੈ?
+Make a plan	ਯੋਜਨਾ ਬਣਾਓ
+Steps	ਕਦਮ
+Takes about {0} seconds on this computer	ਇਸ ਕੰਪਿਊਟਰ 'ਤੇ ਲਗਭਗ {0} ਸਕਿੰਟ ਲੱਗਣਗੇ
+Takes about {0} minutes on this computer	ਇਸ ਕੰਪਿਊਟਰ 'ਤੇ ਲਗਭਗ {0} ਮਿੰਟ ਲੱਗਣਗੇ
+Needs a one-time download of {0}	ਇੱਕ ਵਾਰ {0} ਡਾਊਨਲੋਡ ਲੋੜੀਂਦਾ ਹੈ
+Run	ਚਲਾਓ
+One-time download	ਇੱਕ ਡਾਊਨਲੋਡ
+Download and run	ਡਾਊਨਲੋਡ ਕਰਕੇ ਚਲਾਓ
+What should be removed?	ਕੀ ਹਟਾਉਣਾ ਹੈ?
+What should get the new colour?	ਕਿਸਦਾ ਰੰਗ ਬਦਲਣਾ ਹੈ?
+Which colour?	ਕਿਹੜਾ ਰੰਗ?
+I did not understand that. Try other words, or add steps yourself.	ਸਮਝ ਨਹੀਂ ਆਇਆ। ਹੋਰ ਸ਼ਬਦ ਵਰਤੋ ਜਾਂ ਆਪ ਕਦਮ ਜੋੜੋ।
+For example: car	ਜਿਵੇਂ: ਕਾਰ
+See-through	ਪਾਰਦਰਸ਼ੀ
+Done	ਹੋ ਗਿਆ
+Not found in this photo	ਇਸ ਫੋਟੋ ਵਿੱਚ ਨਹੀਂ ਮਿਲਿਆ
+Already large: details made crisper	ਪਹਿਲਾਂ ਹੀ ਵੱਡੀ ਹੈ: ਵੇਰਵੇ ਸਾਫ਼ ਕੀਤੇ
+Earlier	ਪਹਿਲਾਂ
+Later	ਬਾਅਦ ਵਿੱਚ
+Remove step	ਕਦਮ ਹਟਾਓ
+New background	ਨਵਾਂ ਬੈਕਗ੍ਰਾਊਂਡ
+New colour	ਨਵਾਂ ਰੰਗ
+Add a step	ਕਦਮ ਜੋੜੋ
+Light and colour	ਰੌਸ਼ਨੀ ਅਤੇ ਰੰਗ
+Curves	ਕਰਵ
+Reset {0}	ਰੀਸੈੱਟ ਕਰੋ: {0}
+Filters	ਫਿਲਟਰ
+Strength	ਤਾਕਤ
+None	ਕੋਈ ਨਹੀਂ
+Filter {0}	ਫਿਲਟਰ: {0}
+Hold to see the original colours	ਅਸਲੀ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ
+Original	ਅਸਲੀ
+Hold to compare	ਤੁਲਨਾ ਲਈ ਦਬਾ ਕੇ ਰੱਖੋ
+Convert photos	ਫੋਟੋਆਂ ਬਦਲੋ
+Add photos...	ਫ਼ੋਟੋ ਜੋੜੋ...
+Add folder...	ਫੋਲਡਰ ਜੋੜੋ...
+Clear list	ਸੂਚੀ ਸਾਫ਼ ਕਰੋ
+Quality {0}	ਗੁਣਵੱਤਾ: {0}
+Size	ਆਕਾਰ
+Keep size	ਆਕਾਰ ਉਹੀ ਰੱਖੋ
+Keep camera details	ਕੈਮਰੇ ਦੀ ਜਾਣਕਾਰੀ ਰੱਖੋ
+Keep location (GPS)	ਟਿਕਾਣਾ ਰੱਖੋ (GPS)
+Add photos first	ਪਹਿਲਾਂ ਫੋਟੋਆਂ ਜੋੜੋ
+Layers	ਪਰਤਾਂ
+Add picture	ਤਸਵੀਰ ਜੋੜੋ
+Delete {0}	ਮਿਟਾਓ: {0}
+Turn	ਘੁਮਾਓ
+Centre	ਵਿਚਕਾਰ
+Straighten	ਸਿੱਧਾ ਕਰੋ
+Left	ਖੱਬੇ
+Right	ਸੱਜੇ
+Colour	ਰੰਗ
+Outline	ਰੂਪਰੇਖਾ
+Outline thickness	ਬਾਹਰੀ ਲਕੀਰ ਦੀ ਮੋਟਾਈ
+Shadow	ਪਰਛਾਵਾਂ
+Shadow softness	ਪਰਛਾਵੇਂ ਦੀ ਨਰਮੀ
+Font: {0}	ਫੌਂਟ: {0}
+Search fonts	ਫੌਂਟ ਲੱਭੋ
+Edit photo	ਫੋਟੋ ਸੋਧੋ
+Undo (Ctrl+Z)	ਵਾਪਸ ਲਓ (Ctrl+Z)
+Redo (Ctrl+Y)	ਮੁੜ ਕਰੋ (Ctrl+Y)
+Open a photo to start	ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਫੋਟੋ ਖੋਲ੍ਹੋ
+unsaved changes	ਨਾ ਸੰਭਾਲੀਆਂ ਤਬਦੀਲੀਆਂ
+Rotate and flip	ਘੁਮਾਓ ਅਤੇ ਪਲਟੋ
+Rotate left (Ctrl+Shift+R)	ਖੱਬੇ ਘੁਮਾਓ (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	ਸੱਜੇ ਘੁਮਾਓ (Ctrl+R)
+Straighten angle	ਸਿੱਧਾ ਕਰੋ
+Resize	ਆਕਾਰ ਬਦਲੋ
+Original size	ਅਸਲੀ
+Quality: {0}	ਗੁਣਵੱਤਾ: {0}
+Discard changes?	ਤਬਦੀਲੀਆਂ ਛੱਡਣੀਆਂ ਹਨ?
+Close EditorCut?	EditorCut ਬੰਦ ਕਰਨਾ ਹੈ?
+Your changes to this document are not saved.	ਇਸ ਦਸਤਾਵੇਜ਼ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਗਈਆਂ।
+Your edits to this photo are not saved.	ਇਸ ਫੋਟੋ ਦੀਆਂ ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਗਈਆਂ।
+Discard	ਤਬਦੀਲੀਆਂ ਛੱਡੋ
+Keep editing	ਐਡਿਟਿੰਗ ਜਾਰੀ ਰੱਖੋ
+Clips	ਕਲਿੱਪ
+Music	ਸੰਗੀਤ
+Export	ਐਕਸਪੋਰਟ
+Add videos and photos to start	ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਵੀਡੀਓ ਜਾਂ ਫ਼ੋਟੋਆਂ ਜੋੜੋ
+Previous cut	ਪਿਛਲਾ ਕੱਟ
+Pause (Space)	ਰੋਕੋ (Space)
+Play (Space)	ਚਲਾਓ (Space)
+Next cut	ਅਗਲਾ ਕੱਟ
+Split (S)	ਦੋ ਹਿੱਸੇ ਕਰੋ (S)
+Transition: {0}	ਟ੍ਰਾਂਜ਼ਿਸ਼ਨ: {0}
+Add a transition	ਟ੍ਰਾਂਜ਼ਿਸ਼ਨ
+Video shape	ਵੀਡੀਓ ਦਾ ਆਕਾਰ
+no sound	ਧੁਨੀ ਨਹੀਂ
+Sound {0}%	ਆਵਾਜ਼: {0}%
+Mute	ਚੁੱਪ
+Delete clip	ਕਲਿੱਪ ਹਟਾਓ
+Transition	ਟ੍ਰਾਂਜ਼ਿਸ਼ਨ
+From {0} into {1}	{0} ਤੋਂ {1}
+None (cut)	ਕੋਈ ਨਹੀਂ (ਸਿੱਧਾ ਕੱਟ)
+Remove all	ਸਭ ਹਟਾਓ
+{0} to {1}	{0} ਤੋਂ {1}
+Top	ਉੱਪਰ
+Middle	ਵਿਚਕਾਰ
+Bottom	ਹੇਠਾਂ
+Delete text	ਲਿਖਤ ਮਿਟਾਓ
+Delete music	ਸੰਗੀਤ ਹਟਾਓ
+Export...	ਐਕਸਪੋਰਟ...
+Export stopped. Nothing was saved.	ਐਕਸਪੋਰਟ ਰੋਕਿਆ ਗਿਆ। ਕੁਝ ਵੀ ਸੰਭਾਲਿਆ ਨਹੀਂ ਗਿਆ।
+About {0} s left	ਲਗਭਗ {0} ਸਕਿੰਟ ਬਾਕੀ
+About {0} min left	ਲਗਭਗ {0} ਮਿੰਟ ਬਾਕੀ
+Home	ਹੋਮ
+Documents	ਦਸਤਾਵੇਜ਼
+Convert	ਫ਼ਾਈਲ ਬਦਲੋ
+Adjust	ਠੀਕ ਕਰੋ
+Select	ਚੁਣੋ
+Rectangle	ਆਇਤ
+Oval	ਅੰਡਾਕਾਰ
+Line	ਲਕੀਰ
+Arrow	ਤੀਰ
+Crop, rotate, resize, filters, curves, text and picture layers.	ਕ੍ਰੌਪ, ਘੁਮਾਉਣਾ, ਆਕਾਰ ਬਦਲਣਾ, ਫਿਲਟਰ, ਕਰਵ, ਲਿਖਤ ਅਤੇ ਤਸਵੀਰ ਦੀਆਂ ਪਰਤਾਂ।
+Create video	ਵੀਡੀਓ ਬਣਾਓ
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	ਕਲਿੱਪ ਅਤੇ ਫੋਟੋਆਂ, ਲਿਖਤ, ਸੰਗੀਤ, ਟ੍ਰਾਂਜ਼ਿਸ਼ਨ। 4K ਤੱਕ MP4 ਐਕਸਪੋਰਟ।
+Edit audio	ਆਡੀਓ ਐਡਿਟ ਕਰੋ
+Trim, fade, even out loudness, and convert many sound files at once	ਕੱਟੋ, ਫੇਡ ਕਰੋ, ਆਵਾਜ਼ ਬਰਾਬਰ ਕਰੋ ਅਤੇ ਕਈ ਧੁਨੀ ਫਾਈਲਾਂ ਇਕੱਠੀਆਂ ਬਦਲੋ
+Edit documents	ਦਸਤਾਵੇਜ਼ ਸੋਧੋ
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, ਲਿਖਤ ਅਤੇ Word: ਲਿਖੋ, ਹਾਈਲਾਈਟ ਕਰੋ, ਦਸਤਖ਼ਤ ਕਰੋ, ਫਾਰਮ ਭਰੋ, ਸਫ਼ੇ ਲਗਾਓ।
+AI tools	AI ਟੂਲ
+Remove background, upscale - in the photo editor's AI tab, on your computer	ਪਿਛੋਕੜ ਹਟਾਓ, ਵੱਡਾ ਕਰੋ - ਫੋਟੋ ਐਡੀਟਰ ਦੀ AI ਟੈਬ ਵਿੱਚ, ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ 'ਤੇ
+Change the format and size of many photos at once	ਕਈ ਫੋਟੋਆਂ ਦਾ ਫਾਰਮੈਟ ਅਤੇ ਆਕਾਰ ਇਕੱਠੇ ਬਦਲੋ
+Brightness	ਰੌਸ਼ਨੀ
+Contrast	ਕੰਟ੍ਰਾਸਟ
+Highlights	ਚਮਕਦਾਰ ਹਿੱਸੇ
+Shadows	ਪਰਛਾਵੇਂ
+Saturation	ਰੰਗ ਦੀ ਗੂੜ੍ਹਾਈ
+Fade	ਹੌਲੀ ਬਦਲਣਾ
+Vignette	ਗੂੜ੍ਹੇ ਕਿਨਾਰੇ
+Vivid	ਸ਼ੋਖ
+Warm	ਨਿੱਘਾ
+Cool	ਠੰਢਾ
+Sunset	ਸੂਰਜ ਡੁੱਬਣਾ
+Ocean	ਸਮੁੰਦਰ
+Forest	ਜੰਗਲ
+Teal and orange	ਫਿਰੋਜ਼ੀ ਅਤੇ ਸੰਤਰੀ
+Matte	ਮੈਟ
+Retro	ਰੈਟਰੋ
+Pastel	ਪੇਸਟਲ
+Dramatic	ਨਾਟਕੀ
+Cinema	ਸਿਨੇਮਾ
+Night	ਰਾਤ
+Noir	ਨੁਆਰ
+Sepia	ਸੇਪੀਆ
+Red	ਲਾਲ
+Green	ਹਰਾ
+Blue	ਨੀਲਾ
+Free	ਮੁਕਤ
+Standard	ਆਮ
+High	ਵੱਧ
+Through black	ਕਾਲੇ ਵਿੱਚ ਫਿੱਕਾ
+Through white	ਚਿੱਟੇ ਵਿੱਚ ਫਿੱਕਾ
+Wipe	ਪੂੰਝਣਾ
+Circle	ਗੋਲਾ
+Repair	ਠੀਕ ਕਰੋ
+Unblur	ਧੁੰਦਲਾਪਨ ਹਟਾਓ
+Remove rain	ਮੀਂਹ ਹਟਾਓ
+Add colour	ਰੰਗ ਭਰੋ
+People	ਲੋਕ
+Best quality	ਸਭ ਤੋਂ ਵਧੀਆ ਗੁਣਵੱਤਾ
+Fast	ਤੇਜ਼
+Remove blur	ਧੁੰਦਲਾਪਨ ਹਟਾਓ
+Change colour	ਰੰਗ ਬਦਲੋ
+Blur	ਧੁੰਦਲਾ
+Blur background	ਬੈਕਗ੍ਰਾਊਂਡ ਧੁੰਦਲਾ ਕਰੋ
+Brighter	ਹੋਰ ਚਮਕਦਾਰ
+Darker	ਹੋਰ ਗੂੜ੍ਹਾ
+More contrast	ਵੱਧ ਕੰਟ੍ਰਾਸਟ
+Less contrast	ਘੱਟ ਕੰਟ੍ਰਾਸਟ
+Stronger colours	ਤੇਜ਼ ਰੰਗ
+Softer colours	ਹਲਕੇ ਰੰਗ
+Warmer	ਹੋਰ ਨਿੱਘਾ
+Cooler	ਹੋਰ ਠੰਢਾ
+Black and white	ਬਲੈਕ ਐਂਡ ਵ੍ਹਾਈਟ
+Sharpen	ਤਿੱਖਾ ਕਰੋ
+Cut out	ਵੱਖ ਕਰੋ
+Turn right	ਸੱਜੇ ਘੁਮਾਓ
+Turn left	ਖੱਬੇ ਘੁਮਾਓ
+Mirror	ਸ਼ੀਸ਼ੇ ਵਾਂਗ ਪਲਟੋ
+Crop to a square	ਚੌਰਸ ਕੱਟੋ
+Enlarge	ਵੱਡਾ ਕਰੋ
+White	ਚਿੱਟਾ
+Black	ਕਾਲਾ
+Yellow	ਪੀਲਾ
+Orange	ਸੰਤਰੀ
+Pink	ਗੁਲਾਬੀ
+Purple	ਜਾਮਨੀ
+Brown	ਭੂਰਾ
+Grey	ਸਲੇਟੀ
+on the left	ਖੱਬੇ ਪਾਸੇ
+on the right	ਸੱਜੇ ਪਾਸੇ
+in the background	ਪਿੱਛੇ
+On	ਚਾਲੂ
+Off	ਬੰਦ
+{0} is damaged.	{0} ਖ਼ਰਾਬ ਹੈ।
+Light	ਹਲਕਾ
+Dark	ਗੂੜ੍ਹਾ

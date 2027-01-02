@@ -1,0 +1,402 @@
+# EditorCut Desktop - zh-TW: English <tab> translation. A missing line stays English.
+Open sound file	開啟聲音檔案
+Open document	開啟文件
+File	文件
+New video project	新增影片專案
+Open video project...	打开项目...
+Save video project	儲存專案
+Save video project as...	另存影片專案...
+Open photo...	開啟照片...
+Save photo as...	另存相片...
+Open document...	開啟文件...
+Save document as...	另存文件...
+Convert photos...	轉換相片...
+Exit	結束
+Edit	編輯
+Undo	撤銷
+Redo	重做
+Video	影片
+Add videos and photos...	加入影片和相片...
+Pause	暫停
+Play	播放
+Split at playhead	在播放位置分割
+Duplicate clip	複製
+Delete selected	刪除所選項目
+Go to start	前往開頭
+Go to end	前往結尾
+Add text	新增文字
+Add music or sound...	加入音樂或聲音...
+Export video...	匯出影片...
+Audio	聲音的
+Open sound file...	開啟聲音檔案...
+Save sound as...	儲存聲音...
+Convert many sound files...	批次轉換聲音檔案...
+Photo	相片
+Done cropping	裁切完成
+Crop	裁切
+Rotate right	向右旋轉
+Rotate left	向左旋轉
+Flip left to right	左右翻轉
+Flip top to bottom	上下翻轉
+Undo all edits	復原所有編輯
+Add pages	加入頁面
+Save as PDF	保存為PDF
+Opening {0}...	正在開啟: {0}...
+Saved {0}	已儲存 {0}
+Stopped.	已停止。
+Opening {0}	正在開啟: {0}
+New text	新增文字
+Saving {0}	正在儲存: {0}
+Downloading AI models	正在下載 AI 模型
+Editing your photo	正在編輯你的相片
+Step {0} of {1}	第 {0} 步，共 {1} 步
+Not enough memory for this. Try a smaller photo.	記憶體不足。請試試較小的相片。
+Done.	完成。
+Can't open this file.	無法開啟此檔案。
+Removing the background	正在移除背景
+Saving {0}...	正在儲存: {0}...
+Add videos and photos	加入影片和相片
+Add music or sound	加入音樂或聲音
+"{0}" already exists. Replace it?	"{0}" 已存在。要取代嗎？
+Replace file?	要取代檔案嗎？
+Export video	匯出影片
+Save sound as	儲存聲音
+Open video project	打开项目
+Choose photos	選擇相片
+Open photo	開啟照片
+Save photo as {0}	另存相片: {0}
+Choose	選擇
+What do you want to make?	您想做什麼？
+Free and offline. No account. Your files stay on your computer.	免費離線使用。不需帳號。檔案始終留在您的電腦上。
+Tell the AI what you want	告訴 AI 您想要什麼
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	說出相片中要改變什麼。應用程式會規劃步驟，您可以修改，一切都在這台電腦上執行。
+Recent projects	最近的專案
+Open	開啟
+Open-source licences	開源許可
+Projects	專案
+Open project...	打开项目...
+New video	新影片
+No projects yet	還沒有專案
+OK	確定
+Save your video project?	要儲存影片專案嗎？
+Save	儲存
+Don't save	不儲存
+Cancel	取消
+Restore	還原
+Ask later	稍後詢問
+Settings	設定
+Language	語言
+Appearance	外貌
+Theme	主題
+System follows the light or dark setting of your computer.	「系統」跟隨電腦的淺色或深色設定。
+Animations	動畫
+System follows the "reduce motion" setting of your computer.	「系統」跟隨電腦的「減少動態效果」設定。
+Show the mascot	顯示吉祥物
+Cutto the fox, in the opening animation and while the app works.	小狐狸 Cutto，出現在開場動畫和應用程式工作時。
+Video engine	影片引擎
+AI models	AI 模型
+About	關於
+System	系統
+Help texts that are not translated yet are shown in English.	尚未翻譯的說明文字以英文顯示。
+Checking...	正在檢查...
+Remove	移除
+Try again	再試一次
+Built in	內建
+Delete	刪除
+Download	下載
+Edit a sound	編輯聲音
+Convert many	批次轉換
+Save as...	儲存為...
+Start here (I)	從這裡開始 (I)
+End here (O)	到這裡結束 (O)
+Sound	聲音
+Volume	音量
+Fade in	淡入
+Fade out	淡出
+Even out loudness	平衡音量
+Save as	儲存為
+About {0}	關於: {0}
+Save as {0}...	儲存為: {0}...
+Your original file is never changed.	您的原始檔案絕不會被變更。
+Format	格式
+Quality	品質
+Sample rate	取樣率
+Open a sound file to edit	開啟要編輯的聲音檔案
+Files: {0}	檔案: {0}
+Add files...	加入檔案...
+Clear	清除
+Save to	儲存至
+Change...	變更...
+Open folder	開啟資料夾
+Stop	停止
+Waiting	等待中
+Converting...	正在轉換...
+Remove {0}	移除: {0}
+Open a document to start	開啟一份文件開始
+Page {0} of {1}	第 {0} 頁，共 {1} 頁
+Add pages...	加入頁面...
+Save as PDF...	保存為PDF...
+Picture...	圖片...
+Signature...	簽名...
+APPROVED	已核准
+Stamp	印章
+Page {0}	第 {0} 頁
+Zoom	飛漲
+Text	文字
+Thickness	厚度
+Bold	粗體
+Plain	一般
+Book	書籍
+Typewriter	打字機
+Note	便條
+Highlight	突出顯示
+Underline	下劃線
+Strike out	刪除線
+Draw	繪畫
+Signature	簽名
+Picture	圖片
+Form field	表单字段
+Move up	上移
+Move down	下移
+Delete page	刪除頁面
+Duplicate	複製
+Whole document	整份文件
+Page numbers	頁碼
+Watermark	浮水印
+Draw your signature	畫一個簽名
+Add	加入
+Split	分割
+Pictures	圖片
+Password (optional)	密碼（可選）
+Choose where to save...	選擇儲存位置...
+This document has a password	這個檔案有密碼
+Password	密碼
+This password is not right.	密碼不正確。
+Open this link?	要開啟此連結嗎？
+Open link	開啟連結
+Heading	標題
+Italic	斜體
+List	清單
+AI runs on this computer. Your photo is never uploaded.	AI 在這台電腦上執行。您的相片絕不會被上傳。
+Remove background	去除背景
+Upscale	AI 放大
+{0}× bigger	放大 {0} 倍
+Ready	已就緒
+What should change?	要改變什麼？
+Make a plan	制定計畫
+Steps	步驟
+Takes about {0} seconds on this computer	在這台電腦上大約需要 {0} 秒
+Takes about {0} minutes on this computer	在這台電腦上大約需要 {0} 分鐘
+Needs a one-time download of {0}	需要一次性下載 {0}
+Run	執行
+One-time download	一次下載
+Download and run	下載並執行
+What should be removed?	要去掉什麼？
+What should get the new colour?	什麼要換成新顏色？
+Which colour?	什麼顏色？
+I did not understand that. Try other words, or add steps yourself.	我沒聽懂。請換個說法，或自己新增步驟。
+For example: car	例如：汽車
+See-through	透明
+Done	完成
+Not found in this photo	在這張相片中沒有找到
+Already large: details made crisper	已經很大：細節變得更清晰
+Earlier	提前
+Later	延後
+Remove step	移除步驟
+New background	新背景
+New colour	新顏色
+Add a step	新增步驟
+Light and colour	光線和色彩
+Curves	色調曲線
+Reset {0}	重置: {0}
+Reset all curves	重置曲線
+Filters	濾鏡
+Strength	強度
+None	無
+Filter {0}	濾鏡: {0}
+Hold to see the original colours	按住可檢視原圖
+Original	原始
+Hold to compare	按住對比
+Convert photos	轉換相片
+Add photos...	新增照片...
+Add folder...	加入資料夾...
+Clear list	清空清單
+Quality {0}	品質: {0}
+Size	尺寸
+Keep size	保持大小
+Keep camera details	保留相機資訊
+Keep location (GPS)	保留位置 (GPS)
+Add photos first	請先加入相片
+Layers	圖層
+Add picture	新增圖片
+Hide {0}	隱藏: {0}
+Show {0}	顯示: {0}
+Delete {0}	刪除: {0}
+Turn	旋轉
+Opacity	不透明度
+Centre	置中
+Straighten	拉直
+Left	左
+Right	右
+Colour	色彩
+Text colour	文字顏色
+Outline	外框
+Outline colour	外框顏色
+Outline thickness	邊框粗細
+Shadow	陰影
+Shadow softness	陰影柔和度
+Font: {0}	字型: {0}
+Search fonts	搜尋字型
+Edit photo	編輯相片
+Undo (Ctrl+Z)	撤銷 (Ctrl+Z)
+Redo (Ctrl+Y)	重做 (Ctrl+Y)
+Open a photo to start	開啟一張相片開始
+unsaved changes	未儲存的變更
+Rotate and flip	旋轉和翻轉
+Rotate left (Ctrl+Shift+R)	向左旋轉 (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	向右旋轉 (Ctrl+R)
+Straighten angle	拉直
+Resize	調整尺寸
+Width	寬度
+Height	高度
+Original size	原始
+Quality: {0}	品質: {0}
+Discard changes?	捨棄變更？
+Close EditorCut?	要關閉 EditorCut 嗎？
+Your changes to this document are not saved.	這份文件的變更尚未儲存。
+Your edits to this photo are not saved.	這張相片的編輯尚未儲存。
+Discard	放棄
+Keep editing	繼續編輯
+Clips	片段
+Music	音樂
+Export	匯出
+Add videos and photos to start	新增影片或照片即可開始
+Previous cut	上一個剪接點
+Pause (Space)	暫停 (Space)
+Play (Space)	播放 (Space)
+Next cut	下一個剪接點
+Split (S)	分割 (S)
+Transition: {0}	過渡: {0}
+Add a transition	過渡
+Video shape	影片比例
+no sound	無聲音
+Sound {0}%	聲音: {0}%
+Mute	靜音
+Delete clip	刪除片段
+Transition	過渡
+From {0} into {1}	{0} 至 {1}
+None (cut)	無（直接切換）
+Length	長度
+Remove all	全部移除
+{0} to {1}	{0} 至 {1}
+Top	上
+Middle	中
+Bottom	下
+Delete text	刪除文字
+Delete music	刪除音樂
+Export...	匯出...
+Export stopped. Nothing was saved.	已停止匯出。未儲存任何內容。
+About {0} s left	大約還剩 {0} 秒
+About {0} min left	大約還剩 {0} 分鐘
+Home	首頁
+Documents	文件
+Convert	轉換
+Adjust	調整
+Select	選擇
+Rectangle	矩形
+Oval	橢圓形
+Line	線條
+Arrow	箭頭
+Crop, rotate, resize, filters, curves, text and picture layers.	裁切、旋轉、調整大小、濾鏡、曲線、文字和圖片圖層。
+Create video	製作影片
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	片段和相片、文字、音樂、轉場。可匯出最高 4K 的 MP4。
+Edit audio	編輯音訊
+Trim, fade, even out loudness, and convert many sound files at once	剪裁、淡入淡出、平衡音量，並批次轉換聲音檔案
+Edit documents	編輯文件
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF、文字和 Word：書寫、螢光標示、簽名、填寫表單、整理頁面。
+AI tools	AI 工具
+Remove background, upscale - in the photo editor's AI tab, on your computer	移除背景、放大 - 在相片編輯器的 AI 分頁，在您的電腦上完成
+Change the format and size of many photos at once	一次變更多張相片的格式和大小
+Exposure	曝光
+Brightness	亮度
+Contrast	對比
+Highlights	高亮
+Shadows	陰影
+Saturation	飽和度
+Vibrance	自然飽和度
+Temperature	色溫
+Tint	著色
+Fade	淡化
+Vignette	暈影
+Vivid	鮮豔
+Warm	溫暖
+Cool	涼爽
+Sunset	日落
+Ocean	海洋
+Forest	森林
+Teal and orange	青橙
+Matte	啞光
+Retro	懷舊
+Pastel	粉彩
+Chrome	鉻合金
+Dramatic	戲劇
+Cinema	電影
+Night	夜晚
+Noir	黑色電影
+Sepia	棕褐色調
+Red	紅色
+Green	綠色
+Blue	藍色
+Free	自由
+Standard	標準
+High	高
+Auto	自動
+Through black	黑場淡化
+Through white	白場淡化
+Wipe	擦除
+Slide	滑動
+Circle	圓圈
+Repair	修復
+Unblur	去除模糊
+Remove rain	去除雨水
+Add colour	新增顏色
+Fill	填滿
+People	人物
+Best quality	極品
+Fast	快速
+Remove blur	去除模糊
+Change colour	更改顏色
+Blur	模糊化
+Blur background	背景模糊
+Brighter	更亮
+Darker	更暗
+More contrast	增強對比
+Less contrast	減弱對比
+Stronger colours	顏色更鮮豔
+Softer colours	顏色更柔和
+Warmer	更暖
+Cooler	更冷
+Black and white	黑白色
+Sharpen	銳利化
+Cut out	去背
+Turn right	向右旋轉
+Turn left	向左旋轉
+Mirror	映象
+Crop to a square	裁成正方形
+Enlarge	放大
+White	白色的
+Black	黑色
+Yellow	黃色的
+Orange	橙色
+Pink	粉色的
+Purple	紫色的
+Brown	棕色
+Grey	灰色的
+on the left	在左邊
+on the right	在右邊
+in the background	在背景裡
+On	開
+Off	關
+{0} is damaged.	{0} 已損毀。
+Light	淺色
+Dark	深色

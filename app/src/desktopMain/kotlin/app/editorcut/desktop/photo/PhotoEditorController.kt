@@ -1,5 +1,6 @@
 package app.editorcut.desktop.photo
 
+import app.editorcut.desktop.core.designsystem.i18n.trMessage
 import app.editorcut.desktop.core.designsystem.mascot.Cheers
 import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
 import app.editorcut.desktop.core.designsystem.i18n.tr
@@ -278,18 +279,18 @@ class PhotoEditorController(
         aiCancel.set(true)
         openJob = scope.launch {
             busyJob = coroutineContext[Job]
-            busy = "Opening ${target.name}..."
+            busy = tr("Opening {0}...", target.name)
             message = null
             try {
                 val p = letGo(Dispatchers.IO, { it.image.close() }) { PhotoIo.read(target) }
                 show(target, p)
             } catch (e: PhotoException) {
-                message = e.message
+                message = trMessage(e.message)
             } catch (e: OutOfMemoryError) {
-                message = "Not enough memory to open this photo."
+                message = tr("Not enough memory to open this photo.")
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
-                message = "Can't open this file."
+                message = tr("Can't open this file.")
             } finally {
                 busy = null
             }
@@ -414,14 +415,14 @@ class PhotoEditorController(
                         }
                     }, isCancelled = { flag.get() })
                 }
-                message = "${m.title} is ready."
+                message = tr("{0} is ready.", tr(m.title))
             } catch (e: AiCancelledException) {
-                message = "Download stopped."
+                message = tr("Download stopped.")
             } catch (e: AiException) {
-                message = e.message
+                message = trMessage(e.message)
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
-                message = "Could not download ${m.title}."
+                message = tr("Could not download {0}.", tr(m.title))
             } finally {
                 downloads = downloads - m.id
                 downloadCancel.remove(m.id)
@@ -435,9 +436,9 @@ class PhotoEditorController(
     fun deleteModel(m: AiModel) {
         val engine = ai ?: return
         scope.launch {
-            if (aiTask != null) { message = "Wait for the AI tool to finish first."; return@launch }
+            if (aiTask != null) { message = tr("Wait for the AI tool to finish first."); return@launch }
             val ok = withContext(Dispatchers.IO) { engine.unload(m); engine.store.delete(m) }
-            if (!ok) message = "Could not delete ${m.title}. Close other programs using it and try again."
+            if (!ok) message = tr("Could not delete {0}. Close other programs using it and try again.", tr(m.title))
             refreshModels()
         }
     }
@@ -550,26 +551,26 @@ class PhotoEditorController(
                 if (photo !== p) { result.close(); return@launch }
                 if (edits != start) {
                     result.close()
-                    message = "The photo was changed while the AI tool was working, so nothing was applied. Try again."
+                    message = tr("The photo was changed while the AI tool was working, so nothing was applied. Try again.")
                     return@launch
                 }
                 commit(start.withBase(LayerImage(m.title, result)))
                 if (m.task == AiTask.RemoveBackground && !saveOptions.format.alpha) {
                     saveOptions = saveOptions.copy(format = PhotoFormat.Png)
-                    message = "Background removed. Save as PNG or WebP to keep it transparent."
+                    message = tr("Background removed. Save as PNG or WebP to keep it transparent.")
                 } else {
-                    message = "Done."
+                    message = tr("Done.")
                 }
                 Cheers.done(tr("Done."))
             } catch (e: AiCancelledException) {
-                message = "Stopped."
+                message = tr("Stopped.")
             } catch (e: AiException) {
-                message = e.message
+                message = trMessage(e.message)
             } catch (e: OutOfMemoryError) {
-                message = "Not enough memory for this. Try a smaller photo."
+                message = tr("Not enough memory for this. Try a smaller photo.")
             } catch (e: Exception) {
                 if (e is kotlinx.coroutines.CancellationException) throw e
-                message = "The AI tool failed: ${e.message ?: e.javaClass.simpleName}"
+                message = tr("The AI tool failed: {0}", e.message ?: e.javaClass.simpleName)
             } finally {
                 aiTask = null
             }
@@ -589,7 +590,7 @@ class PhotoEditorController(
 
     private fun canAddLayer(): Boolean {
         if (edits.layers.size < Layers.MAX_LAYERS) return true
-        message = "A photo can have up to ${Layers.MAX_LAYERS} layers."
+        message = tr("A photo can have up to {0} layers.", Layers.MAX_LAYERS)
         return false
     }
 
@@ -608,7 +609,7 @@ class PhotoEditorController(
         if (photo == null || !canAddLayer()) return
         scope.launch {
             busyJob = coroutineContext[Job]
-            busy = "Adding ${file.name}..."
+            busy = tr("Adding {0}...", file.name)
             try {
                 val prepared = withContext(Dispatchers.IO) {
                     val p = PhotoIo.read(file)
@@ -625,7 +626,7 @@ class PhotoEditorController(
                     .sumOf { it.image.width.toLong() * it.image.height }
                 if (used + prepared.image.width.toLong() * prepared.image.height > Layers.MAX_IMAGE_PIXELS) {
                     prepared.image.close()
-                    message = "Too many large pictures on this photo. Remove one or use a smaller picture."
+                    message = tr("Too many large pictures on this photo. Remove one or use a smaller picture.")
                     return@launch
                 }
                 if (photo == null || !canAddLayer()) { prepared.image.close(); return@launch }
@@ -635,12 +636,12 @@ class PhotoEditorController(
                 selectedLayer = layer.id
                 panel = PanelTab.Layers
             } catch (ex: PhotoException) {
-                message = ex.message
+                message = trMessage(ex.message)
             } catch (ex: OutOfMemoryError) {
-                message = "Not enough memory to add this picture."
+                message = tr("Not enough memory to add this picture.")
             } catch (ex: Exception) {
                 if (ex is kotlinx.coroutines.CancellationException) throw ex
-                message = "Could not add ${file.name}: ${ex.message ?: ex.javaClass.simpleName}"
+                message = tr("Could not add {0}: {1}", file.name, ex.message ?: ex.javaClass.simpleName)
             } finally {
                 busy = null
             }
@@ -715,7 +716,7 @@ class PhotoEditorController(
         scope.launch {
             busyJob = coroutineContext[Job]
             saving = true
-            busy = "Saving ${target.name}..."
+            busy = tr("Saving {0}...", target.name)
             try {
                 letGo(Dispatchers.Default) {
                     val img = if (e.isIdentity) p.image else PhotoRenderer.render(p.image, e)
@@ -726,14 +727,14 @@ class PhotoEditorController(
                 savedEdits = e
                 savedFile = target
                 saveOptions = options
-                message = "Saved ${target.name}"
+                message = tr("Saved {0}", target.name)
                 Cheers.done(tr("Saved {0}", target.name))
                 onDone()
             } catch (ex: OutOfMemoryError) {
-                message = "Not enough memory to save this photo. Try a smaller size."
+                message = tr("Not enough memory to save this photo. Try a smaller size.")
             } catch (ex: Exception) {
                 if (ex is kotlinx.coroutines.CancellationException) throw ex
-                message = "Could not save: ${ex.message ?: ex.javaClass.simpleName}"
+                message = tr("Could not save: {0}", ex.message ?: ex.javaClass.simpleName)
             } finally {
                 saving = false
                 busy = null

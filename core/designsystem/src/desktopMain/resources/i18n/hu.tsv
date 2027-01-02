@@ -1,0 +1,398 @@
+# EditorCut Desktop - hu: English <tab> translation. A missing line stays English.
+Open sound file	Hangfájl megnyitása
+Open document	Dokumentum megnyitása
+File	Fájl
+New video project	Új videoprojekt
+Open video project...	Projekt megnyitása...
+Save video project	Projekt mentése
+Save video project as...	Videoprojekt mentése másként...
+Open photo...	Fotó megnyitása...
+Save photo as...	Fotó mentése másként...
+Open document...	Dokumentum megnyitása...
+Save document as...	Dokumentum mentése másként...
+Convert photos...	Fotók átalakítása...
+Exit	Kilépés
+Edit	Szerkesztés
+Undo	Visszavonás
+Redo	Mégis
+Video	Videó
+Add videos and photos...	Videók és fotók hozzáadása...
+Pause	Szünet
+Play	Lejátszás
+Split at playhead	Darabolás a lejátszófejnél
+Duplicate clip	Kettőzés
+Delete selected	Kijelölt törlése
+Go to start	Ugrás az elejére
+Go to end	Ugrás a végére
+Add text	Szöveg hozzáadása
+Add music or sound...	Zene vagy hang hozzáadása...
+Export video...	Videó exportálása...
+Audio	Hang
+Open sound file...	Hangfájl megnyitása...
+Save sound as...	Hang mentése...
+Convert many sound files...	Sok hangfájl átalakítása...
+Photo	Fotó
+Done cropping	Vágás kész
+Crop	Körülvágás
+Rotate right	Forgatás jobbra
+Rotate left	Forgatás balra
+Flip left to right	Tükrözés vízszintesen
+Flip top to bottom	Tükrözés függőlegesen
+Undo all edits	Minden módosítás visszavonása
+Add pages	Oldalak hozzáadása
+Save as PDF	Mentés Pdf-ként
+Opening {0}...	Nyílás: {0}...
+Saved {0}	Mentve: {0}
+Stopped.	Leállítva.
+Opening {0}	Nyílás: {0}
+New text	Új szöveg
+Saving {0}	Mentés folyamatban: {0}
+Downloading AI models	MI-modellek letöltése
+Editing your photo	A fotód szerkesztése
+Step {0} of {1}	{0}. lépés, összesen {1}
+Not enough memory for this. Try a smaller photo.	Nincs elég memória. Próbáld kisebb fotóval.
+Done.	Kész.
+Can't open this file.	Ez a fájl nem nyitható meg.
+Removing the background	Háttér eltávolítása folyamatban
+Saving {0}...	Mentés folyamatban: {0}...
+Add videos and photos	Videók és fotók hozzáadása
+Add music or sound	Zene vagy hang hozzáadása
+"{0}" already exists. Replace it?	"{0}" már létezik. Lecseréled?
+Replace file?	Lecseréled a fájlt?
+Export video	Videó exportálása
+Save sound as	Hang mentése
+Open video project	Projekt megnyitása
+Choose photos	Fotó választása
+Open photo	Fotó megnyitása
+Save photo as {0}	Fotó mentése másként: {0}
+Choose	Kiválasztás
+What do you want to make?	Mit szeretnél készíteni?
+Free and offline. No account. Your files stay on your computer.	Ingyenes és offline. Nincs fiók. A fájljaid a számítógépeden maradnak.
+Tell the AI what you want	Mondd el az MI-nek, mit szeretnél
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Mondd el, mi változzon egy fotón. Az alkalmazás megtervezi a lépéseket, te módosíthatod őket, és minden ezen a számítógépen fut.
+Recent projects	Legutóbbi projektek
+Open	Megnyitás
+Open-source licences	Nyílt forráskódú licencek
+Projects	Projektek
+Open project...	Projekt megnyitása...
+New video	Új videó
+No projects yet	Még nincs projekt
+OK	Ok
+Save your video project?	Mented a videoprojektet?
+Save	Mentés
+Don't save	Ne mentse
+Cancel	Mégsem
+Restore	visszaállítás
+Ask later	Kérdezze később
+Settings	Beállítások
+Language	Nyelv
+Appearance	Megjelenés
+Theme	Téma
+System follows the light or dark setting of your computer.	A Rendszer a számítógép világos vagy sötét beállítását követi.
+Animations	Animációk
+System follows the "reduce motion" setting of your computer.	A Rendszer a számítógép „mozgás csökkentése” beállítását követi.
+Show the mascot	Kabala megjelenítése
+Cutto the fox, in the opening animation and while the app works.	Cutto, a róka a nyitó animációban és munka közben.
+Video engine	Videómotor
+AI models	MI-modellek
+About	Névjegy
+System	Rendszer
+Help texts that are not translated yet are shown in English.	A még le nem fordított súgószövegek angolul jelennek meg.
+Checking...	Ellenőrzés...
+Remove	Eltávolítás
+Try again	Újrapróbálkozás
+Built in	Beépített
+Delete	Töröl
+Download	Letöltés
+Edit a sound	Hang szerkesztése
+Convert many	Több átalakítása
+Save as...	Mentés mint...
+Start here (I)	Kezdés itt (I)
+End here (O)	Befejezés itt (O)
+Sound	Hangja
+Volume	Hangerő
+Fade in	Felhangosítás
+Fade out	Lehalkítás
+Even out loudness	Hangerő kiegyenlítése
+Save as	Mentés mint
+About {0}	Névjegy: {0}
+Save as {0}...	Mentés mint: {0}...
+Your original file is never changed.	Az eredeti fájlod soha nem változik.
+Format	Formátum
+Quality	Minőség
+Sample rate	Mintavételi sebesség
+Open a sound file to edit	Nyiss meg egy hangfájlt a szerkesztéshez
+Files: {0}	Fájlok: {0}
+Add files...	Fájlok hozzáadása...
+Clear	Törlés
+Save to	Mentés ide
+Change...	Módosítás...
+Open folder	Mappa megnyitása
+Stop	Leállítás
+Waiting	Várakozik
+Converting...	Átalakítás...
+Remove {0}	Eltávolítás: {0}
+Open a document to start	Kezdéshez nyiss meg egy dokumentumot
+Page {0} of {1}	{0}. oldal, összesen {1}
+Add pages...	Oldalak hozzáadása...
+Save as PDF...	Mentés Pdf-ként...
+Picture...	Kép...
+Signature...	Aláírás...
+APPROVED	JÓVÁHAGYVA
+Stamp	Bélyeg
+Page {0}	{0}. oldal
+Zoom	Zoomolás
+Text	Szöveg
+Thickness	Vastagság
+Bold	Félkövér
+Plain	Egyszerű
+Book	Könyv
+Typewriter	Írógép
+Note	Jegyzet
+Highlight	Kiemelés
+Underline	Aláhúzott
+Strike out	Áthúzás
+Draw	Húz
+Signature	Aláírás
+Picture	Kép
+Form field	Űrlapmezők
+Move up	Mozgatás fel
+Move down	Mozgatás le
+Delete page	Oldal törlése
+Duplicate	Kettőzés
+Whole document	Teljes dokumentum
+Page numbers	Oldalszámok
+Watermark	Vízjel
+Draw your signature	Aláírás rajzolása
+Add	Hozzáad
+Split	Kettévágás
+Pictures	Képek
+Password (optional)	Jelszó (nem kötelező)
+Choose where to save...	Mentés helyének kiválasztása...
+This document has a password	Ennek a fájlnak jelszava van
+Password	Jelszó
+This password is not right.	Ez a jelszó nem jó.
+Open this link?	Megnyitod ezt a hivatkozást?
+Open link	Hivatkozás megnyitása
+Heading	Címsor
+Italic	Dőlt
+List	Lista
+AI runs on this computer. Your photo is never uploaded.	Az MI ezen a számítógépen fut. A fotódat soha nem töltjük fel.
+Remove background	Háttéreltávolító
+Upscale	Felskálázás
+{0}× bigger	{0}× nagyobb
+Ready	Használatra kész
+What should change?	Mi változzon?
+Make a plan	Terv készítése
+Steps	Lépések
+Takes about {0} seconds on this computer	Körülbelül {0} másodperc ezen a számítógépen
+Takes about {0} minutes on this computer	Körülbelül {0} perc ezen a számítógépen
+Needs a one-time download of {0}	Egyszeri letöltés szükséges: {0}
+Run	Indítás
+One-time download	Egy letöltés
+Download and run	Letöltés és indítás
+What should be removed?	Mit távolítsak el?
+What should get the new colour?	Mi kapja az új színt?
+Which colour?	Melyik szín?
+I did not understand that. Try other words, or add steps yourself.	Ezt nem értettem. Próbálj más szavakat, vagy adj hozzá lépéseket magad.
+For example: car	Például: autó
+See-through	Átlátszó
+Done	Kész
+Not found in this photo	Nincs ezen a fotón
+Already large: details made crisper	Már nagy: a részletek élesebbek lettek
+Earlier	Korábban
+Later	Később
+Remove step	Lépés törlése
+New background	Új háttér
+New colour	Új szín
+Add a step	Lépés hozzáadása
+Light and colour	Fény és szín
+Curves	Hanggörbék
+Reset {0}	Visszaállítás: {0}
+Reset all curves	Görbék visszaállítása
+Filters	Szűrő
+Strength	Erő
+None	Egyik sem
+Filter {0}	Szűrő: {0}
+Hold to see the original colours	Tartsd nyomva az eredetihez
+Original	Eredeti
+Hold to compare	Tartsd nyomva az összehasonlításhoz
+Convert photos	Fotók átalakítása
+Add photos...	Fotó hozzáadása...
+Add folder...	Mappa hozzáadása...
+Clear list	Lista törlése
+Quality {0}	Minőség: {0}
+Size	Méret
+Keep size	Méret megtartása
+Keep camera details	Kameraadatok megtartása
+Keep location (GPS)	Helyadatok megtartása (GPS)
+Add photos first	Előbb adj hozzá fotókat
+Layers	Rétegek
+Add picture	Kép hozzáadása
+Hide {0}	Elrejt: {0}
+Show {0}	Megmutat: {0}
+Delete {0}	Töröl: {0}
+Turn	Forgatás
+Opacity	Átlátszatlanság
+Centre	Középre
+Straighten	Kiegyenesítés
+Left	Balra
+Right	Jobbra
+Colour	Szín
+Text colour	Szöveg szín
+Outline	Körvonal
+Outline colour	Vázlat színe
+Outline thickness	Körvonal vastagsága
+Shadow	Árnyék
+Shadow softness	Árnyék lágysága
+Font: {0}	Betűtípus: {0}
+Search fonts	Betűtípus keresése
+Edit photo	Fotó szerkesztése
+Undo (Ctrl+Z)	Visszavonás (Ctrl+Z)
+Redo (Ctrl+Y)	Mégis (Ctrl+Y)
+Open a photo to start	Kezdéshez nyiss meg egy fotót
+unsaved changes	nem mentett módosítások
+Rotate and flip	Forgatás és tükrözés
+Rotate left (Ctrl+Shift+R)	Forgatás balra (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Forgatás jobbra (Ctrl+R)
+Straighten angle	Kiegyenesítés
+Resize	Átméretezés
+Width	Szélesség
+Height	Magasság
+Original size	Eredeti
+Quality: {0}	Minőség: {0}
+Discard changes?	Elveted a módosításokat?
+Close EditorCut?	Bezárod az EditorCutot?
+Your changes to this document are not saved.	A dokumentum módosításai nincsenek mentve.
+Your edits to this photo are not saved.	A fotó módosításai nincsenek mentve.
+Discard	Módosítások elvetése
+Keep editing	Szerkesztés folytatása
+Clips	Klipek
+Music	Zene
+Add videos and photos to start	Kezdésként adj hozzá videókat vagy fotókat
+Previous cut	Előző vágás
+Pause (Space)	Szünet (Space)
+Play (Space)	Lejátszás (Space)
+Next cut	Következő vágás
+Split (S)	Kettévágás (S)
+Transition: {0}	Átmenet: {0}
+Add a transition	Átmenet
+Video shape	Videó alakja
+no sound	nincs hang
+Sound {0}%	Hangja: {0}%
+Mute	Némítás
+Delete clip	Klip törlése
+Transition	Átmenet
+From {0} into {1}	{0} - {1}
+None (cut)	Nincs (egyenes vágás)
+Length	Hossz
+Remove all	Összes eltávolítása
+{0} to {1}	{0} - {1}
+Top	Felül
+Middle	Középen
+Bottom	Alul
+Delete text	Szöveg törlése
+Delete music	Zene törlése
+Export stopped. Nothing was saved.	Az exportálás leállt. Semmi nem lett mentve.
+About {0} s left	még kb. {0} mp
+About {0} min left	még kb. {0} perc
+Home	Kezdőlap
+Documents	Dokumentumok
+Convert	Átalakítás
+Adjust	Beállítás
+Select	Kijelölés
+Rectangle	Téglalap
+Oval	Ovális
+Line	Vonal
+Arrow	Nyíl
+Crop, rotate, resize, filters, curves, text and picture layers.	Vágás, forgatás, méretezés, szűrők, görbék, szöveg- és képrétegek.
+Create video	Videó készítése
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Klipek és fotók, szöveg, zene, átmenetek. MP4-export 4K-ig.
+Edit audio	Hang szerkesztése
+Trim, fade, even out loudness, and convert many sound files at once	Vágás, úsztatás, hangerő kiegyenlítése és sok hangfájl átalakítása egyszerre
+Edit documents	Dokumentumok szerkesztése
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, szöveg és Word: írás, kiemelés, aláírás, űrlapkitöltés, oldalak rendezése.
+AI tools	AI eszközök
+Remove background, upscale - in the photo editor's AI tab, on your computer	Háttér eltávolítása, felskálázás - a fotószerkesztő MI lapján, a számítógépeden
+Change the format and size of many photos at once	Sok fotó formátumának és méretének módosítása egyszerre
+Exposure	Kitettség
+Brightness	Fényesség
+Contrast	Kontraszt
+Highlights	Megvilágítás
+Shadows	Árnyékok
+Saturation	Telítettség
+Vibrance	Élénkség
+Temperature	Hőmérséklet
+Tint	Tinta
+Fade	Áttűnés
+Vignette	Címke
+Vivid	Élénk
+Warm	Meleg
+Cool	Menő
+Sunset	Napnyugta
+Ocean	Óceán
+Forest	Erdő
+Teal and orange	Kékeszöld és narancs
+Matte	Matt
+Retro	Retró
+Pastel	Pasztell
+Chrome	Króm
+Dramatic	Drámai
+Cinema	Mozi
+Night	Éjszaka
+Sepia	Szépia
+Red	Piros
+Green	Zöld
+Blue	Kék
+Free	Szabad
+Standard	Alapértelmezett
+High	Magas
+Through black	Átmenet feketén át
+Through white	Átmenet fehéren át
+Wipe	Letörlés
+Slide	Csúszik
+Circle	Kör
+Repair	Javítás
+Unblur	Elmosódás eltávolítása
+Remove rain	Eső eltávolítása
+Add colour	Szín hozzáadása
+Fill	Kitőltés
+People	Emberek
+Best quality	Legjobb minőség
+Fast	Gyors
+Remove blur	Elmosódás eltávolítása
+Change colour	Szín módosítása
+Blur	Elmosás
+Blur background	Háttér elmosása
+Brighter	Világosabb
+Darker	Sötétebb
+More contrast	Több kontraszt
+Less contrast	Kevesebb kontraszt
+Stronger colours	Erősebb színek
+Softer colours	Lágyabb színek
+Warmer	Melegebb
+Cooler	Hűvösebb
+Black and white	Fekete-fehér
+Sharpen	Élesítés
+Cut out	Kivágás
+Turn right	Forgatás jobbra
+Turn left	Forgatás balra
+Mirror	Tükör
+Crop to a square	Négyzetre vágás
+Enlarge	Nagyítás
+White	Fehér
+Black	Fekete
+Yellow	Sárga
+Orange	Narancs
+Pink	Rózsaszín
+Purple	Lila
+Brown	Barna
+Grey	Szürke
+on the left	balra
+on the right	jobbra
+in the background	a háttérben
+On	Be
+Off	Ki
+{0} is damaged.	{0} sérült.
+Light	Világos
+Dark	Sötét

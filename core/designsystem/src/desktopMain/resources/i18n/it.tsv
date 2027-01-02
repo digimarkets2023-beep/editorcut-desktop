@@ -1,0 +1,390 @@
+# EditorCut Desktop - it: English <tab> translation. A missing line stays English.
+Open sound file	Apri file audio
+Open document	Apri documento
+New video project	Nuovo progetto video
+Open video project...	Apri progetto...
+Save video project	Salva progetto
+Save video project as...	Salva progetto video come...
+Open photo...	Apri foto...
+Save photo as...	Salva foto come...
+Open document...	Apri documento...
+Save document as...	Salva documento come...
+Convert photos...	Converti foto...
+Exit	Esci
+Edit	Modificare
+Undo	Annulla azione
+Redo	Ripeti
+Add videos and photos...	Aggiungi video e foto...
+Pause	Pausa
+Play	Riproduci
+Split at playhead	Dividi alla testina
+Duplicate clip	Duplica
+Delete selected	Elimina selezione
+Go to start	Vai all'inizio
+Go to end	Vai alla fine
+Add text	Aggiungi testo
+Add music or sound...	Aggiungi musica o suono...
+Export video...	Esporta video...
+Open sound file...	Apri file audio...
+Save sound as...	Salva l'audio...
+Convert many sound files...	Converti molti file audio...
+Photo	Foto
+Done cropping	Ritaglio finito
+Crop	Ritaglia
+Rotate right	Ruota a destra
+Rotate left	Ruota a sinistra
+Flip left to right	Rifletti da sinistra a destra
+Flip top to bottom	Rifletti dall'alto in basso
+Undo all edits	Annulla tutte le modifiche
+Add pages	Aggiungi pagine
+Save as PDF	Salva Come PDF
+Opening {0}...	Apertura: {0}...
+Saved {0}	{0} salvato
+Stopped.	Interrotto.
+Opening {0}	Apertura: {0}
+New text	Nuovo testo
+Saving {0}	Salvataggio: {0}
+Downloading AI models	Download dei modelli di IA
+Editing your photo	Modifica della foto in corso
+Step {0} of {1}	Passaggio {0} di {1}
+Not enough memory for this. Try a smaller photo.	Memoria insufficiente. Prova con una foto più piccola.
+Done.	Fatto.
+Can't open this file.	Impossibile aprire questo file.
+Removing the background	Rimozione dello sfondo
+Saving {0}...	Salvataggio: {0}...
+Add videos and photos	Aggiungi video e foto
+Add music or sound	Aggiungi musica o suono
+"{0}" already exists. Replace it?	"{0}" esiste già. Sostituirlo?
+Replace file?	Sostituire il file?
+Export video	Esporta video
+Save sound as	Salva l'audio
+Open video project	Apri progetto
+Choose photos	Scegli una foto
+Open photo	Apri foto
+Save photo as {0}	Salva foto come: {0}
+Choose	Scegli
+What do you want to make?	Che cosa vuoi creare?
+Free and offline. No account. Your files stay on your computer.	Gratis e offline. Nessun account. I tuoi file restano sul tuo computer.
+Tell the AI what you want	Di' all'IA che cosa vuoi
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Di' che cosa deve cambiare in una foto. L'app prepara i passaggi, puoi modificarli e tutto avviene su questo computer.
+Recent projects	Progetti recenti
+Open	Apri
+Open-source licences	Licenze open source
+Projects	Progetti
+Open project...	Apri progetto...
+New video	Nuovo video
+No projects yet	Ancora nessun progetto
+Save your video project?	Salvare il progetto video?
+Save	Salva
+Don't save	Non salvare
+Cancel	Cancella
+Restore	Ripristina
+Ask later	Chiedi più tardi
+Settings	Impostazioni
+Language	Lingua
+Appearance	Aspetto
+Theme	Tema
+System follows the light or dark setting of your computer.	Sistema segue l'impostazione chiara o scura del computer.
+Animations	Animazioni
+System follows the "reduce motion" setting of your computer.	Sistema segue l'impostazione "riduci movimento" del computer.
+Show the mascot	Mostra la mascotte
+Cutto the fox, in the opening animation and while the app works.	La volpe Cutto, nell'animazione iniziale e mentre l'app lavora.
+Video engine	Motore video
+AI models	Modelli IA
+About	Informazioni
+System	Sistema
+Help texts that are not translated yet are shown in English.	I testi di aiuto non ancora tradotti appaiono in inglese.
+Checking...	Controllo...
+Remove	Rimuovi
+Try again	Riprova
+Built in	Integrato
+Delete	Elimina
+Download	Scaricamento
+Edit a sound	Modifica un suono
+Convert many	Converti molti
+Save as...	Salva come...
+Start here (I)	Inizia qui (I)
+End here (O)	Finisci qui (O)
+Sound	Audio
+Fade in	Dissolvenza in entrata
+Fade out	Dissolvenza in uscita
+Even out loudness	Uniforma il volume
+Save as	Salva come
+About {0}	Informazioni: {0}
+Save as {0}...	Salva come: {0}...
+Your original file is never changed.	Il tuo file originale non viene mai modificato.
+Format	Formato
+Quality	Qualità
+Sample rate	Frequenza di campionamento
+Open a sound file to edit	Apri un file audio da modificare
+Files: {0}	File: {0}
+Add files...	Aggiungi file...
+Clear	Pulisci
+Save to	Salva in
+Change...	Cambia...
+Open folder	Apri cartella
+Stop	Ferma
+Waiting	In attesa
+Converting...	Conversione...
+Remove {0}	Rimuovi: {0}
+Open a document to start	Apri un documento per iniziare
+Page {0} of {1}	Pagina {0} di {1}
+Add pages...	Aggiungi pagine...
+Save as PDF...	Salva Come PDF...
+Picture...	Immagine...
+Signature...	Firma...
+APPROVED	APPROVATO
+Stamp	Timbro
+Page {0}	Pagina {0}
+Text	Testo
+Thickness	Spessore
+Bold	Grassetto
+Plain	Semplice
+Book	Libro
+Typewriter	Macchina da scrivere
+Note	Nota
+Highlight	Evidenzia
+Underline	Sottolineato
+Strike out	Barra il testo
+Draw	Disegno
+Signature	Firma
+Picture	Immagine
+Form field	Campi del modulo
+Move up	Sposta su
+Move down	Sposta giù
+Delete page	Elimina pagina
+Duplicate	Duplica
+Whole document	Tutto il documento
+Page numbers	Numeri di pagina
+Watermark	Filigrana
+Draw your signature	Disegna una firma
+Add	Aggiungi
+Split	Dividi
+Pictures	Immagini
+Password (optional)	Password (facoltativa)
+Choose where to save...	Scegli dove salvare...
+This document has a password	Questo file ha una password
+This password is not right.	La password non è giusta.
+Open this link?	Aprire questo link?
+Open link	Apri link
+Heading	Titolo
+Italic	Corsivo
+List	Elenco
+AI runs on this computer. Your photo is never uploaded.	L'IA funziona su questo computer. La tua foto non viene mai caricata.
+Remove background	Rimozione sfondo
+Upscale	Ingrandisci con l'IA
+{0}× bigger	{0}× più grande
+Ready	Pronto
+What should change?	Cosa deve cambiare?
+Make a plan	Fai un piano
+Steps	Passaggi
+Takes about {0} seconds on this computer	Richiede circa {0} secondi su questo computer
+Takes about {0} minutes on this computer	Richiede circa {0} minuti su questo computer
+Needs a one-time download of {0}	Serve un download una tantum di {0}
+Run	Avvia
+One-time download	Un solo download
+Download and run	Scarica e avvia
+What should be removed?	Cosa va rimosso?
+What should get the new colour?	Cosa deve avere il nuovo colore?
+Which colour?	Quale colore?
+I did not understand that. Try other words, or add steps yourself.	Non ho capito. Prova con altre parole o aggiungi tu i passaggi.
+For example: car	Per esempio: auto
+See-through	Trasparente
+Done	Fatto
+Not found in this photo	Non trovato in questa foto
+Already large: details made crisper	Già grande: dettagli resi più nitidi
+Earlier	Prima
+Later	Dopo
+Remove step	Togli il passaggio
+New background	Nuovo sfondo
+New colour	Nuovo colore
+Add a step	Aggiungi un passaggio
+Light and colour	Luce e colore
+Curves	Curve di tono
+Reset {0}	Reimposta: {0}
+Reset all curves	Reimposta curve
+Filters	Filtro
+Strength	Forza
+None	Nessuno
+Filter {0}	Filtro: {0}
+Hold to see the original colours	Tieni premuto per vedere l'originale
+Original	Originale
+Hold to compare	Tieni premuto per confrontare
+Convert photos	Converti foto
+Add photos...	Aggiungi foto...
+Add folder...	Aggiungi cartella...
+Clear list	Svuota elenco
+Quality {0}	Qualità: {0}
+Size	Misurare
+Keep size	Mantieni dimensione
+Keep camera details	Mantieni i dati della fotocamera
+Keep location (GPS)	Mantieni la posizione (GPS)
+Add photos first	Aggiungi prima delle foto
+Layers	Livelli
+Add picture	Aggiungi immagine
+Hide {0}	Nascondere: {0}
+Show {0}	Spettacolo: {0}
+Delete {0}	Elimina: {0}
+Turn	Ruota
+Opacity	Opacità
+Centre	Centro
+Straighten	Raddrizza
+Left	Sinistra
+Right	Destra
+Colour	Colore
+Text colour	Colore del testo
+Outline	Contorno
+Outline colour	Colore contorno
+Outline thickness	Spessore contorno
+Shadow	Ombra
+Shadow softness	Morbidezza ombra
+Font: {0}	Carattere: {0}
+Search fonts	Cerca caratteri
+Edit photo	Modifica foto
+Undo (Ctrl+Z)	Annulla azione (Ctrl+Z)
+Redo (Ctrl+Y)	Ripeti (Ctrl+Y)
+Open a photo to start	Apri una foto per iniziare
+unsaved changes	modifiche non salvate
+Rotate and flip	Ruota e rifletti
+Rotate left (Ctrl+Shift+R)	Ruota a sinistra (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Ruota a destra (Ctrl+R)
+Straighten angle	Raddrizza
+Resize	Ridimensiona
+Width	Larghezza
+Height	Altezza
+Original size	Originale
+Quality: {0}	Qualità: {0}
+Discard changes?	Scartare le modifiche?
+Close EditorCut?	Chiudere EditorCut?
+Your changes to this document are not saved.	Le modifiche a questo documento non sono salvate.
+Your edits to this photo are not saved.	Le modifiche a questa foto non sono salvate.
+Discard	Scarta
+Keep editing	Continua a modificare
+Clips	Clip
+Music	Musica
+Export	Esportare
+Add videos and photos to start	Aggiungi video o foto per iniziare
+Previous cut	Taglio precedente
+Pause (Space)	Pausa (Space)
+Play (Space)	Riproduci (Space)
+Next cut	Taglio successivo
+Split (S)	Dividi (S)
+Transition: {0}	Transizione: {0}
+Add a transition	Transizione
+Video shape	Forma del video
+no sound	senza audio
+Sound {0}%	Audio: {0}%
+Mute	Silenzia
+Delete clip	Elimina clip
+Transition	Transizione
+From {0} into {1}	Da {0} a {1}
+None (cut)	Nessuna (stacco)
+Length	Lunghezza
+Remove all	Rimuovi tutto
+{0} to {1}	Da {0} a {1}
+Top	In alto
+Middle	Al centro
+Bottom	In basso
+Delete text	Elimina testo
+Delete music	Elimina musica
+Export...	Esportare...
+Export stopped. Nothing was saved.	Esportazione interrotta. Non è stato salvato nulla.
+About {0} s left	ancora circa {0} s
+About {0} min left	ancora circa {0} min
+Documents	Documenti
+Convert	Converti
+Adjust	Regola
+Select	Seleziona
+Rectangle	Rettangolo
+Oval	Ovale
+Line	Linea
+Arrow	Freccia
+Crop, rotate, resize, filters, curves, text and picture layers.	Ritaglia, ruota, ridimensiona, filtri, curve, livelli di testo e immagine.
+Create video	Crea video
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Clip e foto, testo, musica, transizioni. Esporta MP4 fino a 4K.
+Edit audio	Modifica audio
+Trim, fade, even out loudness, and convert many sound files at once	Taglia, sfuma, uniforma il volume e converti molti file audio insieme
+Edit documents	Modifica documenti
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, testo e Word: scrivi, evidenzia, firma, compila moduli, ordina le pagine.
+AI tools	Strumenti di intelligenza artificiale
+Remove background, upscale - in the photo editor's AI tab, on your computer	Rimuovi lo sfondo, ingrandisci - nella scheda IA dell'editor foto, sul tuo computer
+Change the format and size of many photos at once	Cambia formato e dimensione di molte foto insieme
+Exposure	Esposizione
+Brightness	Luminosità
+Contrast	Contrasto
+Highlights	Punti salienti
+Shadows	Ombre
+Saturation	Saturazione
+Vibrance	Vividezza
+Temperature	Temperatura
+Tint	Tinta
+Fade	Dissolvenza
+Vignette	Vignetta
+Vivid	Vivido
+Warm	Caldo
+Cool	Freddo
+Sunset	Tramonto
+Ocean	Oceano
+Forest	Foresta
+Teal and orange	Verde acqua e arancio
+Matte	Opaco
+Retro	Retrò
+Pastel	Pastello
+Chrome	Cromo
+Dramatic	Drammatico
+Night	Notte
+Sepia	Seppia
+Red	Rosso
+Green	Verde
+Blue	Blu
+Free	Libero
+High	Alta
+Through black	Dissolvenza dal nero
+Through white	Dissolvenza dal bianco
+Wipe	Tendina
+Slide	Diapositiva
+Circle	Cerchio
+Repair	Ripara
+Unblur	Togli la sfocatura
+Remove rain	Togli la pioggia
+Add colour	Aggiungi colore
+Fill	Riempire
+People	Persone
+Best quality	La migliore qualità
+Fast	Veloce
+Remove blur	Togli la sfocatura
+Change colour	Cambia colore
+Blur	Sfocatura
+Blur background	Sfoca lo sfondo
+Brighter	Più chiaro
+Darker	Più scuro
+More contrast	Più contrasto
+Less contrast	Meno contrasto
+Stronger colours	Colori più forti
+Softer colours	Colori più tenui
+Warmer	Più caldo
+Cooler	Più freddo
+Black and white	Bianco e nero
+Sharpen	Affilare
+Cut out	Scontorna
+Turn right	Ruota a destra
+Turn left	Ruota a sinistra
+Mirror	Specchio
+Crop to a square	Ritaglia quadrato
+Enlarge	Ingrandisci
+White	Bianco
+Black	Nero
+Yellow	Giallo
+Orange	Arancione
+Pink	Rosa
+Purple	Viola
+Brown	Marrone
+Grey	Grigio
+on the left	a sinistra
+on the right	a destra
+in the background	sullo sfondo
+On	Attivo
+Off	Disattivato
+{0} is damaged.	{0} è danneggiato.
+Light	Chiaro
+Dark	Scuro

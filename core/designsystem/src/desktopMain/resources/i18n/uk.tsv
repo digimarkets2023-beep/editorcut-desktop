@@ -1,0 +1,401 @@
+# EditorCut Desktop - uk: English <tab> translation. A missing line stays English.
+Open sound file	Відкрити звуковий файл
+Open document	Відкрити документ
+File	Файл
+New video project	Новий відеопроєкт
+Open video project...	Відкритий проект...
+Save video project	Зберегти проект
+Save video project as...	Зберегти відеопроєкт як...
+Open photo...	Відкрити фото...
+Save photo as...	Зберегти фото як...
+Open document...	Відкрити документ...
+Save document as...	Зберегти документ як...
+Convert photos...	Конвертувати фото...
+Exit	Вийти
+Edit	Редагувати
+Undo	Відмінити
+Redo	Повторити
+Video	Відео
+Add videos and photos...	Додати відео та фото...
+Pause	Пауза
+Play	Грати
+Split at playhead	Розділити на місці відтворення
+Duplicate clip	Дублювати
+Delete selected	Видалити вибране
+Go to start	На початок
+Go to end	У кінець
+Add text	Додати текст
+Add music or sound...	Додати музику або звук...
+Export video...	Експорт відео...
+Audio	Аудіо
+Open sound file...	Відкрити звуковий файл...
+Save sound as...	Зберегти звук...
+Convert many sound files...	Конвертувати багато звукових файлів...
+Photo	Фото
+Done cropping	Обрізання готове
+Crop	Обрізати
+Rotate right	Повернути праворуч
+Rotate left	Повернути ліворуч
+Flip left to right	Віддзеркалити зліва направо
+Flip top to bottom	Віддзеркалити згори вниз
+Undo all edits	Скасувати всі зміни
+Add pages	Додати сторінки
+Save as PDF	Зберегти як PDF
+Opening {0}...	Відкриття: {0}...
+Saved {0}	Збережено: {0}
+Stopped.	Зупинено.
+Opening {0}	Відкриття: {0}
+New text	Новий текст
+Saving {0}	Збереження: {0}
+Downloading AI models	Завантаження моделей ШІ
+Editing your photo	Редагуємо ваше фото
+Step {0} of {1}	Крок {0} з {1}
+Not enough memory for this. Try a smaller photo.	Недостатньо пам'яті. Спробуйте менше фото.
+Done.	Готово.
+Can't open this file.	Не вдається відкрити цей файл.
+Removing the background	Видалення фону
+Saving {0}...	Збереження: {0}...
+Add videos and photos	Додати відео та фото
+Add music or sound	Додати музику або звук
+"{0}" already exists. Replace it?	"{0}" уже існує. Замінити?
+Replace file?	Замінити файл?
+Export video	Експорт відео
+Save sound as	Зберегти звук
+Open video project	Відкритий проект
+Choose photos	Вибрати фото
+Open photo	Відкрити фото
+Save photo as {0}	Зберегти фото як: {0}
+Choose	Вибрати
+What do you want to make?	Що ви хочете створити?
+Free and offline. No account. Your files stay on your computer.	Безкоштовно й без інтернету. Без облікового запису. Ваші файли залишаються на комп'ютері.
+Tell the AI what you want	Скажіть ШІ, чого ви хочете
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Скажіть, що змінити на фото. Застосунок складе план, його можна змінити, і все виконується на цьому комп'ютері.
+Recent projects	Нещодавні проєкти
+Open	Відкрити
+Open-source licences	Ліцензії відкритого коду
+Projects	Проєкти
+Open project...	Відкритий проект...
+New video	Нове відео
+No projects yet	Проєктів ще немає
+OK	Гаразд
+Save your video project?	Зберегти відеопроєкт?
+Save	Зберегти
+Don't save	Не зберігати
+Cancel	Скасувати
+Restore	Відновлення
+Ask later	Запитати пізніше
+Settings	Налаштування
+Language	Мова
+Appearance	Зовнішній вигляд
+Theme	Тема
+System follows the light or dark setting of your computer.	«Система» відповідає світлому чи темному налаштуванню комп'ютера.
+Animations	Анімація
+System follows the "reduce motion" setting of your computer.	«Система» відповідає налаштуванню «зменшити рух» комп'ютера.
+Show the mascot	Показувати талісман
+Cutto the fox, in the opening animation and while the app works.	Лис Катто: у початковій анімації та під час роботи застосунку.
+Video engine	Відеорушій
+AI models	Моделі ШІ
+About	Про застосунок
+System	Як у системі
+Help texts that are not translated yet are shown in English.	Ще не перекладені підказки показано англійською.
+Checking...	Перевірка...
+Remove	Вилучити
+Try again	Спробуйте ще раз
+Built in	Вбудований
+Delete	Видалити
+Download	Завантажити
+Edit a sound	Редагувати звук
+Convert many	Конвертувати багато
+Save as...	Зберегти як...
+Start here (I)	Почати тут (I)
+End here (O)	Закінчити тут (O)
+Sound	Звук
+Volume	Гучність
+Fade in	Наростання
+Fade out	Затихання
+Even out loudness	Вирівняти гучність
+Save as	Зберегти як
+About {0}	Про застосунок: {0}
+Save as {0}...	Зберегти як: {0}...
+Your original file is never changed.	Оригінальний файл ніколи не змінюється.
+Format	Формат
+Quality	Якість
+Sample rate	Частота дискретизації
+Open a sound file to edit	Відкрийте звуковий файл для редагування
+Files: {0}	Файли: {0}
+Add files...	Додати файли...
+Clear	Очистити
+Save to	Зберегти в
+Change...	Змінити...
+Open folder	Відкрити папку
+Stop	Стоп
+Waiting	Очікування
+Converting...	Конвертація...
+Remove {0}	Вилучити: {0}
+Open a document to start	Відкрийте документ, щоб почати
+Page {0} of {1}	Сторінка {0} з {1}
+Add pages...	Додати сторінки...
+Save as PDF...	Зберегти як PDF...
+Picture...	Зображення...
+Signature...	Підпис...
+APPROVED	ЗАТВЕРДЖЕНО
+Stamp	Штамп
+Page {0}	Сторінка {0}
+Zoom	Збільшити
+Text	Текст
+Thickness	Товщина
+Bold	Жирний
+Plain	Звичайний
+Book	Книжковий
+Typewriter	Друкарська машинка
+Note	Нотатка
+Highlight	Виділити
+Underline	Підкреслений
+Strike out	Закреслити
+Draw	Малювати
+Signature	Підпис
+Picture	Зображення
+Form field	Поля форми
+Move up	Перемістити вгору
+Move down	Перемістити вниз
+Delete page	Видалити сторінку
+Duplicate	Дублювати
+Whole document	Увесь документ
+Page numbers	Номери сторінок
+Watermark	Водяний знак
+Draw your signature	Намалювати підпис
+Add	Додати
+Split	Розділити
+Pictures	Зображення
+Password (optional)	Пароль (необов'язково)
+Choose where to save...	Вибрати місце збереження...
+This document has a password	Цей файл має пароль
+Password	Пароль
+This password is not right.	Пароль неправильний.
+Open this link?	Відкрити це посилання?
+Open link	Відкрити посилання
+Heading	Заголовок
+Italic	Курсив
+List	Список
+AI runs on this computer. Your photo is never uploaded.	ШІ працює на цьому комп'ютері. Ваше фото нікуди не надсилається.
+Remove background	Вилучення фону
+Upscale	Збільшити з ШІ
+{0}× bigger	У {0}× більше
+Ready	Готово до роботи
+What should change?	Що змінити?
+Make a plan	Скласти план
+Steps	Кроки
+Takes about {0} seconds on this computer	Триватиме приблизно {0} с на цьому комп'ютері
+Takes about {0} minutes on this computer	Триватиме приблизно {0} хв на цьому комп'ютері
+Needs a one-time download of {0}	Потрібне одноразове завантаження: {0}
+Run	Запустити
+One-time download	Одне завантаження
+Download and run	Завантажити й запустити
+What should be removed?	Що прибрати?
+What should get the new colour?	Чому надати новий колір?
+Which colour?	Який колір?
+I did not understand that. Try other words, or add steps yourself.	Не вдалося зрозуміти. Спробуйте інші слова або додайте кроки самі.
+For example: car	Наприклад: авто
+See-through	Прозорий
+Done	Готово
+Not found in this photo	Не знайдено на цьому фото
+Already large: details made crisper	Уже велике: деталі стали чіткішими
+Earlier	Раніше
+Later	Пізніше
+Remove step	Прибрати крок
+New background	Новий фон
+New colour	Новий колір
+Add a step	Додати крок
+Light and colour	Світло й колір
+Curves	Тонові криві
+Reset {0}	Перезавантаження: {0}
+Reset all curves	Скинути криві
+Filters	Фільтр
+Strength	Сила
+None	Жоден
+Filter {0}	Фільтр: {0}
+Hold to see the original colours	Утримуйте, щоб побачити оригінал
+Original	Оригінал
+Hold to compare	Утримуйте для порівняння
+Convert photos	Конвертувати фото
+Add photos...	Додати фото...
+Add folder...	Додати папку...
+Clear list	Очистити список
+Quality {0}	Якість: {0}
+Size	Розмір
+Keep size	Зберегти розмір
+Keep camera details	Зберегти дані камери
+Keep location (GPS)	Зберегти місце зйомки (GPS)
+Add photos first	Спочатку додайте фото
+Layers	Шари
+Add picture	Додати зображення
+Hide {0}	Приховати: {0}
+Show {0}	Показати: {0}
+Delete {0}	Видалити: {0}
+Turn	Повернути
+Opacity	Непрозорість
+Centre	По центру
+Straighten	Вирівняти
+Left	Ліворуч
+Right	Праворуч
+Colour	Колір
+Text colour	Колір тексту
+Outline	Контур
+Outline colour	Колір контуру
+Outline thickness	Товщина контуру
+Shadow	Тінь
+Shadow softness	М'якість тіні
+Font: {0}	Шрифт: {0}
+Search fonts	Пошук шрифтів
+Edit photo	Редагувати фото
+Undo (Ctrl+Z)	Відмінити (Ctrl+Z)
+Redo (Ctrl+Y)	Повторити (Ctrl+Y)
+Open a photo to start	Відкрийте фото, щоб почати
+unsaved changes	незбережені зміни
+Rotate and flip	Поворот і віддзеркалення
+Rotate left (Ctrl+Shift+R)	Повернути ліворуч (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Повернути праворуч (Ctrl+R)
+Straighten angle	Вирівняти
+Resize	Змінити розмір
+Width	Ширина
+Height	Висота
+Original size	Оригінал
+Quality: {0}	Якість: {0}
+Discard changes?	Відкинути зміни?
+Close EditorCut?	Закрити EditorCut?
+Your changes to this document are not saved.	Зміни цього документа не збережено.
+Your edits to this photo are not saved.	Зміни цього фото не збережено.
+Discard	Відкинути
+Keep editing	Продовжити правку
+Clips	Кліпи
+Music	Музика
+Export	Експорт
+Add videos and photos to start	Додайте відео чи фото, щоб почати
+Previous cut	Попередній стик
+Pause (Space)	Пауза (Space)
+Play (Space)	Грати (Space)
+Next cut	Наступний стик
+Split (S)	Розділити (S)
+Transition: {0}	Перехід: {0}
+Add a transition	Перехід
+Video shape	Форма відео
+no sound	без звуку
+Sound {0}%	Звук: {0}%
+Mute	Без звуку
+Delete clip	Видалити кліп
+Transition	Перехід
+From {0} into {1}	З {0} до {1}
+None (cut)	Немає (склейка)
+Length	Довжина
+Remove all	Видалити все
+{0} to {1}	З {0} до {1}
+Top	Угорі
+Middle	Посередині
+Bottom	Унизу
+Delete text	Видалити текст
+Delete music	Видалити музику
+Export...	Експорт...
+Export stopped. Nothing was saved.	Експорт зупинено. Нічого не збережено.
+About {0} s left	залишилося близько {0} с
+About {0} min left	залишилося близько {0} хв
+Home	Головна
+Documents	Документи
+Convert	Конвертувати
+Adjust	Корекція
+Select	Вибрати
+Rectangle	Прямокутник
+Oval	Овальний
+Line	лінія
+Arrow	Стрілка
+Crop, rotate, resize, filters, curves, text and picture layers.	Обрізання, поворот, розмір, фільтри, криві, шари тексту й картинок.
+Create video	Створити відео
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Кліпи та фото, текст, музика, переходи. Експорт MP4 до 4K.
+Edit audio	Редагувати аудіо
+Trim, fade, even out loudness, and convert many sound files at once	Обрізання, згасання, вирівнювання гучності та конвертація багатьох звукових файлів одразу
+Edit documents	Редагувати документи
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, текст і Word: писати, виділяти, підписувати, заповнювати форми, впорядковувати сторінки.
+AI tools	Інструменти штучного інтелекту
+Remove background, upscale - in the photo editor's AI tab, on your computer	Видалити тло, збільшити - на вкладці ШІ у фоторедакторі, на вашому комп'ютері
+Change the format and size of many photos at once	Змінити формат і розмір багатьох фото одразу
+Exposure	Експозиція
+Brightness	Яскравість
+Contrast	Контраст
+Highlights	Відблиски
+Shadows	Тіні
+Saturation	Насиченість
+Vibrance	Вібранс
+Temperature	Температура
+Tint	Тонування
+Fade	Розчинення
+Vignette	Віньєтка
+Vivid	Соковитий
+Warm	Теплий
+Cool	круто
+Sunset	Захід сонця
+Ocean	Океан
+Forest	Ліс
+Teal and orange	Бірюза й помаранчевий
+Matte	Матовий
+Retro	Ретро
+Pastel	Пастель
+Dramatic	Драматичний
+Cinema	Кіно
+Night	Ніч
+Noir	Нуар
+Sepia	Сепія
+Red	Червоний
+Green	Зелений
+Blue	Синій
+Free	Вільно
+Standard	Стандартний
+High	Висока
+Auto	Авто
+Through black	Через чорний
+Through white	Через білий
+Wipe	Шторка
+Slide	Слайд
+Circle	Коло
+Repair	Виправити
+Unblur	Прибрати розмиття
+Remove rain	Прибрати дощ
+Add colour	Додайте колір
+Fill	Заповнити
+People	Люди
+Best quality	Найкраща якість
+Fast	швидко
+Remove blur	Прибрати розмиття
+Change colour	Змінити колір
+Blur	Розмиття
+Blur background	Розмити фон
+Brighter	Світліше
+Darker	Темніше
+More contrast	Більше контрасту
+Less contrast	Менше контрасту
+Stronger colours	Яскравіші кольори
+Softer colours	М’якші кольори
+Warmer	Тепліше
+Cooler	Холодніше
+Black and white	Чорний і білий
+Sharpen	Різкість
+Cut out	Вирізати
+Turn right	Повернути праворуч
+Turn left	Повернути ліворуч
+Mirror	Дзеркало
+Crop to a square	Обрізати в квадрат
+Enlarge	Збільшити
+White	Білий
+Black	Чорний
+Yellow	Жовтий
+Orange	Помаранчевий
+Pink	Рожевий
+Purple	Фіолетовий
+Brown	Коричневий
+Grey	Сірий
+on the left	ліворуч
+on the right	праворуч
+in the background	на фоні
+On	Увімк
+Off	Вимк
+{0} is damaged.	Файл {0} пошкоджено.
+Light	Світла
+Dark	Темна

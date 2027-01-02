@@ -1,0 +1,397 @@
+# EditorCut Desktop - fi: English <tab> translation. A missing line stays English.
+Open sound file	Avaa äänitiedosto
+Open document	Avaa asiakirja
+File	Tiedosto
+New video project	Uusi videoprojekti
+Open video project...	Avoin projekti...
+Save video project	Tallenna projekti
+Save video project as...	Tallenna videoprojekti nimellä...
+Open photo...	Avaa kuva...
+Save photo as...	Tallenna kuva nimellä...
+Open document...	Avaa asiakirja...
+Save document as...	Tallenna asiakirja nimellä...
+Convert photos...	Muunna kuvia...
+Exit	Lopeta
+Edit	Muokkaa
+Undo	Kumoa
+Redo	Tee uudelleen
+Add videos and photos...	Lisää videoita ja kuvia...
+Pause	Tauko
+Play	Toista
+Split at playhead	Jaa toistokohdasta
+Duplicate clip	Monista
+Delete selected	Poista valittu
+Go to start	Siirry alkuun
+Go to end	Siirry loppuun
+Add text	Lisää teksti
+Add music or sound...	Lisää musiikkia tai ääntä...
+Export video...	Vie video...
+Open sound file...	Avaa äänitiedosto...
+Save sound as...	Tallenna ääni...
+Convert many sound files...	Muunna monta äänitiedostoa...
+Photo	Kuva
+Done cropping	Rajaus valmis
+Crop	Leikkaa
+Rotate right	Kierrä oikealle
+Rotate left	Kierrä vasemmalle
+Flip left to right	Käännä vaakasuunnassa
+Flip top to bottom	Käännä pystysuunnassa
+Undo all edits	Kumoa kaikki muokkaukset
+Add pages	Lisää sivuja
+Save as PDF	Tallenna pdf-muodossa
+Opening {0}...	Avaaminen: {0}...
+Saved {0}	{0} tallennettu
+Stopped.	Pysäytetty.
+Opening {0}	Avaaminen: {0}
+New text	Uusi teksti
+Saving {0}	Tallennetaan: {0}
+Downloading AI models	Ladataan tekoälymalleja
+Editing your photo	Muokataan kuvaasi
+Step {0} of {1}	Vaihe {0}/{1}
+Not enough memory for this. Try a smaller photo.	Muisti ei riitä. Kokeile pienempää kuvaa.
+Done.	Valmis.
+Can't open this file.	Tiedostoa ei voi avata.
+Removing the background	Poistetaan taustaa
+Saving {0}...	Tallennetaan: {0}...
+Add videos and photos	Lisää videoita ja kuvia
+Add music or sound	Lisää musiikkia tai ääntä
+"{0}" already exists. Replace it?	"{0}" on jo olemassa. Korvataanko se?
+Replace file?	Korvataanko tiedosto?
+Export video	Vie video
+Save sound as	Tallenna ääni
+Open video project	Avoin projekti
+Choose photos	Valitse kuva
+Open photo	Avaa kuva
+Save photo as {0}	Tallenna kuva nimellä: {0}
+Choose	Valitse
+What do you want to make?	Mitä haluat tehdä?
+Free and offline. No account. Your files stay on your computer.	Ilmainen ja offline. Ei tiliä. Tiedostosi pysyvät tietokoneellasi.
+Tell the AI what you want	Kerro tekoälylle, mitä haluat
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Kerro, mitä kuvassa pitäisi muuttaa. Sovellus suunnittelee vaiheet, voit muuttaa niitä, ja kaikki tapahtuu tällä tietokoneella.
+Recent projects	Viimeisimmät projektit
+Open	Avaa
+Open-source licences	Avoimen lähdekoodin lisenssit
+Projects	Projektit
+Open project...	Avoin projekti...
+New video	Uusi video
+No projects yet	Ei vielä projekteja
+OK	Ok
+Save your video project?	Tallennetaanko videoprojekti?
+Save	Tallenna
+Don't save	Älä tallenna
+Cancel	Peruuta
+Restore	Palauta
+Ask later	Kysy myöhemmin
+Settings	Asetukset
+Language	Kieli
+Appearance	Ulkonäkö
+Theme	Teema
+System follows the light or dark setting of your computer.	Järjestelmä noudattaa tietokoneen vaaleaa tai tummaa asetusta.
+Animations	Animaatiot
+System follows the "reduce motion" setting of your computer.	Järjestelmä noudattaa tietokoneen "vähennä liikettä" -asetusta.
+Show the mascot	Näytä maskotti
+Cutto the fox, in the opening animation and while the app works.	Cutto-kettu aloitusanimaatiossa ja sovelluksen työskennellessä.
+Video engine	Videomoottori
+AI models	Tekoälymallit
+About	Tietoja
+System	Järjestelmä
+Help texts that are not translated yet are shown in English.	Vielä kääntämättömät ohjetekstit näkyvät englanniksi.
+Checking...	Tarkistetaan...
+Remove	Poista
+Try again	Yritä uudelleen
+Built in	Sisäänrakennettu
+Delete	Peruuta
+Download	Lataa
+Edit a sound	Muokkaa ääntä
+Convert many	Muunna monta
+Save as...	Tallenna muodossa...
+Start here (I)	Aloita tästä (I)
+End here (O)	Lopeta tähän (O)
+Sound	Ääni
+Volume	Äänenvoimakkuus
+Fade in	Häivytys sisään
+Fade out	Häivytys ulos
+Even out loudness	Tasaa voimakkuus
+Save as	Tallenna muodossa
+About {0}	Tietoja: {0}
+Save as {0}...	Tallenna muodossa: {0}...
+Your original file is never changed.	Alkuperäistä tiedostoasi ei koskaan muuteta.
+Format	Muoto
+Quality	Laatu
+Sample rate	Näytteenottotaajuus
+Open a sound file to edit	Avaa muokattava äänitiedosto
+Files: {0}	Tiedostot: {0}
+Add files...	Lisää tiedostoja...
+Clear	Selvä
+Save to	Tallenna kansioon
+Change...	Vaihda...
+Open folder	Avaa kansio
+Stop	Pysäytä
+Waiting	Odottaa
+Converting...	Muunnetaan...
+Remove {0}	Poista: {0}
+Open a document to start	Aloita avaamalla asiakirja
+Page {0} of {1}	Sivu {0} / {1}
+Add pages...	Lisää sivuja...
+Save as PDF...	Tallenna pdf-muodossa...
+Picture...	Kuva...
+Signature...	Allekirjoitus...
+APPROVED	HYVÄKSYTTY
+Stamp	Leima
+Page {0}	Sivu {0}
+Zoom	Zoomaa
+Text	Teksti
+Thickness	Paksuus
+Bold	Lihavoitu
+Plain	Tavallinen
+Book	Kirja
+Typewriter	Kirjoituskone
+Note	Muistilappu
+Highlight	Korosta
+Underline	Alleviivattu
+Strike out	Yliviivaa
+Draw	Piirrä
+Signature	Allekirjoitus
+Picture	Kuva
+Form field	Lomakekentät
+Move up	Siirrä ylös
+Move down	Siirrä alas
+Delete page	Poista sivu
+Duplicate	Monista
+Whole document	Koko asiakirja
+Page numbers	Sivunumerot
+Watermark	Vesileima
+Draw your signature	Piirrä allekirjoitus
+Add	Lisää
+Split	Jaa kahtia
+Pictures	Kuvat
+Password (optional)	Salasana (valinnainen)
+Choose where to save...	Valitse tallennuspaikka...
+This document has a password	Tiedostolla on salasana
+Password	Salasana
+This password is not right.	Salasana ei ole oikea.
+Open this link?	Avataanko tämä linkki?
+Open link	Avaa linkki
+Heading	Otsikko
+Italic	Kursivoitu
+List	Luettelo
+AI runs on this computer. Your photo is never uploaded.	Tekoäly toimii tällä tietokoneella. Kuvaasi ei koskaan lähetetä verkkoon.
+Remove background	Taustan Poistaja
+Upscale	Skaalaa suuremmaksi
+{0}× bigger	{0}× suurempi
+Ready	Valmis käytettäväksi
+What should change?	Mitä muutetaan?
+Make a plan	Tee suunnitelma
+Steps	Vaiheet
+Takes about {0} seconds on this computer	Kestää noin {0} sekuntia tällä tietokoneella
+Takes about {0} minutes on this computer	Kestää noin {0} minuuttia tällä tietokoneella
+Needs a one-time download of {0}	Vaatii kertalatauksen: {0}
+Run	Aloita
+One-time download	Yksi lataus
+Download and run	Lataa ja aloita
+What should be removed?	Mitä poistetaan?
+What should get the new colour?	Mille annetaan uusi väri?
+Which colour?	Mikä väri?
+I did not understand that. Try other words, or add steps yourself.	En ymmärtänyt. Kokeile toisia sanoja tai lisää vaiheita itse.
+For example: car	Esimerkiksi: auto
+See-through	Läpinäkyvä
+Done	Valmis
+Not found in this photo	Ei löytynyt tästä kuvasta
+Already large: details made crisper	Jo suuri: yksityiskohtia terävöitettiin
+Earlier	Aiemmin
+Later	Myöhemmin
+Remove step	Poista vaihe
+New background	Uusi tausta
+New colour	Uusi väri
+Add a step	Lisää vaihe
+Light and colour	Valo ja väri
+Curves	Sävykäyrät
+Reset {0}	Nollaa: {0}
+Reset all curves	Nollaa käyrät
+Filters	Suodatin
+Strength	Vahvuus
+None	Ei mitään
+Filter {0}	Suodata: {0}
+Hold to see the original colours	Alkuperäinen pitämällä painettuna
+Original	Alkuperäinen
+Hold to compare	Vertaa pitämällä painettuna
+Convert photos	Muunna kuvia
+Add photos...	Lisää kuva...
+Add folder...	Lisää kansio...
+Clear list	Tyhjennä luettelo
+Quality {0}	Laatu: {0}
+Size	Koko
+Keep size	Säilytä koko
+Keep camera details	Säilytä kameran tiedot
+Keep location (GPS)	Säilytä sijainti (GPS)
+Add photos first	Lisää ensin kuvia
+Layers	Tasot
+Add picture	Lisää kuvatiedosto
+Hide {0}	Piilottaa: {0}
+Show {0}	Show: {0}
+Delete {0}	Peruuta: {0}
+Turn	Käännä
+Opacity	Läpinäkymättömyys
+Centre	Keskitetty
+Straighten	Suorista
+Left	Vasen
+Right	Oikea
+Colour	Väri
+Text colour	Tekstin väri
+Outline	Ääriviiva
+Outline colour	Ääriviivan väri
+Outline thickness	Ääriviivan paksuus
+Shadow	Varjo
+Shadow softness	Varjon pehmeys
+Font: {0}	Fontti: {0}
+Search fonts	Hae fontteja
+Edit photo	Muokkaa kuvaa
+Undo (Ctrl+Z)	Kumoa (Ctrl+Z)
+Redo (Ctrl+Y)	Tee uudelleen (Ctrl+Y)
+Open a photo to start	Aloita avaamalla kuva
+unsaved changes	tallentamattomia muutoksia
+Rotate and flip	Kierrä ja käännä
+Rotate left (Ctrl+Shift+R)	Kierrä vasemmalle (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Kierrä oikealle (Ctrl+R)
+Straighten angle	Suorista
+Resize	Muuta kokoa
+Width	Leveys
+Height	Korkeus
+Original size	Alkuperäinen
+Quality: {0}	Laatu: {0}
+Discard changes?	Hylätäänkö muutokset?
+Close EditorCut?	Suljetaanko EditorCut?
+Your changes to this document are not saved.	Asiakirjan muutoksia ei ole tallennettu.
+Your edits to this photo are not saved.	Kuvan muokkauksia ei ole tallennettu.
+Discard	Hylkää muutokset
+Keep editing	Jatka muokkausta
+Clips	Leikkeet
+Music	Musiikki
+Export	Viedä
+Add videos and photos to start	Aloita lisäämällä videoita tai kuvia
+Previous cut	Edellinen leikkaus
+Pause (Space)	Tauko (Space)
+Play (Space)	Toista (Space)
+Next cut	Seuraava leikkaus
+Split (S)	Jaa kahtia (S)
+Transition: {0}	Siirtyminen: {0}
+Add a transition	Siirtyminen
+Video shape	Videon muoto
+no sound	ei ääntä
+Sound {0}%	Ääni: {0}%
+Mute	Mykistä
+Delete clip	Poista leike
+Transition	Siirtyminen
+From {0} into {1}	{0} – {1}
+None (cut)	Ei mitään (suora leikkaus)
+Length	Pituus
+Remove all	Poista kaikki
+{0} to {1}	{0} – {1}
+Top	Ylhäällä
+Middle	Keskellä
+Bottom	Alhaalla
+Delete text	Poista teksti
+Delete music	Poista musiikki
+Export...	Viedä...
+Export stopped. Nothing was saved.	Vienti pysäytettiin. Mitään ei tallennettu.
+About {0} s left	noin {0} s jäljellä
+About {0} min left	noin {0} min jäljellä
+Home	Koti
+Documents	Asiakirjat
+Convert	Muuntaa
+Adjust	Säädä
+Select	Valitse
+Rectangle	Suorakulmio
+Oval	Soikea
+Line	Linja
+Arrow	Nuoli
+Crop, rotate, resize, filters, curves, text and picture layers.	Rajaa, kierrä, muuta kokoa, suodattimet, käyrät, teksti- ja kuvatasot.
+Create video	Luo video
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Leikkeitä ja kuvia, tekstiä, musiikkia, siirtymiä. Vie MP4 jopa 4K.
+Edit audio	Muokkaa ääntä
+Trim, fade, even out loudness, and convert many sound files at once	Leikkaa, häivytä, tasaa voimakkuus ja muunna monta äänitiedostoa kerralla
+Edit documents	Muokkaa asiakirjoja
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, teksti ja Word: kirjoita, korosta, allekirjoita, täytä lomakkeita, järjestä sivuja.
+AI tools	AI-työkalut
+Remove background, upscale - in the photo editor's AI tab, on your computer	Poista tausta, skaalaa suuremmaksi - kuvamuokkaimen tekoälyvälilehdellä, tietokoneellasi
+Change the format and size of many photos at once	Muuta monen kuvan muotoa ja kokoa kerralla
+Exposure	Valotus
+Brightness	Kirkkaus
+Contrast	Kontrasti
+Highlights	Kohokohdat
+Shadows	Varjot
+Saturation	Saturaatio
+Vibrance	Elävyys
+Temperature	Lämpötila
+Tint	Sävy
+Fade	Ristihäivytys
+Vignette	Vignetti
+Vivid	Eloisa
+Warm	Lämmin
+Cool	Viileä
+Sunset	Auringonlasku
+Ocean	Valtameri
+Forest	Metsä
+Teal and orange	Sinivihreä ja oranssi
+Matte	Matta
+Pastel	Pastelli
+Chrome	Kromi
+Dramatic	Dramaattinen
+Cinema	Elokuva
+Night	Yö
+Sepia	Seepia
+Red	Punainen
+Green	Vihreä
+Blue	Sininen
+Free	Vapaa
+Standard	Vakio
+High	Korkea
+Through black	Häivytys mustaan
+Through white	Häivytys valkoiseen
+Wipe	Pyyhkäisy
+Slide	Liuku
+Circle	Ympyrä
+Repair	Korjaa
+Unblur	Poista epätarkkuus
+Remove rain	Poista sade
+Add colour	Lisää väriä
+Fill	Täytä
+People	Ihmiset
+Best quality	Paras laatu
+Fast	Nopeasti
+Remove blur	Poista epätarkkuus
+Change colour	Vaihda väri
+Blur	Sumennus
+Blur background	Sumenna tausta
+Brighter	Kirkkaampi
+Darker	Tummempi
+More contrast	Enemmän kontrastia
+Less contrast	Vähemmän kontrastia
+Stronger colours	Voimakkaammat värit
+Softer colours	Pehmeämmät värit
+Warmer	Lämpimämpi
+Cooler	Viileämpi
+Black and white	Musta Ja Valkoinen
+Sharpen	Terävöitys
+Cut out	Leikkaa irti
+Turn right	Kierrä oikealle
+Turn left	Kierrä vasemmalle
+Mirror	Peili
+Crop to a square	Rajaa neliöksi
+Enlarge	Suurenna
+White	Valkoinen
+Black	Musta
+Yellow	Keltainen
+Orange	Oranssi
+Pink	Vaaleanpunainen
+Purple	Violetti
+Brown	Ruskea
+Grey	Harmaa
+on the left	vasemmalla
+on the right	oikealla
+in the background	taustalla
+On	Päällä
+Off	Pois
+{0} is damaged.	{0} on vioittunut.
+Light	Vaalea
+Dark	Tumma

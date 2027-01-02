@@ -1,0 +1,368 @@
+# EditorCut Desktop - kn: English <tab> translation. A missing line stays English.
+Open sound file	ಧ್ವನಿ ಫೈಲ್ ತೆರೆಯಿರಿ
+Open document	ದಾಖಲೆ ತೆರೆಯಿರಿ
+New video project	ಹೊಸ ವೀಡಿಯೊ ಯೋಜನೆ
+Save video project as...	ವೀಡಿಯೊ ಯೋಜನೆಯನ್ನು ಹೀಗೆ ಉಳಿಸಿ...
+Open photo...	ಫೋಟೊ ತೆರೆಯಿರಿ...
+Save photo as...	ಫೋಟೋವನ್ನು ಹೀಗೆ ಉಳಿಸಿ...
+Open document...	ದಾಖಲೆ ತೆರೆಯಿರಿ...
+Save document as...	ದಾಖಲೆಯನ್ನು ಹೀಗೆ ಉಳಿಸಿ...
+Convert photos...	ಫೋಟೋಗಳನ್ನು ಪರಿವರ್ತಿಸಿ...
+Exit	ನಿರ್ಗಮಿಸಿ
+Edit	ಎಡಿಟ್ ಮಾಡಿ
+Undo	ಹಿಂಪಡೆ
+Redo	ಮತ್ತೆ ಮಾಡು
+Video	ವೀಡಿಯೊ
+Add videos and photos...	ವೀಡಿಯೊ ಮತ್ತು ಫೋಟೋ ಸೇರಿಸಿ...
+Pause	ವಿರಾಮ
+Play	ನುಡಿಸಿ
+Split at playhead	ಪ್ಲೇಹೆಡ್‌ನಲ್ಲಿ ವಿಭಜಿಸಿ
+Duplicate clip	ಪ್ರತಿ ಮಾಡಿ
+Delete selected	ಆಯ್ದದ್ದನ್ನು ಅಳಿಸಿ
+Go to start	ಆರಂಭಕ್ಕೆ ಹೋಗಿ
+Go to end	ಕೊನೆಗೆ ಹೋಗಿ
+Add text	ಪಠ್ಯ ಸೇರಿಸಿ
+Add music or sound...	ಸಂಗೀತ ಅಥವಾ ಧ್ವನಿ ಸೇರಿಸಿ...
+Export video...	ವೀಡಿಯೊ ರಫ್ತು ಮಾಡಿ...
+Audio	ಆಡಿಯೊ
+Open sound file...	ಧ್ವನಿ ಫೈಲ್ ತೆರೆಯಿರಿ...
+Save sound as...	ಧ್ವನಿ ಉಳಿಸಿ...
+Convert many sound files...	ಹಲವು ಧ್ವನಿ ಫೈಲ್‌ಗಳನ್ನು ಪರಿವರ್ತಿಸಿ...
+Photo	ಫೋಟೋ
+Done cropping	ಕ್ರಾಪ್ ಮುಗಿದಿದೆ
+Crop	ಕ್ರಾಪ್ ಮಾಡಿ
+Rotate right	ಬಲಕ್ಕೆ ತಿರುಗಿಸಿ
+Rotate left	ಎಡಕ್ಕೆ ತಿರುಗಿಸಿ
+Flip left to right	ಎಡದಿಂದ ಬಲಕ್ಕೆ ಮಗುಚಿ
+Flip top to bottom	ಮೇಲಿನಿಂದ ಕೆಳಕ್ಕೆ ಮಗುಚಿ
+Undo all edits	ಎಲ್ಲ ಬದಲಾವಣೆ ರದ್ದುಮಾಡಿ
+Add pages	ಪುಟ ಸೇರಿಸಿ
+Saved {0}	{0} ಉಳಿಸಲಾಗಿದೆ
+Stopped.	ನಿಲ್ಲಿಸಲಾಗಿದೆ.
+New text	ಹೊಸ ಪಠ್ಯ
+Saving {0}	ಉಳಿಸಲಾಗುತ್ತಿದೆ: {0}
+Downloading AI models	AI ಮಾದರಿಗಳು ಡೌನ್‌ಲೋಡ್ ಆಗುತ್ತಿವೆ
+Editing your photo	ನಿಮ್ಮ ಫೋಟೋ ತಿದ್ದಲಾಗುತ್ತಿದೆ
+Step {0} of {1}	ಹಂತ {0} / {1}
+Not enough memory for this. Try a smaller photo.	ಮೆಮೊರಿ ಸಾಲದು. ಚಿಕ್ಕ ಫೋಟೋ ಪ್ರಯತ್ನಿಸಿ.
+Done.	ಮುಗಿಯಿತು.
+Can't open this file.	ಈ ಫೈಲ್ ತೆರೆಯಲಾಗುತ್ತಿಲ್ಲ.
+Removing the background	ಹಿನ್ನೆಲೆ ತೆಗೆಯಲಾಗುತ್ತಿದೆ
+Saving {0}...	ಉಳಿಸಲಾಗುತ್ತಿದೆ: {0}...
+Add videos and photos	ವೀಡಿಯೊ ಮತ್ತು ಫೋಟೋ ಸೇರಿಸಿ
+Add music or sound	ಸಂಗೀತ ಅಥವಾ ಧ್ವನಿ ಸೇರಿಸಿ
+"{0}" already exists. Replace it?	"{0}" ಈಗಾಗಲೇ ಇದೆ. ಬದಲಿಸಬೇಕೇ?
+Replace file?	ಫೈಲ್ ಬದಲಿಸಬೇಕೇ?
+Export video	ವೀಡಿಯೊ ರಫ್ತು ಮಾಡಿ
+Save sound as	ಧ್ವನಿ ಉಳಿಸಿ
+Choose photos	ಫೋಟೋ ಆರಿಸಿ
+Open photo	ಫೋಟೊ ತೆರೆಯಿರಿ
+Save photo as {0}	ಫೋಟೋವನ್ನು ಹೀಗೆ ಉಳಿಸಿ: {0}
+Choose	ಆರಿಸಿ
+What do you want to make?	ನೀವು ಏನು ಮಾಡಲು ಬಯಸುತ್ತೀರಿ?
+Free and offline. No account. Your files stay on your computer.	ಉಚಿತ ಮತ್ತು ಆಫ್‌ಲೈನ್. ಖಾತೆ ಬೇಡ. ನಿಮ್ಮ ಫೈಲ್‌ಗಳು ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲೇ ಇರುತ್ತವೆ.
+Tell the AI what you want	ನಿಮಗೆ ಏನು ಬೇಕೆಂದು AI ಗೆ ಹೇಳಿ
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	ಫೋಟೋದಲ್ಲಿ ಏನು ಬದಲಾಗಬೇಕೆಂದು ಹೇಳಿ. ಆ್ಯಪ್ ಹಂತಗಳನ್ನು ಯೋಜಿಸುತ್ತದೆ, ನೀವು ಬದಲಿಸಬಹುದು, ಎಲ್ಲವೂ ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ.
+Recent projects	ಇತ್ತೀಚಿನ ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು
+Open	ತೆರೆಯಿರಿ
+Open-source licences	ಮುಕ್ತ ಮೂಲ ಪರವಾನಗಿಗಳು
+Projects	ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು
+New video	ಹೊಸ ವೀಡಿಯೊ
+No projects yet	ಇನ್ನೂ ಪ್ರಾಜೆಕ್ಟ್ ಇಲ್ಲ
+OK	ಸರಿ
+Save your video project?	ವೀಡಿಯೊ ಯೋಜನೆ ಉಳಿಸಬೇಕೇ?
+Save	ಉಳಿಸಿ
+Don't save	ಉಳಿಸಬೇಡಿ
+Cancel	ರದ್ದುಮಾಡಿ
+Restore	ಮರಳಿ ತನ್ನಿ
+Ask later	ನಂತರ ಕೇಳಿ
+Settings	ಸೆಟ್ಟಿಂಗ್‌ಗಳು
+Language	ಭಾಷೆ
+Appearance	ನೋಟ
+Theme	ಥೀಮ್
+System follows the light or dark setting of your computer.	ಸಿಸ್ಟಂ ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನ ತಿಳಿ ಅಥವಾ ಗಾಢ ಸೆಟ್ಟಿಂಗ್ ಅನುಸರಿಸುತ್ತದೆ.
+Animations	ಅನಿಮೇಶನ್
+System follows the "reduce motion" setting of your computer.	ಸಿಸ್ಟಂ ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನ "ಚಲನೆ ಕಡಿಮೆ ಮಾಡಿ" ಸೆಟ್ಟಿಂಗ್ ಅನುಸರಿಸುತ್ತದೆ.
+Show the mascot	ಮಸ್ಕಾಟ್ ತೋರಿಸಿ
+Cutto the fox, in the opening animation and while the app works.	ನರಿ ಕಟ್ಟೋ, ಆರಂಭದ ಅನಿಮೇಶನ್‌ನಲ್ಲಿ ಮತ್ತು ಆ್ಯಪ್ ಕೆಲಸ ಮಾಡುವಾಗ.
+Video engine	ವೀಡಿಯೊ ಎಂಜಿನ್
+AI models	AI ಮಾದರಿಗಳು
+About	ಕುರಿತು
+Help texts that are not translated yet are shown in English.	ಇನ್ನೂ ಅನುವಾದಿಸದ ಸಹಾಯ ಪಠ್ಯಗಳು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಕಾಣುತ್ತವೆ.
+Checking...	ಪರಿಶೀಲಿಸುತ್ತಿದೆ...
+Remove	ತೆಗೆ
+Try again	ಮತ್ತೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ
+Delete	ಅಳಿಸಿ
+Download	ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ
+Edit a sound	ಧ್ವನಿ ಸಂಪಾದಿಸಿ
+Convert many	ಹಲವು ಪರಿವರ್ತಿಸಿ
+Save as...	ಹೀಗೆ ಉಳಿಸಿ...
+Start here (I)	ಇಲ್ಲಿ ಆರಂಭ (I)
+End here (O)	ಇಲ್ಲಿ ಅಂತ್ಯ (O)
+Sound	ಧ್ವನಿ
+Volume	ಧ್ವನಿ ಮಟ್ಟ
+Fade in	ನಿಧಾನ ಆರಂಭ
+Fade out	ನಿಧಾನ ಅಂತ್ಯ
+Even out loudness	ಧ್ವನಿ ಮಟ್ಟ ಸಮಗೊಳಿಸಿ
+Save as	ಹೀಗೆ ಉಳಿಸಿ
+About {0}	ಕುರಿತು: {0}
+Save as {0}...	ಹೀಗೆ ಉಳಿಸಿ: {0}...
+Your original file is never changed.	ನಿಮ್ಮ ಮೂಲ ಫೈಲ್ ಎಂದಿಗೂ ಬದಲಾಗುವುದಿಲ್ಲ.
+Format	ಸ್ವರೂಪ
+Quality	ಗುಣಮಟ್ಟ
+Open a sound file to edit	ಸಂಪಾದಿಸಲು ಧ್ವನಿ ಫೈಲ್ ತೆರೆಯಿರಿ
+Files: {0}	ಫೈಲ್‌ಗಳು: {0}
+Add files...	ಫೈಲ್ ಸೇರಿಸಿ...
+Clear	ತೆರವುಮಾಡಿ
+Save to	ಇಲ್ಲಿ ಉಳಿಸಿ
+Change...	ಬದಲಿಸಿ...
+Open folder	ಫೋಲ್ಡರ್ ತೆರೆಯಿರಿ
+Stop	ನಿಲ್ಲಿಸಿ
+Waiting	ಕಾಯುತ್ತಿದೆ
+Converting...	ಪರಿವರ್ತಿಸುತ್ತಿದೆ...
+Remove {0}	ತೆಗೆ: {0}
+Open a document to start	ಪ್ರಾರಂಭಿಸಲು ದಾಖಲೆ ತೆರೆಯಿರಿ
+Page {0} of {1}	ಪುಟ {0} / {1}
+Add pages...	ಪುಟ ಸೇರಿಸಿ...
+Picture...	ಚಿತ್ರ...
+APPROVED	ಅನುಮೋದಿತ
+Stamp	ಮುದ್ರೆ
+Page {0}	ಪುಟ {0}
+Zoom	ಝೂಮ್
+Text	ಪಠ್ಯ
+Bold	ದಪ್ಪ
+Plain	ಸರಳ
+Book	ಪುಸ್ತಕ
+Typewriter	ಟೈಪ್‌ರೈಟರ್
+Note	ಟಿಪ್ಪಣಿ
+Highlight	ಎದ್ದುಕಾಣಿಸಿ
+Underline	ಅಡಿಗೆರೆ
+Strike out	ಮಧ್ಯೆ ಗೆರೆ
+Draw	ಬಿಡಿಸಿ
+Picture	ಚಿತ್ರ
+Move up	ಮೇಲೆ ಸರಿಸಿ
+Move down	ಕೆಳಗೆ ಸರಿಸಿ
+Delete page	ಪುಟ ಅಳಿಸಿ
+Duplicate	ಪ್ರತಿ ಮಾಡಿ
+Whole document	ಇಡೀ ದಾಖಲೆ
+Page numbers	ಪುಟ ಸಂಖ್ಯೆಗಳು
+Watermark	ವಾಟರ್‌ಮಾರ್ಕ್
+Draw your signature	ಸಹಿ ಬಿಡಿಸಿ
+Add	ಸೇರಿಸಿ
+Split	ವಿಭಜಿಸಿ
+Pictures	ಚಿತ್ರಗಳು
+Choose where to save...	ಎಲ್ಲಿ ಉಳಿಸಬೇಕೆಂದು ಆರಿಸಿ...
+This document has a password	ಈ ಫೈಲ್‌ಗೆ ಪಾಸ್‌ವರ್ಡ್ ಇದೆ
+Password	ಪಾಸ್‌ವರ್ಡ್
+This password is not right.	ಆ ಪಾಸ್‌ವರ್ಡ್ ಸರಿಯಿಲ್ಲ.
+Open this link?	ಈ ಲಿಂಕ್ ತೆರೆಯಬೇಕೇ?
+Open link	ಲಿಂಕ್ ತೆರೆಯಿರಿ
+Heading	ಶೀರ್ಷಿಕೆ
+Italic	ಓರೆ
+List	ಪಟ್ಟಿ
+AI runs on this computer. Your photo is never uploaded.	AI ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ನಡೆಯುತ್ತದೆ. ನಿಮ್ಮ ಫೋಟೋ ಎಂದಿಗೂ ಅಪ್‌ಲೋಡ್ ಆಗುವುದಿಲ್ಲ.
+Remove background	ಹಿನ್ನೆಲೆ ತೆಗೆಯಿರಿ
+Upscale	AI ಮೂಲಕ ದೊಡ್ಡದಾಗಿಸಿ
+{0}× bigger	{0}× ದೊಡ್ಡದು
+Ready	ಬಳಸಲು ಸಿದ್ಧ
+What should change?	ಏನು ಬದಲಾಗಬೇಕು?
+Make a plan	ಯೋಜನೆ ಮಾಡಿ
+Steps	ಹಂತಗಳು
+Takes about {0} seconds on this computer	ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಸುಮಾರು {0} ಸೆಕೆಂಡ್ ಬೇಕು
+Takes about {0} minutes on this computer	ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಸುಮಾರು {0} ನಿಮಿಷ ಬೇಕು
+Needs a one-time download of {0}	ಒಮ್ಮೆ {0} ಡೌನ್‌ಲೋಡ್ ಬೇಕು
+Run	ನಡೆಸಿ
+One-time download	ಒಂದು ಡೌನ್‌ಲೋಡ್
+Download and run	ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ನಡೆಸಿ
+What should be removed?	ಏನು ತೆಗೆಯಬೇಕು?
+What should get the new colour?	ಯಾವುದಕ್ಕೆ ಹೊಸ ಬಣ್ಣ?
+Which colour?	ಯಾವ ಬಣ್ಣ?
+I did not understand that. Try other words, or add steps yourself.	ಅದು ಅರ್ಥವಾಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ನೀವೇ ಹಂತ ಸೇರಿಸಿ.
+For example: car	ಉದಾ: ಕಾರು
+See-through	ಪಾರದರ್ಶಕ
+Done	ಮುಗಿಯಿತು
+Not found in this photo	ಈ ಫೋಟೋದಲ್ಲಿ ಸಿಗಲಿಲ್ಲ
+Already large: details made crisper	ಈಗಾಗಲೇ ದೊಡ್ಡದು: ವಿವರಗಳು ಸ್ಪಷ್ಟವಾಗಿವೆ
+Earlier	ಮೊದಲು
+Later	ನಂತರ
+Remove step	ಹಂತ ತೆಗೆಯಿರಿ
+New background	ಹೊಸ ಹಿನ್ನೆಲೆ
+New colour	ಹೊಸ ಬಣ್ಣ
+Add a step	ಹಂತ ಸೇರಿಸಿ
+Light and colour	ಬೆಳಕು ಮತ್ತು ಬಣ್ಣ
+Curves	ಕರ್ವ್‌ಗಳು
+Reset {0}	ಮರುಹೊಂದಿಸಿ: {0}
+Filters	ಫಿಲ್ಟರ್‌ಗಳು
+Strength	ಬಲ
+None	ಯಾವುದೂ ಇಲ್ಲ
+Filter {0}	ಫಿಲ್ಟರ್: {0}
+Hold to see the original colours	ಮೂಲಕ್ಕೆ ಒತ್ತಿ ಹಿಡಿಯಿರಿ
+Original	ಮೂಲ
+Hold to compare	ಹೋಲಿಸಲು ಒತ್ತಿ ಹಿಡಿಯಿರಿ
+Convert photos	ಫೋಟೋಗಳನ್ನು ಪರಿವರ್ತಿಸಿ
+Add photos...	ಫೋಟೊ ಸೇರಿಸಿ...
+Add folder...	ಫೋಲ್ಡರ್ ಸೇರಿಸಿ...
+Clear list	ಪಟ್ಟಿ ಖಾಲಿ ಮಾಡಿ
+Quality {0}	ಗುಣಮಟ್ಟ: {0}
+Size	ಗಾತ್ರ
+Keep size	ಗಾತ್ರ ಉಳಿಸಿಕೊಳ್ಳಿ
+Keep camera details	ಕ್ಯಾಮೆರಾ ವಿವರ ಉಳಿಸಿಕೊಳ್ಳಿ
+Keep location (GPS)	ಸ್ಥಳ ಉಳಿಸಿಕೊಳ್ಳಿ (GPS)
+Add photos first	ಮೊದಲು ಫೋಟೋ ಸೇರಿಸಿ
+Layers	ಪದರಗಳು
+Add picture	ಚಿತ್ರ ಸೇರಿಸಿ
+Delete {0}	ಅಳಿಸಿ: {0}
+Turn	ತಿರುಗಿಸಿ
+Centre	ಮಧ್ಯ
+Straighten	ನೇರಗೊಳಿಸಿ
+Left	ಎಡ
+Right	ಬಲ
+Colour	ಬಣ್ಣ
+Outline	ಹೊರರೇಖೆ
+Outline thickness	ಹೊರಗೆರೆ ದಪ್ಪ
+Shadow	ನೆರಳು
+Shadow softness	ನೆರಳಿನ ಮೃದುತ್ವ
+Font: {0}	ಫಾಂಟ್: {0}
+Search fonts	ಫಾಂಟ್ ಹುಡುಕಿ
+Edit photo	ಫೋಟೋ ಸಂಪಾದಿಸಿ
+Undo (Ctrl+Z)	ಹಿಂಪಡೆ (Ctrl+Z)
+Redo (Ctrl+Y)	ಮತ್ತೆ ಮಾಡು (Ctrl+Y)
+Open a photo to start	ಪ್ರಾರಂಭಿಸಲು ಫೋಟೋ ತೆರೆಯಿರಿ
+unsaved changes	ಉಳಿಸದ ಬದಲಾವಣೆಗಳು
+Rotate and flip	ತಿರುಗಿಸಿ ಮತ್ತು ಮಗುಚಿ
+Rotate left (Ctrl+Shift+R)	ಎಡಕ್ಕೆ ತಿರುಗಿಸಿ (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	ಬಲಕ್ಕೆ ತಿರುಗಿಸಿ (Ctrl+R)
+Straighten angle	ನೇರಗೊಳಿಸಿ
+Resize	ಗಾತ್ರ ಬದಲಿಸಿ
+Original size	ಮೂಲ
+Quality: {0}	ಗುಣಮಟ್ಟ: {0}
+Discard changes?	ಬದಲಾವಣೆಗಳನ್ನು ಬಿಡಬೇಕೇ?
+Close EditorCut?	EditorCut ಮುಚ್ಚಬೇಕೇ?
+Your changes to this document are not saved.	ಈ ದಾಖಲೆಯ ಬದಲಾವಣೆಗಳು ಉಳಿದಿಲ್ಲ.
+Your edits to this photo are not saved.	ಈ ಫೋಟೋದ ಬದಲಾವಣೆಗಳು ಉಳಿದಿಲ್ಲ.
+Discard	ಬದಲಾವಣೆ ಬಿಟ್ಟುಬಿಡಿ
+Keep editing	ಎಡಿಟಿಂಗ್ ಮುಂದುವರಿಸಿ
+Clips	ಕ್ಲಿಪ್‌ಗಳು
+Music	ಸಂಗೀತ
+Export	ಎಕ್ಸ್‌ಪೋರ್ಟ್
+Add videos and photos to start	ಆರಂಭಿಸಲು ವೀಡಿಯೊ ಅಥವಾ ಫೋಟೊ ಸೇರಿಸಿ
+Previous cut	ಹಿಂದಿನ ಕಟ್
+Pause (Space)	ವಿರಾಮ (Space)
+Play (Space)	ನುಡಿಸಿ (Space)
+Next cut	ಮುಂದಿನ ಕಟ್
+Split (S)	ವಿಭಜಿಸಿ (S)
+Transition: {0}	ಪರಿವರ್ತನೆ: {0}
+Add a transition	ಪರಿವರ್ತನೆ
+Video shape	ವೀಡಿಯೊ ಆಕಾರ
+no sound	ಧ್ವನಿ ಇಲ್ಲ
+Sound {0}%	ಧ್ವನಿ: {0}%
+Mute	ಮ್ಯೂಟ್
+Delete clip	ಕ್ಲಿಪ್ ಅಳಿಸಿ
+Transition	ಪರಿವರ್ತನೆ
+From {0} into {1}	{0} ರಿಂದ {1}
+None (cut)	ಯಾವುದೂ ಇಲ್ಲ (ನೇರ ಕಟ್)
+Remove all	ಎಲ್ಲ ತೆಗೆಯಿರಿ
+{0} to {1}	{0} ರಿಂದ {1}
+Top	ಮೇಲೆ
+Middle	ಮಧ್ಯ
+Bottom	ಕೆಳಗೆ
+Delete text	ಪಠ್ಯ ಅಳಿಸಿ
+Delete music	ಸಂಗೀತ ಅಳಿಸಿ
+Export...	ಎಕ್ಸ್‌ಪೋರ್ಟ್...
+Export stopped. Nothing was saved.	ರಫ್ತು ನಿಂತಿದೆ. ಏನೂ ಉಳಿದಿಲ್ಲ.
+About {0} s left	ಸುಮಾರು {0} ಸೆಕೆಂಡು ಉಳಿದಿದೆ
+About {0} min left	ಸುಮಾರು {0} ನಿಮಿಷ ಉಳಿದಿದೆ
+Home	ಹೋಮ್
+Documents	ದಾಖಲೆಗಳು
+Convert	ಫೈಲ್ ಬದಲಿಸಿ
+Adjust	ಹೊಂದಿಸಿ
+Select	ಆರಿಸಿ
+Rectangle	ಆಯತ
+Oval	ಅಂಡಾಕಾರ
+Line	ಗೆರೆ
+Arrow	ಬಾಣ
+Crop, rotate, resize, filters, curves, text and picture layers.	ಕ್ರಾಪ್, ತಿರುಗಿಸು, ಗಾತ್ರ ಬದಲಿಸು, ಫಿಲ್ಟರ್, ಕರ್ವ್, ಪಠ್ಯ ಮತ್ತು ಚಿತ್ರ ಪದರಗಳು.
+Create video	ವೀಡಿಯೊ ರಚಿಸಿ
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	ಕ್ಲಿಪ್ ಮತ್ತು ಫೋಟೋ, ಪಠ್ಯ, ಸಂಗೀತ, ಟ್ರಾನ್ಸಿಶನ್. 4K ವರೆಗೆ MP4 ರಫ್ತು.
+Edit audio	ಆಡಿಯೊ ಎಡಿಟ್ ಮಾಡಿ
+Trim, fade, even out loudness, and convert many sound files at once	ಕತ್ತರಿಸಿ, ಫೇಡ್ ಮಾಡಿ, ಧ್ವನಿ ಮಟ್ಟ ಸಮಗೊಳಿಸಿ, ಹಲವು ಧ್ವನಿ ಫೈಲ್‌ಗಳನ್ನು ಒಟ್ಟಿಗೆ ಪರಿವರ್ತಿಸಿ
+Edit documents	ದಾಖಲೆಗಳನ್ನು ಸಂಪಾದಿಸಿ
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, ಪಠ್ಯ ಮತ್ತು Word: ಬರೆಯಿರಿ, ಹೈಲೈಟ್ ಮಾಡಿ, ಸಹಿ ಹಾಕಿ, ಫಾರ್ಮ್ ತುಂಬಿ, ಪುಟ ಜೋಡಿಸಿ.
+AI tools	AI ಉಪಕರಣಗಳು
+Remove background, upscale - in the photo editor's AI tab, on your computer	ಹಿನ್ನೆಲೆ ತೆಗೆಯಿರಿ, ದೊಡ್ಡದಾಗಿಸಿ - ಫೋಟೋ ಸಂಪಾದಕದ AI ಟ್ಯಾಬ್‌ನಲ್ಲಿ, ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ
+Change the format and size of many photos at once	ಹಲವು ಫೋಟೋಗಳ ಸ್ವರೂಪ ಮತ್ತು ಗಾತ್ರ ಒಟ್ಟಿಗೆ ಬದಲಿಸಿ
+Brightness	ಪ್ರಕಾಶ
+Contrast	ಕಾಂಟ್ರಾಸ್ಟ್
+Highlights	ಹೊಳೆಯುವ ಭಾಗಗಳು
+Shadows	ನೆರಳುಗಳು
+Saturation	ಬಣ್ಣದ ಗಾಢತೆ
+Fade	ಮಸುಕಾಗಿ ಬದಲಾಗು
+Vignette	ಗಾಢ ಅಂಚು
+Vivid	ಎದ್ದುಕಾಣುವ
+Warm	ಬೆಚ್ಚಗಿನ
+Cool	ತಂಪಾದ
+Sunset	ಸೂರ್ಯಾಸ್ತ
+Ocean	ಸಾಗರ
+Forest	ಕಾಡು
+Teal and orange	ಹಸಿರುನೀಲಿ ಮತ್ತು ಕಿತ್ತಳೆ
+Matte	ಮ್ಯಾಟ್
+Retro	ರೆಟ್ರೊ
+Pastel	ಪೇಸ್ಟಲ್
+Dramatic	ನಾಟಕೀಯ
+Cinema	ಸಿನಿಮಾ
+Night	ರಾತ್ರಿ
+Noir	ನೋಯರ್
+Sepia	ಸೆಪಿಯಾ
+Red	ಕೆಂಪು
+Green	ಹಸಿರು
+Blue	ನೀಲಿ
+Free	ಮುಕ್ತ
+Standard	ಸಾಮಾನ್ಯ
+High	ಹೆಚ್ಚು
+Through black	ಕಪ್ಪಿಗೆ ಮಸುಕು
+Through white	ಬಿಳಿಗೆ ಮಸುಕು
+Wipe	ಒರೆಸು
+Circle	ವೃತ್ತ
+Repair	ಸರಿಮಾಡಿ
+Unblur	ಮಸುಕು ತೆಗೆಯಿರಿ
+Remove rain	ಮಳೆ ತೆಗೆಯಿರಿ
+Add colour	ಬಣ್ಣ ತುಂಬಿ
+People	ಜನರು
+Best quality	ಅತ್ಯುತ್ತಮ ಗುಣಮಟ್ಟ
+Fast	ವೇಗವಾಗಿ
+Remove blur	ಮಸುಕು ತೆಗೆಯಿರಿ
+Change colour	ಬಣ್ಣ ಬದಲಿಸಿ
+Blur	ಮಸುಕು
+Blur background	ಹಿನ್ನೆಲೆ ಮಸುಕು ಮಾಡಿ
+Brighter	ಹೆಚ್ಚು ಬೆಳಕು
+Darker	ಹೆಚ್ಚು ಗಾಢ
+More contrast	ಹೆಚ್ಚು ಕಾಂಟ್ರಾಸ್ಟ್
+Less contrast	ಕಡಿಮೆ ಕಾಂಟ್ರಾಸ್ಟ್
+Stronger colours	ಗಾಢ ಬಣ್ಣಗಳು
+Softer colours	ಮೃದು ಬಣ್ಣಗಳು
+Warmer	ಹೆಚ್ಚು ಬೆಚ್ಚಗೆ
+Cooler	ಹೆಚ್ಚು ತಂಪು
+Black and white	ಕಪ್ಪು ಬಿಳುಪು
+Sharpen	ತೀಕ್ಷ್ಣಗೊಳಿಸಿ
+Cut out	ಬೇರ್ಪಡಿಸಿ
+Turn right	ಬಲಕ್ಕೆ ತಿರುಗಿಸಿ
+Turn left	ಎಡಕ್ಕೆ ತಿರುಗಿಸಿ
+Mirror	ಕನ್ನಡಿಯಂತೆ ತಿರುಗಿಸಿ
+Crop to a square	ಚೌಕಾಕಾರ ಕತ್ತರಿಸಿ
+Enlarge	ದೊಡ್ಡದು ಮಾಡಿ
+White	ಬಿಳಿ
+Black	ಕಪ್ಪು
+Yellow	ಹಳದಿ
+Orange	ಕಿತ್ತಳೆ
+Pink	ಗುಲಾಬಿ
+Purple	ನೇರಳೆ
+Brown	ಕಂದು
+Grey	ಬೂದು
+on the left	ಎಡಗಡೆ
+on the right	ಬಲಗಡೆ
+in the background	ಹಿಂದೆ
+On	ಆನ್
+Off	ಆಫ್
+{0} is damaged.	{0} ಹಾಳಾಗಿದೆ.
+Light	ತಿಳಿ
+Dark	ಗಾಢ

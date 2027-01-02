@@ -1,0 +1,402 @@
+# EditorCut Desktop - zh-CN: English <tab> translation. A missing line stays English.
+Open sound file	打开声音文件
+Open document	打开文档
+File	文件
+New video project	新建视频项目
+Open video project...	打开项目...
+Save video project	保存项目
+Save video project as...	视频项目另存为...
+Open photo...	打开照片...
+Save photo as...	照片另存为...
+Open document...	打开文档...
+Save document as...	文档另存为...
+Convert photos...	转换照片...
+Exit	退出
+Edit	编辑
+Undo	撤销
+Redo	重做
+Video	视频
+Add videos and photos...	添加视频和照片...
+Pause	暂停
+Play	播放
+Split at playhead	在播放头处分割
+Duplicate clip	复制
+Delete selected	删除所选
+Go to start	转到开头
+Go to end	转到结尾
+Add text	添加文字
+Add music or sound...	添加音乐或声音...
+Export video...	导出视频...
+Audio	声音的
+Open sound file...	打开声音文件...
+Save sound as...	保存声音...
+Convert many sound files...	批量转换声音文件...
+Photo	照片
+Done cropping	裁剪完成
+Crop	裁剪
+Rotate right	向右旋转
+Rotate left	向左旋转
+Flip left to right	左右翻转
+Flip top to bottom	上下翻转
+Undo all edits	撤销所有编辑
+Add pages	添加页面
+Save as PDF	保存为PDF
+Opening {0}...	正在开启: {0}...
+Saved {0}	已保存 {0}
+Stopped.	已停止。
+Opening {0}	正在开启: {0}
+New text	新建文本
+Saving {0}	正在保存: {0}
+Downloading AI models	正在下载 AI 模型
+Editing your photo	正在编辑你的照片
+Step {0} of {1}	第 {0} 步，共 {1} 步
+Not enough memory for this. Try a smaller photo.	内存不足。请尝试较小的照片。
+Done.	完成。
+Can't open this file.	无法打开此文件。
+Removing the background	正在移除背景
+Saving {0}...	正在保存: {0}...
+Add videos and photos	添加视频和照片
+Add music or sound	添加音乐或声音
+"{0}" already exists. Replace it?	"{0}" 已存在。要替换吗？
+Replace file?	替换文件？
+Export video	导出视频
+Save sound as	保存声音
+Open video project	打开项目
+Choose photos	选择照片
+Open photo	打开照片
+Save photo as {0}	照片另存为: {0}
+Choose	选择
+What do you want to make?	您想做什么？
+Free and offline. No account. Your files stay on your computer.	免费离线使用。无需账号。文件始终留在您的电脑上。
+Tell the AI what you want	告诉 AI 您想要什么
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	说出照片中要改变什么。应用会规划步骤，您可以修改，一切都在这台电脑上运行。
+Recent projects	最近的项目
+Open	打开
+Open-source licences	开源许可
+Projects	项目
+Open project...	打开项目...
+New video	新视频
+No projects yet	还没有项目
+OK	确定
+Save your video project?	保存视频项目？
+Save	保存
+Don't save	不保存
+Cancel	取消
+Restore	恢复
+Ask later	稍后询问
+Settings	设置
+Language	语言
+Appearance	外貌
+Theme	主题
+System follows the light or dark setting of your computer.	“系统”跟随电脑的浅色或深色设置。
+Animations	动画
+System follows the "reduce motion" setting of your computer.	“系统”跟随电脑的“减少动态效果”设置。
+Show the mascot	显示吉祥物
+Cutto the fox, in the opening animation and while the app works.	小狐狸 Cutto，出现在开场动画和应用工作时。
+Video engine	视频引擎
+AI models	AI 模型
+About	关于
+System	跟随系统
+Help texts that are not translated yet are shown in English.	尚未翻译的帮助文字以英文显示。
+Checking...	正在检查...
+Remove	移除
+Try again	再试一次
+Built in	内置
+Delete	删除
+Download	下载
+Edit a sound	编辑声音
+Convert many	批量转换
+Save as...	保存为...
+Start here (I)	从这里开始 (I)
+End here (O)	到这里结束 (O)
+Sound	声音
+Volume	音量
+Fade in	淡入
+Fade out	淡出
+Even out loudness	均衡音量
+Save as	保存为
+About {0}	关于: {0}
+Save as {0}...	保存为: {0}...
+Your original file is never changed.	您的原始文件绝不会被更改。
+Format	格式
+Quality	质量
+Sample rate	采样率
+Open a sound file to edit	打开要编辑的声音文件
+Files: {0}	文件: {0}
+Add files...	添加文件...
+Clear	清空
+Save to	保存到
+Change...	更改...
+Open folder	打开文件夹
+Stop	停止
+Waiting	等待中
+Converting...	正在转换...
+Remove {0}	移除: {0}
+Open a document to start	打开一个文档开始
+Page {0} of {1}	第 {0} 页，共 {1} 页
+Add pages...	添加页面...
+Save as PDF...	保存为PDF...
+Picture...	图片...
+Signature...	签名...
+APPROVED	已批准
+Stamp	印章
+Page {0}	第 {0} 页
+Zoom	飞涨
+Text	文本
+Thickness	厚度
+Bold	粗体
+Plain	普通
+Book	书籍
+Typewriter	打字机
+Note	便签
+Highlight	突出显示
+Underline	下划线
+Strike out	删除线
+Draw	画板
+Signature	签名
+Picture	图片
+Form field	表单字段
+Move up	上移
+Move down	下移
+Delete page	删除页面
+Duplicate	复制
+Whole document	整个文档
+Page numbers	页码
+Watermark	水印
+Draw your signature	画一个签名
+Add	添加
+Split	分割
+Pictures	图片
+Password (optional)	密码（可选）
+Choose where to save...	选择保存位置...
+This document has a password	这个文件有密码
+Password	密码
+This password is not right.	密码不正确。
+Open this link?	打开此链接？
+Open link	打开链接
+Heading	标题
+Italic	斜体
+List	列表
+AI runs on this computer. Your photo is never uploaded.	AI 在这台电脑上运行。您的照片绝不会被上传。
+Remove background	移除背景
+Upscale	AI 放大
+{0}× bigger	放大 {0} 倍
+Ready	已就绪
+What should change?	要改变什么？
+Make a plan	制定计划
+Steps	步骤
+Takes about {0} seconds on this computer	在这台电脑上大约需要 {0} 秒
+Takes about {0} minutes on this computer	在这台电脑上大约需要 {0} 分钟
+Needs a one-time download of {0}	需要一次性下载 {0}
+Run	运行
+One-time download	一次下载
+Download and run	下载并运行
+What should be removed?	要去掉什么？
+What should get the new colour?	什么要换成新颜色？
+Which colour?	什么颜色？
+I did not understand that. Try other words, or add steps yourself.	我没听懂。请换个说法，或自己添加步骤。
+For example: car	例如：汽车
+See-through	透明
+Done	完成
+Not found in this photo	在这张照片中没有找到
+Already large: details made crisper	已经很大：细节变得更清晰
+Earlier	提前
+Later	推后
+Remove step	移除步骤
+New background	新背景
+New colour	新颜色
+Add a step	添加步骤
+Light and colour	光线和颜色
+Curves	色调曲线
+Reset {0}	重置: {0}
+Reset all curves	重置曲线
+Filters	滤镜
+Strength	强度
+None	无
+Filter {0}	滤镜: {0}
+Hold to see the original colours	按住可查看原图
+Original	原图
+Hold to compare	按住对比
+Convert photos	转换照片
+Add photos...	添加照片...
+Add folder...	添加文件夹...
+Clear list	清空列表
+Quality {0}	质量: {0}
+Size	尺寸
+Keep size	保持大小
+Keep camera details	保留相机信息
+Keep location (GPS)	保留位置 (GPS)
+Add photos first	请先添加照片
+Layers	图层
+Add picture	添加图片
+Hide {0}	隐藏: {0}
+Show {0}	显示: {0}
+Delete {0}	删除: {0}
+Turn	旋转
+Opacity	不透明度
+Centre	居中
+Straighten	拉直
+Left	左
+Right	右
+Colour	颜色
+Text colour	文本颜色
+Outline	轮廓
+Outline colour	大纲颜色
+Outline thickness	边框粗细
+Shadow	阴影
+Shadow softness	阴影柔和度
+Font: {0}	字体: {0}
+Search fonts	搜索字体
+Edit photo	编辑照片
+Undo (Ctrl+Z)	撤销 (Ctrl+Z)
+Redo (Ctrl+Y)	重做 (Ctrl+Y)
+Open a photo to start	打开一张照片开始
+unsaved changes	未保存的更改
+Rotate and flip	旋转和翻转
+Rotate left (Ctrl+Shift+R)	向左旋转 (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	向右旋转 (Ctrl+R)
+Straighten angle	拉直
+Resize	调整尺寸
+Width	宽度
+Height	高度
+Original size	原图
+Quality: {0}	质量: {0}
+Discard changes?	放弃更改？
+Close EditorCut?	关闭 EditorCut？
+Your changes to this document are not saved.	对此文档的更改尚未保存。
+Your edits to this photo are not saved.	对这张照片的编辑尚未保存。
+Discard	放弃
+Keep editing	继续编辑
+Clips	片段
+Music	音乐
+Export	导出
+Add videos and photos to start	添加视频或照片即可开始
+Previous cut	上一个剪切点
+Pause (Space)	暂停 (Space)
+Play (Space)	播放 (Space)
+Next cut	下一个剪切点
+Split (S)	分割 (S)
+Transition: {0}	过渡: {0}
+Add a transition	过渡
+Video shape	视频比例
+no sound	无声音
+Sound {0}%	声音: {0}%
+Mute	静音
+Delete clip	删除片段
+Transition	过渡
+From {0} into {1}	{0} 至 {1}
+None (cut)	无（直接切换）
+Length	长度
+Remove all	全部移除
+{0} to {1}	{0} 至 {1}
+Top	上
+Middle	中
+Bottom	下
+Delete text	删除文字
+Delete music	删除音乐
+Export...	导出...
+Export stopped. Nothing was saved.	导出已停止。未保存任何内容。
+About {0} s left	大约还剩 {0} 秒
+About {0} min left	大约还剩 {0} 分钟
+Home	首页
+Documents	文档
+Convert	转换
+Adjust	调整
+Select	选择
+Rectangle	矩形
+Oval	椭圆形
+Line	线
+Arrow	箭头
+Crop, rotate, resize, filters, curves, text and picture layers.	裁剪、旋转、调整大小、滤镜、曲线、文字和图片图层。
+Create video	制作视频
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	片段和照片、文字、音乐、转场。可导出高达 4K 的 MP4。
+Edit audio	编辑音频
+Trim, fade, even out loudness, and convert many sound files at once	剪裁、淡入淡出、均衡音量，并批量转换声音文件
+Edit documents	编辑文档
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF、文本和 Word：书写、高亮、签名、填写表单、整理页面。
+AI tools	AI工具
+Remove background, upscale - in the photo editor's AI tab, on your computer	移除背景、放大 - 在照片编辑器的 AI 选项卡中，在您的电脑上完成
+Change the format and size of many photos at once	一次更改多张照片的格式和大小
+Exposure	曝光
+Brightness	亮度
+Contrast	对比度
+Highlights	高光
+Shadows	阴影
+Saturation	饱和度
+Vibrance	色相
+Temperature	色温
+Tint	着色
+Fade	淡化
+Vignette	晕光
+Vivid	鲜艳
+Warm	温暖
+Cool	凉爽
+Sunset	日落
+Ocean	海色
+Forest	森林
+Teal and orange	青橙
+Matte	哑光
+Retro	怀旧
+Pastel	粉彩
+Chrome	铬合金
+Dramatic	戏剧
+Cinema	电影
+Night	夜晚
+Noir	黑色电影
+Sepia	做旧
+Red	红色
+Green	绿色
+Blue	蓝色
+Free	自由
+Standard	标准
+High	高
+Auto	自动
+Through black	黑场淡化
+Through white	白场淡化
+Wipe	擦除
+Slide	滑动
+Circle	圆圈
+Repair	修复
+Unblur	去除模糊
+Remove rain	去除雨水
+Add colour	添加颜色
+Fill	填充
+People	人物
+Best quality	极品
+Fast	快速
+Remove blur	去除模糊
+Change colour	更改颜色
+Blur	模糊
+Blur background	虚化背景
+Brighter	更亮
+Darker	更暗
+More contrast	增强对比度
+Less contrast	减弱对比度
+Stronger colours	颜色更鲜艳
+Softer colours	颜色更柔和
+Warmer	更暖
+Cooler	更冷
+Black and white	黑白
+Sharpen	锐化
+Cut out	抠图
+Turn right	向右旋转
+Turn left	向左旋转
+Mirror	镜像
+Crop to a square	裁成正方形
+Enlarge	放大
+White	白色的
+Black	黑色
+Yellow	黄色
+Orange	橙色
+Pink	粉红色
+Purple	紫色的
+Brown	棕色
+Grey	灰色的
+on the left	在左边
+on the right	在右边
+in the background	在背景里
+On	开
+Off	关
+{0} is damaged.	{0} 已损坏。
+Light	浅色
+Dark	深色

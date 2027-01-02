@@ -1,5 +1,6 @@
 package app.editorcut.desktop.ui.photo
 
+import app.editorcut.desktop.core.designsystem.i18n.tr
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -82,20 +83,19 @@ import kotlin.math.sin
 /** Text and picture layers: add, list (top first), and the selected layer's settings. */
 @Composable
 internal fun LayersPanel(c: PhotoEditorController, onAddImage: () -> Unit) {
-    Section("Layers", EcIcons.Layers)
+    Section(tr("Layers"), EcIcons.Layers)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilledTonalButton(onClick = c::addText, modifier = Modifier.weight(1f)) {
-            Icon(EcIcons.Text, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Add text")
+            Icon(EcIcons.Text, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr("Add text"))
         }
         OutlinedButton(onClick = onAddImage, modifier = Modifier.weight(1f)) {
-            Icon(EcIcons.Photo, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Add picture")
+            Icon(EcIcons.Photo, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr("Add picture"))
         }
     }
     val layers = c.layers
     if (layers.isEmpty()) {
         Text(
-            "Add text or a picture on top of the photo. Drag it on the photo to move it, pull a corner to " +
-                "resize it and the round handle to turn it.",
+            tr("Add text or a picture on top of the photo. Drag it on the photo to move it, pull a corner to resize it and the round handle to turn it."),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         return
@@ -107,14 +107,14 @@ internal fun LayersPanel(c: PhotoEditorController, onAddImage: () -> Unit) {
     }
     val selected = c.layer(c.selectedLayer)
     if (selected == null) {
-        Text("Click a layer to change it.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(tr("Click a layer to change it."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     } else {
         LayerSettings(c, selected)
     }
 }
 
 private fun layerName(l: Layer) = when (l) {
-    is TextLayer -> l.text.lineSequence().firstOrNull()?.trim()?.ifEmpty { null } ?: "Text"
+    is TextLayer -> l.text.lineSequence().firstOrNull()?.trim()?.ifEmpty { null } ?: tr("Text")
     is ImageLayer -> l.image.name
 }
 
@@ -126,7 +126,7 @@ private fun LayerRow(c: PhotoEditorController, l: Layer, isTop: Boolean, isBotto
         Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
             .background(if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
             .clickable { c.selectedLayer = l.id }
-            .semantics { contentDescription = "Layer $name"; this.selected = selected }
+            .semantics { contentDescription = tr("Layer {0}", name); this.selected = selected }
             .padding(start = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -136,12 +136,12 @@ private fun LayerRow(c: PhotoEditorController, l: Layer, isTop: Boolean, isBotto
             style = MaterialTheme.typography.bodyMedium,
             color = if (l.visible) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
         )
-        SmallIcon(if (l.visible) EcIcons.Visibility else EcIcons.VisibilityOff, if (l.visible) "Hide $name" else "Show $name") {
+        SmallIcon(if (l.visible) EcIcons.Visibility else EcIcons.VisibilityOff, if (l.visible) tr("Hide {0}", name) else tr("Show {0}", name)) {
             c.updateLayer(l.id) { it.with(visible = !it.visible) }
         }
-        SmallIcon(EcIcons.ArrowUp, "Move $name up", enabled = !isTop) { c.moveLayer(l.id, up = true) }
-        SmallIcon(EcIcons.ArrowDown, "Move $name down", enabled = !isBottom) { c.moveLayer(l.id, up = false) }
-        SmallIcon(EcIcons.Delete, "Delete $name") { c.removeLayer(l.id) }
+        SmallIcon(EcIcons.ArrowUp, tr("Move {0} up", name), enabled = !isTop) { c.moveLayer(l.id, up = true) }
+        SmallIcon(EcIcons.ArrowDown, tr("Move {0} down", name), enabled = !isBottom) { c.moveLayer(l.id, up = false) }
+        SmallIcon(EcIcons.Delete, tr("Delete {0}", name)) { c.removeLayer(l.id) }
     }
 }
 
@@ -161,19 +161,19 @@ private fun sliderToScale(v: Float) = 10f.pow(v * LOG_MAX)
 @Composable
 private fun LayerSettings(c: PhotoEditorController, l: Layer) {
     if (l is TextLayer) TextSettings(c, l)
-    LabeledSlider("Size", "${(l.scale * 100).roundToInt()}%", scaleToSlider(l.scale), -1f..1f, c) { v ->
+    LabeledSlider(tr("Size"), "${(l.scale * 100).roundToInt()}%", scaleToSlider(l.scale), -1f..1f, c) { v ->
         c.updateLayer(l.id, live = true) { it.with(scale = sliderToScale(v)) }
     }
-    LabeledSlider("Turn", "${l.rotation.roundToInt()}°", l.rotation, -180f..180f, c) { v ->
+    LabeledSlider(tr("Turn"), "${l.rotation.roundToInt()}°", l.rotation, -180f..180f, c) { v ->
         c.updateLayer(l.id, live = true) { it.with(rotation = v.roundToInt().toFloat()) }
     }
-    LabeledSlider("Opacity", "${(l.opacity * 100).roundToInt()}%", l.opacity, 0f..1f, c) { v ->
+    LabeledSlider(tr("Opacity"), "${(l.opacity * 100).roundToInt()}%", l.opacity, 0f..1f, c) { v ->
         c.updateLayer(l.id, live = true) { it.with(opacity = (v * 100).roundToInt() / 100f) }
     }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        TextButton(onClick = { c.updateLayer(l.id) { it.with(x = 0.5f, y = 0.5f) } }) { Text("Centre") }
-        TextButton(onClick = { c.updateLayer(l.id) { it.with(rotation = 0f) } }, enabled = l.rotation != 0f) { Text("Straighten") }
-        TextButton(onClick = { c.duplicateLayer(l.id) }) { Text("Duplicate") }
+        TextButton(onClick = { c.updateLayer(l.id) { it.with(x = 0.5f, y = 0.5f) } }) { Text(tr("Centre")) }
+        TextButton(onClick = { c.updateLayer(l.id) { it.with(rotation = 0f) } }, enabled = l.rotation != 0f) { Text(tr("Straighten")) }
+        TextButton(onClick = { c.duplicateLayer(l.id) }) { Text(tr("Duplicate")) }
     }
 }
 
@@ -201,7 +201,7 @@ private fun TextSettings(c: PhotoEditorController, t: TextLayer) {
     OutlinedTextField(
         value = t.text,
         onValueChange = { v -> c.updateLayer(t.id, live = true) { (it as TextLayer).copy(text = Layers.safeText(v)) } },
-        label = { Text("Text") },
+        label = { Text(tr("Text")) },
         minLines = 2, maxLines = 6,
         modifier = Modifier.fillMaxWidth()
     )
@@ -213,27 +213,27 @@ private fun TextSettings(c: PhotoEditorController, t: TextLayer) {
     FontPicker(t.font) { f -> c.updateLayer(t.id) { (it as TextLayer).copy(font = f) } }
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         FilterChip(selected = t.bold, onClick = { c.updateLayer(t.id) { (it as TextLayer).copy(bold = !t.bold) } },
-            label = { Text("Bold", fontWeight = FontWeight.Bold) })
+            label = { Text(tr("Bold"), fontWeight = FontWeight.Bold) })
         FilterChip(selected = t.italic, onClick = { c.updateLayer(t.id) { (it as TextLayer).copy(italic = !t.italic) } },
-            label = { Text("Italic") })
+            label = { Text(tr("Italic")) })
         TextAlign.entries.forEach { a ->
             FilterChip(selected = t.align == a, onClick = { c.updateLayer(t.id) { (it as TextLayer).copy(align = a) } },
-                label = { Text(when (a) { TextAlign.Left -> "Left"; TextAlign.Center -> "Centre"; TextAlign.Right -> "Right" }) })
+                label = { Text(when (a) { TextAlign.Left -> tr("Left"); TextAlign.Center -> tr("Centre"); TextAlign.Right -> tr("Right") }) })
         }
     }
-    Text("Colour", style = MaterialTheme.typography.bodyMedium)
-    ColourRow("Text colour", t.color) { col -> c.updateLayer(t.id) { (it as TextLayer).copy(color = col) } }
+    Text(tr("Colour"), style = MaterialTheme.typography.bodyMedium)
+    ColourRow(tr("Text colour"), t.color) { col -> c.updateLayer(t.id) { (it as TextLayer).copy(color = col) } }
 
-    SwitchLine("Outline", t.outline) { on -> c.updateLayer(t.id) { (it as TextLayer).copy(outline = on) } }
+    SwitchLine(tr("Outline"), t.outline) { on -> c.updateLayer(t.id) { (it as TextLayer).copy(outline = on) } }
     if (t.outline) {
-        ColourRow("Outline colour", t.outlineColor) { col -> c.updateLayer(t.id) { (it as TextLayer).copy(outlineColor = col) } }
-        LabeledSlider("Outline thickness", "${(t.outlineWidth * 100).roundToInt()}", t.outlineWidth, 0.01f..0.3f, c) { v ->
+        ColourRow(tr("Outline colour"), t.outlineColor) { col -> c.updateLayer(t.id) { (it as TextLayer).copy(outlineColor = col) } }
+        LabeledSlider(tr("Outline thickness"), "${(t.outlineWidth * 100).roundToInt()}", t.outlineWidth, 0.01f..0.3f, c) { v ->
             c.updateLayer(t.id, live = true) { (it as TextLayer).copy(outlineWidth = v) }
         }
     }
-    SwitchLine("Shadow", t.shadow) { on -> c.updateLayer(t.id) { (it as TextLayer).copy(shadow = on) } }
+    SwitchLine(tr("Shadow"), t.shadow) { on -> c.updateLayer(t.id) { (it as TextLayer).copy(shadow = on) } }
     if (t.shadow) {
-        LabeledSlider("Shadow softness", "${(t.shadowBlur * 100).roundToInt()}", t.shadowBlur, 0f..0.5f, c) { v ->
+        LabeledSlider(tr("Shadow softness"), "${(t.shadowBlur * 100).roundToInt()}", t.shadowBlur, 0f..0.5f, c) { v ->
             c.updateLayer(t.id, live = true) { (it as TextLayer).copy(shadowBlur = v) }
         }
     }
@@ -254,20 +254,20 @@ internal fun FontPicker(current: String, onPick: (String) -> Unit) {
     // Listing the computer's fonts can take a moment, so it is done off the screen thread.
     val families by produceState(emptyList<String>()) { value = withContext(Dispatchers.Default) { LayerFonts.families() } }
     Box {
-        OutlinedButton(onClick = { open = true; filter = "" }, modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Font: $current" }) {
-            Text("Font: $current", maxLines = 1, overflow = TextOverflow.Ellipsis)
+        OutlinedButton(onClick = { open = true; filter = "" }, modifier = Modifier.fillMaxWidth().semantics { contentDescription = tr("Font: {0}", current) }) {
+            Text(tr("Font: {0}", current), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.heightIn(max = 420.dp).width(300.dp)) {
             OutlinedTextField(
                 value = filter, onValueChange = { filter = it.take(60) }, singleLine = true,
-                label = { Text("Search fonts") }, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)
+                label = { Text(tr("Search fonts")) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)
             )
             val shown = families.filter { filter.isBlank() || it.contains(filter.trim(), ignoreCase = true) }
             shown.take(MAX_FONTS_SHOWN).forEach { f ->
                 DropdownMenuItem(text = { Text(f, fontWeight = if (f == current) FontWeight.Bold else null) }, onClick = { open = false; onPick(f) })
             }
             if (shown.size > MAX_FONTS_SHOWN) {
-                Text("${shown.size - MAX_FONTS_SHOWN} more - type to search", Modifier.padding(12.dp),
+                Text(tr("{0} more - type to search", shown.size - MAX_FONTS_SHOWN), Modifier.padding(12.dp),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
@@ -303,7 +303,7 @@ internal fun ColourRow(label: String, selected: Int, onPick: (Int) -> Unit) {
             val m = Regex("^#?([0-9a-fA-F]{6})$").find(hex.trim())
             if (m != null) onPick((selected and 0xFF000000.toInt()) or m.groupValues[1].toInt(16))
         },
-        label = { Text("$label (hex)") }, singleLine = true, modifier = Modifier.width(170.dp)
+        label = { Text(tr("{0} (hex)", label)) }, singleLine = true, modifier = Modifier.width(170.dp)
     )
 }
 
@@ -381,10 +381,10 @@ internal fun LayerOverlay(c: PhotoEditorController, image: Rect) {
                 throw e
               } catch (e: Exception) {
                 c.selectedLayer = null
-                c.message = "Could not change the layer: ${e.message ?: e.javaClass.simpleName}"
+                c.message = tr("Could not change the layer: {0}", e.message ?: e.javaClass.simpleName)
               }
             }
-        }.semantics { contentDescription = "Layer handles" }
+        }.semantics { contentDescription = tr("Layer handles") }
     ) {
         val l = c.layer(c.selectedLayer)?.takeIf { it.visible } ?: return@Canvas
         drawSelection(l, image, accent, boxPad) { rotateHandle(l, image.width, image.height) }

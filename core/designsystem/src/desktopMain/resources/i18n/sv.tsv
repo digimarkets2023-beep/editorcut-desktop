@@ -1,0 +1,387 @@
+# EditorCut Desktop - sv: English <tab> translation. A missing line stays English.
+Open sound file	Öppna ljudfil
+Open document	Öppna dokument
+File	Fil
+New video project	Nytt videoprojekt
+Open video project...	Öppet projekt...
+Save video project	Spara projekt
+Save video project as...	Spara videoprojekt som...
+Open photo...	Öppna ett foto...
+Save photo as...	Spara foto som...
+Open document...	Öppna dokument...
+Save document as...	Spara dokument som...
+Convert photos...	Konvertera foton...
+Exit	Avsluta
+Edit	Redigera
+Undo	Ångra
+Redo	Gör om
+Add videos and photos...	Lägg till videor och foton...
+Pause	Paus
+Play	Spela
+Split at playhead	Dela vid spelhuvudet
+Duplicate clip	Duplicera
+Delete selected	Ta bort markerat
+Go to start	Gå till början
+Go to end	Gå till slutet
+Add text	Lägg till text
+Add music or sound...	Lägg till musik eller ljud...
+Export video...	Exportera video...
+Open sound file...	Öppna ljudfil...
+Save sound as...	Spara ljud...
+Convert many sound files...	Konvertera många ljudfiler...
+Photo	Foto
+Done cropping	Klar med beskärning
+Crop	Beskär
+Rotate right	Rotera åt höger
+Rotate left	Rotera åt vänster
+Flip left to right	Vänd vänster till höger
+Flip top to bottom	Vänd upp och ner
+Undo all edits	Ångra alla ändringar
+Add pages	Lägg till sidor
+Save as PDF	Spara som pdf
+Opening {0}...	Öppning: {0}...
+Saved {0}	{0} sparades
+Stopped.	Stoppad.
+Opening {0}	Öppning: {0}
+New text	Ny text
+Saving {0}	Sparar: {0}
+Downloading AI models	Laddar ner AI-modeller
+Editing your photo	Redigerar ditt foto
+Step {0} of {1}	Steg {0} av {1}
+Not enough memory for this. Try a smaller photo.	Inte tillräckligt med minne. Prova ett mindre foto.
+Done.	Klar.
+Can't open this file.	Det går inte att öppna filen.
+Removing the background	Tar bort bakgrunden
+Saving {0}...	Sparar: {0}...
+Add videos and photos	Lägg till videor och foton
+Add music or sound	Lägg till musik eller ljud
+"{0}" already exists. Replace it?	"{0}" finns redan. Ersätta den?
+Replace file?	Ersätta filen?
+Export video	Exportera video
+Save sound as	Spara ljud
+Open video project	Öppet projekt
+Choose photos	Välj ett foto
+Open photo	Öppna ett foto
+Save photo as {0}	Spara foto som: {0}
+Choose	Välj
+What do you want to make?	Vad vill du göra?
+Free and offline. No account. Your files stay on your computer.	Gratis och offline. Inget konto. Dina filer stannar på din dator.
+Tell the AI what you want	Berätta för AI:n vad du vill
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Säg vad som ska ändras i ett foto. Appen planerar stegen, du kan ändra dem och allt körs på den här datorn.
+Recent projects	Senaste projekt
+Open	Öppna
+Open-source licences	Licenser för öppen källkod
+Projects	Projekt
+Open project...	Öppet projekt...
+New video	Ny video
+No projects yet	Inga projekt än
+Save your video project?	Spara videoprojektet?
+Save	Spara
+Don't save	Spara inte
+Cancel	Avbryt
+Restore	Återställ
+Ask later	Fråga senare
+Settings	Inställningar
+Language	Språk
+Appearance	Utseende
+Theme	Tema
+System follows the light or dark setting of your computer.	System följer datorns ljusa eller mörka inställning.
+Animations	Animationer
+System follows the "reduce motion" setting of your computer.	System följer datorns inställning "minska rörelse".
+Show the mascot	Visa maskoten
+Cutto the fox, in the opening animation and while the app works.	Räven Cutto, i startanimationen och medan appen arbetar.
+Video engine	Videomotor
+AI models	AI-modeller
+About	Om
+Help texts that are not translated yet are shown in English.	Hjälptexter som inte är översatta än visas på engelska.
+Checking...	Kontrollerar...
+Remove	Ta bort
+Try again	Försök igen
+Built in	Inbyggt
+Delete	Radera
+Download	Ladda ner
+Edit a sound	Redigera ett ljud
+Convert many	Konvertera många
+Save as...	Spara som...
+Start here (I)	Börja här (I)
+End here (O)	Sluta här (O)
+Sound	Ljud
+Volume	Volym
+Fade in	Tona in
+Fade out	Tona ut
+Even out loudness	Jämna ut volymen
+Save as	Spara som
+About {0}	Om: {0}
+Save as {0}...	Spara som: {0}...
+Your original file is never changed.	Din originalfil ändras aldrig.
+Quality	Kvalitet
+Sample rate	Samplingsfrekvens
+Open a sound file to edit	Öppna en ljudfil att redigera
+Files: {0}	Filer: {0}
+Add files...	Lägg till filer...
+Clear	Rensa
+Save to	Spara i
+Change...	Ändra...
+Open folder	Öppna mapp
+Stop	Stoppa
+Waiting	Väntar
+Converting...	Konverterar...
+Remove {0}	Ta bort: {0}
+Open a document to start	Öppna ett dokument för att börja
+Page {0} of {1}	Sida {0} av {1}
+Add pages...	Lägg till sidor...
+Save as PDF...	Spara som pdf...
+Picture...	Bild...
+Signature...	Signatur...
+APPROVED	GODKÄND
+Stamp	Stämpel
+Page {0}	Sida {0}
+Thickness	Tjocklek
+Bold	Fet
+Plain	Enkel
+Book	Bok
+Typewriter	Skrivmaskin
+Note	Anteckning
+Highlight	Framhäv
+Underline	Understruken
+Strike out	Stryk över
+Draw	Dra
+Signature	Signatur
+Picture	Bild
+Form field	Formulärfält
+Move up	Flytta upp
+Move down	Flytta ner
+Delete page	Radera sidan
+Duplicate	Duplicera
+Whole document	Hela dokumentet
+Page numbers	Sidnummer
+Watermark	Vattenstämpel
+Draw your signature	Rita en signatur
+Add	Lägg till
+Split	Dela upp
+Pictures	Bilder
+Password (optional)	Lösenord (valfritt)
+Choose where to save...	Välj var du vill spara...
+This document has a password	Filen har ett lösenord
+Password	Lösenord
+This password is not right.	Lösenordet stämmer inte.
+Open this link?	Öppna den här länken?
+Open link	Öppna länk
+Heading	Rubrik
+Italic	Kursiv
+List	Lista
+AI runs on this computer. Your photo is never uploaded.	AI körs på den här datorn. Ditt foto laddas aldrig upp.
+Remove background	Bakgrundsborttagare
+Upscale	Skala upp
+{0}× bigger	{0}× större
+Ready	Redo att användas
+What should change?	Vad ska ändras?
+Make a plan	Gör en plan
+Steps	Steg
+Takes about {0} seconds on this computer	Tar ungefär {0} sekunder på den här datorn
+Takes about {0} minutes on this computer	Tar ungefär {0} minuter på den här datorn
+Needs a one-time download of {0}	Kräver en engångsnedladdning på {0}
+Run	Kör
+One-time download	En nedladdning
+Download and run	Ladda ner och kör
+What should be removed?	Vad ska tas bort?
+What should get the new colour?	Vad ska få den nya färgen?
+Which colour?	Vilken färg?
+I did not understand that. Try other words, or add steps yourself.	Det förstod jag inte. Prova andra ord eller lägg till steg själv.
+For example: car	Till exempel: bil
+See-through	Genomskinlig
+Done	Klar
+Not found in this photo	Finns inte i det här fotot
+Already large: details made crisper	Redan stort: detaljerna har gjorts skarpare
+Earlier	Tidigare
+Later	Senare
+Remove step	Ta bort steget
+New background	Ny bakgrund
+New colour	Ny färg
+Add a step	Lägg till ett steg
+Light and colour	Ljus och färg
+Curves	Tonkurvor
+Reset {0}	Återställ: {0}
+Reset all curves	Återställ kurvor
+Filters	Filter
+Strength	Styrka
+None	Ingen
+Filter {0}	Filtrera: {0}
+Hold to see the original colours	Håll för originalet
+Hold to compare	Håll för att jämföra
+Convert photos	Konvertera foton
+Add photos...	Lägg till foto...
+Add folder...	Lägg till mapp...
+Clear list	Rensa listan
+Quality {0}	Kvalitet: {0}
+Size	Storlek
+Keep size	Behåll storlek
+Keep camera details	Behåll kameradata
+Keep location (GPS)	Behåll plats (GPS)
+Add photos first	Lägg till foton först
+Layers	Lager
+Add picture	Lägg till bild
+Hide {0}	Dölja: {0}
+Show {0}	Visa: {0}
+Delete {0}	Radera: {0}
+Turn	Vrid
+Opacity	Opacitet
+Centre	Centrerat
+Straighten	Räta upp
+Left	Vänster
+Right	Höger
+Colour	Färg
+Text colour	Text färg
+Outline	Kontur
+Outline colour	Konturfärg
+Outline thickness	Konturens tjocklek
+Shadow	Skugga
+Shadow softness	Skuggans mjukhet
+Search fonts	Sök typsnitt
+Edit photo	Redigera foto
+Undo (Ctrl+Z)	Ångra (Ctrl+Z)
+Redo (Ctrl+Y)	Gör om (Ctrl+Y)
+Open a photo to start	Öppna ett foto för att börja
+unsaved changes	osparade ändringar
+Rotate and flip	Rotera och vänd
+Rotate left (Ctrl+Shift+R)	Rotera åt vänster (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Rotera åt höger (Ctrl+R)
+Straighten angle	Räta upp
+Resize	Ändra storlek
+Width	Bredd
+Height	Höjd
+Original size	Original
+Quality: {0}	Kvalitet: {0}
+Discard changes?	Kasta ändringarna?
+Close EditorCut?	Stänga EditorCut?
+Your changes to this document are not saved.	Dina ändringar i dokumentet är inte sparade.
+Your edits to this photo are not saved.	Dina ändringar av fotot är inte sparade.
+Discard	Kasta ändringar
+Keep editing	Fortsätt redigera
+Clips	Klipp
+Music	Musik
+Export	Exportera
+Add videos and photos to start	Lägg till videor eller foton för att börja
+Previous cut	Föregående klipp
+Pause (Space)	Paus (Space)
+Play (Space)	Spela (Space)
+Next cut	Nästa klipp
+Split (S)	Dela upp (S)
+Transition: {0}	Övergång: {0}
+Add a transition	Övergång
+Video shape	Videoformat
+no sound	inget ljud
+Sound {0}%	Ljud: {0}%
+Mute	Ljud av
+Delete clip	Ta bort klipp
+Transition	Övergång
+From {0} into {1}	{0} till {1}
+None (cut)	Ingen (rakt klipp)
+Length	Längd
+Remove all	Ta bort alla
+{0} to {1}	{0} till {1}
+Top	Överst
+Middle	Mitten
+Bottom	Nederst
+Delete text	Radera text
+Delete music	Ta bort musik
+Export...	Exportera...
+Export stopped. Nothing was saved.	Exporten stoppades. Inget sparades.
+About {0} s left	ungefär {0} s kvar
+About {0} min left	ungefär {0} min kvar
+Home	Hem
+Documents	Dokument
+Convert	Konvertera
+Adjust	Justera
+Select	Välj
+Rectangle	Rektangel
+Line	Linje
+Arrow	Pil
+Crop, rotate, resize, filters, curves, text and picture layers.	Beskär, rotera, ändra storlek, filter, kurvor, text- och bildlager.
+Create video	Skapa video
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Klipp och foton, text, musik, övergångar. Exportera MP4 upp till 4K.
+Edit audio	Redigera ljud
+Trim, fade, even out loudness, and convert many sound files at once	Klipp, tona, jämna ut volymen och konvertera många ljudfiler samtidigt
+Edit documents	Redigera dokument
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, text och Word: skriv, markera, signera, fyll i formulär, ordna sidor.
+AI tools	AI-verktyg
+Remove background, upscale - in the photo editor's AI tab, on your computer	Ta bort bakgrund, skala upp - på fotoredigerarens AI-flik, på din dator
+Change the format and size of many photos at once	Ändra format och storlek på många foton samtidigt
+Exposure	Exponering
+Brightness	Ljusstyrka
+Contrast	Kontrast
+Highlights	Ljusa partier
+Shadows	Skuggor
+Saturation	Mättnad
+Vibrance	Intensitet
+Temperature	Temperatur
+Tint	Ton
+Fade	Övertoning
+Vignette	Vignett
+Vivid	Livfull
+Warm	Värma
+Cool	Sval
+Sunset	Solnedgång
+Ocean	Hav
+Forest	Skog
+Teal and orange	Turkos och orange
+Matte	Matt
+Pastel	Pastell
+Chrome	Krom
+Dramatic	Dramatisk
+Cinema	Bio
+Night	Natt
+Red	Röd
+Green	Grön
+Blue	Blå
+Free	Fri
+High	Hög
+Auto	Bil
+Through black	Tona till svart
+Through white	Tona till vitt
+Wipe	Svep
+Slide	Glida
+Circle	Cirkel
+Repair	Reparera
+Unblur	Ta bort oskärpa
+Remove rain	Ta bort regn
+Add colour	Lägg till färg
+Fill	Ifyllnad
+People	Personer
+Best quality	Bästa kvalitet
+Fast	Snabb
+Remove blur	Ta bort oskärpa
+Change colour	Byt färg
+Blur	Oskärpa
+Blur background	Gör bakgrunden suddig
+Brighter	Ljusare
+Darker	Mörkare
+More contrast	Mer kontrast
+Less contrast	Mindre kontrast
+Stronger colours	Starkare färger
+Softer colours	Mjukare färger
+Warmer	Varmare
+Cooler	Kallare
+Black and white	Svart och vitt
+Sharpen	Skarpare
+Cut out	Klipp ut
+Turn right	Rotera åt höger
+Turn left	Rotera åt vänster
+Mirror	Spegel
+Crop to a square	Beskär till kvadrat
+Enlarge	Förstora
+White	Vit
+Black	Svart
+Yellow	Gul
+Pink	Rosa
+Purple	Purpur
+Brown	Brun
+Grey	Grå
+on the left	till vänster
+on the right	till höger
+in the background	i bakgrunden
+On	På
+Off	Av
+{0} is damaged.	{0} är skadad.
+Light	Ljust
+Dark	Mörkt

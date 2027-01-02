@@ -1,0 +1,402 @@
+# EditorCut Desktop - th: English <tab> translation. A missing line stays English.
+Open sound file	เปิดไฟล์เสียง
+Open document	เปิดเอกสาร
+File	ไฟล์
+New video project	โปรเจกต์วิดีโอใหม่
+Open video project...	เปิดโครงการ...
+Save video project	บันทึกโครงการ
+Save video project as...	บันทึกโปรเจกต์วิดีโอเป็น...
+Open photo...	เปิดรูป...
+Save photo as...	บันทึกรูปภาพเป็น...
+Open document...	เปิดเอกสาร...
+Save document as...	บันทึกเอกสารเป็น...
+Convert photos...	แปลงรูปภาพ...
+Exit	ออก
+Edit	แก้ไข
+Undo	เลิกทำ
+Redo	ทำซ้ำ
+Video	วิดีโอ
+Add videos and photos...	เพิ่มวิดีโอและรูปภาพ...
+Pause	หยุดชั่วคราว
+Play	เล่น
+Split at playhead	แยกที่ตำแหน่งเล่น
+Duplicate clip	ทำสำเนา
+Delete selected	ลบที่เลือก
+Go to start	ไปที่จุดเริ่มต้น
+Go to end	ไปที่จุดสิ้นสุด
+Add text	เพิ่มข้อความ
+Add music or sound...	เพิ่มเพลงหรือเสียง...
+Export video...	ส่งออกวิดีโอ...
+Audio	เสียง
+Open sound file...	เปิดไฟล์เสียง...
+Save sound as...	บันทึกเสียง...
+Convert many sound files...	แปลงไฟล์เสียงหลายไฟล์...
+Photo	รูปภาพ
+Done cropping	ครอบตัดเสร็จแล้ว
+Crop	ครอบตัด
+Rotate right	หมุนขวา
+Rotate left	หมุนซ้าย
+Flip left to right	พลิกซ้ายขวา
+Flip top to bottom	พลิกบนล่าง
+Undo all edits	เลิกทำการแก้ไขทั้งหมด
+Add pages	เพิ่มหน้า
+Save as PDF	บันทึกเป็น PDF
+Opening {0}...	กำลังเปิด: {0}...
+Saved {0}	บันทึก {0} แล้ว
+Stopped.	หยุดแล้ว
+Opening {0}	กำลังเปิด: {0}
+New text	ข้อความใหม่
+Saving {0}	กำลังบันทึก: {0}
+Downloading AI models	กำลังดาวน์โหลดโมเดล AI
+Editing your photo	กำลังแก้ไขรูปถ่ายของคุณ
+Step {0} of {1}	ขั้นตอน {0} จาก {1}
+Not enough memory for this. Try a smaller photo.	หน่วยความจำไม่พอ ลองใช้รูปที่เล็กลง
+Done.	เสร็จสิ้น
+Can't open this file.	เปิดไฟล์นี้ไม่ได้
+Removing the background	กำลังลบพื้นหลัง
+Saving {0}...	กำลังบันทึก: {0}...
+Add videos and photos	เพิ่มวิดีโอและรูปภาพ
+Add music or sound	เพิ่มเพลงหรือเสียง
+"{0}" already exists. Replace it?	มี "{0}" อยู่แล้ว แทนที่ไหม
+Replace file?	แทนที่ไฟล์ไหม
+Export video	ส่งออกวิดีโอ
+Save sound as	บันทึกเสียง
+Open video project	เปิดโครงการ
+Choose photos	เลือกรูปถ่าย
+Open photo	เปิดรูป
+Save photo as {0}	บันทึกรูปภาพเป็น: {0}
+Choose	เลือก
+What do you want to make?	คุณอยากทำอะไร
+Free and offline. No account. Your files stay on your computer.	ฟรีและใช้งานออฟไลน์ ไม่ต้องมีบัญชี ไฟล์อยู่ในคอมพิวเตอร์ของคุณเสมอ
+Tell the AI what you want	บอก AI ว่าคุณต้องการอะไร
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	บอกว่าอยากเปลี่ยนอะไรในรูป แอปจะวางแผนขั้นตอน คุณแก้ไขได้ และทุกอย่างทำงานบนคอมพิวเตอร์เครื่องนี้
+Recent projects	โปรเจกต์ล่าสุด
+Open	เปิด
+Open-source licences	สัญญาอนุญาตโอเพนซอร์ส
+Projects	โปรเจกต์
+Open project...	เปิดโครงการ...
+New video	วิดีโอใหม่
+No projects yet	ยังไม่มีโปรเจกต์
+OK	ตกลง
+Save your video project?	บันทึกโปรเจกต์วิดีโอไหม
+Save	บันทึก
+Don't save	ไม่บันทึก
+Cancel	ยกเลิก
+Restore	คืนค่า
+Ask later	ถามภายหลัง
+Settings	การตั้งค่า
+Language	ภาษา
+Appearance	รูปร่าง
+Theme	ธีม
+System follows the light or dark setting of your computer.	ระบบ: ตามการตั้งค่าสว่างหรือมืดของคอมพิวเตอร์
+Animations	ภาพเคลื่อนไหว
+System follows the "reduce motion" setting of your computer.	ระบบ: ตามการตั้งค่า "ลดการเคลื่อนไหว" ของคอมพิวเตอร์
+Show the mascot	แสดงมาสคอต
+Cutto the fox, in the opening animation and while the app works.	คัตโตจิ้งจอกน้อย ในภาพเคลื่อนไหวเปิดแอปและขณะแอปทำงาน
+Video engine	เอนจินวิดีโอ
+AI models	โมเดล AI
+About	เกี่ยวกับ
+System	ระบบ
+Help texts that are not translated yet are shown in English.	ข้อความช่วยเหลือที่ยังไม่ได้แปลจะแสดงเป็นภาษาอังกฤษ
+Checking...	กำลังตรวจสอบ...
+Remove	ลบ
+Try again	ลองอีกครั้ง
+Built in	บิวท์อิน
+Delete	ลบ
+Download	ดาวน์โหลด
+Edit a sound	แก้ไขเสียง
+Convert many	แปลงหลายไฟล์
+Save as...	บันทึกเป็น...
+Start here (I)	เริ่มที่นี่ (I)
+End here (O)	จบที่นี่ (O)
+Sound	เสียง
+Volume	ระดับเสียง
+Fade in	ค่อยๆ ดังขึ้น
+Fade out	ค่อยๆ เบาลง
+Even out loudness	ปรับความดังให้เท่ากัน
+Save as	บันทึกเป็น
+About {0}	เกี่ยวกับ: {0}
+Save as {0}...	บันทึกเป็น: {0}...
+Your original file is never changed.	ไฟล์ต้นฉบับของคุณจะไม่ถูกเปลี่ยน
+Format	รูปแบบ
+Quality	คุณภาพ
+Sample rate	อัตราการสุ่มตัวอย่าง
+Open a sound file to edit	เปิดไฟล์เสียงเพื่อแก้ไข
+Files: {0}	ไฟล์: {0}
+Add files...	เพิ่มไฟล์...
+Clear	ชัดเจน
+Save to	บันทึกไปที่
+Change...	เปลี่ยน...
+Open folder	เปิดโฟลเดอร์
+Stop	หยุด
+Waiting	กำลังรอ
+Converting...	กำลังแปลง...
+Remove {0}	ลบ: {0}
+Open a document to start	เปิดเอกสารเพื่อเริ่ม
+Page {0} of {1}	หน้า {0} จาก {1}
+Add pages...	เพิ่มหน้า...
+Save as PDF...	บันทึกเป็น PDF...
+Picture...	รูปภาพ...
+Signature...	ลายเซ็น...
+APPROVED	อนุมัติ
+Stamp	แสตมป์
+Page {0}	หน้า {0}
+Zoom	ซูม
+Text	ข้อความ
+Thickness	ความหนา
+Bold	ตัวหนา
+Plain	ธรรมดา
+Book	หนังสือ
+Typewriter	พิมพ์ดีด
+Note	โน้ต
+Highlight	ทำให้เด่น
+Underline	ขีดเส้นใต้
+Strike out	ขีดฆ่า
+Draw	วาด
+Signature	ลายเซ็น
+Picture	รูปภาพ
+Form field	ฟิลด์แบบฟอร์ม
+Move up	เลื่อนขึ้น
+Move down	เลื่อนลง
+Delete page	ลบหน้า
+Duplicate	ทำสำเนา
+Whole document	ทั้งเอกสาร
+Page numbers	หมายเลขหน้า
+Watermark	ลายน้ำ
+Draw your signature	วาดลายเซ็น
+Add	เพิ่ม
+Split	แยก
+Pictures	ภาพ
+Password (optional)	รหัสผ่าน (ไม่จำเป็น)
+Choose where to save...	เลือกที่บันทึก...
+This document has a password	ไฟล์นี้มีรหัสผ่าน
+Password	รหัสผ่าน
+This password is not right.	รหัสผ่านไม่ถูกต้อง
+Open this link?	เปิดลิงก์นี้ไหม
+Open link	เปิดลิงก์
+Heading	หัวเรื่อง
+Italic	ตัวเอียง
+List	รายการ
+AI runs on this computer. Your photo is never uploaded.	AI ทำงานบนคอมพิวเตอร์เครื่องนี้ รูปของคุณจะไม่ถูกอัปโหลด
+Remove background	เครื่องมือลบพื้นหลัง
+Upscale	ขยายด้วย AI
+{0}× bigger	ใหญ่ขึ้น {0} เท่า
+Ready	พร้อมใช้
+What should change?	ควรเปลี่ยนอะไร
+Make a plan	วางแผน
+Steps	ขั้นตอน
+Takes about {0} seconds on this computer	ใช้เวลาประมาณ {0} วินาทีบนคอมพิวเตอร์นี้
+Takes about {0} minutes on this computer	ใช้เวลาประมาณ {0} นาทีบนคอมพิวเตอร์นี้
+Needs a one-time download of {0}	ต้องดาวน์โหลดครั้งเดียว {0}
+Run	เริ่มทำ
+One-time download	ดาวน์โหลดหนึ่งครั้ง
+Download and run	ดาวน์โหลดแล้วเริ่มทำ
+What should be removed?	ต้องการลบอะไร
+What should get the new colour?	อะไรควรได้สีใหม่
+Which colour?	สีอะไร
+I did not understand that. Try other words, or add steps yourself.	ไม่เข้าใจ ลองใช้คำอื่น หรือเพิ่มขั้นตอนเอง
+For example: car	เช่น: รถ
+See-through	โปร่งใส
+Done	เสร็จสิ้น
+Not found in this photo	ไม่พบในรูปนี้
+Already large: details made crisper	ใหญ่อยู่แล้ว: ทำให้รายละเอียดคมขึ้น
+Earlier	ก่อนหน้า
+Later	ทีหลัง
+Remove step	นำขั้นตอนออก
+New background	พื้นหลังใหม่
+New colour	สีใหม่
+Add a step	เพิ่มขั้นตอน
+Light and colour	แสงและสี
+Curves	เส้นโค้งโทน
+Reset {0}	รีเซ็ต: {0}
+Reset all curves	รีเซ็ตเส้นโค้ง
+Filters	กรอง
+Strength	ความแข็งแกร่ง
+None	ไม่มี
+Filter {0}	ฟิลเตอร์: {0}
+Hold to see the original colours	แตะค้างเพื่อดูต้นฉบับ
+Original	ต้นฉบับ
+Hold to compare	แตะค้างเพื่อเปรียบเทียบ
+Convert photos	แปลงรูปภาพ
+Add photos...	เพิ่มรูป...
+Add folder...	เพิ่มโฟลเดอร์...
+Clear list	ล้างรายการ
+Quality {0}	คุณภาพ: {0}
+Size	ขนาด
+Keep size	คงขนาดเดิม
+Keep camera details	เก็บข้อมูลกล้องไว้
+Keep location (GPS)	เก็บตำแหน่งไว้ (GPS)
+Add photos first	เพิ่มรูปภาพก่อน
+Layers	เลเยอร์
+Add picture	เพิ่มภาพ
+Hide {0}	ซ่อน: {0}
+Show {0}	แสดง: {0}
+Delete {0}	ลบ: {0}
+Turn	หมุน
+Opacity	ความทึบ
+Centre	กึ่งกลาง
+Straighten	ปรับให้ตรง
+Left	ซ้าย
+Right	ขวา
+Colour	สี
+Text colour	สีข้อความ
+Outline	เส้นขอบ
+Outline colour	สีเค้าร่าง
+Outline thickness	ความหนาเส้นขอบ
+Shadow	เงา
+Shadow softness	ความนุ่มของเงา
+Font: {0}	แบบอักษร: {0}
+Search fonts	ค้นหาแบบอักษร
+Edit photo	แก้ไขรูปภาพ
+Undo (Ctrl+Z)	เลิกทำ (Ctrl+Z)
+Redo (Ctrl+Y)	ทำซ้ำ (Ctrl+Y)
+Open a photo to start	เปิดรูปภาพเพื่อเริ่ม
+unsaved changes	การเปลี่ยนแปลงที่ยังไม่บันทึก
+Rotate and flip	หมุนและพลิก
+Rotate left (Ctrl+Shift+R)	หมุนซ้าย (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	หมุนขวา (Ctrl+R)
+Straighten angle	ปรับให้ตรง
+Resize	ปรับขนาด
+Width	ความกว้าง
+Height	ความสูง
+Original size	ต้นฉบับ
+Quality: {0}	คุณภาพ: {0}
+Discard changes?	ทิ้งการเปลี่ยนแปลงไหม
+Close EditorCut?	ปิด EditorCut ไหม
+Your changes to this document are not saved.	การเปลี่ยนแปลงเอกสารนี้ยังไม่ได้บันทึก
+Your edits to this photo are not saved.	การแก้ไขรูปนี้ยังไม่ได้บันทึก
+Discard	ทิ้ง
+Keep editing	แก้ไขต่อ
+Clips	คลิป
+Music	เพลง
+Export	ส่งออก
+Add videos and photos to start	เพิ่มวิดีโอหรือรูปเพื่อเริ่ม
+Previous cut	จุดตัดก่อนหน้า
+Pause (Space)	หยุดชั่วคราว (Space)
+Play (Space)	เล่น (Space)
+Next cut	จุดตัดถัดไป
+Split (S)	แยก (S)
+Transition: {0}	การเปลี่ยนแปลง: {0}
+Add a transition	การเปลี่ยนแปลง
+Video shape	รูปทรงวิดีโอ
+no sound	ไม่มีเสียง
+Sound {0}%	เสียง: {0}%
+Mute	ปิดเสียง
+Delete clip	ลบคลิป
+Transition	การเปลี่ยนแปลง
+From {0} into {1}	{0} ถึง {1}
+None (cut)	ไม่มี (ตัดตรง)
+Length	ความยาว
+Remove all	ลบทั้งหมด
+{0} to {1}	{0} ถึง {1}
+Top	บน
+Middle	กลาง
+Bottom	ล่าง
+Delete text	ลบข้อความ
+Delete music	ลบเพลง
+Export...	ส่งออก...
+Export stopped. Nothing was saved.	หยุดส่งออกแล้ว ไม่มีอะไรถูกบันทึก
+About {0} s left	เหลือประมาณ {0} วินาที
+About {0} min left	เหลือประมาณ {0} นาที
+Home	หน้าแรก
+Documents	เอกสาร
+Convert	แปลง
+Adjust	ปรับ
+Select	เลือก
+Rectangle	สี่เหลี่ยมผืนผ้า
+Oval	วงรี
+Line	เส้น
+Arrow	ลูกศร
+Crop, rotate, resize, filters, curves, text and picture layers.	ครอบตัด หมุน ปรับขนาด ฟิลเตอร์ เส้นโค้ง เลเยอร์ข้อความและรูปภาพ
+Create video	สร้างวิดีโอ
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	คลิปและรูปภาพ ข้อความ เพลง ทรานซิชัน ส่งออก MP4 สูงสุด 4K
+Edit audio	แก้ไขเสียง
+Trim, fade, even out loudness, and convert many sound files at once	ตัด เฟด ปรับความดังให้เท่ากัน และแปลงไฟล์เสียงหลายไฟล์พร้อมกัน
+Edit documents	แก้ไขเอกสาร
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF ข้อความ และ Word: เขียน ไฮไลต์ ลงนาม กรอกแบบฟอร์ม จัดเรียงหน้า
+AI tools	เครื่องมือเอไอ
+Remove background, upscale - in the photo editor's AI tab, on your computer	ลบพื้นหลัง ขยายภาพ - ในแท็บ AI ของโปรแกรมแก้ไขรูป บนคอมพิวเตอร์ของคุณ
+Change the format and size of many photos at once	เปลี่ยนรูปแบบและขนาดของรูปหลายรูปพร้อมกัน
+Exposure	การรับสัมผัสเชื้อ
+Brightness	ความสว่าง
+Contrast	ตัดกัน
+Highlights	ไฮไลท์
+Shadows	เงา
+Saturation	ความอิ่มตัว
+Vibrance	ความสั่นสะเทือน
+Temperature	อุณหภูมิ
+Tint	สีอ่อน
+Fade	เฟด
+Vignette	บทความสั้น
+Vivid	สดใส
+Warm	อบอุ่น
+Cool	เย็น
+Sunset	พระอาทิตย์ตก
+Ocean	มหาสมุทร
+Forest	ป่า
+Teal and orange	ฟ้าเขียวและส้ม
+Matte	ด้าน
+Retro	ย้อนยุค
+Pastel	สีพาสเทล
+Chrome	โครเมียม
+Dramatic	ดราม่า
+Cinema	ภาพยนตร์
+Night	กลางคืน
+Noir	นัวร์
+Sepia	ซีเปีย
+Red	สีแดง
+Green	สีเขียว
+Blue	สีฟ้า
+Free	อิสระ
+Standard	มาตรฐาน
+High	สูง
+Auto	อัตโนมัติ
+Through black	เฟดเป็นสีดำ
+Through white	เฟดเป็นสีขาว
+Wipe	ปาด
+Slide	สไลด์
+Circle	วงกลม
+Repair	ซ่อมแซม
+Unblur	ลบความเบลอ
+Remove rain	ลบฝน
+Add colour	เพิ่มสี
+Fill	เติม
+People	ผู้คน
+Best quality	คุณภาพดีที่สุด
+Fast	เร็ว
+Remove blur	ลบความเบลอ
+Change colour	เปลี่ยนสี
+Blur	เบลอ
+Blur background	เบลอพื้นหลัง
+Brighter	สว่างขึ้น
+Darker	มืดลง
+More contrast	คอนทราสต์มากขึ้น
+Less contrast	คอนทราสต์น้อยลง
+Stronger colours	สีเข้มขึ้น
+Softer colours	สีนุ่มลง
+Warmer	อุ่นขึ้น
+Cooler	เย็นลง
+Black and white	ดำและขาว
+Sharpen	เหลา
+Cut out	ตัดออก
+Turn right	หมุนขวา
+Turn left	หมุนซ้าย
+Mirror	กระจกเงา
+Crop to a square	ครอบตัดเป็นสี่เหลี่ยมจัตุรัส
+Enlarge	ขยาย
+White	สีขาว
+Black	ดำ
+Yellow	สีเหลือง
+Orange	ส้ม
+Pink	สีชมพู
+Purple	สีม่วง
+Brown	น้ำตาล
+Grey	สีเทา
+on the left	ทางซ้าย
+on the right	ทางขวา
+in the background	ด้านหลัง
+On	เปิด
+Off	ปิด
+{0} is damaged.	{0} เสียหาย
+Light	สว่าง
+Dark	มืด

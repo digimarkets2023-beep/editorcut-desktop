@@ -1,5 +1,6 @@
 package app.editorcut.desktop.ui.video
 
+import app.editorcut.desktop.core.designsystem.i18n.tr
 import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
 import app.editorcut.desktop.core.designsystem.mascot.TaskOverlay
 import androidx.compose.foundation.Canvas
@@ -127,14 +128,14 @@ fun VideoEditorScreen(
                 contentAlignment = Alignment.Center
             ) {
                 when {
-                    engineProblem != null -> Notice("The video engine is not ready", engineProblem)
+                    engineProblem != null -> Notice(tr("The video engine is not ready"), engineProblem)
                     !c.hasClips -> EmptyState(onImport)
                     else -> Preview(c)
                 }
                 c.busy?.let { TaskOverlay(it, null, CuttoMood.Scanning, onCancel = c::cancelImport) }
             }
             if (c.hasClips) Transport(c)
-            TimelineView(c, onFocus = { runCatching { focus.requestFocus() } })
+            app.editorcut.desktop.ui.LeftToRight { TimelineView(c, onFocus = { runCatching { focus.requestFocus() } }) }
             StatusBar(c, onShowFile)
         }
         if (c.hasClips) {
@@ -161,37 +162,37 @@ private fun TopBar(c: VideoEditorController, onImport: () -> Unit, onImportMusic
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(
-                (projects?.name ?: "Video") + if (projects?.unsaved == true) " *" else "",
+                (projects?.name ?: tr("Video")) + if (projects?.unsaved == true) " *" else "",
                 style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis
             )
             Text(
                 if (c.hasClips) {
-                    "${c.project.clips.size} clip${if (c.project.clips.size == 1) "" else "s"} - ${formatTime(c.project.durationUs)}"
-                } else "Trim, split and join clips",
+                    tr("Clips: {0} - {1}", c.project.clips.size, formatTime(c.project.durationUs))
+                } else tr("Trim, split and join clips"),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        IconButton(onClick = c::undo, enabled = c.canUndo) { Icon(EcIcons.Undo, contentDescription = "Undo (Ctrl+Z)") }
-        IconButton(onClick = c::redo, enabled = c.canRedo) { Icon(EcIcons.Redo, contentDescription = "Redo (Ctrl+Y)") }
+        IconButton(onClick = c::undo, enabled = c.canUndo) { Icon(EcIcons.Undo, contentDescription = tr("Undo (Ctrl+Z)")) }
+        IconButton(onClick = c::redo, enabled = c.canRedo) { Icon(EcIcons.Redo, contentDescription = tr("Redo (Ctrl+Y)")) }
         Spacer(Modifier.width(8.dp))
         OutlinedButton(onClick = onImport, enabled = c.ffmpeg != null) {
-            Icon(EcIcons.Movie, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Clips")
+            Icon(EcIcons.Movie, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr("Clips"))
         }
         Spacer(Modifier.width(6.dp))
         OutlinedButton(onClick = c::addText, enabled = c.hasClips) {
-            Icon(EcIcons.Text, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Text")
+            Icon(EcIcons.Text, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr("Text"))
         }
         Spacer(Modifier.width(6.dp))
         OutlinedButton(onClick = onImportMusic, enabled = c.hasClips && c.ffmpeg != null) {
-            Icon(EcIcons.MusicNote, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Music")
+            Icon(EcIcons.MusicNote, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr("Music"))
         }
         if (projects != null) {
             Spacer(Modifier.width(6.dp))
-            OutlinedButton(onClick = { projects.save() }, enabled = projects.unsaved && projects.work == null) { Text("Save") }
+            OutlinedButton(onClick = { projects.save() }, enabled = projects.unsaved && projects.work == null) { Text(tr("Save")) }
         }
         Spacer(Modifier.width(8.dp))
         Button(onClick = onExport, enabled = c.hasClips && c.ffmpeg != null && !c.exporting) {
-            Icon(EcIcons.Save, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text("Export")
+            Icon(EcIcons.Save, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(tr("Export"))
         }
     }
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -204,14 +205,14 @@ private fun EmptyState(onImport: () -> Unit) {
             Icon(EcIcons.Movie, contentDescription = null, Modifier.padding(20.dp).size(40.dp))
         }
         Spacer(Modifier.height(20.dp))
-        Text("Add videos and photos to start", style = MaterialTheme.typography.headlineSmall)
+        Text(tr("Add videos and photos to start"), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(8.dp))
         Text(
-            "Or drop them here. MP4, MOV, MKV, WebM, AVI and most photos.\nYour original files are never changed.",
+            tr("Or drop them here. MP4, MOV, MKV, WebM, AVI and most photos.\nYour original files are never changed."),
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(20.dp))
-        Button(onClick = onImport) { Text("Add videos and photos...") }
+        Button(onClick = onImport) { Text(tr("Add videos and photos...")) }
     }
 }
 
@@ -233,7 +234,7 @@ private fun Preview(c: VideoEditorController) {
     Box(Modifier.padding(20.dp).fillMaxSize(), contentAlignment = Alignment.Center) {
         Box(
             Modifier.aspectRatio(fw.toFloat() / fh).background(Color.Black)
-                .semantics { contentDescription = "Video preview at ${formatTime(c.positionUs)}" }
+                .semantics { contentDescription = tr("Video preview at {0}", formatTime(c.positionUs)) }
                 .then(if (selectedText != null) Modifier.pointerInput(selectedText.id) {
                     // Drag the selected text to move it.
                     var start = selectedText
@@ -286,17 +287,17 @@ private fun Transport(c: VideoEditorController) {
             style = MaterialTheme.typography.titleSmall, modifier = Modifier.width(170.dp)
         )
         Spacer(Modifier.weight(1f))
-        IconButton(onClick = { c.jumpCut(false) }) { Icon(EcIcons.SkipPrevious, contentDescription = "Previous cut") }
+        IconButton(onClick = { c.jumpCut(false) }) { Icon(EcIcons.SkipPrevious, contentDescription = tr("Previous cut")) }
         FilledIconButton(onClick = c::togglePlay, modifier = Modifier.size(48.dp)) {
-            Icon(if (c.playing) EcIcons.Pause else EcIcons.Play, contentDescription = if (c.playing) "Pause (Space)" else "Play (Space)")
+            Icon(if (c.playing) EcIcons.Pause else EcIcons.Play, contentDescription = if (c.playing) tr("Pause (Space)") else tr("Play (Space)"))
         }
-        IconButton(onClick = { c.jumpCut(true) }) { Icon(EcIcons.SkipNext, contentDescription = "Next cut") }
+        IconButton(onClick = { c.jumpCut(true) }) { Icon(EcIcons.SkipNext, contentDescription = tr("Next cut")) }
         Spacer(Modifier.weight(1f))
         FilledTonalButton(onClick = c::split) {
-            Icon(EcIcons.Cut, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Split (S)")
+            Icon(EcIcons.Cut, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr("Split (S)"))
         }
         Spacer(Modifier.width(12.dp))
-        Text("Zoom", style = MaterialTheme.typography.labelMedium)
+        Text(tr("Zoom"), style = MaterialTheme.typography.labelMedium)
         Slider(value = c.zoom, onValueChange = { c.zoom = it }, valueRange = 10f..300f, modifier = Modifier.width(140.dp))
     }
 }
@@ -378,14 +379,14 @@ private fun TimelineView(c: VideoEditorController, onFocus: () -> Unit) {
                         contentColor = if (editing) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
                         border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                         modifier = Modifier.offset { IntOffset((x - 11.dp.toPx()).roundToInt(), 4.dp.roundToPx()) }.size(22.dp).zIndex(2f)
-                            .semantics { contentDescription = if (on) "Transition: ${clip.transition?.kind?.label}" else "Add a transition" }
+                            .semantics { contentDescription = if (on) tr("Transition: {0}", tr(clip.transition?.kind?.label.orEmpty())) else tr("Add a transition") }
                     ) { Icon(EcIcons.SwapHoriz, contentDescription = null, Modifier.padding(3.dp)) }
                 }
             }
             Box(Modifier.fillMaxWidth().height(SMALL_TRACK).padding(vertical = 2.dp)) {
                 for (t in c.project.texts) {
                     ItemBox(
-                        c, t.id, label = t.text.lineSequence().firstOrNull().orEmpty().ifBlank { "Text" }, icon = EcIcons.Text,
+                        c, t.id, label = t.text.lineSequence().firstOrNull().orEmpty().ifBlank { tr("Text") }, icon = EcIcons.Text,
                         startUs = t.startUs, durationUs = t.durationUs, pxPerUs = pxPerUs,
                         color = MaterialTheme.colorScheme.tertiaryContainer, onColor = MaterialTheme.colorScheme.onTertiaryContainer, onFocus = onFocus,
                         onMove = { dUs -> c.updateText(t.id, live = true) { it.copy(startUs = (t.startUs + dUs).coerceAtLeast(0)) } },
@@ -396,7 +397,7 @@ private fun TimelineView(c: VideoEditorController, onFocus: () -> Unit) {
                         onRight = { dUs -> c.updateText(t.id, live = true) { it.copy(durationUs = t.durationUs + dUs) } }
                     )
                 }
-                if (c.project.texts.isEmpty()) TrackHint("Texts: press T or use the Text button")
+                if (c.project.texts.isEmpty()) TrackHint(tr("Texts: press T or use the Text button"))
             }
             Box(Modifier.fillMaxWidth().height(SMALL_TRACK).padding(vertical = 2.dp)) {
                 for (m in c.project.music) {
@@ -414,7 +415,7 @@ private fun TimelineView(c: VideoEditorController, onFocus: () -> Unit) {
                         }
                     )
                 }
-                if (c.project.music.isEmpty()) TrackHint("Music: use the Music button")
+                if (c.project.music.isEmpty()) TrackHint(tr("Music: use the Music button"))
             }
         }
         // Playhead.
@@ -467,8 +468,8 @@ private fun ItemBox(
             Text(label, style = MaterialTheme.typography.labelSmall, color = onColor, maxLines = 1, overflow = TextOverflow.Clip)
         }
         if (selected) {
-            TrimHandle(Modifier.align(Alignment.CenterStart), "Change start", {}, c::commit) { dx -> left((dx / pxPerUs).roundToLong()) }
-            TrimHandle(Modifier.align(Alignment.CenterEnd), "Change end", {}, c::commit) { dx -> right((dx / pxPerUs).roundToLong()) }
+            TrimHandle(Modifier.align(Alignment.CenterStart), tr("Change start"), {}, c::commit) { dx -> left((dx / pxPerUs).roundToLong()) }
+            TrimHandle(Modifier.align(Alignment.CenterEnd), tr("Change end"), {}, c::commit) { dx -> right((dx / pxPerUs).roundToLong()) }
         }
     }
 }
@@ -506,7 +507,7 @@ private fun ClipBox(
     Box(
         modifier.padding(horizontal = 1.dp).clip(shape).background(MaterialTheme.colorScheme.surfaceVariant)
             .border(if (selected) 2.dp else 1.dp, outline, shape)
-            .semantics { contentDescription = "Clip ${clip.name}, ${formatTime(clip.durationUs)}" }
+            .semantics { contentDescription = tr("Clip {0}, {1}", clip.name, formatTime(clip.durationUs)) }
             .pointerInput(clip.id, pxPerUs, startX) {
                 detectTapGestures { o ->
                     onFocus()
@@ -555,7 +556,7 @@ private fun ClipBox(
             }
         }
         Text(
-            (if (clip.kind == ClipKind.Photo) "Photo  " else "") + formatTime(clip.durationUs) + (if (clip.muted) "  muted" else ""),
+            (if (clip.kind == ClipKind.Photo) tr("Photo") + "  " else "") + formatTime(clip.durationUs) + (if (clip.muted) "  muted" else ""),
             style = MaterialTheme.typography.labelSmall, color = Color.White, maxLines = 1, overflow = TextOverflow.Clip,
             modifier = Modifier.align(Alignment.BottomStart).padding(4.dp).background(Color.Black.copy(alpha = 0.55f), RoundedCornerShape(4.dp))
                 .padding(horizontal = 4.dp, vertical = 1.dp)
@@ -563,11 +564,11 @@ private fun ClipBox(
         if (selected && !dragging) {
             // Each drag works from the clip as it was when the drag began, plus the total distance moved.
             var atStart by remember { mutableStateOf(clip) }
-            if (clip.kind == ClipKind.Video) TrimHandle(Modifier.align(Alignment.CenterStart), "Trim start", { atStart = latestClip }, c::commit) { dx ->
+            if (clip.kind == ClipKind.Video) TrimHandle(Modifier.align(Alignment.CenterStart), tr("Trim start"), { atStart = latestClip }, c::commit) { dx ->
                 val cl = atStart
                 c.trim(cl.id, cl.inUs + (dx / pxPerUs).roundToLong(), cl.outUs, live = true)
             }
-            TrimHandle(Modifier.align(Alignment.CenterEnd), "Trim end", { atStart = latestClip }, c::commit) { dx ->
+            TrimHandle(Modifier.align(Alignment.CenterEnd), tr("Trim end"), { atStart = latestClip }, c::commit) { dx ->
                 val cl = atStart
                 if (cl.kind == ClipKind.Video) c.trim(cl.id, cl.inUs, cl.outUs + (dx / pxPerUs).roundToLong(), live = true)
                 else c.setPhotoDuration(cl.id, cl.durationUs + (dx / pxPerUs).roundToLong(), live = true)
@@ -599,14 +600,14 @@ private fun StatusBar(c: VideoEditorController, onShowFile: (java.io.File) -> Un
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(
-            if (c.hasClips) "Space play/pause - S split - T text - Delete remove - arrows step - drag to move, edges to trim"
-            else "Add clips to start, or open a project from the File menu.",
+            if (c.hasClips) tr("Space play/pause - S split - T text - Delete remove - arrows step - drag to move, edges to trim")
+            else tr("Add clips to start, or open a project from the File menu."),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f)
         )
         c.message?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
-            c.lastExport?.takeIf { f -> it == "Saved ${f.name}" }?.let { f -> TextButton(onClick = { onShowFile(f) }) { Text("Show in folder") } }
-            TextButton(onClick = { c.message = null }) { Text("OK") }
+            c.lastExport?.takeIf { f -> it == tr("Saved {0}", f.name) }?.let { f -> TextButton(onClick = { onShowFile(f) }) { Text("Show in folder") } }
+            TextButton(onClick = { c.message = null }) { Text(tr("OK")) }
         }
     }
 }
@@ -615,34 +616,34 @@ private fun StatusBar(c: VideoEditorController, onShowFile: (java.io.File) -> Un
 
 @Composable
 private fun ProjectPanel(c: VideoEditorController) {
-    Text("Video shape", style = MaterialTheme.typography.titleSmall)
+    Text(tr("Video shape"), style = MaterialTheme.typography.titleSmall)
     Spacer(Modifier.height(8.dp))
     @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
     androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Aspect.entries.forEach { a ->
-            FilterChip(selected = c.project.aspect == a, onClick = { c.setAspect(a) }, label = { Text(if (a == Aspect.Auto) "Like first clip" else a.label) })
+            FilterChip(selected = c.project.aspect == a, onClick = { c.setAspect(a) }, label = { Text(if (a == Aspect.Auto) tr("Like first clip") else tr(a.label)) })
         }
     }
     Spacer(Modifier.height(16.dp))
     Text(
-        "Click a clip to trim it, change its sound or delete it. Clips play one after another; drag them to change the order.",
+        tr("Click a clip to trim it, change its sound or delete it. Clips play one after another; drag them to change the order."),
         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
     )
     Spacer(Modifier.height(16.dp))
-    TextButton(onClick = c::clearAll) { Text("Remove all clips") }
+    TextButton(onClick = c::clearAll) { Text(tr("Remove all clips")) }
 }
 
 @Composable
 private fun ClipPanel(c: VideoEditorController, clip: Clip) {
     Text(clip.name, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
     Text(
-        if (clip.kind == ClipKind.Photo) "Photo - ${clip.width} x ${clip.height}"
-        else "Video - ${clip.width} x ${clip.height}" + (clip.fps?.let { " - %.0f fps".format(it) } ?: "") + if (clip.hasAudio) "" else " - no sound",
+        if (clip.kind == ClipKind.Photo) tr("Photo - {0} x {1}", clip.width, clip.height)
+        else tr("Video - {0} x {1}", clip.width, clip.height) + (clip.fps?.let { " - %.0f fps".format(it) } ?: "") + if (clip.hasAudio) "" else " - " + tr("no sound"),
         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
     )
     Spacer(Modifier.height(16.dp))
     if (clip.kind == ClipKind.Video) {
-        Text("Part used: ${formatTime(clip.inUs)} to ${formatTime(clip.outUs)} (${formatTime(clip.durationUs)})", style = MaterialTheme.typography.labelLarge)
+        Text(tr("Part used: {0} to {1} ({2})", formatTime(clip.inUs), formatTime(clip.outUs), formatTime(clip.durationUs)), style = MaterialTheme.typography.labelLarge)
         RangeSlider(
             value = clip.inUs.toFloat()..clip.outUs.toFloat(),
             onValueChange = { r -> c.trim(clip.id, r.start.roundToLong(), r.endInclusive.roundToLong(), live = true) },
@@ -650,7 +651,7 @@ private fun ClipPanel(c: VideoEditorController, clip: Clip) {
             valueRange = 0f..clip.sourceDurationUs.toFloat()
         )
     } else {
-        Text("Shown for ${formatTime(clip.durationUs)}", style = MaterialTheme.typography.labelLarge)
+        Text(tr("Shown for {0}", formatTime(clip.durationUs)), style = MaterialTheme.typography.labelLarge)
         // 0.5 s to 60 s, finer at the short end.
         Slider(
             value = kotlin.math.sqrt(clip.durationUs.toFloat() / US_PER_SECOND),
@@ -664,8 +665,8 @@ private fun ClipPanel(c: VideoEditorController, clip: Clip) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(if (clip.muted) EcIcons.VolumeOff else EcIcons.VolumeUp, contentDescription = null)
             Spacer(Modifier.width(8.dp))
-            Text("Sound ${(clip.volume * 100).roundToInt()}%", style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
-            Text("Mute", style = MaterialTheme.typography.labelMedium)
+            Text(tr("Sound {0}%", (clip.volume * 100).roundToInt()), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
+            Text(tr("Mute"), style = MaterialTheme.typography.labelMedium)
             Spacer(Modifier.width(6.dp))
             Switch(checked = clip.muted, onCheckedChange = { c.setMuted(clip.id, it) })
         }
@@ -677,18 +678,18 @@ private fun ClipPanel(c: VideoEditorController, clip: Clip) {
     Spacer(Modifier.height(16.dp))
     val index = c.project.indexOf(clip.id)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(onClick = { c.move(clip.id, index - 1) }, enabled = index > 0) { Text("Earlier") }
-        OutlinedButton(onClick = { c.move(clip.id, index + 1) }, enabled = index < c.project.clips.lastIndex) { Text("Later") }
+        OutlinedButton(onClick = { c.move(clip.id, index - 1) }, enabled = index > 0) { Text(tr("Earlier")) }
+        OutlinedButton(onClick = { c.move(clip.id, index + 1) }, enabled = index < c.project.clips.lastIndex) { Text(tr("Later")) }
     }
     Spacer(Modifier.height(8.dp))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilledTonalButton(onClick = c::split) { Text("Split at playhead") }
-        OutlinedButton(onClick = c::duplicateSelected) { Text("Duplicate") }
+        FilledTonalButton(onClick = c::split) { Text(tr("Split at playhead")) }
+        OutlinedButton(onClick = c::duplicateSelected) { Text(tr("Duplicate")) }
     }
     Spacer(Modifier.height(8.dp))
     OutlinedButton(onClick = c::deleteSelected) {
-        Icon(EcIcons.Delete, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text("Delete clip")
+        Icon(EcIcons.Delete, contentDescription = null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(tr("Delete clip"))
     }
     Spacer(Modifier.height(16.dp))
-    TextButton(onClick = { c.selected = null }) { Text("Done") }
+    TextButton(onClick = { c.selected = null }) { Text(tr("Done")) }
 }

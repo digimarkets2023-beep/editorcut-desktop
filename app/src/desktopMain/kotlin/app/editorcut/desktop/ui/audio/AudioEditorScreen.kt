@@ -124,12 +124,12 @@ fun AudioEditorScreen(
             }
     ) {
         SecondaryTabRow(selectedTabIndex = tab) {
-            Tab(selected = tab == 0, onClick = { onTab(0) }, text = { Text("Edit a sound") })
-            Tab(selected = tab == 1, onClick = { onTab(1) }, text = { Text("Convert many") })
+            Tab(selected = tab == 0, onClick = { onTab(0) }, text = { Text(tr("Edit a sound")) })
+            Tab(selected = tab == 1, onClick = { onTab(1) }, text = { Text(tr("Convert many")) })
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when {
-                engineProblem != null -> Centered { Notice("The sound engine is not ready", engineProblem) }
+                engineProblem != null -> Centered { Notice(tr("The sound engine is not ready"), engineProblem) }
                 tab == 0 -> EditTab(c, onOpen, onSave, onFocus = { runCatching { focus.requestFocus() } })
                 else -> BatchTab(c, onAddBatch, onChooseBatchOutput, onShowFile)
             }
@@ -161,76 +161,76 @@ private fun EditTab(c: AudioEditorController, onOpen: () -> Unit, onSave: () -> 
                     c.info?.let { i ->
                         Text(
                             listOf(i.codec.uppercase(), "%.1f kHz".format(i.sampleRate / 1000.0),
-                                when (i.channels) { 1 -> "mono"; 2 -> "stereo"; else -> "${i.channels} channels" },
+                                when (i.channels) { 1 -> "mono"; 2 -> "stereo"; else -> tr("{0} channels", i.channels) },
                                 formatTime(i.durationUs, tenths = false)).joinToString(" · "),
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
-                IconButton(onClick = c::undo, enabled = c.canUndo) { Icon(EcIcons.Undo, "Undo") }
-                IconButton(onClick = c::redo, enabled = c.canRedo) { Icon(EcIcons.Redo, "Redo") }
+                IconButton(onClick = c::undo, enabled = c.canUndo) { Icon(EcIcons.Undo, tr("Undo")) }
+                IconButton(onClick = c::redo, enabled = c.canRedo) { Icon(EcIcons.Redo, tr("Redo")) }
                 Spacer(Modifier.width(8.dp))
-                OutlinedButton(onClick = onOpen) { Text("Open another...") }
+                OutlinedButton(onClick = onOpen) { Text(tr("Open another...")) }
                 Spacer(Modifier.width(8.dp))
-                Button(onClick = onSave, enabled = !c.saving) { Text("Save as...") }
+                Button(onClick = onSave, enabled = !c.saving) { Text(tr("Save as...")) }
             }
             Spacer(Modifier.height(16.dp))
             Waveform(c, Modifier.fillMaxWidth().weight(1f), onFocus)
             Spacer(Modifier.height(12.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                FilledTonalIconButton(onClick = { c.togglePlay(); onFocus() }, modifier = Modifier.semantics { contentDescription = if (c.playing) "Pause" else "Play" }) {
+                FilledTonalIconButton(onClick = { c.togglePlay(); onFocus() }, modifier = Modifier.semantics { contentDescription = if (c.playing) tr("Pause") else tr("Play") }) {
                     Icon(if (c.playing) EcIcons.Pause else EcIcons.Play, contentDescription = null)
                 }
                 Spacer(Modifier.width(12.dp))
                 Text("${formatTime(c.positionUs)} / ${formatTime(e.durationUs)}", style = MaterialTheme.typography.titleSmall)
                 Spacer(Modifier.weight(1f))
-                TextButton(onClick = { c.startAtPlayhead(); onFocus() }) { Text("Start here (I)") }
-                TextButton(onClick = { c.endAtPlayhead(); onFocus() }) { Text("End here (O)") }
-                TextButton(onClick = { c.keepAll(); onFocus() }, enabled = e.inUs > 0 || e.outUs < e.sourceDurationUs) { Text("Keep all") }
+                TextButton(onClick = { c.startAtPlayhead(); onFocus() }) { Text(tr("Start here (I)")) }
+                TextButton(onClick = { c.endAtPlayhead(); onFocus() }) { Text(tr("End here (O)")) }
+                TextButton(onClick = { c.keepAll(); onFocus() }, enabled = e.inUs > 0 || e.outUs < e.sourceDurationUs) { Text(tr("Keep all")) }
             }
             Text(
-                "Keeping ${formatTime(e.inUs)} to ${formatTime(e.outUs)}. Drag the edges of the bright part to trim; click to move the playhead.",
+                tr("Keeping {0} to {1}. Drag the edges of the bright part to trim; click to move the playhead.", formatTime(e.inUs), formatTime(e.outUs)),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
         VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Column(Modifier.width(320.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(16.dp)) {
-            Text("Sound", style = MaterialTheme.typography.titleSmall)
+            Text(tr("Sound"), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(8.dp))
-            LabeledSlider("Volume", "${(e.volume * 100).roundToInt()}%", e.volume, 0f..2f, onDone = c::commitLive) { v ->
+            LabeledSlider(tr("Volume"), "${(e.volume * 100).roundToInt()}%", e.volume, 0f..2f, onDone = c::commitLive) { v ->
                 c.update(live = true) { it.copy(volume = (v * 20).roundToInt() / 20f) }
             }
             val maxFade = (e.durationUs / 2).coerceAtMost(MAX_FADE_US).toFloat() / US_PER_SECOND
-            LabeledSlider("Fade in", "%.1f s".format(e.fadeInUs.toFloat() / US_PER_SECOND), e.fadeInUs.toFloat() / US_PER_SECOND, 0f..maxFade, onDone = c::commitLive) { v ->
+            LabeledSlider(tr("Fade in"), "%.1f s".format(e.fadeInUs.toFloat() / US_PER_SECOND), e.fadeInUs.toFloat() / US_PER_SECOND, 0f..maxFade, onDone = c::commitLive) { v ->
                 c.update(live = true) { it.copy(fadeInUs = (v * 10).roundToLong() * US_PER_SECOND / 10) }
             }
-            LabeledSlider("Fade out", "%.1f s".format(e.fadeOutUs.toFloat() / US_PER_SECOND), e.fadeOutUs.toFloat() / US_PER_SECOND, 0f..maxFade, onDone = c::commitLive) { v ->
+            LabeledSlider(tr("Fade out"), "%.1f s".format(e.fadeOutUs.toFloat() / US_PER_SECOND), e.fadeOutUs.toFloat() / US_PER_SECOND, 0f..maxFade, onDone = c::commitLive) { v ->
                 c.update(live = true) { it.copy(fadeOutUs = (v * 10).roundToLong() * US_PER_SECOND / 10) }
             }
-            SwitchLine("Even out loudness", e.normalize) { on -> c.update { it.copy(normalize = on) } }
+            SwitchLine(tr("Even out loudness"), e.normalize) { on -> c.update { it.copy(normalize = on) } }
             Text(
-                "Makes quiet or loud recordings sound like most music and podcasts. Heard in the saved file.",
+                tr("Makes quiet or loud recordings sound like most music and podcasts. Heard in the saved file."),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.height(16.dp))
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Spacer(Modifier.height(16.dp))
-            Text("Save as", style = MaterialTheme.typography.titleSmall)
+            Text(tr("Save as"), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(8.dp))
             FormatSettings(c.settings) { c.settings = it }
             Spacer(Modifier.height(8.dp))
             Text(
-                "About ${sizeText(c.settings.estimatedBytes(e.durationUs, c.info?.sampleRate ?: 0))}",
+                tr("About {0}", sizeText(c.settings.estimatedBytes(e.durationUs, c.info?.sampleRate ?: 0))),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.height(12.dp))
             Button(onClick = onSave, enabled = !c.saving, modifier = Modifier.fillMaxWidth()) {
                 Icon(EcIcons.Save, contentDescription = null, Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("Save as ${c.settings.format.label}...")
+                Text(tr("Save as {0}...", c.settings.format.label))
             }
             Spacer(Modifier.height(6.dp))
-            Text("Your original file is never changed.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(tr("Your original file is never changed."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -239,37 +239,37 @@ private fun EditTab(c: AudioEditorController, onOpen: () -> Unit, onSave: () -> 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun FormatSettings(s: SoundSettings, onChange: (SoundSettings) -> Unit) {
-    Text("Format", style = MaterialTheme.typography.labelLarge)
+    Text(tr("Format"), style = MaterialTheme.typography.labelLarge)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         SoundFormat.entries.forEach { f -> FilterChip(selected = s.format == f, onClick = { onChange(s.copy(format = f)) }, label = { Text(f.label) }) }
     }
     if (!s.format.lossless) {
         Spacer(Modifier.height(6.dp))
-        Text("Quality", style = MaterialTheme.typography.labelLarge)
+        Text(tr("Quality"), style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             SoundSettings.KBPS.forEach { k -> FilterChip(selected = s.kbps == k, onClick = { onChange(s.copy(kbps = k)) }, label = { Text("$k kbps") }) }
         }
     }
     if (s.format.rates.size != 1) {
         Spacer(Modifier.height(6.dp))
-        Text("Sample rate", style = MaterialTheme.typography.labelLarge)
+        Text(tr("Sample rate"), style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            FilterChip(selected = s.sampleRate == null, onClick = { onChange(s.copy(sampleRate = null)) }, label = { Text("Same as file") })
+            FilterChip(selected = s.sampleRate == null, onClick = { onChange(s.copy(sampleRate = null)) }, label = { Text(tr("Same as file")) })
             SoundSettings.RATES.forEach { r -> FilterChip(selected = s.sampleRate == r, onClick = { onChange(s.copy(sampleRate = r)) }, label = { Text("%.1f kHz".format(r / 1000.0)) }) }
         }
     }
     Text(
         when (s.format) {
-            SoundFormat.Mp3 -> "Plays everywhere."
-            SoundFormat.M4a -> "Good for Apple devices and phones."
-            SoundFormat.Wav -> "No quality loss; big files."
-            SoundFormat.Flac -> "No quality loss; about half the size of WAV."
-            SoundFormat.Ogg -> "Open format. Always saved as stereo."
-            SoundFormat.Opus -> "Smallest files for the quality; always 48 kHz."
+            SoundFormat.Mp3 -> tr("Plays everywhere.")
+            SoundFormat.M4a -> tr("Good for Apple devices and phones.")
+            SoundFormat.Wav -> tr("No quality loss; big files.")
+            SoundFormat.Flac -> tr("No quality loss; about half the size of WAV.")
+            SoundFormat.Ogg -> tr("Open format. Always saved as stereo.")
+            SoundFormat.Opus -> tr("Smallest files for the quality; always 48 kHz.")
         },
         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
     )
-    SwitchLine("Keep title, artist and other tags", s.keepTags) { onChange(s.copy(keepTags = it)) }
+    SwitchLine(tr("Keep title, artist and other tags"), s.keepTags) { onChange(s.copy(keepTags = it)) }
 }
 
 /** The whole file's sound shape: the kept part bright, trim handles at its edges, the playhead. */
@@ -286,7 +286,7 @@ private fun Waveform(c: AudioEditorController, modifier: Modifier, onFocus: () -
     val latest by rememberUpdatedState(e)
     Box(
         modifier.background(MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium)
-            .semantics { contentDescription = "Sound wave" }
+            .semantics { contentDescription = tr("Sound wave") }
     ) {
         Canvas(
             Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp)
@@ -364,7 +364,7 @@ private fun Waveform(c: AudioEditorController, modifier: Modifier, onFocus: () -
             drawLine(head, Offset(ph, 0f), Offset(ph, h), strokeWidth = 2f)
         }
         if (peaks == null) Text(
-            "Reading the sound...", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            tr("Reading the sound..."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.align(Alignment.TopStart).padding(12.dp)
         )
     }
@@ -390,14 +390,14 @@ private fun EmptyState(onOpen: () -> Unit) {
             Icon(EcIcons.MusicNote, contentDescription = null, Modifier.padding(20.dp).size(40.dp))
         }
         Spacer(Modifier.height(20.dp))
-        Text("Open a sound file to edit", style = MaterialTheme.typography.headlineSmall)
+        Text(tr("Open a sound file to edit"), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(8.dp))
         Text(
-            "Or drop it here. MP3, M4A, WAV, FLAC, OGG, Opus and more.\nA video works too: its sound is used.",
+            tr("Or drop it here. MP3, M4A, WAV, FLAC, OGG, Opus and more.\nA video works too: its sound is used."),
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center
         )
         Spacer(Modifier.height(20.dp))
-        Button(onClick = onOpen) { Text("Open sound file...") }
+        Button(onClick = onOpen) { Text(tr("Open sound file...")) }
     }
 }
 
@@ -409,18 +409,18 @@ private fun BatchTab(c: AudioEditorController, onAdd: () -> Unit, onChooseOutput
         Column(Modifier.weight(1f).fillMaxHeight().padding(20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    if (c.batch.isEmpty()) "Files to convert" else "${c.batch.size} file${if (c.batch.size == 1) "" else "s"}",
+                    if (c.batch.isEmpty()) tr("Files to convert") else tr("Files: {0}", c.batch.size),
                     style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f)
                 )
-                OutlinedButton(onClick = onAdd, enabled = !c.batchRunning) { Text("Add files...") }
+                OutlinedButton(onClick = onAdd, enabled = !c.batchRunning) { Text(tr("Add files...")) }
                 Spacer(Modifier.width(8.dp))
-                TextButton(onClick = c::clearBatch, enabled = !c.batchRunning && c.batch.isNotEmpty()) { Text("Clear") }
+                TextButton(onClick = c::clearBatch, enabled = !c.batchRunning && c.batch.isNotEmpty()) { Text(tr("Clear")) }
             }
             Spacer(Modifier.height(12.dp))
             if (c.batch.isEmpty()) {
                 Box(Modifier.weight(1f).fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium), contentAlignment = Alignment.Center) {
                     Text(
-                        "Add sound files or videos, or drop them here.\nEach one is saved in the format on the right.",
+                        tr("Add sound files or videos, or drop them here.\nEach one is saved in the format on the right."),
                         textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -432,21 +432,21 @@ private fun BatchTab(c: AudioEditorController, onAdd: () -> Unit, onChooseOutput
         }
         VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Column(Modifier.width(320.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(16.dp)) {
-            Text("Save as", style = MaterialTheme.typography.titleSmall)
+            Text(tr("Save as"), style = MaterialTheme.typography.titleSmall)
             Spacer(Modifier.height(8.dp))
             FormatSettings(c.settings) { if (!c.batchRunning) c.settings = it }
             Spacer(Modifier.height(16.dp))
-            Text("Save to", style = MaterialTheme.typography.labelLarge)
+            Text(tr("Save to"), style = MaterialTheme.typography.labelLarge)
             Text(
-                c.batchOutput?.path ?: "Add files first",
+                c.batchOutput?.path ?: tr("Add files first"),
                 style = MaterialTheme.typography.bodySmall, maxLines = 3, overflow = TextOverflow.Ellipsis
             )
             Row {
-                TextButton(onClick = onChooseOutput, enabled = !c.batchRunning) { Text("Change...") }
-                c.batchOutput?.takeIf { it.isDirectory }?.let { d -> TextButton(onClick = { onShowFile(File(d, "x")) }) { Text("Open folder") } }
+                TextButton(onClick = onChooseOutput, enabled = !c.batchRunning) { Text(tr("Change...")) }
+                c.batchOutput?.takeIf { it.isDirectory }?.let { d -> TextButton(onClick = { onShowFile(File(d, "x")) }) { Text(tr("Open folder")) } }
             }
             Text(
-                "Existing files are never replaced: a number is added to the name.",
+                tr("Existing files are never replaced: a number is added to the name."),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.height(16.dp))
@@ -457,11 +457,11 @@ private fun BatchTab(c: AudioEditorController, onAdd: () -> Unit, onChooseOutput
                 TaskBar(part)
                 Text(listOfNotNull(tr("{0} of {1}", done, c.batch.size), timeLeft(part)).joinToString("  ·  "), style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(8.dp))
-                OutlinedButton(onClick = c::stopBatch, modifier = Modifier.fillMaxWidth()) { Text("Stop") }
+                OutlinedButton(onClick = c::stopBatch, modifier = Modifier.fillMaxWidth()) { Text(tr("Stop")) }
             } else {
                 val todo = c.batch.count { it.status != BatchItem.Status.Done }
                 Button(onClick = c::startBatch, enabled = todo > 0, modifier = Modifier.fillMaxWidth()) {
-                    Text(if (todo == 0 && c.batch.isNotEmpty()) "All converted" else "Convert $todo file${if (todo == 1) "" else "s"}")
+                    Text(if (todo == 0 && c.batch.isNotEmpty()) tr("All converted") else tr("Convert files: {0}", todo))
                 }
             }
         }
@@ -474,15 +474,15 @@ private fun BatchRow(c: AudioEditorController, item: BatchItem, modifier: Modifi
         Column(Modifier.weight(1f)) {
             Text(item.file.name, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val (text, color) = when (item.status) {
-                BatchItem.Status.Waiting -> "Waiting" to MaterialTheme.colorScheme.onSurfaceVariant
-                BatchItem.Status.Working -> "Converting..." to MaterialTheme.colorScheme.primary
-                BatchItem.Status.Done -> "Saved as ${item.note}" to MaterialTheme.colorScheme.primary
+                BatchItem.Status.Waiting -> tr("Waiting") to MaterialTheme.colorScheme.onSurfaceVariant
+                BatchItem.Status.Working -> tr("Converting...") to MaterialTheme.colorScheme.primary
+                BatchItem.Status.Done -> tr("Saved as {0}", item.note) to MaterialTheme.colorScheme.primary
                 BatchItem.Status.Failed -> item.note to MaterialTheme.colorScheme.error
             }
             Text(text, style = MaterialTheme.typography.bodySmall, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         if (item.status == BatchItem.Status.Working) { if (!isMotionOff) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) }
-        else IconButton(onClick = { c.removeBatch(item) }, enabled = !c.batchRunning) { Icon(EcIcons.Delete, "Remove ${item.file.name}") }
+        else IconButton(onClick = { c.removeBatch(item) }, enabled = !c.batchRunning) { Icon(EcIcons.Delete, tr("Remove {0}", item.file.name)) }
     }
 }
 
@@ -493,14 +493,14 @@ private fun StatusBar(c: AudioEditorController, tab: Int, onShowFile: (File) -> 
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(
-            if (tab == 0 && c.hasFile) "Space play/pause - I start here - O end here - arrows move 1 s - Ctrl+Z undo"
-            else "Sound never leaves this computer.",
+            if (tab == 0 && c.hasFile) tr("Space play/pause - I start here - O end here - arrows move 1 s - Ctrl+Z undo")
+            else tr("Sound never leaves this computer."),
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f)
         )
         c.message?.let {
             Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
-            c.lastSaved?.takeIf { _ -> it.startsWith("Saved") }?.let { f -> TextButton(onClick = { onShowFile(f) }) { Text("Show in folder") } }
-            TextButton(onClick = { c.message = null }) { Text("OK") }
+            c.lastSaved?.takeIf { f -> it == tr("Saved {0}", f.name) }?.let { f -> TextButton(onClick = { onShowFile(f) }) { Text("Show in folder") } }
+            TextButton(onClick = { c.message = null }) { Text(tr("OK")) }
         }
     }
 }

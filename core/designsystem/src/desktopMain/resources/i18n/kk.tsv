@@ -1,0 +1,401 @@
+# EditorCut Desktop - kk: English <tab> translation. A missing line stays English.
+Open sound file	Дыбыс файлын ашу
+Open document	Құжатты ашу
+File	Файл
+New video project	Жаңа бейне жоба
+Open video project...	Ашық жоба...
+Save video project	Жобаны сақтау
+Save video project as...	Бейне жобаны басқаша сақтау...
+Open photo...	Фотоны ашу...
+Save photo as...	Фотоны басқаша сақтау...
+Open document...	Құжатты ашу...
+Save document as...	Құжатты басқаша сақтау...
+Convert photos...	Фотоларды түрлендіру...
+Exit	Шығу
+Edit	Өңдеу
+Undo	Қайтару
+Redo	Қайта жасау
+Video	Бейне
+Add videos and photos...	Бейне мен фото қосу...
+Pause	Кідірту
+Play	Ойнату
+Split at playhead	Ойнату орнынан бөлу
+Duplicate clip	Қосарлау
+Delete selected	Таңдалғанды жою
+Go to start	Басына өту
+Go to end	Соңына өту
+Add text	Мәтін қосу
+Add music or sound...	Музыка немесе дыбыс қосу...
+Export video...	Бейнені экспорттау...
+Audio	Аудио
+Open sound file...	Дыбыс файлын ашу...
+Save sound as...	Дыбысты сақтау...
+Convert many sound files...	Көп дыбыс файлын түрлендіру...
+Photo	Фото
+Done cropping	Қиып алу дайын
+Crop	Қиып алу
+Rotate right	Оңға бұру
+Rotate left	Солға бұру
+Flip left to right	Солдан оңға аудару
+Flip top to bottom	Жоғарыдан төмен аудару
+Undo all edits	Барлық өзгерісті болдырмау
+Add pages	Беттер қосу
+Save as PDF	Pdf ретінде сақтау
+Opening {0}...	Ашылу: {0}...
+Saved {0}	Сақталды: {0}
+Stopped.	Тоқтатылды.
+Opening {0}	Ашылу: {0}
+New text	Жаңа мәтін
+Saving {0}	Сақталуда: {0}
+Downloading AI models	ЖИ модельдері жүктелуде
+Editing your photo	Фотоңыз өңделуде
+Step {0} of {1}	{0}-қадам, барлығы {1}
+Not enough memory for this. Try a smaller photo.	Жад жеткіліксіз. Кішірек фотоны қолданып көріңіз.
+Done.	Дайын.
+Can't open this file.	Бұл файлды ашу мүмкін емес.
+Removing the background	Фон алынуда
+Saving {0}...	Сақталуда: {0}...
+Add videos and photos	Бейне мен фото қосу
+Add music or sound	Музыка немесе дыбыс қосу
+"{0}" already exists. Replace it?	"{0}" бұрыннан бар. Ауыстыру керек пе?
+Replace file?	Файл ауыстырылсын ба?
+Export video	Бейнені экспорттау
+Save sound as	Дыбысты сақтау
+Open video project	Ашық жоба
+Choose photos	Фото таңдау
+Open photo	Фотоны ашу
+Save photo as {0}	Фотоны басқаша сақтау: {0}
+Choose	Таңдау
+What do you want to make?	Не жасағыңыз келеді?
+Free and offline. No account. Your files stay on your computer.	Тегін және интернетсіз. Тіркелгі керек емес. Файлдарыңыз компьютеріңізде қалады.
+Tell the AI what you want	ЖИ-ге не қалайтыныңызды айтыңыз
+Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer.	Фотода не өзгеруі керегін айтыңыз. Қолданба қадамдарды жоспарлайды, оларды өзгерте аласыз, бәрі осы компьютерде орындалады.
+Recent projects	Соңғы жобалар
+Open	Ашу
+Open-source licences	Ашық код лицензиялары
+Projects	Жобалар
+Open project...	Ашық жоба...
+New video	Жаңа бейне
+No projects yet	Әзірге жоба жоқ
+OK	ОК
+Save your video project?	Бейне жоба сақталсын ба?
+Save	Сақтау
+Don't save	Сақтамау
+Cancel	Болдырмау
+Restore	Қалпына келтіру
+Ask later	Кейін сұрау
+Settings	Баптау
+Language	Тіл
+Appearance	Сыртқы түрі
+Theme	Тақырып
+System follows the light or dark setting of your computer.	Жүйе компьютердің ашық немесе күңгірт баптауына сай болады.
+Animations	Анимациялар
+System follows the "reduce motion" setting of your computer.	Жүйе компьютердің «қозғалысты азайту» баптауына сай болады.
+Show the mascot	Тұмарды көрсету
+Cutto the fox, in the opening animation and while the app works.	Катто түлкі: ашылу анимациясында және қолданба жұмыс істегенде.
+Video engine	Бейне қозғалтқышы
+AI models	ЖИ модельдері
+About	Қолданба туралы
+System	Жүйе
+Help texts that are not translated yet are shown in English.	Әлі аударылмаған көмек мәтіндері ағылшынша көрсетіледі.
+Checking...	Тексерілуде...
+Remove	Жою
+Try again	Қайтадан байқап көріңіз
+Built in	Кірістірілген
+Delete	Жою
+Download	Жүктеп алу
+Edit a sound	Дыбысты өңдеу
+Convert many	Көбін түрлендіру
+Save as...	Қалай сақтау...
+Start here (I)	Осы жерден бастау (I)
+End here (O)	Осы жерде аяқтау (O)
+Sound	Дыбыс
+Volume	Дыбыс деңгейі
+Fade in	Біртіндеп күшею
+Fade out	Біртіндеп бәсеңдеу
+Even out loudness	Дыбыс деңгейін теңестіру
+Save as	Қалай сақтау
+About {0}	Қолданба туралы: {0}
+Save as {0}...	Қалай сақтау: {0}...
+Your original file is never changed.	Түпнұсқа файлыңыз ешқашан өзгермейді.
+Format	Пішім
+Quality	Сапа
+Sample rate	Іріктеу жылдамдығы
+Open a sound file to edit	Өңдеу үшін дыбыс файлын ашыңыз
+Files: {0}	Файлдар: {0}
+Add files...	Файлдар қосу...
+Clear	Тазарту
+Save to	Сақтау орны
+Change...	Өзгерту...
+Open folder	Қалтаны ашу
+Stop	Тоқтату
+Waiting	Күтуде
+Converting...	Түрлендірілуде...
+Remove {0}	Жою: {0}
+Open a document to start	Бастау үшін құжат ашыңыз
+Page {0} of {1}	{1} беттің {0}-беті
+Add pages...	Беттер қосу...
+Save as PDF...	Pdf ретінде сақтау...
+Picture...	Сурет...
+Signature...	Қол қою...
+APPROVED	БЕКІТІЛДІ
+Stamp	Мөр
+Page {0}	{0}-бет
+Zoom	Масштабтау
+Text	Мәтін
+Thickness	Қалыңдығы
+Bold	Қалың
+Plain	Қарапайым
+Book	Кітап
+Typewriter	Жазу машинкасы
+Note	Жазба
+Highlight	Ерекшелеу
+Underline	Асты сызылған
+Strike out	Сызып тастау
+Draw	Сурет салу
+Signature	Қол қою
+Picture	Сурет
+Form field	Пішін өрістері
+Move up	Жоғары жылжыту
+Move down	Төмен жылжыту
+Delete page	Бетті жою
+Duplicate	Қосарлау
+Whole document	Бүкіл құжат
+Page numbers	Бет нөмірлері
+Watermark	Су белгісі
+Draw your signature	Қолтаңба салу
+Add	қосу
+Split	Бөлу
+Pictures	Суреттер
+Password (optional)	Құпия сөз (міндетті емес)
+Choose where to save...	Сақтау орнын таңдау...
+This document has a password	Бұл файлда құпиясөз бар
+Password	Құпия сөз
+This password is not right.	Құпиясөз дұрыс емес.
+Open this link?	Бұл сілтеме ашылсын ба?
+Open link	Сілтемені ашу
+Heading	Тақырып
+Italic	Көлбеу
+List	Тізім
+AI runs on this computer. Your photo is never uploaded.	ЖИ осы компьютерде жұмыс істейді. Фотоңыз ешқайда жіберілмейді.
+Remove background	Фонды кетіргіш
+Upscale	ЖИ арқылы үлкейту
+{0}× bigger	{0}× үлкен
+Ready	Қолдануға дайын
+What should change?	Не өзгеруі керек?
+Make a plan	Жоспар құру
+Steps	Қадамдар
+Takes about {0} seconds on this computer	Бұл компьютерде шамамен {0} секунд алады
+Takes about {0} minutes on this computer	Бұл компьютерде шамамен {0} минут алады
+Needs a one-time download of {0}	Бір рет {0} жүктеу керек
+Run	Іске қосу
+One-time download	Бір жүктеме
+Download and run	Жүктеп, іске қосу
+What should be removed?	Нені алып тастау керек?
+What should get the new colour?	Неге жаңа түс беру керек?
+Which colour?	Қандай түс?
+I did not understand that. Try other words, or add steps yourself.	Түсінбедім. Басқа сөздерді қолданып көріңіз немесе қадамдарды өзіңіз қосыңыз.
+For example: car	Мысалы: көлік
+See-through	Мөлдір
+Done	Дайын
+Not found in this photo	Бұл фотодан табылмады
+Already large: details made crisper	Онсыз да үлкен: бөлшектер айқындалды
+Earlier	Ертерек
+Later	Кейінірек
+Remove step	Қадамды алып тастау
+New background	Жаңа фон
+New colour	Жаңа түс
+Add a step	Қадам қосу
+Light and colour	Жарық пен түс
+Curves	Тондық қисықтар
+Reset {0}	Арылту: {0}
+Reset all curves	Қисықтарды қалпына келтіру
+Filters	Сүзгі
+Strength	Күш
+None	Жоқ
+Filter {0}	Сүзгі: {0}
+Hold to see the original colours	Түпнұсқа үшін басып тұрыңыз
+Original	Түпнұсқа
+Hold to compare	Салыстыру үшін басып тұрыңыз
+Convert photos	Фотоларды түрлендіру
+Add photos...	Фото қосу...
+Add folder...	Қалта қосу...
+Clear list	Тізімді тазалау
+Quality {0}	Сапа: {0}
+Size	Өлшем
+Keep size	Өлшемді сақтау
+Keep camera details	Камера деректерін сақтау
+Keep location (GPS)	Орынды сақтау (GPS)
+Add photos first	Алдымен фото қосыңыз
+Layers	Қабаттар
+Add picture	Сурет қосу
+Hide {0}	Жасыру: {0}
+Show {0}	Көрсету: {0}
+Delete {0}	Жою: {0}
+Turn	Бұру
+Opacity	Мөлдірлік
+Centre	Ортасы
+Straighten	Түзулеу
+Left	Сол
+Right	Оң
+Colour	Түс
+Text colour	Мәтін түсі
+Outline	Контур
+Outline colour	Контур түсі
+Outline thickness	Контур қалыңдығы
+Shadow	Көлеңке
+Shadow softness	Көлеңке жұмсақтығы
+Font: {0}	Қаріп: {0}
+Search fonts	Қаріп іздеу
+Edit photo	Фотоны өңдеу
+Undo (Ctrl+Z)	Қайтару (Ctrl+Z)
+Redo (Ctrl+Y)	Қайта жасау (Ctrl+Y)
+Open a photo to start	Бастау үшін фото ашыңыз
+unsaved changes	сақталмаған өзгерістер
+Rotate and flip	Бұру және аудару
+Rotate left (Ctrl+Shift+R)	Солға бұру (Ctrl+Shift+R)
+Rotate right (Ctrl+R)	Оңға бұру (Ctrl+R)
+Straighten angle	Түзулеу
+Resize	Өлшемін өзгерту
+Width	Ені
+Height	Биіктігі
+Original size	Түпнұсқа
+Quality: {0}	Сапа: {0}
+Discard changes?	Өзгерістерден бас тарту керек пе?
+Close EditorCut?	EditorCut жабылсын ба?
+Your changes to this document are not saved.	Бұл құжаттағы өзгерістер сақталмаған.
+Your edits to this photo are not saved.	Бұл фотодағы өзгерістер сақталмаған.
+Discard	Өзгерістерден бас тарту
+Keep editing	Өңдеуді жалғастыру
+Clips	Клиптер
+Music	Музыка
+Export	Экспорттау
+Add videos and photos to start	Бастау үшін бейне немесе фото қосыңыз
+Previous cut	Алдыңғы қиық
+Pause (Space)	Кідірту (Space)
+Play (Space)	Ойнату (Space)
+Next cut	Келесі қиық
+Split (S)	Бөлу (S)
+Transition: {0}	Өту: {0}
+Add a transition	Өту
+Video shape	Бейне пішіні
+no sound	дыбыссыз
+Sound {0}%	Дыбыс: {0}%
+Mute	Дыбысын өшіру
+Delete clip	Клипті жою
+Transition	Өту
+From {0} into {1}	{0} - {1}
+None (cut)	Жоқ (тікелей кесу)
+Length	Ұзындығы
+Remove all	Барлығын жою
+{0} to {1}	{0} - {1}
+Top	Жоғарыда
+Middle	Ортада
+Bottom	Төменде
+Delete text	Мәтінді жою
+Delete music	Музыканы жою
+Export...	Экспорттау...
+Export stopped. Nothing was saved.	Экспорт тоқтатылды. Ештеңе сақталмады.
+About {0} s left	шамамен {0} с қалды
+About {0} min left	шамамен {0} мин қалды
+Home	Басты бет
+Documents	Құжаттар
+Convert	Түрлендіру
+Adjust	Реттеу
+Select	Таңдау
+Rectangle	Тіктөртбұрыш
+Oval	Сопақ
+Line	Түзу
+Arrow	Жебе
+Crop, rotate, resize, filters, curves, text and picture layers.	Қию, бұру, өлшем, сүзгілер, қисықтар, мәтін мен сурет қабаттары.
+Create video	Бейне жасау
+Clips and photos, text, music, transitions. Export MP4 up to 4K.	Клиптер мен фотолар, мәтін, музыка, ауысулар. 4K-ға дейін MP4 экспорты.
+Edit audio	Аудионы өңдеу
+Trim, fade, even out loudness, and convert many sound files at once	Қию, бәсеңдету, дыбыс деңгейін теңестіру және көп дыбыс файлын бірден түрлендіру
+Edit documents	Құжаттарды өңдеу
+PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.	PDF, мәтін және Word: жазу, белгілеу, қол қою, пішін толтыру, беттерді реттеу.
+AI tools	AI құралдары
+Remove background, upscale - in the photo editor's AI tab, on your computer	Фонды жою, үлкейту - фото өңдегіштің ЖИ қойындысында, компьютеріңізде
+Change the format and size of many photos at once	Көп фотоның пішімі мен өлшемін бірден өзгерту
+Exposure	Экспозиция
+Brightness	Жарықтық
+Contrast	Кереғарлық
+Highlights	Маңызды жерлер
+Shadows	Көлеңкелер
+Saturation	Қанықтық
+Vibrance	Діріл
+Temperature	Температура
+Tint	Реңк
+Fade	Еріп ауысу
+Vignette	Виньетка
+Vivid	Жарқын
+Warm	Жылы
+Cool	Керемет
+Sunset	Күннің батуы
+Ocean	Мұхит
+Forest	Орман
+Teal and orange	Көгілдір және қызғылт сары
+Matte	Күңгірт
+Retro	Ретро
+Pastel	Пастел
+Dramatic	Драмалық
+Cinema	Кино
+Night	Түн
+Noir	Нуар
+Sepia	Сепия
+Red	Қызыл
+Green	Жасыл
+Blue	Көк
+Free	Еркін
+Standard	Стандартты
+High	Жоғары
+Auto	Автоматты
+Through black	Қара арқылы
+Through white	Ақ арқылы
+Wipe	Сүртіп ауысу
+Slide	Слайд
+Circle	Шеңбер
+Repair	Жөндеу
+Unblur	Бұлыңғырлықты кетіру
+Remove rain	Жаңбырды кетіру
+Add colour	Түс қосу
+Fill	Толтыру
+People	Адамдар
+Best quality	Ең жақсы сапа
+Fast	Жылдам
+Remove blur	Бұлыңғырлықты кетіру
+Change colour	Түсін өзгерту
+Blur	Бұлыңғыр
+Blur background	Фонды бұлыңғырлау
+Brighter	Жарығырақ
+Darker	Қараңғырақ
+More contrast	Контрастты арттыру
+Less contrast	Контрастты азайту
+Stronger colours	Қанық түстер
+Softer colours	Жұмсақ түстер
+Warmer	Жылырақ
+Cooler	Салқынырақ
+Black and white	Ақ-қара
+Sharpen	Қайрау
+Cut out	Қиып алу
+Turn right	Оңға бұру
+Turn left	Солға бұру
+Mirror	Айна
+Crop to a square	Шаршы етіп қию
+Enlarge	Үлкейту
+White	Ақ
+Black	Қара
+Yellow	Сары
+Orange	Қызғылт сары
+Pink	Қызғылт
+Purple	Күлгін
+Brown	Қоңыр
+Grey	Сұр
+on the left	сол жақта
+on the right	оң жақта
+in the background	артқы жақта
+On	Қосулы
+Off	Өшірулі
+{0} is damaged.	{0} зақымдалған.
+Light	Ашық
+Dark	Күңгірт

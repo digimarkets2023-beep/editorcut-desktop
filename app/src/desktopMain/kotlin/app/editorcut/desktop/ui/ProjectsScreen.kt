@@ -1,5 +1,6 @@
 package app.editorcut.desktop.ui
 
+import app.editorcut.desktop.core.designsystem.i18n.tr
 import app.editorcut.desktop.core.designsystem.flyIn
 import app.editorcut.desktop.core.designsystem.isMotionOff
 import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
@@ -49,18 +50,18 @@ import java.time.format.FormatStyle
 fun ProjectsScreen(p: ProjectsController, onNew: () -> Unit, onOpen: () -> Unit, onOpenRecent: (RecentProject) -> Unit, dropTarget: Modifier = Modifier) {
     Column(Modifier.fillMaxSize().then(dropTarget).padding(40.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Projects", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
-            OutlinedButton(onClick = onOpen) { Text("Open project...") }
+            Text(tr("Projects"), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
+            OutlinedButton(onClick = onOpen) { Text(tr("Open project...")) }
             Spacer(Modifier.width(8.dp))
-            Button(onClick = onNew) { Text("New video") }
+            Button(onClick = onNew) { Text(tr("New video")) }
         }
         Spacer(Modifier.height(24.dp))
         if (p.recent.isEmpty()) {
             Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("No projects yet", style = MaterialTheme.typography.headlineSmall)
+                Text(tr("No projects yet"), style = MaterialTheme.typography.headlineSmall)
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Video projects you save (Ctrl+S in the video editor) show up here.\nYou can also drop a project file here.",
+                    tr("Video projects you save (Ctrl+S in the video editor) show up here.\nYou can also drop a project file here."),
                     style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center
                 )
             }
@@ -72,7 +73,7 @@ fun ProjectsScreen(p: ProjectsController, onNew: () -> Unit, onOpen: () -> Unit,
         p.message?.let {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
-                TextButton(onClick = { p.message = null }) { Text("OK") }
+                TextButton(onClick = { p.message = null }) { Text(tr("OK")) }
             }
         }
     }
@@ -89,13 +90,13 @@ internal fun RecentRow(r: RecentProject, onClick: () -> Unit, onRemove: (() -> U
             Column(Modifier.weight(1f)) {
                 Text(r.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(
-                    "${r.clips} clip${if (r.clips == 1) "" else "s"} · ${formatTime(r.durationUs, tenths = false)} · ${File(r.path).parent.orEmpty()}",
+                    tr("Clips: {0} · {1} · {2}", r.clips, formatTime(r.durationUs, tenths = false), File(r.path).parent.orEmpty()),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis
                 )
             }
             Spacer(Modifier.width(12.dp))
             Text(dateText(r.savedAt), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (onRemove != null) IconButton(onClick = onRemove) { Icon(Icons.Outlined.Close, "Remove ${r.name} from this list (the file stays)", Modifier.size(18.dp)) }
+            if (onRemove != null) IconButton(onClick = onRemove) { Icon(Icons.Outlined.Close, tr("Remove {0} from this list (the file stays)", r.name), Modifier.size(18.dp)) }
         }
     }
 }
@@ -112,30 +113,30 @@ fun ProjectDialogs(p: ProjectsController, onRestored: () -> Unit) {
         work != null -> TaskDialog(work.title, work.progress, CuttoMood.Cutting, onCancel = p::stopWork)
         p.pending != null -> AlertDialog(
             onDismissRequest = p::pendingCancel,
-            title = { Text("Save your video project?") },
-            text = { Text("\"${p.name ?: "Your video"}\" has changes that are not saved.", Modifier.widthIn(max = 420.dp)) },
-            confirmButton = { Button(onClick = p::pendingSave) { Text("Save") } },
+            title = { Text(tr("Save your video project?")) },
+            text = { Text(tr("\"{0}\" has changes that are not saved.", p.name ?: "Your video"), Modifier.widthIn(max = 420.dp)) },
+            confirmButton = { Button(onClick = p::pendingSave) { Text(tr("Save")) } },
             dismissButton = {
                 Row {
-                    TextButton(onClick = p::pendingDiscard) { Text("Don't save") }
-                    TextButton(onClick = p::pendingCancel) { Text("Cancel") }
+                    TextButton(onClick = p::pendingDiscard) { Text(tr("Don't save")) }
+                    TextButton(onClick = p::pendingCancel) { Text(tr("Cancel")) }
                 }
             }
         )
         p.lost != null -> AlertDialog(
             onDismissRequest = p::postponeLost,
-            title = { Text("Restore your unsaved video?") },
+            title = { Text(tr("Restore your unsaved video?")) },
             text = {
                 Text(
-                    "EditorCut closed unexpectedly. A copy of your video project from ${dateText(p.lost!!.lastModified())} was kept.",
+                    tr("EditorCut closed unexpectedly. A copy of your video project from {0} was kept.", dateText(p.lost!!.lastModified())),
                     Modifier.widthIn(max = 420.dp)
                 )
             },
-            confirmButton = { Button(onClick = { p.restoreLost(onRestored) }) { Text("Restore") } },
+            confirmButton = { Button(onClick = { p.restoreLost(onRestored) }) { Text(tr("Restore")) } },
             dismissButton = {
                 Row {
-                    TextButton(onClick = p::deleteLost) { Text("Delete the copy") }
-                    TextButton(onClick = p::postponeLost) { Text("Ask later") }
+                    TextButton(onClick = p::deleteLost) { Text(tr("Delete the copy")) }
+                    TextButton(onClick = p::postponeLost) { Text(tr("Ask later")) }
                 }
             }
         )
@@ -151,10 +152,10 @@ fun MissingFilesBar(p: ProjectsController, onFind: () -> Unit) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             val names = missing.take(3).joinToString { it.substringAfterLast('/').substringAfterLast('\\') }
             Text(
-                (if (missing.size == 1) "1 file was not found: " else "${missing.size} files were not found: ") + names + if (missing.size > 3) "..." else "",
+                tr("Files not found: {0}", "") + names + if (missing.size > 3) "..." else "",
                 style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis
             )
-            TextButton(onClick = onFind) { Text("Look in a folder...") }
+            TextButton(onClick = onFind) { Text(tr("Look in a folder...")) }
         }
     }
 }

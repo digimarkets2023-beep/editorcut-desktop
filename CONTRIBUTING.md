@@ -45,7 +45,7 @@ CI runs `checkLicense` on every pull request.
 
 No analytics, crash reporters, ad SDKs or accounts. No network calls except fixed, SHA-256-checked
 downloads (AI models, OpenH264), whose addresses are listed in the code and in `docs/PLAN.md`;
-the phone link (version 0.2) only talks to the user's own paired phone on the local network.
+the phone link (planned for a later version) only talks to the user's own paired phone on the local network.
 
 ## Secrets
 
