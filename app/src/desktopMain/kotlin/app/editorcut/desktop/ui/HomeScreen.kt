@@ -1,5 +1,6 @@
 package app.editorcut.desktop.ui
 
+import app.editorcut.desktop.core.designsystem.flyIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -19,7 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Star
-import androidx.compose.material3.ElevatedCard
+import app.editorcut.desktop.core.designsystem.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -67,27 +68,23 @@ fun HomeScreen(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            tools.forEach { t -> ToolCard(t, onClick = t.opens?.let { d -> { onOpen(d) } }) }
+            tools.forEachIndexed { i, t -> ToolCard(t, Modifier.flyIn(i), onClick = t.opens?.let { d -> { onOpen(d) } }) }
         }
         if (recent.isNotEmpty()) {
             Spacer(Modifier.height(32.dp))
             Text("Recent projects", style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(12.dp))
             Column(Modifier.widthIn(max = 872.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                recent.take(4).forEach { r -> RecentRow(r, onClick = { onOpenRecent(r) }, onRemove = null) }
+                recent.take(4).forEachIndexed { i, r -> RecentRow(r, onClick = { onOpenRecent(r) }, onRemove = null, modifier = Modifier.flyIn(tools.size + i)) }
             }
         }
     }
 }
 
 @Composable
-private fun ToolCard(tool: Tool, onClick: (() -> Unit)?) {
+private fun ToolCard(tool: Tool, modifier: Modifier, onClick: (() -> Unit)?) {
     val content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = { ToolCardContent(tool) }
-    if (onClick != null) {
-        ElevatedCard(onClick = onClick, modifier = Modifier.width(280.dp), shape = MaterialTheme.shapes.large, content = content)
-    } else {
-        ElevatedCard(modifier = Modifier.width(280.dp), shape = MaterialTheme.shapes.large, content = content)
-    }
+    ElevatedCard(onClick = onClick ?: {}, enabled = onClick != null, modifier = modifier.width(280.dp), shape = MaterialTheme.shapes.large, content = content)
 }
 
 @Composable

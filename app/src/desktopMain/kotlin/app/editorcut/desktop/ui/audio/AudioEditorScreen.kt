@@ -1,5 +1,13 @@
 package app.editorcut.desktop.ui.audio
 
+import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
+import app.editorcut.desktop.core.designsystem.mascot.TaskDialog
+import app.editorcut.desktop.core.designsystem.mascot.TaskOverlay
+import app.editorcut.desktop.core.designsystem.mascot.TaskBar
+import app.editorcut.desktop.core.designsystem.mascot.TaskMascot
+import app.editorcut.desktop.core.designsystem.mascot.timeLeft
+import app.editorcut.desktop.core.designsystem.i18n.tr
+import app.editorcut.desktop.core.designsystem.isMotionOff
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
@@ -23,24 +31,22 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
+import app.editorcut.desktop.core.designsystem.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
+import app.editorcut.desktop.core.designsystem.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
+import app.editorcut.desktop.core.designsystem.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import app.editorcut.desktop.core.designsystem.OutlinedButton
 import androidx.compose.material3.SecondaryTabRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import app.editorcut.desktop.core.designsystem.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -72,7 +78,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogProperties
 import app.editorcut.desktop.audio.AudioEditorController
 import app.editorcut.desktop.audio.BatchItem
 import app.editorcut.desktop.core.video.SoundFormat
@@ -128,7 +133,7 @@ fun AudioEditorScreen(
                 tab == 0 -> EditTab(c, onOpen, onSave, onFocus = { runCatching { focus.requestFocus() } })
                 else -> BatchTab(c, onAddBatch, onChooseBatchOutput, onShowFile)
             }
-            c.busy?.let { Centered { Busy(it) } }
+            c.busy?.let { TaskOverlay(it, null, CuttoMood.Scanning, onCancel = c::cancelOpen) }
         }
         StatusBar(c, tab, onShowFile)
     }
@@ -421,7 +426,7 @@ private fun BatchTab(c: AudioEditorController, onAdd: () -> Unit, onChooseOutput
                 }
             } else {
                 LazyColumn(Modifier.weight(1f).fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainerLowest, MaterialTheme.shapes.medium)) {
-                    itemsIndexed(c.batch, key = { _, it -> it.file.absolutePath }) { _, item -> BatchRow(c, item) }
+                    itemsIndexed(c.batch, key = { _, it -> it.file.absolutePath }) { _, item -> BatchRow(c, item, if (isMotionOff) Modifier else Modifier.animateItem()) }
                 }
             }
         }
@@ -447,7 +452,10 @@ private fun BatchTab(c: AudioEditorController, onAdd: () -> Unit, onChooseOutput
             Spacer(Modifier.height(16.dp))
             if (c.batchRunning) {
                 val done = c.batch.count { it.status == BatchItem.Status.Done || it.status == BatchItem.Status.Failed }
-                LinearProgressIndicator(progress = { done.toFloat() / c.batch.size.coerceAtLeast(1) }, modifier = Modifier.fillMaxWidth())
+                val part = done.toFloat() / c.batch.size.coerceAtLeast(1)
+                TaskMascot(CuttoMood.Cutting, 96.dp, Modifier.align(Alignment.CenterHorizontally))
+                TaskBar(part)
+                Text(listOfNotNull(tr("{0} of {1}", done, c.batch.size), timeLeft(part)).joinToString("  ·  "), style = MaterialTheme.typography.bodySmall)
                 Spacer(Modifier.height(8.dp))
                 OutlinedButton(onClick = c::stopBatch, modifier = Modifier.fillMaxWidth()) { Text("Stop") }
             } else {
@@ -461,8 +469,8 @@ private fun BatchTab(c: AudioEditorController, onAdd: () -> Unit, onChooseOutput
 }
 
 @Composable
-private fun BatchRow(c: AudioEditorController, item: BatchItem) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+private fun BatchRow(c: AudioEditorController, item: BatchItem, modifier: Modifier) {
+    Row(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(item.file.name, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             val (text, color) = when (item.status) {
@@ -473,7 +481,7 @@ private fun BatchRow(c: AudioEditorController, item: BatchItem) {
             }
             Text(text, style = MaterialTheme.typography.bodySmall, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        if (item.status == BatchItem.Status.Working) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+        if (item.status == BatchItem.Status.Working) { if (!isMotionOff) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) }
         else IconButton(onClick = { c.removeBatch(item) }, enabled = !c.batchRunning) { Icon(EcIcons.Delete, "Remove ${item.file.name}") }
     }
 }
@@ -499,20 +507,7 @@ private fun StatusBar(c: AudioEditorController, tab: Int, onShowFile: (File) -> 
 
 @Composable
 private fun SaveProgress(c: AudioEditorController, progress: Float) {
-    AlertDialog(
-        onDismissRequest = {},
-        properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
-        title = { Text("Saving the sound file") },
-        text = {
-            Column {
-                LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
-                Spacer(Modifier.height(8.dp))
-                Text("${(progress * 100).roundToInt()}%", style = MaterialTheme.typography.bodySmall)
-            }
-        },
-        confirmButton = {},
-        dismissButton = { TextButton(onClick = c::cancelSave) { Text("Stop") } }
-    )
+    TaskDialog(tr("Saving the sound file"), progress, CuttoMood.Cutting, onCancel = c::cancelSave)
 }
 
 @Composable
@@ -521,17 +516,6 @@ private fun Notice(title: String, text: String) {
         Text(title, style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(8.dp))
         Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-    }
-}
-
-@Composable
-private fun Busy(text: String) {
-    Surface(shape = MaterialTheme.shapes.medium, tonalElevation = 6.dp, shadowElevation = 6.dp) {
-        Row(Modifier.padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-            Spacer(Modifier.width(12.dp))
-            Text(text)
-        }
     }
 }
 

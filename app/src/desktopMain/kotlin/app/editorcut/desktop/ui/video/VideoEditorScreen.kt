@@ -1,5 +1,7 @@
 package app.editorcut.desktop.ui.video
 
+import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
+import app.editorcut.desktop.core.designsystem.mascot.TaskOverlay
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -25,22 +27,21 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.FilledTonalButton
+import app.editorcut.desktop.core.designsystem.Button
+import app.editorcut.desktop.core.designsystem.FilledIconButton
+import app.editorcut.desktop.core.designsystem.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import app.editorcut.desktop.core.designsystem.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import app.editorcut.desktop.core.designsystem.OutlinedButton
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import app.editorcut.desktop.core.designsystem.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -130,7 +131,7 @@ fun VideoEditorScreen(
                     !c.hasClips -> EmptyState(onImport)
                     else -> Preview(c)
                 }
-                c.busy?.let { Busy(it) }
+                c.busy?.let { TaskOverlay(it, null, CuttoMood.Scanning, onCancel = c::cancelImport) }
             }
             if (c.hasClips) Transport(c)
             TimelineView(c, onFocus = { runCatching { focus.requestFocus() } })
@@ -220,17 +221,6 @@ private fun Notice(title: String, text: String) {
         Text(title, style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(8.dp))
         Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-    }
-}
-
-@Composable
-private fun Busy(text: String) {
-    Surface(shape = MaterialTheme.shapes.medium, tonalElevation = 6.dp, shadowElevation = 6.dp) {
-        Row(Modifier.padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-            Spacer(Modifier.width(12.dp))
-            Text(text)
-        }
     }
 }
 

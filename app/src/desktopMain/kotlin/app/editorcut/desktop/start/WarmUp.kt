@@ -26,6 +26,7 @@ object WarmUp {
             org.jetbrains.skiko.Library.load()
             AppFonts.register()
         }
+        part("animation setting") { ReducedMotion.refresh() }
         part("colours") {
             if (theme != ThemeMode.Dark) EditorCutColors.scheme(false)
             if (theme != ThemeMode.Light) EditorCutColors.scheme(true)

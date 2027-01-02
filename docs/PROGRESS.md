@@ -394,6 +394,17 @@
     `sources.lock`, Java source is there, self-check of the app inside the `.msi` passed.
 - **0.2 Stage 1 (2027-01-02): fast start, lighter app.** Numbers and what was done: [PERFORMANCE.md](PERFORMANCE.md).
 
+### 0.2 Stages 2 and 3 - animations, opening, Cutto (2027-01-02)
+
+- One motion kit in `core:designsystem` (`Motion.kt`, `Buttons.kt`): springs, press effect on every button and card, lists that
+  fly in, dialogs that spring open, screen changes, photo edits that dissolve, a light over the photo while AI works.
+- Everything asks `LocalMotion`: off when the computer wants less motion (Windows, macOS, GNOME, KDE; `ReducedMotion.kt`) or when
+  switched off in Settings. Then nothing moves, checked by a test.
+- `Opening.kt`: logo in the very first picture, the app is built behind it, then a 0.9 s opening with Cutto; a click ends it.
+- `Cutto.kt` is the same drawing as in the phone app (code, no Lottie file, so nothing extra to ship). `TaskProgress.kt`: card with
+  Cutto, progress, time left and Cancel for opening, saving, exporting, adding files, AI, downloads; batch lists show the same inline.
+- New settings: animations, mascot, language (used from the language step on).
+
 ## Next
 
 - Try every installer on real computers and collect problem reports (0.1.1 if something needs fixing).
@@ -429,7 +440,7 @@
 
 - macOS and Linux installers are untested on real machines; unsigned installers will show
   Gatekeeper / SmartScreen warnings until code signing (decision 8).
-- No Android code has been copied so far (only the public brand values: colours, type sizes, corner sizes, timings).
+- Shared with the Android app (pure Kotlin, same owner, here under Apache-2.0): brand values, the mascot drawing, the progress card.
 - macOS and Linux: built, tested and self-checked (also from inside the .dmg and .deb) by CI only. Nobody
   has yet opened the window or clicked through the app on a real Mac or Linux computer. The .rpm is
   built, but only its FFmpeg permissions are checked.

@@ -92,4 +92,22 @@ class SettingsStoreTest {
         assertEquals(File(File(base, ".local/share").path, "editorcut-desktop"), AppDirs.dataDir("Linux", { null }, base))
         assertNull(AppDirs.dataDir("Linux", { null }, ""))
     }
+
+    @Test
+    fun motionMascotAndLanguageAreKept() {
+        val dir = tempDir()
+        val wanted = AppSettings(motion = MotionMode.Off, mascot = false, language = "hi")
+        SettingsStore(dir).save(wanted)
+        assertEquals(wanted, SettingsStore(dir).load())
+        // A language the app does not know falls back to the computer's own.
+        SettingsStore(dir).save(wanted.copy(language = "xx"))
+        assertEquals("", SettingsStore(dir).load().language)
+    }
+
+    @Test
+    fun motionFollowsTheComputerUnlessSetByHand() {
+        assertEquals(listOf(false, true), listOf(true, false).map(MotionMode.System::isOn))
+        assertEquals(listOf(true, true), listOf(true, false).map(MotionMode.On::isOn))
+        assertEquals(listOf(false, false), listOf(true, false).map(MotionMode.Off::isOn))
+    }
 }

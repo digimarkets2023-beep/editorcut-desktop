@@ -1,5 +1,9 @@
 package app.editorcut.desktop.ui
 
+import app.editorcut.desktop.core.designsystem.flyIn
+import app.editorcut.desktop.core.designsystem.isMotionOff
+import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
+import app.editorcut.desktop.core.designsystem.mascot.TaskDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,27 +16,25 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import app.editorcut.desktop.ui.AlertDialog
+import app.editorcut.desktop.core.designsystem.Button
+import app.editorcut.desktop.core.designsystem.Card
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
+import app.editorcut.desktop.core.designsystem.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import app.editorcut.desktop.core.designsystem.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import app.editorcut.desktop.core.designsystem.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogProperties
 import app.editorcut.desktop.core.video.RecentProject
 import app.editorcut.desktop.core.video.formatTime
 import app.editorcut.desktop.projects.ProjectsController
@@ -64,7 +66,7 @@ fun ProjectsScreen(p: ProjectsController, onNew: () -> Unit, onOpen: () -> Unit,
             }
         } else {
             LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(p.recent, key = { it.path }) { r -> RecentRow(r, onClick = { onOpenRecent(r) }, onRemove = { p.removeRecent(r) }) }
+                itemsIndexed(p.recent, key = { _, r -> r.path }) { i, r -> RecentRow(r, onClick = { onOpenRecent(r) }, onRemove = { p.removeRecent(r) }, modifier = (if (isMotionOff) Modifier else Modifier.animateItem()).flyIn(i)) }
             }
         }
         p.message?.let {
@@ -77,8 +79,8 @@ fun ProjectsScreen(p: ProjectsController, onNew: () -> Unit, onOpen: () -> Unit,
 }
 
 @Composable
-internal fun RecentRow(r: RecentProject, onClick: () -> Unit, onRemove: (() -> Unit)?) {
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium) {
+internal fun RecentRow(r: RecentProject, onClick: () -> Unit, onRemove: (() -> Unit)?, modifier: Modifier = Modifier) {
+    Card(onClick = onClick, modifier = modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Surface(color = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer, shape = MaterialTheme.shapes.small) {
                 Icon(EcIcons.Movie, contentDescription = null, Modifier.padding(8.dp).size(22.dp))
@@ -107,17 +109,7 @@ private fun dateText(ms: Long): String = if (ms <= 0) "" else runCatching {
 fun ProjectDialogs(p: ProjectsController, onRestored: () -> Unit) {
     val work = p.work
     when {
-        work != null -> AlertDialog(
-            onDismissRequest = {},
-            properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
-            title = { Text(work.title) },
-            text = {
-                val done = work.progress
-                if (done == null) LinearProgressIndicator(Modifier.fillMaxWidth()) else LinearProgressIndicator(progress = { done }, modifier = Modifier.fillMaxWidth())
-            },
-            confirmButton = {},
-            dismissButton = { TextButton(onClick = p::stopWork) { Text("Stop") } }
-        )
+        work != null -> TaskDialog(work.title, work.progress, CuttoMood.Cutting, onCancel = p::stopWork)
         p.pending != null -> AlertDialog(
             onDismissRequest = p::pendingCancel,
             title = { Text("Save your video project?") },

@@ -1,5 +1,7 @@
 package app.editorcut.desktop
 
+import app.editorcut.desktop.start.ReducedMotion
+import app.editorcut.desktop.ui.AppLook
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -75,6 +77,7 @@ fun main(given: Array<String>) {
     val store = SettingsStore(AppDirs.configDir())
     val initial = store.load()
     WarmUp.start(initial.themeMode)
+    app.editorcut.desktop.core.designsystem.i18n.Tr.use(initial.language)
     application {
         var settings by remember { mutableStateOf(initial) }
         val scope = rememberCoroutineScope()
@@ -258,7 +261,13 @@ fun main(given: Array<String>) {
                     Item("Undo all edits", enabled = has && !photo.edits.isIdentity, onClick = { showPhoto(photo::resetAll) })
                 }
             }
-            Opening(onShown = { opened = true }) { EditorCutTheme(mode = settings.themeMode) {
+            // "Reduce motion" may be changed while the app is open: ask again when the window comes back to the front.
+            LaunchedEffect(Unit) {
+                window.addWindowFocusListener(object : java.awt.event.WindowAdapter() {
+                    override fun windowGainedFocus(e: java.awt.event.WindowEvent) { scope.launch(Dispatchers.IO) { ReducedMotion.refresh() } }
+                })
+            }
+            AppLook(settings) { Opening(onShown = { opened = true }, motion = { settings.motion.isOn(ReducedMotion.isOn) }, mascot = settings.mascot) { EditorCutTheme(mode = settings.themeMode) {
                 if (confirmExit) {
                     DiscardDialog(
                         onDiscard = {
@@ -318,6 +327,7 @@ fun main(given: Array<String>) {
                     settings = settings,
                     onSettingsChange = { new ->
                         settings = new
+                        app.editorcut.desktop.core.designsystem.i18n.Tr.use(new.language)
                         latest.set(new)
                         // Disk work off the UI thread. Each save writes the newest settings,
                         // so the last change always wins even if saves finish out of order.
@@ -326,7 +336,7 @@ fun main(given: Array<String>) {
                         }
                     }
                 )
-            } }
+            } } }
         }
     }
 }

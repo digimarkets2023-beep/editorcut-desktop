@@ -1,5 +1,10 @@
 package app.editorcut.desktop.ui.photo
 
+import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
+import app.editorcut.desktop.core.designsystem.mascot.TaskBar
+import app.editorcut.desktop.core.designsystem.mascot.TaskMascot
+import app.editorcut.desktop.core.designsystem.mascot.timeLeft
+import app.editorcut.desktop.core.designsystem.i18n.tr
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -14,17 +19,16 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
+import app.editorcut.desktop.core.designsystem.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import app.editorcut.desktop.core.designsystem.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import app.editorcut.desktop.core.designsystem.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -131,8 +135,10 @@ fun ConvertScreen(
                 }
             }
             if (c.total > 0) {
-                LinearProgressIndicator(progress = { c.done.toFloat() / c.total }, modifier = Modifier.width(240.dp))
-                Text("${c.done} of ${c.total}")
+                val part = c.done.toFloat() / c.total
+                if (c.running) TaskMascot(CuttoMood.Painting, 72.dp)
+                TaskBar(part, Modifier.width(240.dp))
+                Text(listOfNotNull(tr("{0} of {1}", c.done, c.total), if (c.running) timeLeft(part) else null).joinToString("  ·  "))
             }
         }
         c.message?.let { Text(it, Modifier.padding(top = 12.dp), color = MaterialTheme.colorScheme.primary) }

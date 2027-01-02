@@ -1,5 +1,7 @@
 package app.editorcut.desktop.audio
 
+import app.editorcut.desktop.core.designsystem.i18n.tr
+import app.editorcut.desktop.core.designsystem.mascot.Cheers
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -249,6 +251,7 @@ class AudioEditorController(private val scope: CoroutineScope) {
                 t.export(e, s, out) { f -> scope.launch { if (saveProgress != null) saveProgress = f } }
                 lastSaved = out
                 message = "Saved ${out.name}"
+                Cheers.done(tr("Saved {0}", out.name))
             } catch (x: CancellationException) {
                 message = "Saving stopped. Nothing was saved."
                 throw x
@@ -262,6 +265,8 @@ class AudioEditorController(private val scope: CoroutineScope) {
             }
         }
     }
+
+    fun cancelOpen() { openJob?.cancel() }
 
     fun cancelSave() { saveJob?.cancel() }
 

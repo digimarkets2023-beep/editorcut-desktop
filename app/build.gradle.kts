@@ -76,6 +76,7 @@ kotlin {
     sourceSets {
         getByName("desktopMain") {
             dependencies {
+                implementation(libs.jna)
                 implementation(project(":core:designsystem"))
                 implementation(project(":core:media"))
                 implementation(project(":core:photo"))

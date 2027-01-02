@@ -1,5 +1,9 @@
 package app.editorcut.desktop.photo
 
+import app.editorcut.desktop.core.designsystem.mascot.Cheers
+import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
+import app.editorcut.desktop.core.designsystem.i18n.tr
+import kotlinx.coroutines.ensureActive
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -75,6 +79,18 @@ class PhotoEditorController(
     /** "Opening...", "Saving..." while busy. */
     var busy by mutableStateOf<String?>(null)
         private set
+    /** True while [busy] is a save. */
+    var saving by mutableStateOf(false)
+        private set
+    private var busyJob: Job? = null
+
+    /** Cancel on the progress card. Work that cannot be interrupted halfway ends unseen, and its result is dropped. */
+    fun cancelBusy() { if (busy != null) { busyJob?.cancel(); message = tr("Stopped.") } }
+
+    /** Grows with every finished change: the picture then dissolves into the next one (not while dragging). */
+    var step by mutableStateOf(0)
+        private set
+
     /** Last message for the user (error or done). */
     var message by mutableStateOf<String?>(null)
 
@@ -261,10 +277,11 @@ class PhotoEditorController(
         openJob?.cancel()
         aiCancel.set(true)
         openJob = scope.launch {
+            busyJob = coroutineContext[Job]
             busy = "Opening ${target.name}..."
             message = null
             try {
-                val p = withContext(Dispatchers.IO) { PhotoIo.read(target) }
+                val p = letGo(Dispatchers.IO, { it.image.close() }) { PhotoIo.read(target) }
                 show(target, p)
             } catch (e: PhotoException) {
                 message = e.message
@@ -316,6 +333,7 @@ class PhotoEditorController(
         if (photo == null) return
         edits = value
         history.push(value)
+        step++
         limitAiPictures()
         syncHistory()
         requestPreview()
@@ -338,8 +356,8 @@ class PhotoEditorController(
         aiPictures = n
     }
 
-    fun undo() { history.undo()?.let { compare = false; edits = it; dropMissingSelection(); syncHistory(); requestPreview() } }
-    fun redo() { history.redo()?.let { compare = false; edits = it; dropMissingSelection(); syncHistory(); requestPreview() } }
+    fun undo() { history.undo()?.let { compare = false; edits = it; step++; dropMissingSelection(); syncHistory(); requestPreview() } }
+    fun redo() { history.redo()?.let { compare = false; edits = it; step++; dropMissingSelection(); syncHistory(); requestPreview() } }
 
     private fun dropMissingSelection() { if (layer(selectedLayer) == null) selectedLayer = null }
 
@@ -353,7 +371,7 @@ class PhotoEditorController(
     // ---- AI ----
 
     /** A running AI task: what it is and how far (0..1, null = unknown). */
-    data class AiProgress(val label: String, val progress: Float?)
+    data class AiProgress(val label: String, val progress: Float?, val mood: CuttoMood = CuttoMood.Thinking)
 
     var aiTask by mutableStateOf<AiProgress?>(null)
         private set
@@ -428,13 +446,13 @@ class PhotoEditorController(
     private var aiJob = 0
 
     /** Removes the background of the picture as it looks now (shape edits are built in). */
-    fun removeBackground(m: AiModel) = runAi("Removing the background", m) { engine, img, progress, cancelled ->
+    fun removeBackground(m: AiModel) = runAi(tr("Removing the background"), m, CuttoMood.Cutting) { engine, img, progress, cancelled ->
         progress(null)
         engine.removeBackground(img, m, cancelled)
     }
 
     /** Makes the picture [times] times bigger. */
-    fun upscale(m: AiModel, times: Int) = runAi("Making the photo $times× bigger", m) { engine, img, progress, cancelled ->
+    fun upscale(m: AiModel, times: Int) = runAi(tr("Making the photo {0}× bigger", times), m, CuttoMood.Painting) { engine, img, progress, cancelled ->
         engine.upscale(img, m, times, progress = { p -> progress(p) }, isCancelled = cancelled)
     }
 
@@ -445,7 +463,7 @@ class PhotoEditorController(
     }
 
     private fun runAi(
-        label: String, m: AiModel,
+        label: String, m: AiModel, mood: CuttoMood,
         work: (AiEngine, org.jetbrains.skia.Image, (Float?) -> Unit, () -> Boolean) -> org.jetbrains.skia.Image
     ) {
         val engine = ai ?: return
@@ -455,7 +473,7 @@ class PhotoEditorController(
         val start = edits
         aiCancel.set(false)
         val job = ++aiJob
-        aiTask = AiProgress(label, null)
+        aiTask = AiProgress(label, null, mood)
         var shown = -1f
         scope.launch {
             try {
@@ -487,6 +505,7 @@ class PhotoEditorController(
                 } else {
                     message = "Done."
                 }
+                Cheers.done(tr("Done."))
             } catch (e: AiCancelledException) {
                 message = "Stopped."
             } catch (e: AiException) {
@@ -533,6 +552,7 @@ class PhotoEditorController(
     fun addImageLayer(file: File) {
         if (photo == null || !canAddLayer()) return
         scope.launch {
+            busyJob = coroutineContext[Job]
             busy = "Adding ${file.name}..."
             try {
                 val prepared = withContext(Dispatchers.IO) {
@@ -638,17 +658,21 @@ class PhotoEditorController(
         val p = photo ?: return
         val e = edits
         scope.launch {
+            busyJob = coroutineContext[Job]
+            saving = true
             busy = "Saving ${target.name}..."
             try {
-                withContext(Dispatchers.Default) {
+                letGo(Dispatchers.Default) {
                     val img = if (e.isIdentity) p.image else PhotoRenderer.render(p.image, e)
                     val bytes = try { PhotoIo.encode(img, options, p.exif) } finally { if (img !== p.image) img.close() }
-                    withContext(Dispatchers.IO) { PhotoIo.writeAtomically(target, bytes) }
+                    ensureActive() // cancelled while drawing: nothing is written
+                    PhotoIo.writeAtomically(target, bytes)
                 }
                 savedEdits = e
                 savedFile = target
                 saveOptions = options
                 message = "Saved ${target.name}"
+                Cheers.done(tr("Saved {0}", target.name))
                 onDone()
             } catch (ex: OutOfMemoryError) {
                 message = "Not enough memory to save this photo. Try a smaller size."
@@ -656,6 +680,7 @@ class PhotoEditorController(
                 if (ex is kotlinx.coroutines.CancellationException) throw ex
                 message = "Could not save: ${ex.message ?: ex.javaClass.simpleName}"
             } finally {
+                saving = false
                 busy = null
             }
         }

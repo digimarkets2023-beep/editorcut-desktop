@@ -1,5 +1,7 @@
 package app.editorcut.desktop.video
 
+import app.editorcut.desktop.core.designsystem.i18n.tr
+import app.editorcut.desktop.core.designsystem.mascot.Cheers
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -403,6 +405,7 @@ class VideoEditorController(
                 exporter.export(p, settings, encoder, out) { f -> scope.launch { if (exportProgress != null) exportProgress = f } }
                 lastExport = out
                 message = "Saved ${out.name}"
+                Cheers.done(tr("Saved {0}", out.name))
             } catch (e: CancellationException) {
                 message = "Export stopped. Nothing was saved."
                 throw e

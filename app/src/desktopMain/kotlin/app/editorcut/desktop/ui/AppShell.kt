@@ -1,10 +1,12 @@
 package app.editorcut.desktop.ui
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.graphicsLayer
+import app.editorcut.desktop.core.designsystem.Motion
+import app.editorcut.desktop.core.designsystem.isMotionOff
+import app.editorcut.desktop.core.designsystem.mascot.CheersHost
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -49,7 +51,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
-import app.editorcut.desktop.core.designsystem.EditorCutMotion
 import app.editorcut.desktop.settings.AppSettings
 
 enum class Destination(val label: String, val icon: ImageVector) {
@@ -129,19 +130,21 @@ fun AppShell(
                     NavigationRailItem(
                         selected = destination == d,
                         onClick = { destination = d },
-                        icon = { Icon(d.icon, contentDescription = null) },
+                        icon = {
+                            // The icon of the chosen screen grows a little.
+                            val grow by animateFloatAsState(if (destination == d) 1.15f else 1f, Motion.quick(), label = "rail")
+                            Icon(d.icon, contentDescription = null, Modifier.graphicsLayer { scaleX = grow; scaleY = grow })
+                        },
                         label = { Text(d.label) }
                     )
                 }
             }
             VerticalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            val moving = !isMotionOff
             Box(Modifier.fillMaxSize()) {
                 AnimatedContent(
                     targetState = destination,
-                    transitionSpec = {
-                        fadeIn(tween(EditorCutMotion.DurationMedium, easing = EditorCutMotion.EmphasizedDecelerate)) togetherWith
-                            fadeOut(tween(EditorCutMotion.DurationShort, easing = EditorCutMotion.EmphasizedAccelerate))
-                    }
+                    transitionSpec = { Motion.screenChange(moving) }
                 ) { d ->
                     when (d) {
                         Destination.Home -> HomeScreen(onOpen = { destination = it }, recent = projects.recent, onOpenRecent = { openProject(File(it.path)) })
@@ -181,6 +184,7 @@ fun AppShell(
                         Destination.Settings -> SettingsScreen(settings, onSettingsChange, engine, photo)
                     }
                 }
+                CheersHost(Modifier.align(Alignment.BottomEnd))
             }
         }
     }

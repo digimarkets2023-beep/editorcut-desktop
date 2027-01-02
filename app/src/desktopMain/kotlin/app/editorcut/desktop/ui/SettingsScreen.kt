@@ -1,5 +1,10 @@
 package app.editorcut.desktop.ui
 
+import app.editorcut.desktop.settings.MotionMode
+import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
+import app.editorcut.desktop.core.designsystem.mascot.TaskBar
+import app.editorcut.desktop.core.designsystem.mascot.TaskMascot
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -11,11 +16,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.Button
-import androidx.compose.material3.LinearProgressIndicator
+import app.editorcut.desktop.core.designsystem.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.TextButton
+import app.editorcut.desktop.core.designsystem.OutlinedButton
+import app.editorcut.desktop.core.designsystem.TextButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -71,6 +75,28 @@ fun SettingsScreen(
                         onClick = { onSettingsChange(settings.copy(themeMode = mode)) },
                         shape = SegmentedButtonDefaults.itemShape(i, ThemeMode.entries.size)
                     ) { Text(mode.label) }
+                }
+            }
+            Spacer(Modifier.height(20.dp))
+            Text("Animations", style = MaterialTheme.typography.titleMedium)
+            Body("System follows the \"reduce motion\" setting of your computer.")
+            Spacer(Modifier.height(8.dp))
+            SingleChoiceSegmentedButtonRow {
+                MotionMode.entries.forEachIndexed { i, mode ->
+                    SegmentedButton(
+                        selected = settings.motion == mode,
+                        onClick = { onSettingsChange(settings.copy(motion = mode)) },
+                        shape = SegmentedButtonDefaults.itemShape(i, MotionMode.entries.size)
+                    ) { Text(mode.label) }
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TaskMascot(CuttoMood.Celebrating, 64.dp, Modifier.padding(end = 12.dp))
+                Box(Modifier.weight(1f)) {
+                    app.editorcut.desktop.ui.photo.SwitchRow("Show the mascot", "Cutto the fox, in the opening animation and while the app works.", settings.mascot) {
+                        onSettingsChange(settings.copy(mascot = it))
+                    }
                 }
             }
         }
@@ -148,7 +174,7 @@ private fun VideoEngine(engine: EngineUi) {
         is OpenH264State.Downloading -> Column {
             Body("Downloading... ${(s.progress * 100).toInt()} %")
             Spacer(Modifier.height(6.dp))
-            LinearProgressIndicator(progress = { s.progress }, modifier = Modifier.widthIn(max = 320.dp).fillMaxWidth())
+            TaskBar(s.progress, Modifier.widthIn(max = 320.dp))
         }
         is OpenH264State.Installed -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Body("Installed (version ${s.version}).")
@@ -174,8 +200,8 @@ private fun AiModelsSettings(c: app.editorcut.desktop.photo.PhotoEditorControlle
             when {
                 m.bundled -> Text("Built in", style = MaterialTheme.typography.labelLarge)
                 m.id in c.downloads -> Text("${((c.downloads[m.id] ?: 0f) * 100).toInt()}%", style = MaterialTheme.typography.labelLarge)
-                m.id in c.readyModels -> androidx.compose.material3.TextButton(onClick = { c.deleteModel(m) }, enabled = c.aiTask == null) { Text("Delete") }
-                else -> androidx.compose.material3.TextButton(onClick = { c.downloadModel(m) }) { Text("Download") }
+                m.id in c.readyModels -> app.editorcut.desktop.core.designsystem.TextButton(onClick = { c.deleteModel(m) }, enabled = c.aiTask == null) { Text("Delete") }
+                else -> app.editorcut.desktop.core.designsystem.TextButton(onClick = { c.downloadModel(m) }) { Text("Download") }
             }
         }
     }

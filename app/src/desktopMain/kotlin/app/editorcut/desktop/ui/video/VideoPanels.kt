@@ -1,5 +1,8 @@
 package app.editorcut.desktop.ui.video
 
+import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
+import app.editorcut.desktop.core.designsystem.mascot.TaskDialog
+import app.editorcut.desktop.core.designsystem.i18n.tr
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -11,19 +14,18 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
+import app.editorcut.desktop.ui.AlertDialog
+import app.editorcut.desktop.core.designsystem.Button
+import app.editorcut.desktop.core.designsystem.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import app.editorcut.desktop.core.designsystem.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import app.editorcut.desktop.core.designsystem.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -33,7 +35,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogProperties
 import app.editorcut.desktop.core.photo.Layers
 import app.editorcut.desktop.core.video.Clip
 import app.editorcut.desktop.core.video.ExportFormat
@@ -267,18 +268,5 @@ internal fun ExportDialog(c: VideoEditorController, onDismiss: () -> Unit, onExp
 
 @Composable
 internal fun ExportProgress(c: VideoEditorController, progress: Float) {
-    AlertDialog(
-        onDismissRequest = {},
-        properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
-        title = { Text("Making your video") },
-        text = {
-            Column {
-                LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
-                Spacer(Modifier.height(8.dp))
-                Text("${(progress * 100).roundToInt()}%", style = MaterialTheme.typography.bodyMedium)
-                Text("You can keep using other parts of the app.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        },
-        confirmButton = { TextButton(onClick = c::cancelExport) { Text("Stop") } }
-    )
+    TaskDialog(tr("Making your video"), progress, CuttoMood.Cutting, note = tr("You can keep using other parts of the app."), onCancel = c::cancelExport)
 }

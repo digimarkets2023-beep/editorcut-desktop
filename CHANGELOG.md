@@ -5,6 +5,11 @@
 **Faster and lighter:** the window opens in less than half the time of 0.1.0 and the app reserves less memory. Video engine and
 AI are only loaded when they are needed (numbers: docs/PERFORMANCE.md).
 
+**Animations and Cutto:** a short opening animation with the logo and Cutto, the fox from the phone app; screens, buttons, lists
+and dialogs move softly; finished edits dissolve into the photo. Long tasks show what Cutto is doing, the progress, the time left
+and a Cancel button. The app follows the computer's "reduce motion" setting; Settings > Appearance turns animations or the
+mascot off.
+
 ## 0.1.0 - 2026-12-27
 
 First version of EditorCut Desktop: a free, offline photo, video and audio editor for Windows,

@@ -1,5 +1,9 @@
 package app.editorcut.desktop.ui.photo
 
+import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
+import app.editorcut.desktop.core.designsystem.mascot.TaskOverlay
+import app.editorcut.desktop.core.designsystem.rememberDissolve
+import app.editorcut.desktop.core.designsystem.rememberWorkSweep
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -21,23 +25,22 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
+import app.editorcut.desktop.ui.AlertDialog
+import app.editorcut.desktop.core.designsystem.Button
+import app.editorcut.desktop.core.designsystem.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import app.editorcut.desktop.core.designsystem.IconButton
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import app.editorcut.desktop.core.designsystem.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import app.editorcut.desktop.core.designsystem.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -96,7 +99,7 @@ fun PhotoEditorScreen(
                 contentAlignment = Alignment.Center
             ) {
                 if (controller.photo == null) EmptyState(onOpen) else Picture(controller)
-                controller.busy?.let { Busy(it) }
+                controller.busy?.let { TaskOverlay(it, null, if (controller.saving) CuttoMood.Painting else CuttoMood.Scanning, onCancel = controller::cancelBusy) }
                 AiBusyOverlay(controller)
             }
             StatusBar(controller)
@@ -169,17 +172,6 @@ private fun EmptyState(onOpen: () -> Unit) {
 }
 
 @Composable
-private fun Busy(text: String) {
-    Surface(shape = MaterialTheme.shapes.medium, tonalElevation = 6.dp, shadowElevation = 6.dp) {
-        Row(Modifier.padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-            Spacer(Modifier.width(12.dp))
-            Text(text)
-        }
-    }
-}
-
-@Composable
 private fun StatusBar(c: PhotoEditorController) {
     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -201,6 +193,8 @@ private fun StatusBar(c: PhotoEditorController) {
 @Composable
 private fun Picture(c: PhotoEditorController) {
     val bmp = c.preview ?: return
+    val dissolve = rememberDissolve(bmp, c.step)
+    val sweep = rememberWorkSweep(c.aiTask != null)
     val density = LocalDensity.current
     BoxWithConstraints(Modifier.fillMaxSize().padding(24.dp)) {
         val boxW = with(density) { maxWidth.toPx() }
@@ -222,6 +216,13 @@ private fun Picture(c: PhotoEditorController) {
                 dstSize = IntSize(w.roundToInt(), h.roundToInt()),
                 filterQuality = FilterQuality.High
             )
+            dissolve.draw(this, imageRect) { old ->
+                drawImage(
+                    old, IntOffset.Zero, IntSize(old.width, old.height), IntOffset(origin.x.roundToInt(), origin.y.roundToInt()),
+                    IntSize(w.roundToInt(), h.roundToInt()), filterQuality = FilterQuality.Low
+                )
+            }
+            sweep?.draw(this, imageRect)
         }
         if (c.cropMode) CropOverlay(c, imageRect) else LayerOverlay(c, imageRect)
     }

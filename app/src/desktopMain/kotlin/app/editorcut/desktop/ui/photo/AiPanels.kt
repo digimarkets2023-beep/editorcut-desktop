@@ -1,32 +1,29 @@
 package app.editorcut.desktop.ui.photo
 
-import androidx.compose.foundation.background
+import app.editorcut.desktop.core.designsystem.mascot.CuttoMood
+import app.editorcut.desktop.core.designsystem.mascot.TaskOverlay
+import app.editorcut.desktop.core.designsystem.mascot.TaskBar
+import app.editorcut.desktop.core.designsystem.mascot.TaskMascot
+import app.editorcut.desktop.core.designsystem.mascot.timeLeft
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
+import app.editorcut.desktop.core.designsystem.Button
 import androidx.compose.material3.FilterChip
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
+import app.editorcut.desktop.core.designsystem.OutlinedButton
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import app.editorcut.desktop.core.designsystem.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,7 +33,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -125,8 +121,10 @@ private fun RunOrDownload(c: PhotoEditorController, m: AiModel, action: String, 
     val progress = c.downloads[m.id]
     when {
         progress != null -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            TaskMascot(CuttoMood.Downloading, 96.dp, Modifier.align(Alignment.CenterHorizontally))
             Text("Downloading ${m.title}... ${(progress * 100).toInt()}%", style = MaterialTheme.typography.bodyMedium)
-            LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
+            TaskBar(progress)
+            timeLeft(progress)?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
             TextButton(onClick = { c.cancelDownload(m) }) { Text("Stop download") }
         }
         m.bundled || m.id in c.readyModels -> Button(onClick = onRun, enabled = enabled && c.aiTask == null, modifier = Modifier.fillMaxWidth()) { Text(action) }
@@ -140,31 +138,11 @@ private fun RunOrDownload(c: PhotoEditorController, m: AiModel, action: String, 
     }
 }
 
-/** Covers the editor while an AI tool works: progress and a Stop button. */
+/** Covers the editor while an AI tool works: the mascot, progress and Cancel. Clicks do not reach the photo. */
 @Composable
 internal fun AiBusyOverlay(c: PhotoEditorController) {
     val task = c.aiTask ?: return
-    Box(
-        Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.35f))
-            // Swallow clicks so the photo is not changed while the tool works.
-            .pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false).consume() } },
-        contentAlignment = Alignment.Center
-    ) {
-        Surface(shape = MaterialTheme.shapes.large, tonalElevation = 6.dp, shadowElevation = 8.dp) {
-            Column(Modifier.padding(24.dp).widthIn(min = 320.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(task.label + "...", style = MaterialTheme.typography.titleMedium)
-                val p = task.progress
-                if (p == null) LinearProgressIndicator(Modifier.fillMaxWidth())
-                else {
-                    LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth())
-                    Text("${(p * 100).toInt()}%", style = MaterialTheme.typography.bodySmall)
-                }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    OutlinedButton(onClick = c::cancelAi) { Text("Stop") }
-                }
-            }
-        }
-    }
+    TaskOverlay(task.label, task.progress, task.mood, onCancel = c::cancelAi)
 }
 
 /** Grey and white squares shown behind see-through parts of the picture. */
