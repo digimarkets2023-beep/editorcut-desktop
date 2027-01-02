@@ -10,6 +10,18 @@ drawn. Both versions are started in turns, so a busy PC slows both down equally.
 |---|---|---|---|---|
 | 2027-01-02, PC fairly quiet | 2,179 ms | 2,217 ms | 269 MB | 291 MB |
 
+## Version 0.2.0 against 0.1.0 (2027-01-02, quiet PC, 7 starts each in turns)
+
+| | Window | Home | Memory used | Memory reserved |
+|---|---|---|---|---|
+| 0.1.0 | 1,883 ms | 1,926 ms | 268 MB | 291 MB |
+| **0.2.0** | **952 ms** | 1,710 ms | 252 MB | 214 MB |
+| Difference | 49% faster | 11% faster | 6% less | 26% less |
+
+- Target (window under 1 s, at least 40% faster) reached on this PC, without much to spare: a busy or older computer needs longer.
+- "Home" in 0.2 includes the short opening animation, which a click or key skips.
+- Installers grew by about 25 to 30 MB (fast start file, PDF viewer, languages): Windows 114 to 138 MB, macOS 115 to 144 MB.
+
 ## What was slow, and what was done (0.2)
 
 1. **Java read and checked about 1,500 classes one by one at every start.** The build now starts the finished app once,
@@ -18,7 +30,7 @@ drawn. Both versions are started in turns, so a busy PC slows both down equally.
    - Java only accepts the file if the jars carry the same time as at build. Windows Installer shifts those times by
      the time zone, which would switch the fast start off without a word. The app puts them back at its first start
      (`StartArchive`); so only the very first start after an installation is slow.
-   - Cost: 56 MB more on disk.
+   - Cost: 63 MB more on disk.
 2. **Everything loaded one after another.** Window system, graphics and font, and colours now load side by side (`WarmUp`).
 3. **The window waited for the whole Home screen.** The first picture is only the logo; menus and Home follow behind it.
 4. **The video engine (FFmpeg) was started and checked at every start.** Now when it is first needed, or after 3 seconds.

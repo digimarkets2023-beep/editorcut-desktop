@@ -116,6 +116,13 @@ class DocumentEditorTest {
         waitFor("question again") { c.locked != null && c.passwordWrong && c.work == null }
         on { c.unlock("abc") }
         waitFor("open") { c.file == locked && c.work == null }
+        assertTrue(c.hadPassword, "the save dialog warns that a copy has no password")
+        File(folder, "work").walk().filter { it.isDirectory && it.name.first().isDigit() }.forEach { d ->
+            val rights = runCatching { java.nio.file.Files.getPosixFilePermissions(d.toPath()) }.getOrNull() ?: return@forEach
+            assertEquals("rwx------", java.nio.file.attribute.PosixFilePermissions.toString(rights), "private copies are only for the user")
+        }
+        open(pdf("b.pdf", "open"))
+        assertTrue(!c.hadPassword)
     }
 
     @Test

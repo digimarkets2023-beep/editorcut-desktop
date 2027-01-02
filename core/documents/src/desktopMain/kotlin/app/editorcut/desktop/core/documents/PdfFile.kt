@@ -97,6 +97,7 @@ object PdfFile {
     private val AA = COSName.getPDFName("AA")
     private val JAVASCRIPT = COSName.getPDFName("JavaScript")
     private val EMBEDDED = COSName.getPDFName("EmbeddedFiles")
+    private val PA = COSName.getPDFName("PA")
     private val XFA = COSName.getPDFName("XFA")
     private val AF = COSName.getPDFName("AF")
     private val OUTLINES = COSName.getPDFName("Outlines")
@@ -119,7 +120,12 @@ object PdfFile {
         // Only web links and jumps inside the document stay; launching programs, scripts and form posts go.
         fun COSDictionary.cleanAction() {
             val action = getDictionaryObject(COSName.A) ?: return
-            if (action !is COSDictionary || action.getNameAsString(COSName.S) !in setOf("URI", "GoTo")) drop(COSName.A) else action.drop(NEXT)
+            val fine = action is COSDictionary && when (action.getNameAsString(COSName.S)) {
+                "GoTo" -> true
+                "URI" -> isSafeAddress(action.getString(COSName.URI).orEmpty().trim())
+                else -> false
+            }
+            if (fine) (action as COSDictionary).drop(NEXT) else drop(COSName.A)
         }
         // Bookmarks can carry actions too. They form a tree that a hostile file can make endless.
         val seen = java.util.Collections.newSetFromMap(java.util.IdentityHashMap<COSDictionary, Boolean>())
@@ -137,7 +143,7 @@ object PdfFile {
         }
         (catalog.getDictionaryObject(COSName.NAMES) as? COSDictionary)?.apply { drop(JAVASCRIPT); drop(EMBEDDED) }
         (catalog.getDictionaryObject(COSName.ACRO_FORM) as? COSDictionary)?.drop(XFA)
-        runCatching { doc.documentCatalog.acroForm?.fieldTree?.take(MAX_FIELDS)?.forEach { it.cosObject.drop(AA) } }
+        runCatching { doc.documentCatalog.acroForm?.fieldTree?.take(MAX_FIELDS)?.forEach { it.cosObject.drop(AA); it.cosObject.cleanAction() } }
         doc.pages.forEach { page ->
             page.cosObject.drop(AA)
             page.cosObject.drop(AF)
@@ -146,6 +152,7 @@ object PdfFile {
                 val one = annotations.getObject(i) as? COSDictionary ?: continue
                 one.drop(AA)
                 one.drop(AF)
+                one.drop(PA)
                 if (one.getNameAsString(COSName.SUBTYPE) in setOf("FileAttachment", "RichMedia", "Screen", "Movie", "3D")) {
                     annotations.remove(i)
                     found = true
@@ -282,5 +289,15 @@ object PdfFile {
     fun isSafeAddress(address: String): Boolean =
         address.length <= 2_000 && // Invisible and direction-changing characters could make the shown address look like another one.
             address.none { it.isISOControl() || it.category == CharCategory.FORMAT || it.isWhitespace() } &&
-            listOf("https://", "http://", "mailto:").any { address.startsWith(it, ignoreCase = true) }
+            (address.startsWith("mailto:", ignoreCase = true) || isPlainWebAddress(address))
+
+    /**
+     * "https://bank.com@evil.example" and "https://evil.example\@bank.com" lead to evil.example, and a letter from another
+     * alphabet can look just like a Latin one: the name of the website must be plain. (Real ones are written "xn--..." in files.)
+     */
+    private fun isPlainWebAddress(address: String): Boolean {
+        if (listOf("https://", "http://").none { address.startsWith(it, ignoreCase = true) }) return false
+        val site = address.substringAfter("//").substringBefore('/').substringBefore('?').substringBefore('#')
+        return site.isNotEmpty() && site.all { it in 'a'..'z' || it in 'A'..'Z' || it in '0'..'9' || it in ".-:[]_" }
+    }
 }

@@ -687,6 +687,7 @@ internal fun SaveDialog(c: DocumentController, onDismiss: () -> Unit, onSave: (W
                     OutlinedTextField(password, { password = it.take(100) }, Modifier.weight(1f), singleLine = true, label = { Text(tr("Password (optional)")) }, visualTransformation = PasswordVisualTransformation(), keyboardOptions = keys)
                     if (password.isNotEmpty()) OutlinedTextField(again, { again = it.take(100) }, Modifier.weight(1f), singleLine = true, isError = !samePassword, label = { Text(tr("Repeat it")) }, visualTransformation = PasswordVisualTransformation(), keyboardOptions = keys)
                 }
+                if (password.isEmpty() && c.hadPassword) Text(tr("This document had a password. The saved file has none unless you type one here."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
                 if (password.isNotEmpty()) Text(tr("Nobody can open the file without this password, also not you. Keep it safe."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 SwitchRow(tr("Remove hidden details"), tr("Author, program and dates"), hidden) { hidden = it }
                 if (c.forms.isNotEmpty()) SwitchRow(tr("Lock the form"), tr("Filled-in fields can no longer be changed"), lock) { lock = it }

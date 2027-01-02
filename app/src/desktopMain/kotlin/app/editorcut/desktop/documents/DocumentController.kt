@@ -68,6 +68,9 @@ class DocumentController(private val scope: CoroutineScope, private val root: Fi
         private set
     var passwordWrong by mutableStateOf(false)
         private set
+    /** The open file had a password. Its copies only get one if the user types it, so the save dialog says so. */
+    var hadPassword by mutableStateOf(false)
+        private set
     private var lockedAction: ((String) -> Unit)? = null
     /** Waits for "Discard changes?". */
     var pendingOpen by mutableStateOf<(() -> Unit)?>(null)
@@ -137,7 +140,16 @@ class DocumentController(private val scope: CoroutineScope, private val root: Fi
 
     private suspend fun newFolder(): File = withContext(Dispatchers.IO) {
         val base = root ?: Files.createTempDirectory("editorcut-documents").toFile()
-        File(base, "${ProcessHandle.current().pid()}-${System.nanoTime()}").also { check(it.mkdirs()) { "Cannot create a work folder" } }
+        File(base, "${ProcessHandle.current().pid()}-${System.nanoTime()}").also {
+            check(it.mkdirs()) { "Cannot create a work folder" }
+            ownerOnly(it)
+        }
+    }
+
+    /** On a shared Linux or Mac computer nobody else may look into the private copies. (On Windows the data folder already is private.) */
+    private fun ownerOnly(f: File) {
+        val view = Files.getFileAttributeView(f.toPath(), java.nio.file.attribute.PosixFileAttributeView::class.java) ?: return
+        view.setPermissions(java.nio.file.attribute.PosixFilePermissions.fromString("rwx------"))
     }
 
     /** Left-over private copies of runs that ended unexpectedly. Another window of the app keeps its own. */
@@ -198,6 +210,7 @@ class DocumentController(private val scope: CoroutineScope, private val root: Fi
                 newForms = emptyMap()
             }
             show(opened, f, newForms, before)
+            hadPassword = password != null
         } catch (e: Throwable) {
             folder = before
             withContext(kotlinx.coroutines.NonCancellable + Dispatchers.IO) { target.deleteRecursively() }
@@ -223,6 +236,7 @@ class DocumentController(private val scope: CoroutineScope, private val root: Fi
                 val before = folder
                 folder = newFolder()
                 show(EditDoc("new", tr("New text"), if (markdown) DocKind.Markdown else DocKind.Text), null, emptyMap(), before)
+                hadPassword = false
             }
         }
         if (unsaved) pendingOpen = start else start()

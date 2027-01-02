@@ -113,11 +113,11 @@ class DocumentsTest {
             assertNull(catalog.names?.embeddedFiles)
             val links = doc.getPage(0).annotations.filterIsInstance<PDAnnotationLink>()
             assertEquals(4, links.size)
-            assertEquals(2, links.count { it.action != null }, "scripts and program starts are gone, web links stay")
+            assertEquals(1, links.count { it.action != null }, "scripts, program starts and script addresses are gone, web links stay")
             assertEquals(listOf("https://example.org/a"), PdfFile.links(doc, 0).map { it.address }, "only safe addresses are offered")
         }
         val raw = f.readBytes().decodeToString()
-        assertFalse("JavaScript" in raw)
+        assertFalse("javascript" in raw.lowercase())
     }
 
     @Test
@@ -323,9 +323,38 @@ class DocumentsTest {
         listOf("0", "10", "1-2-3", "a", ",").forEach { assertNull(PageRanges.parse(it, 9), it) }
     }
 
+    /** Hundreds of damaged files: every one must end in an answer, never in a crash or an endless wait. Same files at every run. */
+    @Test
+    fun randomlyDamagedFilesNeverCrash() {
+        val rounds = Integer.getInteger("fuzz.rounds", 60)
+        val pdf = sample("good.pdf").readBytes()
+        val docx = word("<w:document><w:body>" + "<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>Some words</w:t></w:r></w:p>".repeat(20) + "</w:body></w:document>").readBytes()
+        var read = 0
+        for (round in 1..rounds) {
+            val dice = kotlin.random.Random(round)
+            fun damaged(from: ByteArray): ByteArray = from.copyOf(if (dice.nextInt(4) == 0) dice.nextInt(1, from.size) else from.size).also { b ->
+                repeat(dice.nextInt(1, 30)) { b[dice.nextInt(b.size)] = dice.nextInt().toByte() }
+            }
+            val f = File(folder, "bad.pdf").apply { writeBytes(damaged(pdf)) }
+            // As it came, without our cleaning: PDFium itself has to cope.
+            repeat(3) { Pdfium.render(f, it, 200, 280)?.close() }
+            Pdfium.close()
+            val r = PdfFile.prepare(f, null)
+            if (r is OpenResult.Ok) {
+                read++
+                val d = EditDoc("d", "bad.pdf", DocKind.Pdf, r.pages)
+                runCatching { Loader.loadPDF(f).use { doc -> r.pages.forEach { PdfFile.words(doc, it.index); PdfFile.links(doc, it.index) } } }
+                runCatching { save(d.copy(pages = r.pages.take(2))) }
+            }
+            File(folder, "bad.docx").apply { writeBytes(damaged(docx)) }.let { if (PlainDocument.isWord(it)) PlainDocument.readWord(it) }
+        }
+        assertTrue(read > 0, "some are only a little damaged and still open")
+    }
+
     @Test
     fun linkAddressesThatTryToTrickAreRefused() {
         assertTrue(PdfFile.isSafeAddress("https://example.org/a?b=c"))
-        listOf("file:///C:/x.exe", "javascript:1", "https://a.b/\u202Egpj.exe", "https://a b", "ms-settings:x", "").forEach { assertFalse(PdfFile.isSafeAddress(it), it) }
+        listOf("file:///C:/x.exe", "javascript:1", "https://a.b/\u202Egpj.exe", "https://a b", "ms-settings:x", "", "https://", "https://bank.com@evil.example/", "https://evil.example\\@bank.com",
+            "https://b\u0430nk.com/login").forEach { assertFalse(PdfFile.isSafeAddress(it), it) }
     }
 }

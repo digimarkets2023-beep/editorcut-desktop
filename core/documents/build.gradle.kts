@@ -86,5 +86,6 @@ val unpackPdfium = tasks.register<Sync>("unpackPdfium") {
 
 tasks.withType<Test>().configureEach {
     dependsOn(unpackPdfium)
+    System.getProperty("fuzz.rounds")?.let { systemProperty("fuzz.rounds", it) } // gradlew :core:documents:desktopTest -Dfuzz.rounds=3000
     systemProperty("editorcut.pdfium.dir", layout.buildDirectory.dir("pdfium").get().asFile.path)
 }

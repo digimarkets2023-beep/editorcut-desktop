@@ -2,7 +2,7 @@
 
 ## 0.2.0 - not released yet
 
-**Faster and lighter:** the window opens in less than half the time of 0.1.0 and the app reserves less memory. Video engine and
+**Faster and lighter:** the window opens in about half the time of 0.1.0 and the app reserves less memory. Video engine and
 AI are only loaded when they are needed (numbers: docs/PERFORMANCE.md).
 
 **Animations and Cutto:** a short opening animation with the logo and Cutto, the fox from the phone app; screens, buttons, lists
