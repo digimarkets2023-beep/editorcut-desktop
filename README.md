@@ -9,7 +9,7 @@ A free, open-source photo, video and audio editor for **Windows, macOS and Linux
 
 **[Download the latest release](https://github.com/digimarkets2023-beep/editorcut-desktop/releases/latest)** (Windows, macOS, Linux)
 
-> Status: **first public version, 0.1.** Please report what does not work under
+> Status: **[0.2 beta for Windows](https://github.com/digimarkets2023-beep/editorcut-desktop/releases/tag/v0.2.0-beta.1).** Please report what does not work under
 > [Issues](https://github.com/digimarkets2023-beep/editorcut-desktop/issues). [docs/PLAN.md](docs/PLAN.md) has the plan,
 > [docs/PROGRESS.md](docs/PROGRESS.md) what is done.
 
@@ -31,6 +31,8 @@ From the [latest release](https://github.com/digimarkets2023-beep/editorcut-desk
 | macOS 14 or later, Apple Silicon (M1 or newer) | `.dmg` |
 | Ubuntu 22.04 or later, Debian 12 or later | `.deb` |
 | Fedora and similar (current versions) | `.rpm` |
+
+Android: [EditorCut on Google Play](https://play.google.com/store/apps/details?id=app.editorcut.android)
 
 The installers are not signed yet, so Windows and macOS show a warning: [CHANGELOG.md](CHANGELOG.md) says
 what to do and how to check a file with `SHA256SUMS.txt`.
