@@ -41,6 +41,7 @@ private val tools by lazy {
         Tool("Edit photo", "Crop, rotate, resize, filters, curves, text and picture layers.", Icons.Outlined.Edit, null, Destination.Photo),
         Tool("Create video", "Clips and photos, text, music, transitions. Export MP4 up to 4K.", Icons.Outlined.PlayArrow, null, Destination.Video),
         Tool("Edit audio", "Trim, fade, even out loudness, and convert many sound files at once", MusicNoteIcon, null, Destination.Audio),
+        Tool("Edit documents", "PDF, text and Word: write, highlight, sign, fill in forms, arrange pages.", EcIcons.Document, null, Destination.Documents),
         Tool("AI tools", "Remove background, upscale - in the photo editor's AI tab, on your computer", Icons.Outlined.Star, null, Destination.Photo),
         Tool("Convert photos", "Change the format and size of many photos at once", EcIcons.Convert, null, Destination.Convert)
     )

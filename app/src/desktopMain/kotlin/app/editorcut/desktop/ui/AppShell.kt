@@ -1,5 +1,8 @@
 package app.editorcut.desktop.ui
 
+import app.editorcut.desktop.documents.DocumentController
+import app.editorcut.desktop.ui.documents.DocumentActions
+import app.editorcut.desktop.ui.documents.DocumentsScreen
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.graphicsLayer
@@ -58,6 +61,7 @@ enum class Destination(val label: String, val icon: ImageVector) {
     Photo("Photo", EcIcons.Photo),
     Video("Video", EcIcons.Movie),
     Audio("Audio", EcIcons.MusicNote),
+    Documents("Documents", EcIcons.Document),
     Convert("Convert", EcIcons.Convert),
     Projects("Projects", Icons.AutoMirrored.Outlined.List),
     Settings("Settings", Icons.Outlined.Settings)
@@ -80,7 +84,8 @@ class AppActions(
     val addSoundBatch: () -> Unit = {},
     val chooseSoundBatchOutput: () -> Unit = {},
     val openProject: () -> Unit = {},
-    val findMissing: () -> Unit = {}
+    val findMissing: () -> Unit = {},
+    val documents: DocumentActions = DocumentActions()
 )
 
 /** Window layout: navigation rail on the left, the selected screen on the right. */
@@ -97,6 +102,7 @@ fun AppShell(
     projects: app.editorcut.desktop.projects.ProjectsController = rememberCoroutineScope().let { s ->
         remember { app.editorcut.desktop.projects.ProjectsController(s, video, app.editorcut.desktop.core.video.ProjectStore(null), null) }
     },
+    documents: DocumentController = rememberCoroutineScope().let { s -> remember { DocumentController(s, null) } },
     audioTab: MutableState<Int> = rememberSaveable { mutableStateOf(0) },
     actions: AppActions = AppActions()
 ) {
@@ -173,6 +179,7 @@ fun AppShell(
                             }?.takeIf { audio.ffmpeg == null },
                             tab = audioTab.value, onTab = { audioTab.value = it }
                         )
+                        Destination.Documents -> DocumentsScreen(documents, actions.documents, Modifier.fileDrop { files -> dropDocuments(documents, files.filter { it.isFile }) })
                         Destination.Convert -> ConvertScreen(
                             convert, onAddFiles = actions.addConvertFiles, onAddFolder = actions.addConvertFolder,
                             onChooseOutput = actions.chooseConvertOutput, onOpenFolder = actions.openFolder, dropTarget = convertDrop
@@ -200,6 +207,11 @@ private fun BrandMark(modifier: Modifier = Modifier) {
             modifier = Modifier.padding(start = 12.dp)
         )
     }
+}
+
+/** One file opens; dropped on an open PDF, several files become more pages. */
+private fun dropDocuments(c: DocumentController, files: List<File>) {
+    if (files.size > 1 && c.doc?.kind == app.editorcut.desktop.core.documents.DocKind.Pdf) c.addPages(files) else files.firstOrNull()?.let(c::requestOpen)
 }
 
 /** Accepts files dragged in from the file manager. */

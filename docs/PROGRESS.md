@@ -405,6 +405,17 @@
   Cutto, progress, time left and Cancel for opening, saving, exporting, adding files, AI, downloads; batch lists show the same inline.
 - New settings: animations, mascot, language (used from the language step on).
 
+### 0.2 Stage 4 - documents (2027-01-02)
+
+- New module `core:documents`: PDFBox 3.0.8 reads, changes and writes; PDFium (no JavaScript, no XFA; called through JNA, library
+  pinned by SHA-256) shows pages, PDFBox draws them if PDFium cannot. Text lines are laid out by Java, so what is seen is what is saved.
+- Opening removes scripts, actions, embedded files and media from the private working copy; links are shown in full and asked about.
+- Documents screen: page list, tools, forms, signature (kept only until the app closes), save dialog (pages, split, smaller pictures,
+  password, hidden details, lock form), text/Markdown editor with a preview of the real pages, .docx read by our own small reader.
+- The user's file is only read. Work copies live in `document work`, one folder per running app, and left-overs of ended runs are deleted.
+- Known: Hindi, Arabic, Chinese and similar text is written into PDFs as shapes: looks right, but cannot be searched or copied.
+  .docx shows words, headings, lists and bold/italic, not pictures or tables' exact look.
+
 ## Next
 
 - Try every installer on real computers and collect problem reports (0.1.1 if something needs fixing).

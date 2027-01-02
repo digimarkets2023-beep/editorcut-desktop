@@ -1,5 +1,10 @@
 package app.editorcut.desktop
 
+import app.editorcut.desktop.documents.DocumentController
+import app.editorcut.desktop.ui.documents.DocumentActions
+import app.editorcut.desktop.core.documents.DocKind
+import app.editorcut.desktop.core.photo.PhotoFormat
+import app.editorcut.desktop.core.designsystem.i18n.tr
 import app.editorcut.desktop.start.ReducedMotion
 import app.editorcut.desktop.ui.AppLook
 import androidx.compose.runtime.getValue
@@ -65,12 +70,14 @@ fun main(given: Array<String>) {
         val ai = AiEngine(ModelStore(File(System.getProperty("java.io.tmpdir"), "editorcut-self-check")))
         val aiVersion = try { ai.runtimeVersion.takeIf { ai.reportingIsOff } } catch (e: Throwable) { null }
         println("AI engine: " + (aiVersion?.let { "ready - ONNX Runtime $it, usage reporting off" } ?: "does not start"))
+        val pages = runCatching { app.editorcut.desktop.core.documents.Pdfium.isReady }.getOrDefault(false)
+        println("PDF pages: " + if (pages) "ready - PDFium" else "PDFium does not start")
         val texts = app.editorcut.desktop.legal.LegalParts.all.flatMap { it.files }.distinct()
         val absent = texts.filter { app.editorcut.desktop.legal.LegalParts.read(it) == null }
         println("Licence texts: " + if (absent.isEmpty()) "all ${texts.size} there" else "missing: ${absent.joinToString()}")
         val project = args.firstOrNull { it.endsWith(".ecproj", ignoreCase = true) }
         if (project != null) println("Project file argument: " + if (File(project).isFile) "found" else "not found")
-        kotlin.system.exitProcess(if (status is FfmpegStatus.Ready && aiVersion != null && absent.isEmpty() && (project == null || File(project).isFile)) 0 else 1)
+        kotlin.system.exitProcess(if (status is FfmpegStatus.Ready && aiVersion != null && pages && absent.isEmpty() && (project == null || File(project).isFile)) 0 else 1)
     }
 
     // Read settings once before the window opens (tiny file, avoids a theme flash).
@@ -99,10 +106,11 @@ fun main(given: Array<String>) {
                 scope, video, app.editorcut.desktop.core.video.ProjectStore(AppDirs.dataDir()), AppDirs.dataDir()?.let { File(it, "project media") }
             )
         }
+        val documents = remember { DocumentController(scope, AppDirs.dataDir()?.let { File(it, "document work") }) }
         LaunchedEffect(Unit) { projects.start() }
         // The video engine is checked when something needs it, or once the app has been open for a moment:
         // opening the window never waits for it.
-        val needsEngine = nav.value != Destination.Home && nav.value != Destination.Photo && nav.value != Destination.Convert
+        val needsEngine = nav.value != Destination.Home && nav.value != Destination.Photo && nav.value != Destination.Convert && nav.value != Destination.Documents
         LaunchedEffect(needsEngine) { if (!needsEngine) delay(3_000); engine.start() }
         LaunchedEffect(Unit) {
             if (recording) {
@@ -114,6 +122,7 @@ fun main(given: Array<String>) {
                 delay(2_000)
                 runCatching { StartArchive.appFolder()?.let { StartArchive.repair(it) } }
                 runCatching { ai.store.cleanUp() }
+                runCatching { documents.cleanUp() }
             }
         }
         // A project file given on the command line ("Open with") opens as soon as the app is ready.
@@ -135,9 +144,9 @@ fun main(given: Array<String>) {
             video.setEngine(install)
             audio.setEngine(install)
         }
-        fun unsavedWork() = photo.hasUnsavedChanges || convert.running || video.exporting || audio.saving || audio.batchRunning
+        fun unsavedWork() = photo.hasUnsavedChanges || documents.unsaved || documents.busy || convert.running || video.exporting || audio.saving || audio.batchRunning
         // Lets a stopped export delete its half-written file before the app ends.
-        fun quit() { scope.launch { video.stopAndWait(); audio.stopAndWait(); projects.close(); exitApplication() } }
+        fun quit() { scope.launch { video.stopAndWait(); audio.stopAndWait(); documents.closeAll(); projects.close(); exitApplication() } }
         var confirmExit by remember { mutableStateOf(false) }
         // First the video project (with a Save button), then everything else that would be lost.
         fun askToQuit() {
@@ -190,6 +199,14 @@ fun main(given: Array<String>) {
                 if (!audio.hasFile) return
                 FileDialogs.saveSound(frame, audio.suggestedSaveFile(), audio.settings.format.extension)?.let(audio::save)
             }
+            fun openDocument() {
+                val f = FileDialogs.openDocuments(frame, DocumentController.extensions, false, documents.file?.parentFile, tr("Open document")).firstOrNull() ?: return
+                nav.value = Destination.Documents
+                documents.requestOpen(f)
+            }
+            fun saveDocumentText() {
+                FileDialogs.saveDocument(frame, documents.suggested(if (documents.doc?.kind == DocKind.Text) "txt" else "md"), tr("Save text"))?.let(documents::saveText)
+            }
             fun key(k: Key, shift: Boolean = false) =
                 if (isMac) KeyShortcut(k, meta = true, shift = shift) else KeyShortcut(k, ctrl = true, shift = shift)
             val has = photo.photo != null
@@ -204,8 +221,11 @@ fun main(given: Array<String>) {
                     Item("Save video project as...", enabled = free && video.hasClips, onClick = { projects.saveAs() })
                     Item("Save a copy with all media...", enabled = free && video.hasClips, onClick = projects::savePacked)
                     Separator()
-                    Item("Open photo...", shortcut = if (onVideo) null else key(Key.O), onClick = ::openPhoto)
-                    Item("Save photo as...", shortcut = if (onVideo) null else key(Key.S), enabled = has, onClick = { showPhoto { photo.saveDialogOpen = true } })
+                    val onDocument = nav.value == Destination.Documents
+                    Item("Open photo...", shortcut = if (onVideo || onDocument) null else key(Key.O), onClick = ::openPhoto)
+                    Item("Save photo as...", shortcut = if (onVideo || onDocument) null else key(Key.S), enabled = has, onClick = { showPhoto { photo.saveDialogOpen = true } })
+                    Item("Open document...", shortcut = if (onDocument) key(Key.O) else null, onClick = ::openDocument)
+                    Item("Save document as...", shortcut = if (onDocument) key(Key.S) else null, enabled = documents.doc != null && !documents.busy, onClick = { nav.value = Destination.Documents; if (documents.doc?.kind == DocKind.Pdf) documents.saveDialogOpen = true else saveDocumentText() })
                     Item("Convert photos...", onClick = { nav.value = Destination.Convert })
                     Separator()
                     Item("Exit", onClick = ::askToQuit)
@@ -214,10 +234,11 @@ fun main(given: Array<String>) {
                     // Undo and redo act on the editor that is showing.
                     val onVideo = nav.value == Destination.Video
                     val onAudio = nav.value == Destination.Audio
-                    val canUndo = when { onVideo -> video.canUndo && !video.locked; onAudio -> audio.canUndo; else -> photo.canUndo }
-                    val canRedo = when { onVideo -> video.canRedo && !video.locked; onAudio -> audio.canRedo; else -> photo.canRedo }
-                    fun undo() = when { onVideo -> video.undo(); onAudio -> audio.undo(); else -> showPhoto(photo::undo) }
-                    fun redo() = when { onVideo -> video.redo(); onAudio -> audio.redo(); else -> showPhoto(photo::redo) }
+                    val onDocument = nav.value == Destination.Documents
+                    val canUndo = when { onDocument -> documents.canUndo; onVideo -> video.canUndo && !video.locked; onAudio -> audio.canUndo; else -> photo.canUndo }
+                    val canRedo = when { onDocument -> documents.canRedo; onVideo -> video.canRedo && !video.locked; onAudio -> audio.canRedo; else -> photo.canRedo }
+                    fun undo() = when { onDocument -> documents.undo(); onVideo -> video.undo(); onAudio -> audio.undo(); else -> showPhoto(photo::undo) }
+                    fun redo() = when { onDocument -> documents.redo(); onVideo -> video.redo(); onAudio -> audio.redo(); else -> showPhoto(photo::redo) }
                     Item("Undo", shortcut = key(Key.Z), enabled = canUndo, onClick = ::undo)
                     Item("Redo", shortcut = key(Key.Y), enabled = canRedo, onClick = ::redo)
                     Item("Redo", shortcut = key(Key.Z, shift = true), enabled = canRedo, onClick = ::redo)
@@ -293,7 +314,16 @@ fun main(given: Array<String>) {
                     audio = audio,
                     audioTab = audioTab,
                     projects = projects,
+                    documents = documents,
                     actions = AppActions(
+                        documents = DocumentActions(
+                            open = ::openDocument,
+                            addPages = { documents.addPages(FileDialogs.openDocuments(frame, setOf("pdf") + PhotoFormat.readableExtensions, true, documents.file?.parentFile, tr("Add pages"))) },
+                            addPicture = { FileDialogs.openPhotos(frame, multiple = false, startDir = documents.file?.parentFile).firstOrNull()?.let(documents::addPicture) },
+                            savePdf = { o, parts -> FileDialogs.saveDocument(frame, documents.suggested("pdf"), tr("Save as PDF"))?.let { documents.savePdf(it, o, parts) } },
+                            saveText = ::saveDocumentText,
+                            exportText = { FileDialogs.saveDocument(frame, documents.suggested("pdf"), tr("Save as PDF"))?.let(documents::exportText) }
+                        ),
                         openProject = ::openProject,
                         findMissing = { FileDialogs.chooseFolder(frame, "Look for the missing files in", projects.file?.parentFile)?.let(projects::findMissing) },
                         openSound = ::openSound,

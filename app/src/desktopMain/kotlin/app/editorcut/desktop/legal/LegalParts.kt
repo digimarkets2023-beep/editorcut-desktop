@@ -47,6 +47,12 @@ object LegalParts {
         LegalPart("Java Native Access, libffi", "Talks to system libraries", "Apache-2.0, MIT", "Timothy Wall and contributors; Anthony Green, Red Hat and others",
             listOf(APACHE, "legal/libffi-MIT.txt")),
         LegalPart("Apache Commons Compress, IO, Lang, Codec", "Unpacks the OpenH264 download", "Apache-2.0", "The Apache Software Foundation", listOf(APACHE, "legal/NOTICE")),
+        LegalPart("Apache PDFBox, FontBox, Commons Logging", "Changes and writes PDF files", "Apache-2.0; parts BSD and SIL OFL 1.1", "The Apache Software Foundation and others",
+            listOf("legal/PDFBox-LICENSE.txt", "legal/FontBox-LICENSE.txt", "legal/NOTICE")),
+        LegalPart("PDFium", "Shows PDF pages", "BSD-3-Clause and Apache-2.0", "The PDFium Authors; built by Benoit Blanchon (MIT)", listOf("pdfium/licenses/pdfium.txt", "pdfium/LICENSE")),
+        LegalPart("Parts inside PDFium", "Fonts, pictures and text helpers", "BSD, MIT, Apache-2.0, FreeType, IJG, Unicode, Zlib, Boost", "Their authors, named in the texts",
+            listOf("abseil", "agg23", "brotli", "dragonbox-Apache2-LLVM", "dragonbox-Boost", "fast_float", "freetype", "harfbuzz", "highway", "icu", "lcms", "libopenjpeg", "libyuv", "llvm-libc", "simdutf", "zlib")
+                .map { "pdfium/licenses/$it.txt" } + listOf("pdfium/licenses/libjpeg_turbo.ijg", "pdfium/licenses/libjpeg_turbo.md", "pdfium/licenses/rust-library.html")),
         LegalPart("OpenH264", "Backup H.264 encoder (only if you download it)", "Cisco binary licence (BSD-2-Clause)", "Cisco Systems, Inc.", listOf("legal/OpenH264-BINARY_LICENSE.txt")),
         LegalPart("Java runtime (OpenJDK, Eclipse Temurin)", "Runs the app", "GPLv2 with Classpath Exception", "Oracle and OpenJDK contributors; Eclipse Adoptium", listOf(JAVA))
     )
@@ -70,8 +76,12 @@ object LegalParts {
         else listOf(File(resources ?: return null, file))
         val found = f.filter { it.isFile }
         if (found.isEmpty()) return null
-        return runCatching { found.flatMap { it.readText().lines() + "" } }.getOrNull()
+        return runCatching { found.flatMap { f2 -> f2.readText().let { if (f2.extension == "html") plain(it) else it }.lines() + "" } }.getOrNull()
     }
+
+    /** Words of a web page without its marks. */
+    internal fun plain(html: String): String = html.replace(Regex("<[^>]*>"), "").replace(Regex("&#(\\d+);")) { it.groupValues[1].toIntOrNull()?.takeIf(Character::isValidCodePoint)?.let(Character::toString) ?: it.value }
+        .replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&amp;", "&").replace(Regex("\\n\\s*\\n\\s*\\n"), "\n\n")
 
     fun title(file: String) = if (file == JAVA) "GPLv2 with Classpath Exception" else file.substringAfterLast('/')
 }

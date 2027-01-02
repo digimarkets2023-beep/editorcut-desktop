@@ -514,7 +514,7 @@ internal fun SwitchRow(title: String, detail: String, checked: Boolean, onChange
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)
-            Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (detail.isNotEmpty()) Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.width(12.dp))
         Switch(checked = checked, onCheckedChange = onChange, modifier = Modifier.semantics { contentDescription = title })
@@ -523,11 +523,11 @@ internal fun SwitchRow(title: String, detail: String, checked: Boolean, onChange
 
 /** Asks before throwing away unsaved edits. */
 @Composable
-fun DiscardDialog(onDiscard: () -> Unit, onKeep: () -> Unit, text: String? = null) {
+fun DiscardDialog(onDiscard: () -> Unit, onKeep: () -> Unit, text: String? = null, document: Boolean = false) {
     AlertDialog(
         onDismissRequest = onKeep,
         title = { Text(if (text == null) "Discard changes?" else "Close EditorCut?") },
-        text = { Text(text ?: "Your edits to this photo are not saved.") },
+        text = { Text(text ?: if (document) "Your changes to this document are not saved." else "Your edits to this photo are not saved.") },
         confirmButton = { TextButton(onClick = onDiscard) { Text("Discard") } },
         dismissButton = { Button(onClick = onKeep) { Text("Keep editing") } }
     )

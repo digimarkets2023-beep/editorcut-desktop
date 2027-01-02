@@ -82,6 +82,7 @@ kotlin {
                 implementation(project(":core:photo"))
                 implementation(project(":core:ai"))
                 implementation(project(":core:video"))
+                implementation(project(":core:documents"))
                 // Contains Skia binaries for every desktop OS; packaging keeps only the target OS.
                 implementation(libs.compose.ui)
                 implementation(libs.compose.foundation)
@@ -188,6 +189,8 @@ val collectFfmpeg = tasks.register<Sync>("collectFfmpeg") {
             includeEmptyDirs = false
         }
     }
+    // PDFium for this system, with its licences (core/documents/build.gradle.kts).
+    dependsOn(":core:documents:unpackPdfium")
     val required = providers.gradleProperty("ffmpeg.required").map { it.toBoolean() }.orElse(false)
     val os = System.getProperty("os.name").lowercase()
     val current = when {
@@ -195,6 +198,7 @@ val collectFfmpeg = tasks.register<Sync>("collectFfmpeg") {
         os.startsWith("mac") -> "macos-arm64"
         else -> "linux-x64"
     }
+    from(rootProject.file("core/documents/build/pdfium")) { into("$current/pdfium") }
     val currentDir = rootProject.file("ffmpeg-bin/$current/bin")
     doFirst {
         if (required.get() && !currentDir.resolve("BUILDINFO.txt").isFile) {
@@ -324,4 +328,6 @@ tasks.withType<Test>().configureEach {
     }
     val dir = rootProject.layout.projectDirectory.dir("ffmpeg-bin/$platform/bin").asFile
     if (dir.isDirectory) systemProperty("editorcut.ffmpeg.dir", dir.absolutePath)
+    dependsOn(":core:documents:unpackPdfium")
+    systemProperty("editorcut.pdfium.dir", rootProject.file("core/documents/build/pdfium").absolutePath)
 }

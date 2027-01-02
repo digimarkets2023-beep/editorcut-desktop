@@ -25,6 +25,7 @@ The licence gate (`./gradlew checkLicense`) checks all Maven libraries automatic
 | kotlinx.serialization-json 1.13.0 | Reading FFprobe output; video project data (stage 7) | Apache-2.0 | Stage 2 |
 | JNA 5.19.1 | Loading Cisco's OpenH264 library and, from stage 8, encoding with it (`OpenH264Encoder`) | Dual Apache-2.0 / LGPL-2.1+; **used under Apache-2.0**. Its native `jnidispatch` includes libffi (MIT, text in `third_party/licenses/libffi-MIT.txt`) | Stage 2 |
 | Apache Commons Compress 1.28.0 (+ commons-io 2.20.0, commons-lang3 3.18.0, commons-codec 1.19.0) | Unpacking Cisco's `.bz2` download | Apache-2.0 | Stage 2 |
+| Apache PDFBox, FontBox, PDFBox-IO 3.0.8 (+ commons-logging) | Reads, changes and writes PDF files (`core:documents`) | Apache-2.0; parts BSD-3 (original PDFBox/FontBox, Adobe CMaps and glyph lists, TwelveMonkeys), its Liberation Sans font SIL OFL 1.1, CMYK profile CC0. Full texts: `legal/PDFBox-LICENSE.txt`, `legal/FontBox-LICENSE.txt` | 0.2 |
 
 ## Bundled runtime
 
@@ -70,6 +71,19 @@ the installed app's `ffmpeg/licenses` folder; exact sources are published with e
 | dav1d (inside FFmpeg) | 1.5.5 | BSD-2-Clause |
 | zlib (inside FFmpeg) | 1.4 | Zlib |
 | nv-codec-headers (inside FFmpeg) | 13.0.19.1 | MIT |
+
+## Native library (bundled, loaded into the app)
+
+| Component | Version | Licence |
+|---|---|---|
+| PDFium, shows PDF pages. Built without JavaScript (V8) and XFA by [bblanchon/pdfium-binaries](https://github.com/bblanchon/pdfium-binaries) (packaging: MIT) | chromium/8244, each archive pinned by SHA-256 in `core/documents/build.gradle.kts` | BSD-3-Clause and Apache-2.0 |
+| Inside PDFium: Abseil, AGG 2.3, Brotli, dragonbox, fast_float, FreeType, HarfBuzz, Highway, ICU, Little CMS, libjpeg-turbo, OpenJPEG, libyuv, LLVM libc, simdutf, zlib, Rust standard library | as above | Apache-2.0, BSD, MIT, Boost, FTL, IJG, Unicode-3.0, Zlib. Texts ship in `pdfium/licenses` |
+
+`rust-library.html` lists every package of the Rust library's source tree, also `rug` and `gmp-mpfr-sys` (LGPL-3.0). Those are only
+used by Rust's own tests; checked on 2027-01-02 that the Windows library contains none of their code. The GPL lines in `icu.txt`
+are about build scripts of ICU, which are not shipped.
+
+Own code talks to PDFium through JNA (`Pdfium.kt`), so no third-party binding is used.
 
 ## Downloaded on request (never bundled)
 

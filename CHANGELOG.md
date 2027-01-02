@@ -10,6 +10,11 @@ and dialogs move softly; finished edits dissolve into the photo. Long tasks show
 and a Cancel button. The app follows the computer's "reduce motion" setting; Settings > Appearance turns animations or the
 mascot off.
 
+**Documents (new):** open, view and edit PDF files: write text, highlight, underline, strike out, draw, shapes, notes, pictures, stamps
+and your signature; fill in forms; move, turn, copy, delete and add pages; join and split files; page numbers, watermark, smaller
+files, password. Write text and Markdown and save it as PDF; open Word files (.docx) and save them as PDF. Scripts and hidden files in PDFs
+are never run, and links open only after you agree. Your original file is never changed.
+
 ## 0.1.0 - 2026-12-27
 
 First version of EditorCut Desktop: a free, offline photo, video and audio editor for Windows,

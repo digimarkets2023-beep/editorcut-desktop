@@ -8,6 +8,7 @@ license-report = "3.1.6"
 material-icons = "1.7.3"
 serialization = "1.13.0"
 jna = "5.19.1"
+pdfbox = "3.0.8"
 commons-compress = "1.28.0"
 onnxruntime = "1.32.0"
 
@@ -22,6 +23,7 @@ materialkolor = { module = "com.materialkolor:material-kolor", version.ref = "ma
 compose-material-icons-core = { module = "org.jetbrains.compose.material:material-icons-core", version.ref = "material-icons" }
 
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+pdfbox = { module = "org.apache.pdfbox:pdfbox", version.ref = "pdfbox" }
 jna = { module = "net.java.dev.jna:jna", version.ref = "jna" }
 onnxruntime = { module = "com.microsoft.onnxruntime:onnxruntime", version.ref = "onnxruntime" }
 commons-compress = { module = "org.apache.commons:commons-compress", version.ref = "commons-compress" }
