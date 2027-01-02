@@ -153,6 +153,24 @@ AI model weights (run on this computer only):
   Apache License 2.0 (legal/MODNet-Apache-2.0.txt).
 - Real-ESRGAN models (downloaded on request): Copyright (c) 2021, Xintao Wang,
   https://github.com/xinntao/Real-ESRGAN - BSD 3-Clause License (legal/Real-ESRGAN-BSD-3-Clause.txt).
-The model files are ONNX / ORT conversions (modified form) of those weights, as published at
+- FBCNN (downloaded on request): Jiaxi Jiang, Kai Zhang, Radu Timofte,
+  https://github.com/jiaxi-jiang/FBCNN - Apache License 2.0 (legal/FBCNN-Apache-2.0.txt).
+- NAFNet (downloaded on request): Copyright (c) 2022 megvii-model, https://github.com/megvii-research/NAFNet -
+  MIT License; parts from BasicSR, Apache License 2.0 (legal/NAFNet-LICENSE.txt).
+- Restormer (downloaded on request): Copyright (c) 2022 Syed Waqas Zamir and contributors,
+  https://github.com/swz30/Restormer - MIT License (legal/Restormer-MIT.txt).
+- DDColor (downloaded on request): Xiaoyang Kang et al., https://github.com/piddnad/DDColor -
+  Apache License 2.0 (legal/DDColor-Apache-2.0.txt).
+- LaMa (downloaded on request): Samsung Research, https://github.com/advimman/lama -
+  Apache License 2.0 (legal/LaMa-Apache-2.0.txt).
+- MobileSAM (downloaded on request): Chaoning Zhang et al., based on Segment Anything by Meta,
+  https://github.com/ChaoningZhang/MobileSAM - Apache License 2.0 (legal/MobileSAM-Apache-2.0.txt).
+  ONNX conversion by Acly, https://huggingface.co/Acly/MobileSAM - MIT License.
+- OWLv2 base patch16 ensemble (downloaded on request): Google Research,
+  https://github.com/google-research/scenic - Apache License 2.0 (legal/Apache-2.0.txt). ONNX
+  conversion (quantised) by onnx-community on Hugging Face.
+- CLIP word list (built in): Copyright (c) 2021 OpenAI, https://github.com/openai/CLIP -
+  MIT License (legal/CLIP-MIT.txt).
+The model files are ONNX / ORT conversions (modified form) of those weights. Except MobileSAM and OWLv2 they are published at
 https://huggingface.co/T8RIN/imagetoolbox-models (the same files, pinned by SHA-256, as the
 EditorCut Android app). The original authors' licences above apply to them.

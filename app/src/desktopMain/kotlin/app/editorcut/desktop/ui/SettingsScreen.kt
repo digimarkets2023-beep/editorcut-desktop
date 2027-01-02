@@ -189,12 +189,12 @@ private fun VideoEngine(engine: EngineUi) {
 
 @Composable
 private fun AiModelsSettings(c: app.editorcut.desktop.photo.PhotoEditorController) {
-    Body("AI tools run on this computer; photos are never uploaded. Extra models are downloaded only when you ask, from Hugging Face, and checked (SHA-256) before use.")
+    Body("AI tools run on this computer; photos are never uploaded. Extra models are downloaded only when you ask, from GitHub or Hugging Face, and checked (SHA-256) before use.")
     Spacer(Modifier.height(8.dp))
     app.editorcut.desktop.core.ai.AiModels.all.forEach { m ->
         androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("${m.title} - ${if (m.task == app.editorcut.desktop.core.ai.AiTask.Upscale) "upscale" else "remove background"}", style = MaterialTheme.typography.bodyMedium)
+                Text("${m.title} - ${when (m.task) { app.editorcut.desktop.core.ai.AiTask.Upscale -> "upscale"; app.editorcut.desktop.core.ai.AiTask.RemoveBackground -> "remove background"; else -> "tell the AI what you want" }}", style = MaterialTheme.typography.bodyMedium)
                 Text("${app.editorcut.desktop.core.ai.ModelStore.mb(m.size)} - ${m.licence} - ${m.credit}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             when {

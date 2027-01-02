@@ -1,6 +1,7 @@
 package app.editorcut.desktop.ui
 
 import app.editorcut.desktop.core.designsystem.flyIn
+import app.editorcut.desktop.core.designsystem.i18n.tr
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -52,7 +53,9 @@ private val tools by lazy {
 fun HomeScreen(
     onOpen: (Destination) -> Unit = {},
     recent: List<app.editorcut.desktop.core.video.RecentProject> = emptyList(),
-    onOpenRecent: (app.editorcut.desktop.core.video.RecentProject) -> Unit = {}
+    onOpenRecent: (app.editorcut.desktop.core.video.RecentProject) -> Unit = {},
+    aiPlan: app.editorcut.desktop.photo.AiPlan? = null,
+    onPlan: () -> Unit = {}
 ) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(40.dp)
@@ -64,6 +67,21 @@ fun HomeScreen(
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        if (aiPlan != null) {
+            Spacer(Modifier.height(24.dp))
+            Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, modifier = Modifier.widthIn(max = 872.dp).fillMaxWidth().flyIn(0)) {
+                Column(Modifier.padding(20.dp)) {
+                    Text(tr("Tell the AI what you want"), style = MaterialTheme.typography.titleLarge)
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        tr("Say what should change in a photo. The app plans the steps, you can change them, and everything runs on this computer."),
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    app.editorcut.desktop.ui.photo.RequestBox(aiPlan, onPlan = onPlan)
+                }
+            }
+        }
         Spacer(Modifier.height(32.dp))
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -106,7 +124,7 @@ private fun ToolCardContent(tool: Tool) {
                 tool.summary,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.widthIn(max = 240.dp).height(40.dp)
+                modifier = Modifier.widthIn(max = 240.dp).height(60.dp)
             )
             Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

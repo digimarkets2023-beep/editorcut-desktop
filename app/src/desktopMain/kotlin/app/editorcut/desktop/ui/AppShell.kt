@@ -153,7 +153,14 @@ fun AppShell(
                     transitionSpec = { Motion.screenChange(moving) }
                 ) { d ->
                     when (d) {
-                        Destination.Home -> HomeScreen(onOpen = { destination = it }, recent = projects.recent, onOpenRecent = { openProject(File(it.path)) })
+                        Destination.Home -> HomeScreen(onOpen = { destination = it }, recent = projects.recent, onOpenRecent = { openProject(File(it.path)) },
+                            aiPlan = photo.aiPlan,
+                            onPlan = {
+                                // The plan is made at once; it runs on the photo that is open, or on the one chosen now.
+                                photo.aiPlan?.plan()
+                                photo.panel = app.editorcut.desktop.photo.PanelTab.Ai
+                                if (photo.photo != null) destination = Destination.Photo else actions.openPhoto()
+                            })
                         Destination.Photo -> PhotoEditorScreen(photo, onOpen = actions.openPhoto, onSave = actions.savePhoto, dropTarget = photoDrop, onAddImageLayer = actions.addPhotoLayer)
                         Destination.Video -> app.editorcut.desktop.ui.video.VideoEditorScreen(
                             video, onImport = actions.importVideo, dropTarget = videoDrop,

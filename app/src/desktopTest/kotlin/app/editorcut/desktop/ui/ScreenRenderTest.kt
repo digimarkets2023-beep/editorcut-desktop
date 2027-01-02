@@ -240,6 +240,30 @@ class ScreenRenderTest {
         }
     }
 
+    @Test
+    fun aiPlanPanel() {
+        val engine = app.editorcut.desktop.core.ai.AiEngine(app.editorcut.desktop.core.ai.ModelStore(java.nio.file.Files.createTempDirectory("ec-m").toFile()))
+        for ((mode, where) in listOf(ThemeMode.Light to Destination.Photo, ThemeMode.Dark to Destination.Photo, ThemeMode.Light to Destination.Home)) {
+            render("ai-plan-${where.name.lowercase()}-${mode.code}") {
+                EditorCutTheme(mode) {
+                    val scope = androidx.compose.runtime.rememberCoroutineScope()
+                    val photo = androidx.compose.runtime.remember {
+                        PhotoEditorController(scope, engine).apply {
+                            show(File("sunset.jpg"), samplePhoto(), renderNow = true)
+                            panel = PanelTab.Ai
+                            if (where == Destination.Photo) {
+                                aiPlan!!.type("Remove the car on the left and make it warmer")
+                                app.editorcut.desktop.core.ai.edit.AiEditor.planner.plan(aiPlan!!.request).steps.forEach(aiPlan!!::add)
+                                aiPlan!!.add(app.editorcut.desktop.core.ai.edit.Step(app.editorcut.desktop.core.ai.edit.EditTool.Recolour, tint = app.editorcut.desktop.core.ai.edit.Tint.Blue))
+                            }
+                        }
+                    }
+                    AppShell(AppSettings(themeMode = mode), onSettingsChange = {}, nav = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(where) }, photo = photo)
+                }
+            }
+        }
+    }
+
     /** Every licence text named on the licences screen exists in the project (or in the FFmpeg build). */
     @Test
     fun licencesScreen() {

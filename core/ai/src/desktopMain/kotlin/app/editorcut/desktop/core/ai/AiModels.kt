@@ -1,7 +1,11 @@
 package app.editorcut.desktop.core.ai
 
 /** What a model does. */
-enum class AiTask { RemoveBackground, Upscale }
+enum class AiTask {
+    RemoveBackground, Upscale,
+    /** Used by "Tell the AI what you want" only. */
+    Repair, Find, Fill
+}
 
 /** How the model's input and output look (decides the pre- and post-processing). */
 enum class ModelKind {
@@ -10,7 +14,13 @@ enum class ModelKind {
     /** MODNet: any size (multiple of 32), colours -1..1, matte output. */
     Modnet,
     /** Real-ESRGAN family: any size, colours 0..1, picture output [scale] times bigger. */
-    Esrgan
+    Esrgan,
+    /** Same size in and out, colours 0..1, worked on in overlapping tiles. */
+    Restore,
+    /** DDColor: brightness in, colours out. */
+    Colourise,
+    /** Models with their own inputs (finding, outlining, filling). */
+    Special
 }
 
 /**
@@ -59,6 +69,59 @@ object AiModels {
         urls = mirrors("onnx/bgremove/u2netp.onnx"), licence = "Apache-2.0", credit = U2NET_CREDIT, bundled = true
     )
 
+    private const val SAM_CREDIT = "MobileSAM, Chaoning Zhang et al., based on Segment Anything by Meta (github.com/ChaoningZhang/MobileSAM)"
+    private const val SAM_HF = "https://huggingface.co/Acly/MobileSAM/resolve/0d3b403339b4674a82493d5e97964dd78089ddc8/"
+
+    val REPAIR = AiModel(
+        id = "fbcnn", task = AiTask.Repair, kind = ModelKind.Restore,
+        title = "Repair", description = "Removes noise and blocks from old and often copied photos.",
+        fileName = "fbcnn_color_fp16.onnx", sha256 = "1a678ff4f721b557fd8a7e560b99cb94ba92f201545c7181c703e7808b93e922", size = 143_910_675L,
+        urls = mirrors("onnx/enhance/fbcnn/fbcnn_color_fp16.onnx"), licence = "Apache-2.0", credit = "FBCNN, Jiaxi Jiang et al. (github.com/jiaxi-jiang/FBCNN)"
+    )
+    val UNBLUR = AiModel(
+        id = "nafnet", task = AiTask.Repair, kind = ModelKind.Restore,
+        title = "Unblur", description = "Makes shaky photos clearer.",
+        fileName = "deblurring_nafnet_2025may.onnx", sha256 = "07263f416febecce10193dd648e950b22e397cf521eedab1a114ef77b2bc9587", size = 91_736_251L,
+        urls = mirrors("deblurring_nafnet_2025may.onnx"), licence = "MIT", credit = "NAFNet, megvii-model, from OpenCV Zoo (github.com/megvii-research/NAFNet)"
+    )
+    val RAIN = AiModel(
+        id = "restormer-rain", task = AiTask.Repair, kind = ModelKind.Restore,
+        title = "Remove rain", description = "Takes rain streaks out of a photo.",
+        fileName = "restormer_deraining.onnx", sha256 = "1ef76f2f59cfe98fd626590f11e2c2cbe5b0870d9a4ce4f2b01ca3f02caefc87", size = 107_114_307L,
+        urls = mirrors("restormer_deraining.onnx"), licence = "MIT", credit = "Restormer, Syed Waqas Zamir et al. (github.com/swz30/Restormer)"
+    )
+    val COLOURISE = AiModel(
+        id = "ddcolor-tiny", task = AiTask.Repair, kind = ModelKind.Colourise,
+        title = "Add colour", description = "Gives black and white photos believable colours.",
+        fileName = "ddcolor_paper_tiny.ort", sha256 = "8186a8c21a5075c0c37860d7313043b6edb8a672067f73f3d8f5d362509f1bd3", size = 220_853_232L,
+        urls = mirrors("onnx/enhance/other-models/ddcolor_paper_tiny.ort"), licence = "Apache-2.0", credit = "DDColor, Xiaoyang Kang et al. (github.com/piddnad/DDColor)"
+    )
+    val FILL = AiModel(
+        id = "lama", task = AiTask.Fill, kind = ModelKind.Special,
+        title = "Fill", description = "Fills the place of something that was removed.",
+        fileName = "LaMa_512.onnx", sha256 = "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6", size = 208_044_816L,
+        urls = mirrors("onnx/inpaint/lama/LaMa_512.onnx"), licence = "Apache-2.0", credit = "LaMa, Samsung Research (github.com/advimman/lama)"
+    )
+    val FIND = AiModel(
+        id = "owlv2", task = AiTask.Find, kind = ModelKind.Special,
+        title = "Find things", description = "Finds things in a photo from words.",
+        fileName = "owlv2_base_patch16.onnx", sha256 = "88efc8080e992f8a600c069f2cf5a33b5012dff048c1fe1991e94cdb4e3127c5", size = 163_173_645L,
+        urls = listOf(GH + "select__owlv2_base_patch16.onnx", "https://huggingface.co/onnx-community/owlv2-base-patch16-ensemble-ONNX/resolve/7516a13d8548c538079085d51907b8921e490dc8/onnx/model_quantized.onnx"),
+        licence = "Apache-2.0", credit = "OWLv2, Google Research (github.com/google-research/scenic)"
+    )
+    val OUTLINE_LOOK = AiModel(
+        id = "mobilesam-encoder", task = AiTask.Find, kind = ModelKind.Special,
+        title = "Outlines, part 1", description = "Finds the exact edge of things.",
+        fileName = "mobile_sam_encoder.onnx", sha256 = "580f5fb648ea1062c0aabc26217aed56921985f03f0cbbd852bba81d760cc749", size = 28_157_093L,
+        urls = listOf(GH + "select__mobile_sam_encoder.onnx", SAM_HF + "mobile_sam_image_encoder.onnx"), licence = "Apache-2.0", credit = SAM_CREDIT
+    )
+    val OUTLINE = AiModel(
+        id = "mobilesam-decoder", task = AiTask.Find, kind = ModelKind.Special,
+        title = "Outlines, part 2", description = "Finds the exact edge of things.",
+        fileName = "mobile_sam_decoder.onnx", sha256 = "8976b90a87ba50a6a72217a5ff994f7d25ce16f2229fcc1ed259e1294c622ffe", size = 16_496_559L,
+        urls = listOf(GH + "select__mobile_sam_decoder.onnx", SAM_HF + "sam_mask_decoder_multi.onnx"), licence = "Apache-2.0", credit = SAM_CREDIT
+    )
+
     val all: List<AiModel> = listOf(
         U2NETP,
         AiModel(
@@ -97,7 +160,8 @@ object AiModels {
             title = "Drawings", description = "For cartoons, anime and line art.",
             fileName = "RealESRGAN_x4plus_anime_6B.ort", sha256 = "e73004a743169923b28434b1487ed2f8c329fa99c057ffa15018502612b8bd36", size = 9_488_256L,
             urls = mirrors("onnx/enhance/upscale/RealESRGAN_x4plus_anime_6B.ort"), licence = "BSD-3-Clause", credit = ESRGAN_CREDIT
-        )
+        ),
+        REPAIR, UNBLUR, RAIN, COLOURISE, FILL, FIND, OUTLINE_LOOK, OUTLINE
     )
 
     fun byId(id: String): AiModel? = all.firstOrNull { it.id == id }

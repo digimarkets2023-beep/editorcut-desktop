@@ -318,6 +318,7 @@ class PhotoEditorController(
             keepLocation = false
         )
         syncHistory()
+        aiPlan?.photoChanged()
         if (!renderNow) requestPreview()
     }
 
@@ -371,7 +372,7 @@ class PhotoEditorController(
     // ---- AI ----
 
     /** A running AI task: what it is and how far (0..1, null = unknown). */
-    data class AiProgress(val label: String, val progress: Float?, val mood: CuttoMood = CuttoMood.Thinking)
+    data class AiProgress(val label: String, val progress: Float?, val mood: CuttoMood = CuttoMood.Thinking, val counter: String? = null)
 
     var aiTask by mutableStateOf<AiProgress?>(null)
         private set
@@ -442,6 +443,60 @@ class PhotoEditorController(
     }
 
     fun cancelAi() = aiCancel.set(true)
+
+    /** "Tell the AI what you want"; null when this build has no AI. */
+    val aiPlan: AiPlan? = ai?.let { AiPlan(scope, this, it) }
+
+    /** A run of several AI steps: progress and Cancel go through it, and it ends by itself when another photo is opened. */
+    internal inner class AiRun(val job: Int, val photo: Photo) {
+        val isCancelled: () -> Boolean = { aiCancel.get() || aiJob != job }
+        private var shown = -1f
+
+        fun progress(f: Float) {
+            if (f - shown < 0.005f && f < 1f) return
+            shown = f
+            scope.launch { if (aiJob == job) aiTask = aiTask?.copy(progress = f.coerceIn(0f, 1f)) }
+        }
+
+        fun next(label: String, mood: CuttoMood, counter: String?) { if (aiJob == job) aiTask = aiTask?.copy(label = label, mood = mood, counter = counter) }
+    }
+
+    internal fun beginAi(label: String, mood: CuttoMood): AiRun? {
+        val p = photo ?: return null
+        if (aiTask != null || ai == null) return null
+        if (cropMode) toggleCrop()
+        aiCancel.set(false)
+        message = null
+        aiTask = AiProgress(label, null, mood)
+        return AiRun(++aiJob, p)
+    }
+
+    internal fun endAi(run: AiRun) { if (aiJob == run.job) aiTask = null }
+
+    internal fun sizeWith(e: PhotoEdits): PhotoGeometry.Size? = photo?.let { PhotoGeometry.outputSize(e.base?.image?.width ?: it.width, e.base?.image?.height ?: it.height, e) }
+
+    /**
+     * One AI step that makes a new picture, as its own undo step. Colour edits stay as edits on top, unless [withColour]: then
+     * they are built in first (a new white background must stay white).
+     */
+    internal suspend fun replacePicture(
+        run: AiRun, title: String, withColour: Boolean, work: (org.jetbrains.skia.Image) -> app.editorcut.desktop.core.ai.edit.StepResult
+    ): app.editorcut.desktop.core.ai.edit.StepResult {
+        val start = edits
+        val result = withContext(Dispatchers.Default) {
+            val shaped = PhotoRenderer.render(run.photo.image, if (withColour) start.copy(layers = emptyList()) else start.geometryOnly())
+            try { work(shaped) } finally { if (shaped !== run.photo.image && shaped !== start.base?.image) shaped.close() }
+        }
+        val image = result.image ?: return result
+        if (photo !== run.photo || run.isCancelled()) { image.close(); throw AiCancelledException() }
+        if (edits != start) { image.close(); throw AiException(tr("The photo was changed while the AI tool was working, so nothing was applied. Try again.")) }
+        val kept = if (withColour) start.copy(adjust = app.editorcut.desktop.core.photo.Adjustments.NONE, curves = app.editorcut.desktop.core.photo.Curves(), look = null, lookStrength = 1f) else start
+        commit(kept.withBase(LayerImage(title, image)))
+        return result
+    }
+
+    /** A see-through picture can only be saved in some formats: choose one. */
+    internal fun keepSeeThrough() { if (!saveOptions.format.alpha) saveOptions = saveOptions.copy(format = PhotoFormat.Png) }
 
     private var aiJob = 0
 

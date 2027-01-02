@@ -38,6 +38,7 @@ kotlin {
 // EDITORCUT_TEST_MODELS environment variable); they are skipped when it is not set.
 tasks.withType<Test>().configureEach {
     (System.getProperty("models.dir") ?: System.getenv("EDITORCUT_TEST_MODELS"))?.let { systemProperty("models.dir", it) }
+    for (k in listOf("photos.dir", "photos.only")) System.getProperty(k)?.let { systemProperty(k, it) }
     maxHeapSize = "2g"
 }
 

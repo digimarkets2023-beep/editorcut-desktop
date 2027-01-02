@@ -474,3 +474,14 @@
   no test found a fault in the app). Cause not found: measured since then, it has plenty of memory and disk left.
   The Windows build log now shows these numbers (`[watch]` lines) and FFmpeg's own error.
 - The first start after installing can take ~8 s on Windows (antivirus scan of new files).
+
+### 0.2 Stage 5 - "Tell the AI what you want" (2027-01-02)
+
+- `core/ai/.../edit`: the phone app's planner (word table in 47 languages, 25 tools, one short question at most), CLIP words +
+  OWLv2 for finding things, MobileSAM for outlines, LaMa for filling, and repair / unblur / rain / colour models. `AiEditor` runs one
+  step; Cancel stops a model in the middle of its work. Photos stay full size; only replaced pixels are written.
+- App: `AiPlan` (steps, question, downloads, run), `AiPlanPanel` (AI tab) and the box on the Home screen. Light, colour and shape steps
+  are ordinary edits, so the sliders show them; the others make a new picture. Each step is one undo step (the last 3 AI pictures are kept).
+- Tests: planner sentences, CLIP numbers, selection, fill, photo round trip, plan editing, cut-out on white, another photo during a run.
+  With `-Dmodels.dir=... -Dphotos.dir=...` the real models run on real photos (results in `core/ai/build/ai-edit`).
+- Known: no speech input; people are found with the same model as other things; names of things nobody listed must be English.

@@ -55,6 +55,8 @@ internal fun AiPanel(c: PhotoEditorController) {
         "AI runs on this computer. Your photo is never uploaded.",
         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
     )
+    c.aiPlan?.let { AiPlanPanel(c, it) }
+    Spacer(Modifier.height(8.dp))
     var bgModel by remember { mutableStateOf(AiModels.U2NETP.id) }
     Section("Remove background", EcIcons.Photo)
     ModelChoices(c, AiTask.RemoveBackground, bgModel) { bgModel = it }
@@ -131,7 +133,7 @@ private fun RunOrDownload(c: PhotoEditorController, m: AiModel, action: String, 
         else -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             OutlinedButton(onClick = { c.downloadModel(m) }, modifier = Modifier.fillMaxWidth()) { Text("Download ${m.title} (${ModelStore.mb(m.size)})") }
             Text(
-                "Downloaded once from Hugging Face and checked before use. ${m.licence} licence.",
+                "Downloaded once and checked before use. ${m.licence} licence.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
@@ -142,7 +144,7 @@ private fun RunOrDownload(c: PhotoEditorController, m: AiModel, action: String, 
 @Composable
 internal fun AiBusyOverlay(c: PhotoEditorController) {
     val task = c.aiTask ?: return
-    TaskOverlay(task.label, task.progress, task.mood, onCancel = c::cancelAi)
+    TaskOverlay(task.label, task.progress, task.mood, counter = task.counter, onCancel = c::cancelAi)
 }
 
 /** Grey and white squares shown behind see-through parts of the picture. */

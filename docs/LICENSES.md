@@ -100,6 +100,17 @@ Own code talks to PDFium through JNA (`Pdfium.kt`), so no third-party binding is
 | U²-Net `u2net.onnx` (176 MB) | downloaded on request | Apache-2.0 | same |
 | MODNet `modnet_portrait_matting.onnx` (26 MB) | downloaded on request | Apache-2.0 (ZHKKKe/MODNet) | `legal/MODNet-Apache-2.0.txt` |
 | Real-ESRGAN: `RealESRGAN-x4v3.ort`, `RealESRGAN_x4plus.ort`, `RealESRGAN_x2plus.ort`, `RealESRGAN_x4plus_anime_6B.ort` | downloaded on request | BSD-3-Clause (xinntao/Real-ESRGAN) | `legal/Real-ESRGAN-BSD-3-Clause.txt` |
+| FBCNN `fbcnn_color_fp16.onnx` (144 MB), repair | downloaded on request | Apache-2.0 (jiaxi-jiang/FBCNN) | `legal/FBCNN-Apache-2.0.txt` |
+| NAFNet `deblurring_nafnet_2025may.onnx` (92 MB), unblur | downloaded on request | MIT, parts Apache-2.0 (megvii-research/NAFNet; file from OpenCV Zoo) | `legal/NAFNet-LICENSE.txt` |
+| Restormer `restormer_deraining.onnx` (107 MB), rain | downloaded on request | MIT (swz30/Restormer) | `legal/Restormer-MIT.txt` |
+| DDColor `ddcolor_paper_tiny.ort` (221 MB), colour | downloaded on request | Apache-2.0 (piddnad/DDColor) | `legal/DDColor-Apache-2.0.txt` |
+| LaMa `LaMa_512.onnx` (208 MB), fill | downloaded on request | Apache-2.0 (advimman/lama) | `legal/LaMa-Apache-2.0.txt` |
+| MobileSAM encoder + decoder (45 MB), outlines | downloaded on request | Apache-2.0 (ChaoningZhang/MobileSAM); ONNX conversion by Acly, MIT | `legal/MobileSAM-Apache-2.0.txt`; second source `huggingface.co/Acly/MobileSAM`, pinned commit |
+| OWLv2 base patch16, quantised (163 MB), finds things from words | downloaded on request | Apache-2.0 (google-research/scenic) | `legal/Apache-2.0.txt`; second source `huggingface.co/onnx-community`, pinned commit |
+| CLIP word list `clip_merges.txt` (0.5 MB) | **bundled** | MIT, Copyright (c) 2021 OpenAI | `legal/CLIP-MIT.txt` |
+
+The planner, the word table (`words.tsv`) and the selection, fill and recolour code in `core/ai/.../edit/` are the owner's own
+code, shared with the EditorCut Android app; here they are under this project's Apache-2.0 licence.
 
 The model files are ONNX / ORT conversions (a modified form) of the original weights, published in
 `https://huggingface.co/T8RIN/imagetoolbox-models` (pinned to commit `5dbccff1`). That collection

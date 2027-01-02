@@ -15,6 +15,12 @@ and your signature; fill in forms; move, turn, copy, delete and add pages; join 
 files, password. Write text and Markdown and save it as PDF; open Word files (.docx) and save them as PDF. Scripts and hidden files in PDFs
 are never run, and links open only after you agree. Your original file is never changed.
 
+**Tell the AI what you want (new):** type a wish on the Home screen or in the photo editor's AI tab, for example "remove the people in
+the background and make it warmer". The app shows its plan as steps you can change, move, add or remove, and then does them; every step
+can be undone. It can remove, recolour and blur things, cut out, blur the background, repair old photos, add colour, remove blur
+and rain, enlarge, and change light, colours and shape. It understands 47 languages and runs on your computer; larger AI models are
+downloaded once, after you agree.
+
 ## 0.1.0 - 2026-12-27
 
 First version of EditorCut Desktop: a free, offline photo, video and audio editor for Windows,

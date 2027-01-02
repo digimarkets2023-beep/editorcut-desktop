@@ -100,11 +100,37 @@ class AiEngine(val store: ModelStore) : AutoCloseable {
         loaded = null
     }
 
+    /**
+     * Gives [block] the loaded model. [isCancelled] is asked all the time and stops even a run that is in the middle of its work.
+     */
+    @Synchronized
+    internal fun <T> withModel(m: AiModel, isCancelled: () -> Boolean, block: (OrtEnvironment, OrtSession, OrtSession.RunOptions) -> T): T {
+        if (isCancelled()) throw AiCancelledException()
+        val s = session(m)
+        return OrtSession.RunOptions().use { options ->
+            val gate = Any()
+            var done = false
+            val watch = watchdogs.scheduleWithFixedDelay({
+                synchronized(gate) { if (!done && isCancelled()) runCatching { options.setTerminate(true) } }
+            }, 100, 100, java.util.concurrent.TimeUnit.MILLISECONDS)
+            try {
+                block(env, s, options).also { if (isCancelled()) throw AiCancelledException() }
+            } catch (e: ai.onnxruntime.OrtException) {
+                if (isCancelled()) throw AiCancelledException()
+                throw AiException("${m.title} did not work on this photo.", e)
+            } finally {
+                watch.cancel(false)
+                synchronized(gate) { done = true } // never touches the options after they are closed
+            }
+        }
+    }
+
     /** Runs [m] on one input tensor and returns the first output as floats with its shape. */
     @Synchronized
-    private fun run(m: AiModel, data: FloatArray, shape: LongArray): Pair<FloatArray, LongArray> {
-        val s = session(m)
+    internal fun run(m: AiModel, data: FloatArray, shape: LongArray, isCancelled: () -> Boolean = { false }): Pair<FloatArray, LongArray> = withModel(m, isCancelled) { env, s, options ->
         val inputName = s.inputNames.first()
+        // FBCNN also wants to know how damaged the photo is (0..1): the same middle value as on the phone.
+        val extra = s.inputNames.drop(1).associateWith { OnnxTensor.createTensor(env, arrayOf(floatArrayOf(DAMAGE))) }
         val half = s.inputInfo[inputName]?.info?.let { it is ai.onnxruntime.TensorInfo && it.type == OnnxJavaType.FLOAT16 } == true
         val tensor = if (half) {
             val buf = ByteBuffer.allocateDirect(data.size * 2).order(ByteOrder.nativeOrder())
@@ -114,8 +140,8 @@ class AiEngine(val store: ModelStore) : AutoCloseable {
         } else {
             OnnxTensor.createTensor(env, java.nio.FloatBuffer.wrap(data), shape)
         }
-        tensor.use { t ->
-            s.run(mapOf(inputName to t)).use { result ->
+        try {
+            s.run(mapOf(inputName to tensor) + extra, options).use { result ->
                 val out = result.get(0) as OnnxTensor
                 val info = out.info
                 val outShape = info.shape
@@ -128,8 +154,11 @@ class AiEngine(val store: ModelStore) : AutoCloseable {
                 } else {
                     out.floatBuffer.get(values)
                 }
-                return values to outShape
+                values to outShape
             }
+        } finally {
+            tensor.close()
+            extra.values.forEach { it.close() }
         }
     }
 
@@ -164,7 +193,7 @@ class AiEngine(val store: ModelStore) : AutoCloseable {
                 input[c * plane + i] = ((rgba[i * 4 + c].toInt() and 0xFF) / 255f - 0.5f) / 0.5f
             }
         }
-        val (out, shape) = run(m, input, longArrayOf(1, 3, mh.toLong(), mw.toLong()))
+        val (out, shape) = run(m, input, longArrayOf(1, 3, mh.toLong(), mw.toLong()), isCancelled)
         if (shape.size != 4 || shape[0] != 1L || shape[1] < 1L || shape[2] != mh.toLong() || shape[3] != mw.toLong()) throw AiException("The model gave an unexpected result.")
         if (isCancelled()) throw AiCancelledException()
         // U²-Net masks are stretched to the full 0..1 range; MODNet's matte already is 0..1.
@@ -263,7 +292,7 @@ class AiEngine(val store: ModelStore) : AutoCloseable {
                         input[2 * plane + o] = (rgba[p + 2].toInt() and 0xFF) / 255f
                     }
                 }
-                val (out, shape) = run(m, input, longArrayOf(1, 3, ih.toLong(), iw.toLong()))
+                val (out, shape) = run(m, input, longArrayOf(1, 3, ih.toLong(), iw.toLong()), isCancelled)
                 val outW = iw * s
                 val outH = ih * s
                 if (shape.size != 4 || shape[0] != 1L || shape[1] != 3L || shape[2] != outH.toLong() || shape[3] != outW.toLong()) throw AiException("The model gave an unexpected result.")
@@ -321,6 +350,8 @@ class AiEngine(val store: ModelStore) : AutoCloseable {
         const val TILE = 128
         /** Extra pixels read around each tile so tiles join without seams. */
         const val PAD = 10
+        private const val DAMAGE = 0.65f
+        private val watchdogs = java.util.concurrent.Executors.newSingleThreadScheduledExecutor { r -> Thread(r, "ai-stop-watch").apply { isDaemon = true } }
     }
 }
 
