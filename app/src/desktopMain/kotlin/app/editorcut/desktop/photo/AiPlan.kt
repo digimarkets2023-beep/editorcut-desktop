@@ -26,6 +26,7 @@ import app.editorcut.desktop.core.photo.PhotoGeometry
 import app.editorcut.desktop.core.photo.Resize
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -56,7 +57,16 @@ class AiPlan(private val scope: CoroutineScope, private val photo: PhotoEditorCo
     var askDownload by mutableStateOf(false)
 
     private var nextId = 1
-    private var planned = ""
+    /** The wish the plan on screen was made from. */
+    internal var planned = ""
+        private set
+    private var thinking: Job? = null
+
+    /** Only the newest wish or answer counts: an older one still being worked out must not replace it. */
+    private fun think(block: suspend () -> Unit) {
+        thinking?.cancel()
+        thinking = scope.launch { block() }
+    }
 
     val busy: Boolean get() = photo.aiTask != null
     private val open get() = steps.filter { it.state == PlannedStep.State.Waiting || it.state == PlannedStep.State.Failed }
@@ -68,9 +78,9 @@ class AiPlan(private val scope: CoroutineScope, private val photo: PhotoEditorCo
         type(text)
         val wish = request.trim()
         if (wish.isEmpty() || busy) return
-        scope.launch {
+        think {
             val plan = withContext(Dispatchers.Default) { AiEditor.planner.plan(wish, plannerLanguage(Tr.language)) }
-            if (busy) return@launch
+            if (busy) return@think
             planned = wish
             question = plan.question
             steps = plan.steps.map { PlannedStep(nextId++, it) }
@@ -82,15 +92,15 @@ class AiPlan(private val scope: CoroutineScope, private val photo: PhotoEditorCo
     fun answerThing(name: String) {
         val colour = question == Question.WhatToColour
         if (name.isBlank()) return
-        scope.launch {
+        think {
             val (known, tint) = withContext(Dispatchers.Default) { AiEditor.planner.thing(name) to AiEditor.planner.colourIn(planned) }
             add(Step(if (colour) EditTool.Recolour else EditTool.Erase, known, name.trim().take(40), tint = if (colour) tint ?: Tint.Blue else null))
         }
     }
 
     fun answerColour(tint: Tint) {
-        scope.launch {
-            val (thing, word) = withContext(Dispatchers.Default) { AiEditor.planner.thingIn(planned) } ?: return@launch
+        think {
+            val (thing, word) = withContext(Dispatchers.Default) { AiEditor.planner.thingIn(planned) } ?: return@think
             add(Step(EditTool.Recolour, thing, word, tint))
         }
     }

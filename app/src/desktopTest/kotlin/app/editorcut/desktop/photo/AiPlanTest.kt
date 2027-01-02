@@ -60,7 +60,7 @@ class AiPlanTest {
         waitFor("photo") { c.photo != null && c.busy == null }
     }
 
-    private fun plan(text: String) { onUi { p.plan(text) }; waitFor("plan for $text") { p.steps.isNotEmpty() || p.question != null } }
+    private fun plan(text: String) { onUi { p.plan(text) }; waitFor("plan for $text") { p.planned == text } }
     private fun run() { onUi { p.run() }; waitFor("run") { c.aiTask == null && p.steps.none { it.state == PlannedStep.State.Running || it.state == PlannedStep.State.Waiting } } }
 
     @Test
@@ -135,6 +135,18 @@ class AiPlanTest {
         if (onUi { p.question } == Question.WhichColour) { onUi { p.answerColour(Tint.Green) }; waitFor("colour") { p.steps.isNotEmpty() }; assertEquals(Tint.Green, onUi { p.steps.single().step.tint }) }
         onUi { p.plan("qwertz asdf") }
         waitFor("not understood") { p.question == Question.NotUnderstood }
+    }
+
+    @Test
+    fun theNewestWishWins() {
+        repeat(40) {
+            onUi { p.plan("make the car another colour, sharpen it and remove the people in the background") }
+            if (it % 2 == 0) Thread.sleep(1)
+            onUi { p.plan("make it darker") }
+            waitFor("newest") { p.planned == "make it darker" }
+            Thread.sleep(3)
+            assertEquals(listOf(EditTool.Darker), onUi { p.steps.map { s -> s.step.tool } })
+        }
     }
 
     @Test

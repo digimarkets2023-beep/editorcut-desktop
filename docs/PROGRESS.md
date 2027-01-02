@@ -500,7 +500,7 @@
 
 - docs/SECURITY-REVIEW-0.2.md: four weak points fixed (private folder rights on Linux/macOS, script addresses in saved PDFs, misleading
   links, warning when a document loses its password); three known limits, the main one: PDFium runs inside the app, so **update it with every release**.
-- New test with randomly damaged PDF and Word files (60 in every build; 8,000 tried by hand). 252 tests in all, all passing.
+- New test with randomly damaged PDF and Word files (60 in every build; 8,000 tried by hand). 253 tests in all, all passing.
 - Start measured again (docs/PERFORMANCE.md): window after 0.95 s, 49% faster than 0.1.0.
 - 0.2.0 is **not released**: no tag, no release. Before a release: owner's OK, RELEASE.md, native speakers' look at the languages,
   a try on a real Mac and Linux computer.
