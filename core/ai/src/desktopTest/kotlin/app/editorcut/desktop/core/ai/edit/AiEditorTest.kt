@@ -157,7 +157,9 @@ class AiEditorTest {
         }
         go("09-blur", "2-tourist-at-monument.jpg", "blur the background")
         go("11-cut", "2-tourist-at-monument.jpg", "cut out and put it on white")
-        go("12-unblur", "2-tourist-at-monument.jpg", "unblur", 700)
+        go("12-unblur", "2-tourist-at-monument.jpg", "unblur", 700) { img -> // a shaky hand: the same picture 9 times, a little to the side
+            picture(img.width, img.height) { c -> for (i in 0..8) c.drawImage(img, i - 4f, (i - 4) * 0.4f, org.jetbrains.skia.Paint().apply { alpha = 255 / (i + 1) }) }
+        }
         go("13-rain", "2-tourist-at-monument.jpg", "remove the rain", 560)
     }
 }
