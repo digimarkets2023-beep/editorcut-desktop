@@ -527,3 +527,7 @@ Installer of the green build 5a97c8f, used like a normal person would (Windows 1
 - GitHub now also tries the fast start with the unpacked installer on Windows.
 - 257 tests, all passing. Bug report form added. Beta version numbers: docs/RELEASE.md.
 - Steps "private backup, clean public repository, protections" were already done for 0.1.0 and were only checked.
+- **All checks repeated with GitHub's installer of 22e4896** (SHA-256 39dfcbb2...faf909), installed over 0.1.0: every line of the table good,
+  self-check passed, uninstall clean. Build green on all three systems; the Windows job needed a second run, because GitHub's computer
+  could again start no more programs (third time, see build.yml).
+- Next: the owner's OK to publish v0.2.0-beta.1 as a pre-release for Windows testers.
